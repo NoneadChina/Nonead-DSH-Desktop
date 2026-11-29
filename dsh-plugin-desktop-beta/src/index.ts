@@ -59,6 +59,7 @@ import {
   type DesktopNetworkExposure,
 } from './desktop-network.ts'
 import { DESKTOP_FRAME_HEIGHT } from './window-chrome.ts'
+import { authenticatedBrowserUrl } from './browser-authentication.ts'
 import {
   effectiveDesktopWindowMaterial,
   type DesktopWindowMaterial,
@@ -435,7 +436,7 @@ export function apply(ctx: Context, config: DesktopShellConfig): void {
         ...resolved,
         material,
         url,
-        authenticationUrl: new URL(url).origin,
+        authenticationUrl: authenticatedBrowserUrl(ctx, new URL(url).origin),
         rendererAccessHeader: browserAccess.rendererHeader,
         productName: DESKTOP_PRODUCT_NAME,
         windowTitle: 'DeepSeek Harness Desktop',
@@ -488,3 +489,4 @@ export function apply(ctx: Context, config: DesktopShellConfig): void {
     'dsh-plugin-desktop: native shell generation',
   )
 }
+

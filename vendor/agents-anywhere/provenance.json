@@ -4,21 +4,21 @@
   "commit": "aa12e7a2c181df29c0cf0a88959dccbefef45a92",
   "packageDirectory": "dsh-bridge-next",
   "sourceVersion": "2.2.0",
-  "desktopVersion": "2.2.0-desktop.caa12e7a2c181.r7d47d227",
-  "artifact": "agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r7d47d227.tgz",
-  "sha256": "cb75d0bc5420831a8e41d497ac0d1377baef673d64ebcef0a89d2c1a49f2ba9e",
+  "desktopVersion": "2.2.0-desktop.caa12e7a2c181.ra5308528",
+  "artifact": "agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.ra5308528.tgz",
+  "sha256": "f5aa0062bd0d1e3fadb8ab57980d4835e6c3f125eaed7f2918d9661e554a5eea",
   "runtimePeers": {
-    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-llm": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-session": "0.2.3-alpha.2"
+    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-session": "0.2.3-alpha.3"
   },
   "manifestChanges": [
-    "version set to 2.2.0-desktop.caa12e7a2c181.r7d47d227",
+    "version set to 2.2.0-desktop.caa12e7a2c181.ra5308528",
     "release staging removes prepack/postpack hooks; build, typecheck and check:build run explicitly",
     "release staging pins the AA build-time DSH type graph to the source devDependencies",
-    "@deepseek-ai/dsh-typert-protocol peer accepts 0.2.3-alpha.2",
-    "@deepseek-ai/dsh-llm peer accepts 0.2.3-alpha.2",
-    "@deepseek-ai/dsh-session peer accepts 0.2.3-alpha.2"
+    "@deepseek-ai/dsh-typert-protocol peer accepts 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-llm peer accepts 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-session peer accepts 0.2.3-alpha.3"
   ],
   "sourceChanges": [],
   "pinnedCommit": "aa12e7a2c181df29c0cf0a88959dccbefef45a92",

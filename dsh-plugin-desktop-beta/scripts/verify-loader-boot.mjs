@@ -208,8 +208,11 @@ try {
   if (mountedSpec?.url !== expectedUrl) {
     throw new Error(`desktop plugin produced an unexpected renderer URL: ${String(mountedSpec?.url)}`)
   }
-  const expectedAuthenticationUrl = `http://127.0.0.1:43120/?token=${AUTHENTICATION_TOKEN}`
-  if (mountedSpec?.authenticationUrl !== expectedAuthenticationUrl) {
+  // The Desktop mints the Host's own process launch token into the advertised URL; its value is
+  // process-scoped, so only the shape the browser authorization accepts is asserted here.
+  const expectedAuthenticationUrl = /^http:\/\/127\.0\.0\.1:43120\/\?token=[A-Za-z0-9_-]{43}$/u
+  if (typeof mountedSpec?.authenticationUrl !== 'string'
+    || !expectedAuthenticationUrl.test(mountedSpec.authenticationUrl)) {
     throw new Error(
       `desktop plugin produced an unexpected authentication URL: ${String(mountedSpec?.authenticationUrl)}`,
     )

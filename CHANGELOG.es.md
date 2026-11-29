@@ -13,6 +13,18 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
+## 2.3.5 — 2026-11-29
+
+El núcleo pasa a dsh `0.2.3-alpha.3` (`841f76d3`), y con él el runtime incluido, los parches de escritorio, las dependencias y los plugins preinstalados.
+
+- **Runtime** dsh `0.2.3-alpha.3` (`841f76d3`); el runtime incluido se recompuso con 420 paquetes: 25 añadidos (IM, lectura en voz alta y voz, entornos SSH, frame forwarding, shared-texture, registro de herramientas) y se retiraron `tool-executor-native`, `tool-executor-ptc` y `tool-office`.
+- **Dependencias** la familia cordis pasa a `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` y schemastery a `3.20.0-alpha.2`; pnpm a `11.28.5`, electron-builder y app-builder-lib a `26.17.0` y `@earendil-works/pi-ai` a `1.3.0`, con sus parches reaplicados.
+- **Escritorio** los 24 parches de escritorio se reescribieron sobre los artefactos publicados de alpha.3, trasladando el selector nativo de carpetas, el gestor de plugins, las páginas de ajustes y la cabecera de conversación a los nuevos paquetes.
+- **Puente** el puente de Agents Anywhere se regeneró para el rango de peers de alpha.3; el origen upstream no cambia.
+- **Plugins incluidos** los 27 plugins se revisaron contra npm (13 actualizados); `@deepseek-ai/dsh-tool-subagent` sigue al núcleo hasta `0.2.3-alpha.3`.
+- **Mercado de plugins** dshmarket pasa a `1.85.1` con el parche de escritorio reaplicado.
+- **Instalador** sigue siendo un único archivo por arquitectura y ocho idiomas; el manifiesto admite rutas largas y, si un desinstalador anterior devuelve 2, continúa con una sustitución en el sitio no atómica.
+
 ## 2.3.3 — 2026-11-25
 
 El runtime pasa a dsh `0.2.3-alpha.2` (`4b399c39`) y los componentes incluidos y los plugins preinstalados se actualizan a las versiones adoptables actuales.

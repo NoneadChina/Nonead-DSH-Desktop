@@ -72,7 +72,7 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 | Runtime vendorizado | `vendor/dsh-runtime/0.2.2-rc.5/` (vários diretórios de versões históricas são mantidos) |
 | Pin upstream | `9c2670d3bce5275e0d1610272958121af87787bb` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.15.7` (`app-builder-lib` com patch) |
-| Node / Yarn | Node `^22.19.0` ou `>=24.0.0`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
+| Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Mercado de plugins | `dshmarket` `1.73.20`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
 | Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (commit upstream `aa12e7a`) |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
@@ -189,7 +189,7 @@ A raiz é um workspace Yarn `4.18.0` (`nodeLinker: node-modules`) com os seguint
 
 ### Requisitos
 
-- Node.js `^22.19.0` ou `>=24.0.0`
+- Node.js `^24.22.3` ou `>=26.13.1`
 - Yarn `4.18.0` na raiz via Corepack (não instale as dependências da raiz com pnpm ou npm)
 - Git; necessário apenas para clonar este repositório
 

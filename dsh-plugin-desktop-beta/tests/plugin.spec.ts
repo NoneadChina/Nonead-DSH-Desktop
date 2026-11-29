@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
-import type { Context, Volatile } from '@deepseek-ai/cordis'
+import { Context, type Volatile } from '@deepseek-ai/cordis'
 import type {
   PeerAdmission,
   ConnectionTrustRequest,
@@ -256,6 +256,8 @@ function createHarness(
   const fiber = { id: DESKTOP_SETTINGS_ENTRY_ID }
   const ctx = {
     fiber,
+    // The launch token is derived from the application root this Host owns.
+    [Context.root]: { id: 'desktop-plugin-spec-root' },
     desktopRuntime: runtime,
     webServer: {
       host: '127.0.0.1',
@@ -461,9 +463,9 @@ describe('desktop Host plugin', () => {
     expect(harness.shell()).toEqual(expect.objectContaining({
       mode: 'compatibility',
       url: 'http://127.0.0.1:43120/?dsh-desktop-mode=compatibility&dsh-desktop-platform=darwin&dsh-desktop-version=2.0.0&dsh-desktop-material=transparent&dsh-desktop-titlebar-inset=36',
-      // 0.2.3-alpha.1 dropped the token-URL → cookie exchange: the Desktop now hands the Host a
-      // private credential over IPC, so the advertised authentication origin carries no token.
-      authenticationUrl: 'http://127.0.0.1:43120',
+      // The Host's browser-authentication provider mints this session's cookie from its own
+      // token URL, so the advertised launch URL keeps that credential instead of the bare origin.
+      authenticationUrl: expect.stringMatching(/^http:\/\/127\.0\.0\.1:43120\/\?token=[A-Za-z0-9_-]{43}$/u),
       productName: 'DSH Desktop Beta',
       windowTitle: 'DeepSeek Harness Desktop',
       rendererAccessHeader: {

@@ -10,6 +10,7 @@ import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SkillRegistry from '@deepseek-ai/dsh-skill'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as ToolRegistryNative from '@deepseek-ai/dsh-tool-registry-native'
 import { expect, it } from 'vitest'
 import * as desktopOffice from '../src/host/office.ts'
 import { PRIMARY_RUNTIME_INSTALL_NAME, resolveOfficeConfig } from '../src/host/office.ts'
@@ -36,19 +37,20 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(ToolRegistryNative)
     await ctx.plugin(SkillRegistry)
     const officeFiber = ctx.plugin(desktopOffice, { source, root: join(root, 'installed') })
     await officeFiber
     expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(['office'])
     expect((await ctx.skills.get('office'))?.resourceBase).toEqual({ kind: 'directory', path: join(assets, 'office').split(sep).join('/') })
     const content = (await ctx.skills.get('office'))?.content ?? ''
-    expect(content).toContain('office_recalculate')
+    expect(content).toContain('document_recalculate')
     expect(content).not.toContain(nodeDirectory)
-    expect(ctx.tools.schemas().map(tool => tool.name)).toEqual(['load_workspace_dependencies'])
+    expect(ctx.tools.getAll().map(tool => tool.name)).toEqual(['load_workspace_dependencies'])
     expect(officeFiber).toBeDefined()
     await officeFiber.dispose()
     expect(await ctx.skills.list()).toEqual([])
-    expect(ctx.tools.schemas()).toEqual([])
+    expect(ctx.tools.getAll()).toEqual([])
   } finally {
     await ctx.fiber.dispose()
     await rm(root, { recursive: true, force: true })

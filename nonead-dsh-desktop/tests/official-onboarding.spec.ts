@@ -15,7 +15,7 @@ function fixture(nativeBridge = true, lastVisible: unknown = null, apiKeyBridge?
     if (id === 'react') return { useState: () => [lastVisible, vi.fn()], useEffect() {}, useLayoutEffect() {}, useRef: () => ({ current: null }) }
     if (id === 'react-dom') return { createPortal: (value: any) => value }
     if (id === '@deepseek-ai/dsh-client-store') return { createSnapshotStore: (value: any) => ({ getSnapshot: () => value }) }
-    if (id === '@deepseek-ai/dsh-client-ui-primitives') return { Button: 'button' }
+    if (id === '@deepseek-ai/dsh-client-ui-primitives' || id === '@deepseek-ai/dsh-client-ui-primitives/client') return { Button: 'button' }
     throw new Error(`Unexpected dependency ${id}`)
   }
   // 0.2.2-alpha.2 起的官方客户端会通过 require.asset 解析资源引用（真实 loader 默认原样返回）。
@@ -26,11 +26,26 @@ function fixture(nativeBridge = true, lastVisible: unknown = null, apiKeyBridge?
   })
   const renderSlot = vi.fn((_name, props, options) => ({ ...props, fallback: options.fallback }))
   const useOnboarding = vi.fn(), useAccount = vi.fn(), openDesktopLogin = vi.fn()
+  // 真实宿主把 Portal 渲染到 document.body；测试里透传 children 便于断言内部组件。
+  const Portal = ({ children }: any) => children
   return { openDesktopLogin, readKeys: (ctx: any) => readKeys(ctx), renderSlot, useOnboarding, render: (step = 'welcome', status = 'ready', account = 'signed-out', visible = false) => {
     useOnboarding.mockImplementation((select: any) => select({ visible, status, progress: { step }, error: null }))
     useAccount.mockImplementation((select: any) => select({ view: { status: account } }))
-    return entry!({ useOnboarding, useAccount, t: () => 'en', renderSlot, openDesktopLogin })
+    return entry!({
+      useOnboarding, useAccount, t: () => 'en', renderSlot, openDesktopLogin,
+      // alpha.3 的官方入口从 slot 渲染选项里取这四个能力，测试里按最小语义替身。
+      useDocumentPortal: () => Portal,
+      useMediaQuery: () => false,
+      useTheme: (select: any) => select({ active: { colorScheme: 'dark' } }),
+      setVisible: () => {},
+    })
   } }
+}
+
+/** alpha.3 把官方入口包进 useDocumentPortal 提供的 Portal，断言前先解开这一层。 */
+const unwrapPortal = (element: any): any => {
+  while (element && typeof element.type === 'function' && element.type.name === 'Portal') element = element.type(element.props)
+  return element
 }
 
 it.each([
@@ -61,7 +76,7 @@ it.each([
   const view = fixture()
   const result = view.render(String(step), String(status), String(account), Boolean(visible))
   const official = result.renderNext()
-  const page = official.type(official.props)
+  const page = unwrapPortal(official.type(official.props))
   expect(view.useOnboarding).toHaveBeenCalledOnce()
   if (expectedSurface) expect(page.type.name).toBe(status === 'loading' ? 'OnboardingSurface' : 'DesktopOnboarding')
   else expect(page).toBeNull()
@@ -99,7 +114,7 @@ it('renders the official navigation with Desktop callbacks and disabled state', 
 it('retains the official exit animation after its own completion', () => {
   const view = fixture(true, { visible: true, progress: { step: 'process' } })
   const official = view.render('done', 'ready', 'credential-stored').renderNext()
-  const page = official.type(official.props)
+  const page = unwrapPortal(official.type(official.props))
   expect(page.type.name).toBe('DesktopOnboarding')
   expect(page.props.exiting).toBe(true)
 })

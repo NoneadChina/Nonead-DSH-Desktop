@@ -5,7 +5,7 @@ import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as ToolExecutorNative from '@deepseek-ai/dsh-tool-executor-native'
+import * as ToolRegistryNative from '@deepseek-ai/dsh-tool-registry-native'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import * as Provider from '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native'
 import type { DesktopPermission, DesktopPermissions } from '../src/permissions.ts'
@@ -30,7 +30,7 @@ beforeEach(async () => {
   await ctx.plugin(ComputerUseRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
-  await ctx.plugin(ToolExecutorNative)
+  await ctx.plugin(ToolRegistryNative)
 })
 afterEach(async () => { await ctx.fiber.dispose() })
 const state = (permission: DesktopPermission) => ({ permission, status: 'denied' as const, canRequest: false, canOpenSettings: true })

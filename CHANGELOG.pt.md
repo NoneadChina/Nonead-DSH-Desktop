@@ -13,6 +13,18 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) e no log de commits.
 
+## 2.3.5 — 2026-11-29
+
+O núcleo passa para dsh `0.2.3-alpha.3` (`841f76d3`), junto com o runtime incluído, os patches do desktop, a família de dependências e os plugins pré-instalados.
+
+- **Runtime** dsh `0.2.3-alpha.3` (`841f76d3`); o runtime incluído foi remontado com 420 pacotes: 25 adicionados (IM, leitura em voz alta e voz, ambientes SSH, frame forwarding, shared-texture, registro de ferramentas) e `tool-executor-native`, `tool-executor-ptc` e `tool-office` removidos.
+- **Dependências** a família cordis vai para `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` e o schemastery para `3.20.0-alpha.2`; pnpm para `11.28.5`, electron-builder e app-builder-lib para `26.17.0`, `@earendil-works/pi-ai` para `1.3.0`, com os patches correspondentes reaplicados.
+- **Desktop** os 24 patches do desktop foram reescritos sobre os artefatos publicados do alpha.3, levando o seletor nativo de pastas, o gerenciador de plugins, as páginas de configurações e o cabeçalho da conversa para os novos pacotes.
+- **Ponte** a ponte Agents Anywhere foi regerada para a faixa de peers do alpha.3; a origem upstream não muda.
+- **Plugins incluídos** os 27 plugins foram conferidos no npm (13 atualizados); `@deepseek-ai/dsh-tool-subagent` acompanha o núcleo em `0.2.3-alpha.3`.
+- **Loja de plugins** dshmarket vai para `1.85.1`, com o patch do desktop reaplicado.
+- **Instalador** continua um único arquivo por arquitetura e oito idiomas; o manifesto aceita caminhos longos e, se o desinstalador antigo retornar 2, a substituição não atômica no local continua.
+
 ## 2.3.3 — 2026-11-25
 
 O runtime passa para dsh `0.2.3-alpha.2` (`4b399c39`), com os componentes incluídos e os plugins pré-instalados atualizados para as versões adotáveis no momento.

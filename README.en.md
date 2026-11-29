@@ -72,7 +72,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Vendored runtime | `vendor/dsh-runtime/0.2.2-rc.5/` (several historical version directories are kept) |
 | Upstream pin | `9c2670d3bce5275e0d1610272958121af87787bb` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.15.7` (patched `app-builder-lib`) |
-| Node / Yarn | Node `^22.19.0` or `>=24.0.0`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
+| Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.73.20`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
 | Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (upstream commit `aa12e7a`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
@@ -189,7 +189,7 @@ The root is a Yarn `4.18.0` workspace (`nodeLinker: node-modules`) with the foll
 
 ### Requirements
 
-- Node.js `^22.19.0` or `>=24.0.0`
+- Node.js `^24.22.3` or `>=26.13.1`
 - Root Yarn `4.18.0` through Corepack (do not install root dependencies with pnpm or npm)
 - Git; only needed to clone this repository
 

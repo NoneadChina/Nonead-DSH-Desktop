@@ -13,6 +13,18 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) und in der Commit-Historie.
 
+## 2.3.5 — 2026-11-29
+
+Der Kern steigt auf dsh `0.2.3-alpha.3` (`841f76d3`) – zusammen mit der mitgelieferten Laufzeit, den Desktop-Patches, der Abhängigkeitsfamilie und den mitgelieferten Plugins.
+
+- **Laufzeit** dsh `0.2.3-alpha.3` (`841f76d3`); die mitgelieferte Laufzeit wurde mit 420 Paketen neu zusammengestellt: 25 neu (IM, Vorlesen und Sprache, SSH-Umgebungen, Frame-Forwarding, Shared-Texture, Tool-Registry), `tool-executor-native`, `tool-executor-ptc` und `tool-office` entfallen.
+- **Abhängigkeiten** die cordis-Familie auf `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2`, schemastery auf `3.20.0-alpha.2`; pnpm auf `11.28.5`, electron-builder und app-builder-lib auf `26.17.0`, `@earendil-works/pi-ai` auf `1.3.0`, jeweils mit neu aufgelegten Patches.
+- **Desktop** alle 24 Desktop-Patches wurden gegen die veröffentlichten alpha.3-Artefakte neu geschrieben und tragen die native Ordnerauswahl, den Plugin-Manager, die Einstellungsseiten und die Gesprächskopfzeile in die neuen Bundles.
+- **Brücke** die Agents-Anywhere-Brücke wurde für den alpha.3-Peer-Bereich neu gebaut; die Upstream-Quelle bleibt unverändert.
+- **Mitgelieferte Plugins** 27 Plugins gegen npm geprüft (13 aktualisiert); `@deepseek-ai/dsh-tool-subagent` folgt dem Kern auf `0.2.3-alpha.3`.
+- **Plugin-Markt** dshmarket auf `1.85.1` mit neu aufgelegtem Desktop-Patch.
+- **Installer** weiterhin eine Datei pro Architektur und acht Sprachen; das Manifest ist langpfadfähig, und ein altes Deinstallationsprogramm mit Rückgabewert 2 setzt die nicht-atomare Ersetzung an Ort und Stelle fort.
+
 ## 2.3.3 — 2026-11-25
 
 Die Laufzeit wechselt auf dsh `0.2.3-alpha.2` (`4b399c39`); mitgelieferte Komponenten und vorinstallierte Plugins werden auf die aktuell übernehmbaren Versionen gebracht.

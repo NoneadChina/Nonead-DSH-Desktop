@@ -13,6 +13,18 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
+## 2.3.5 — 2026-11-29
+
+The runtime moved to dsh `0.2.3-alpha.3` (`841f76d3`), and the bundled runtime, desktop patches, dependency family and bundled plugins moved with it.
+
+- **Runtime** dsh `0.2.3-alpha.3` (`841f76d3`); the bundled runtime was re-vendored as 420 packages, adding 25 (IM, read-aloud and speech, SSH environments, frame forwarding, shared-texture, tool registry) and removing `tool-executor-native`, `tool-executor-ptc` and `tool-office`.
+- **Dependencies** the cordis family moved to `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` and schemastery to `3.20.0-alpha.2`; pnpm to `11.28.5`, electron-builder and app-builder-lib to `26.17.0` and `@earendil-works/pi-ai` to `1.3.0`, each with its patch rebased.
+- **Desktop** all 24 desktop patches were rewritten against the alpha.3 published artifacts, carrying the native directory picker, plugin manager, settings pages and conversation header changes onto the new bundles.
+- **Bridge** the Agents Anywhere bridge was re-staged for the alpha.3 peer range; its upstream source is unchanged.
+- **Bundled plugins** 27 plugins were re-checked against npm (13 upgraded); `@deepseek-ai/dsh-tool-subagent` follows the runtime to `0.2.3-alpha.3`.
+- **Plugin market** dshmarket moved to `1.85.1` with the desktop patch rebased.
+- **Installer** still one file per architecture and eight languages; the manifest is long-path aware, and a legacy uninstaller returning 2 now continues with an in-place non-atomic replacement.
+
 ## 2.3.3 — 2026-11-25
 
 The runtime moves to dsh `0.2.3-alpha.2` (`4b399c39`), with the bundled components and preinstalled plugins refreshed to the current adoptable versions.

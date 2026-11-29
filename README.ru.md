@@ -72,7 +72,7 @@ Nonead DSH Desktop объединяет локальный Web UI, службу 
 | Vendored-среда выполнения | `vendor/dsh-runtime/0.2.2-rc.5/` (сохраняются каталоги и нескольких прошлых версий) |
 | Пин апстрима | `9c2670d3bce5275e0d1610272958121af87787bb` (`channels.beta` в `upstream.json`, продублирован в `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / упаковщик | Electron `44.0.0` / electron-builder `26.15.7` (`app-builder-lib` с патчем) |
-| Node / Yarn | Node `^22.19.0` или `>=24.0.0`; Yarn `4.18.0` через Corepack (`nodeLinker: node-modules`) |
+| Node / Yarn | Node `^24.22.3` или `>=26.13.1`; Yarn `4.18.0` через Corepack (`nodeLinker: node-modules`) |
 | Магазин плагинов | `dshmarket` `1.73.20`, а также `dsh-community-market` `0.1.0-dev.0` из этого репозитория |
 | Мост удалённого управления | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (коммит апстрима `aa12e7a`) |
 | Фирменная тема оформления | `dsh-nonead-client-skin` (поставляется в установщике, подключается для каждого профиля) |
@@ -189,7 +189,7 @@ Windows ARM64 доступен только как **экспериментал�
 
 ### Требования
 
-- Node.js `^22.19.0` или `>=24.0.0`
+- Node.js `^24.22.3` или `>=26.13.1`
 - Корневой Yarn `4.18.0` через Corepack (не устанавливайте корневые зависимости через pnpm или npm)
 - Git; нужен только для клонирования этого репозитория
 

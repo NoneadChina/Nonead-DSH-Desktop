@@ -256,12 +256,13 @@ describe('published package surface', () => {
     }
     // A patched reference to a primitive the pinned core no longer exports reads as
     // undefined and crashes the dialog on render, so check the export, not just the text.
-    const primitivesEntry = readFileSync(new URL(
-      'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/index.js',
+    const primitivesBundle = readFileSync(new URL(
+      'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/client.js',
       packageRoot,
     ), 'utf8')
-    const exportList = /^export \{([^}]*)\};$/m.exec(primitivesEntry)?.[1] ?? ''
-    const exported = new Set(exportList.split(',').map((name) => name.trim()))
+    const exported = new Set(
+      [...primitivesBundle.matchAll(/exports\.(\w+)\s*=/g)].map((match) => String(match[1])),
+    )
     expect(exported.has('Button')).toBe(true)
     const referenced = new Set(
       [...installedClient.matchAll(/_deepseek_ai_dsh_client_ui_primitives\.(\w+)/g)].map((match) => String(match[1])),
@@ -312,10 +313,11 @@ describe('published package surface', () => {
     const patchPath = `./patches/dsh-client-ui-primitives@${runtimeVersion}.patch`
     expect(dshResolution('@deepseek-ai/dsh-client-ui-primitives')).toContain(patchPath)
     const patch = readFileSync(new URL(patchPath, workspaceRoot), 'utf8')
-    // Since 0.2.3-alpha.1 the component CSS is inlined into the client bundle, so the
-    // installed styles are readable only inside `lib/index.js` (minified, no spaces).
+    // Since 0.2.3-alpha.1 the component CSS is inlined into the client bundle, and 0.2.3-alpha.3
+    // moved that bundle to `lib/client.js` (the root entry is the Host stub), so the installed
+    // styles are readable only inside that minified file.
     const installedClient = readFileSync(new URL(
-      'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/index.js',
+      'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/client.js',
       packageRoot,
     ), 'utf8')
     for (const bundle of [patch, installedClient]) {
@@ -1248,10 +1250,10 @@ describe('published package surface', () => {
     // to a newer 44.x until the addon publishes a matching fingerprint.
     expect(manifest.peerDependencies?.electron).toBe('44.0.0')
     expect(manifest.devDependencies?.electron).toBe('44.0.0')
-    expect(manifest.dependencies?.pnpm).toBe('11.8.0')
+    expect(manifest.dependencies?.pnpm).toBe('11.28.5')
   })
 
-  it('keeps the packaged pnpm manifest, lock entry, and installed runtime on 11.8.0', () => {
+  it('keeps the packaged pnpm manifest, lock entry, and installed runtime on 11.28.5', () => {
     const lockfile = readFileSync(new URL('yarn.lock', workspaceRoot), 'utf8')
     const workspaceRequire = createRequire(new URL('package.json', packageRoot))
     const installedPnpm = JSON.parse(readFileSync(
@@ -1259,15 +1261,15 @@ describe('published package surface', () => {
       'utf8',
     )) as { version?: unknown }
 
-    expect(manifest.dependencies?.pnpm).toBe('11.8.0')
-    expect(lockfile).toContain('"pnpm@npm:11.8.0":')
-    expect(lockfile).toContain('resolution: "pnpm@npm:11.8.0"')
-    expect(installedPnpm.version).toBe('11.8.0')
+    expect(manifest.dependencies?.pnpm).toBe('11.28.5')
+    expect(lockfile).toContain('"pnpm@npm:11.28.5":')
+    expect(lockfile).toContain('resolution: "pnpm@npm:11.28.5"')
+    expect(installedPnpm.version).toBe('11.28.5')
   })
 
   it('patches packaged pnpm to disable non-positive and invalid release-age policies', () => {
-    const patchPath = './patches/pnpm@11.8.0.patch'
-    const patchResolution = `patch:pnpm@npm%3A11.8.0#${patchPath}`
+    const patchPath = './patches/pnpm@11.28.5.patch'
+    const patchResolution = `patch:pnpm@npm%3A11.28.5#${patchPath}`
     const lockfile = readFileSync(new URL('yarn.lock', workspaceRoot), 'utf8')
     const patch = readFileSync(new URL(patchPath, workspaceRoot), 'utf8')
     const workspaceRequire = createRequire(new URL('package.json', packageRoot))
@@ -1275,9 +1277,9 @@ describe('published package surface', () => {
     const installedRuntime = readFileSync(join(dirname(pnpmManifest), 'dist/pnpm.mjs'), 'utf8')
 
     expect(workspaceManifest.resolutions).toMatchObject({
-      'pnpm@npm:11.8.0': patchResolution,
+      'pnpm@npm:11.28.5': patchResolution,
     })
-    expect(lockfile).toContain('pnpm@patch:pnpm@npm%3A11.8.0#./patches/pnpm@11.8.0.patch')
+    expect(lockfile).toContain('pnpm@patch:pnpm@npm%3A11.28.5#./patches/pnpm@11.28.5.patch')
     for (const source of [patch, installedRuntime]) {
       expect(source).toContain('const minimumReleaseAge = Number(opts3.minimumReleaseAge);')
       expect(source).toContain('Number.isFinite(minimumReleaseAge) && minimumReleaseAge > 0')
@@ -1499,9 +1501,9 @@ describe('published package surface', () => {
   })
 
   it('resolves electron-builder through the pinned app-builder-lib product patch', () => {
-    const patchResolution = 'patch:app-builder-lib@npm%3A26.15.7#./patches/app-builder-lib@26.15.7.patch'
+    const patchResolution = 'patch:app-builder-lib@npm%3A26.17.0#./patches/app-builder-lib@26.17.0.patch'
     const lockfile = readFileSync(new URL('yarn.lock', workspaceRoot), 'utf8')
-    const patch = readFileSync(new URL('patches/app-builder-lib@26.15.7.patch', workspaceRoot), 'utf8')
+    const patch = readFileSync(new URL('patches/app-builder-lib@26.17.0.patch', workspaceRoot), 'utf8')
     const workspaceRequire = createRequire(new URL('package.json', packageRoot))
     const electronBuilderManifest = workspaceRequire.resolve('electron-builder/package.json')
     const electronBuilderRequire = createRequire(electronBuilderManifest)
@@ -1527,12 +1529,13 @@ describe('published package surface', () => {
     )
 
     expect(workspaceManifest.resolutions).toMatchObject({
-      'app-builder-lib@npm:26.15.7': patchResolution,
+      'app-builder-lib@npm:26.17.0': patchResolution,
     })
-    expect(manifest.devDependencies?.['electron-builder']).toBe('26.15.7')
-    expect(lockfile).toContain('app-builder-lib@patch:app-builder-lib@npm%3A26.15.7#./patches/app-builder-lib@26.15.7.patch')
-    expect(patch).toContain('importCerts(keychainFile, certPaths, cscPasswords, keychainPassword)')
-    expect(patch).toContain('"-k", keychainPassword, keychainFile')
+    expect(manifest.devDependencies?.['electron-builder']).toBe('26.17.0')
+    expect(lockfile).toContain('app-builder-lib@patch:app-builder-lib@npm%3A26.17.0#./patches/app-builder-lib@26.17.0.patch')
+    // app-builder-lib 26.17.0 already routes `-k` to the keychain password, so the product patch
+    // keeps no macCodeSign hunk; the installed-runtime assertions below still pin that behavior.
+    expect(patch).not.toContain('diff --git a/out/codeSign/macCodeSign.js')
     expect(patch).toContain('ManifestLongPathAware true')
     expect(patch).toContain("[System.IO.Path]::GetFileName($$_.Path) -ieq '${_FILE}'")
     expect(patch).toContain('diff --git a/templates/nsis/include/extractAppPackage.nsh')

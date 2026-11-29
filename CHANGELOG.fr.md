@@ -13,6 +13,18 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
+## 2.3.5 — 2026-11-29
+
+Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, les correctifs de bureau, la famille de dépendances et les greffons préinstallés.
+
+- **Runtime** dsh `0.2.3-alpha.3` (`841f76d3`) ; le runtime embarqué a été reconstitué en 420 paquets : 25 ajoutés (IM, lecture vocale et voix, environnements SSH, frame forwarding, shared-texture, registre d'outils) et `tool-executor-native`, `tool-executor-ptc` et `tool-office` retirés.
+- **Dépendances** la famille cordis passe à `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` et schemastery à `3.20.0-alpha.2` ; pnpm à `11.28.5`, electron-builder et app-builder-lib à `26.17.0`, `@earendil-works/pi-ai` à `1.3.0`, avec les correctifs correspondants réappliqués.
+- **Bureau** les 24 correctifs de bureau ont été réécrits sur les artefacts publiés d'alpha.3, reportant le sélecteur de dossier natif, le gestionnaire de greffons, les pages de réglages et l'en-tête de conversation sur les nouveaux paquets.
+- **Passerelle** la passerelle Agents Anywhere a été régénérée pour la plage de peers d'alpha.3 ; la source amont ne change pas.
+- **Greffons intégrés** les 27 greffons ont été revérifiés sur npm (13 mis à jour) ; `@deepseek-ai/dsh-tool-subagent` suit le noyau en `0.2.3-alpha.3`.
+- **Place de marché** dshmarket passe à `1.85.1`, correctif de bureau réappliqué.
+- **Programme d'installation** toujours un fichier unique par architecture et huit langues ; le manifeste gère les chemins longs et, si l'ancien désinstalleur renvoie 2, le remplacement sur place non atomique se poursuit.
+
 ## 2.3.3 — 2026-11-25
 
 Le moteur passe à dsh `0.2.3-alpha.2` (`4b399c39`) et les composants embarqués ainsi que les extensions préinstallées sont alignés sur les versions adoptables du moment.

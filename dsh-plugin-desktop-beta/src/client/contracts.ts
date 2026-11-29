@@ -6,6 +6,10 @@ export interface DesktopSidebarOwnerProps {
   collapsed: boolean
   /** Current rendered sidebar width. */
   width: number
+  /** Whether the retained sidebar content is presented as an overlay drawer. */
+  drawer: boolean
+  /** Whether the frame is easing its column tracks right now. */
+  animating: boolean
 }
 
 /** Public panel transitions consumed by conversation and sidebar plugins. */

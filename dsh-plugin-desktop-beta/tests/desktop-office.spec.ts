@@ -11,6 +11,7 @@ import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SkillRegistry from '@deepseek-ai/dsh-skill'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as ToolRegistryNative from '@deepseek-ai/dsh-tool-registry-native'
 import { expect, it } from 'vitest'
 import * as desktopOffice from '../src/desktop-office.ts'
 import { desktopPrimaryRuntime, PRIMARY_RUNTIME_INSTALL_NAME, resolveDesktopOfficeConfig } from '../src/desktop-office.ts'
@@ -33,6 +34,8 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     ctx.baseUrl = pathToFileURL(root).href + '/'
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
+    // 0.2.3 requires a registry before any agent tools can be listed.
+    await ctx.plugin(ToolRegistryNative)
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
     const modules = new Map<string, unknown>([
@@ -62,16 +65,16 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
       path: join(assets, 'office').replaceAll('\\', '/'),
     })
     const content = (await ctx.skills.get('office'))?.content ?? ''
-    expect(content).toContain('office_recalculate')
+    expect(content).toContain('document_recalculate')
     expect(content.length).toBeGreaterThan(0)
     // The bundled skill document no longer interpolates the runtime paths, so only its own content
     // is asserted here; `resourceBase` above still proves the asset directory is the one we ship.
-    expect(ctx.tools.schemas().map(tool => tool.name)).toEqual(['load_workspace_dependencies'])
+    expect(ctx.tools.getAll().map(tool => tool.name)).toEqual(['load_workspace_dependencies'])
     const entry = [...ctx.loader.entries()].find(entry => entry.options.name === 'office')
     expect(entry).toBeDefined()
     await entry?.fiber?.dispose()
     expect(await ctx.skills.list()).toEqual([])
-    expect(ctx.tools.schemas()).toEqual([])
+    expect(ctx.tools.getAll()).toEqual([])
   } finally {
     await ctx.fiber.dispose()
     await rm(root, { recursive: true, force: true })

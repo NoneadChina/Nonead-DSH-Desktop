@@ -49,7 +49,8 @@ function assertNoRunnerEnvironment(label, env) {
 function verifyResult(label, result, expectedOutput) {
   if (result.error !== undefined) throw result.error
   if (result.status !== 0) {
-    throw new Error(`${label} artifact smoke exited ${String(result.status)}: ${result.stderr.trim()}`)
+    // `--reporter=silent` moves failure details onto stdout, so surface both streams.
+    throw new Error(`${label} artifact smoke exited ${String(result.status)}: stdout=${result.stdout.trim()} stderr=${result.stderr.trim()}`)
   }
   if (expectedOutput === undefined) return
   const output = result.stdout.trim()
@@ -150,7 +151,17 @@ function runPackagedPnpmShim() {
       environment: env,
     })
     assertNoRunnerEnvironment('pnpm Host PATH installation', env)
-    const result = runPnpm(env, ['--version'])
+    // pnpm ≥ 11.28 refuses to run inside a project that pins another package manager, and it walks
+    // up from the working directory, so the bare version probe gets a neutral project that pins pnpm.
+    const probeDir = join(stateRoot, 'version-probe')
+    mkdirSync(probeDir, { recursive: true })
+    writeFileSync(join(probeDir, 'package.json'), `${JSON.stringify({
+      name: 'dsh-desktop-pnpm-version-probe',
+      version: '0.0.0',
+      private: true,
+      packageManager: `pnpm@${pnpmVersion}`,
+    }, null, 2)}\n`)
+    const result = runPnpm(env, ['--version'], probeDir)
     verifyResult('pnpm PATH shim', result, pnpmVersion)
     verifyLifecycleEnvironment(stateRoot, installation, env)
     assertNoRunnerEnvironment('pnpm Host PATH after child exit', env)

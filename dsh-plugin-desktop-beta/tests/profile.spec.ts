@@ -349,7 +349,9 @@ virtualStoreDirMaxLength: 60
     // carried by patch files, so Desktop no longer pins preset roots on the registry
     // row: `roots` and `includeUserRoot` are not fields of any 0.1.7 Config.
     expect(patches.map(patch => patch.id)).not.toContain('agent-presets')
-    expect(patches.map(patch => patch.id)).not.toContain('agent-preset-registry')
+    // 0.2.3 ships the `agent-preset-registry` row inside the Web bundle patch, so the
+    // profile carries exactly that one and Desktop adds no second copy of its own.
+    expect(patches.filter(patch => patch.id === 'agent-preset-registry')).toHaveLength(1)
     expect(existsSync(join(
       prepared.profile.dir,
       'agent-preset-compat',

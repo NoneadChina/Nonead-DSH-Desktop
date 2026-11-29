@@ -72,7 +72,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | 已 vendored 运行时 | `vendor/dsh-runtime/0.2.2-rc.5/`（另有若干历史版本目录保留） |
 | 上游 pin | `9c2670d3bce5275e0d1610272958121af87787bb`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` 带补丁） |
-| Node / Yarn | Node `^22.19.0` 或 `>=24.0.0`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
+| Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
 | 插件市场 | `dshmarket` `1.73.20`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
 | 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上游提交 `aa12e7a`） |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
@@ -189,7 +189,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 
 ### 环境要求
 
-- Node.js `^22.19.0` 或 `>=24.0.0`
+- Node.js `^24.22.3` 或 `>=26.13.1`
 - 根 Yarn `4.18.0`（经 Corepack，不要用 pnpm 或 npm 安装根依赖）
 - Git；仅用于克隆本仓库
 

@@ -43,8 +43,8 @@ function fixture() {
       useEffect() {}, useId: () => 'description', useRef: () => ({ current: null }),
     }
     if (id === 'react-dom') return {}
-    if (id === '@deepseek-ai/dsh-client-ui-primitives') return new Proxy({}, { get: (_, name) => (props: Node['props']) => jsx(String(name), props) })
-    if (id === '@deepseek-ai/dsh-client-ui-slots') return { resolveSlotLabel: (label: unknown) => label }
+    if (id === '@deepseek-ai/dsh-client-ui-primitives' || id === '@deepseek-ai/dsh-client-ui-primitives/client') return new Proxy({}, { get: (_, name) => (props: Node['props']) => jsx(String(name), props) })
+    if (id === '@deepseek-ai/dsh-client-ui-slots' || id === '@deepseek-ai/dsh-client-ui-slots/client') return { resolveSlotLabel: (label: unknown) => label }
     if (id === '@deepseek-ai/dsh-client-store') return {
       createSnapshotStore: (state: unknown) => ({ getSnapshot: () => state, subscribe: () => () => {}, set: () => {} }),
       defineStore: ({ init, actions }: any) => ({ create: () => {
@@ -64,15 +64,16 @@ function fixture() {
   Object.assign(require, { asset: (reference: string) => reference })
   runInNewContext(source, { window: { __ModuleLoader__: { load: (entry: { factory: (require: unknown) => { apply: typeof apply } }) => { apply = entry.factory(require).apply } } } })
   const noop = () => () => {}
-  apply!({ effect: (effect: () => void) => effect(), provide: noop, on: noop,
+  const ctx: any = { effect: (effect: () => void) => effect(), provide: noop, on: noop,
     // 0.2.2-alpha.2 起的官方 client 通过 remoteAccess.whenAccess 注册远程入口，产出是 disposer。
     remoteAccess: { whenAccess: (_name: string, generator: () => Generator<unknown>) => {
       for (const step of generator()) void step
       return () => {}
     } },
-    locale: { register: noop, bind: () => (key: string) => key }, remote: { $on: noop },
+    locale: { register: noop, bind: () => (key: string) => key, resolveText: (text: unknown) => String(text) }, remote: { $on: noop },
     layout: { panelInfo: { subscribe: noop }, selectPanel: vi.fn() }, reflect: { provide: noop },
     configForms: { describe: () => ({ getSnapshot: () => ({}), subscribe: noop }), get: () => undefined },
+    get: () => undefined,
     slots: { inject: (_name: string, register: () => unknown) => {
       const result = register()
       if (result && typeof result === 'object' && Symbol.iterator in result) [...result as Iterable<unknown>]
@@ -80,7 +81,13 @@ function fixture() {
       if (options.name === 'main') { Page = view; navigation = options.store.create() }
       return () => {}
     } },
-  })
+  }
+  // alpha.3 的插页面板用 ctx.inject([...服务名], scope => …) 延迟取服务；测试里直接把 ctx 当 scope 传下去。
+  ctx.inject = (_dependencies: unknown, callback: (scope: typeof ctx) => void) => {
+    callback({ ...ctx, inputTriggers: { register: noop, registerSource: noop() }, uiConversation: { userText: { register: noop } } })
+    return noop()
+  }
+  apply!(ctx)
   const remote = { name: '@agents-anywhere/dsh-bridge-next', enabled: true, installed: false, optional: true, official: true,
     version: '0.1.0', description: 'Remote connection', rows: [{ entryId: undefined as string | undefined, rowId: 'bridge', moduleName: 'bridge', enabled: true, phase: 'active' }] }
   const official = { ...remote, name: 'official-team', rows: [] }
@@ -108,6 +115,10 @@ function fixture() {
     // 0.2.3-alpha.1 起页面通过 ClientSyncFace 读客户端同步快照（syncing/failures 两字段）。
     useClientSync: (select: (snapshot: unknown) => unknown) => select({ syncing: false, failures: [] }),
     retryClient: () => {},
+    // 0.2.3-alpha.3 起官方页面从渲染选项目里取 Portal / 媒体查询 / 主题。
+    useDocumentPortal: () => ({ children }: any) => children,
+    useMediaQuery: () => false,
+    useTheme: (select: (snapshot: unknown) => unknown) => select({ active: { colorScheme: 'dark' } }),
     renderSlot: (name: string, owner: Record<string, unknown>, options?: unknown) => {
       if (name === 'plugins.overview') overview = owner as typeof overview
       return jsx('slot', { name, owner, options })

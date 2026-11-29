@@ -72,7 +72,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | vendored 済みランタイム | `vendor/dsh-runtime/0.2.2-rc.5/`（過去バージョンのディレクトリもいくつか保持） |
 | 上流の pin | `9c2670d3bce5275e0d1610272958121af87787bb`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` にパッチあり） |
-| Node / Yarn | Node `^22.19.0` または `>=24.0.0`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
+| Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
 | プラグインマーケット | `dshmarket` `1.73.20`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
 | スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
@@ -189,7 +189,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 
 ### 環境要件
 
-- Node.js `^22.19.0` または `>=24.0.0`
+- Node.js `^24.22.3` または `>=26.13.1`
 - ルートの Yarn `4.18.0`（Corepack 経由。pnpm や npm でルートの依存関係をインストールしないでください）
 - Git。このリポジトリのクローンにのみ必要です
 

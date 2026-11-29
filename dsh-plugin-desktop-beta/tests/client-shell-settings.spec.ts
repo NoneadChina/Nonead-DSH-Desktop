@@ -6,16 +6,45 @@ import { describe, expect, it, vi } from 'vitest'
 
 // Run the installed browser factory so the regression covers the shipped patch,
 // including the real form model's reads and revision-fenced writes.
+/** Returns the index just past the brace that closes the block opened at `openIndex`. */
+function closeOf(text: string, openIndex: number): number {
+  let depth = 0
+  let quote = ''
+  for (let index = openIndex; index < text.length; index += 1) {
+    const char = text[index]
+    if (quote !== '') {
+      if (char === '\\') index += 1
+      else if (char === quote) quote = ''
+      continue
+    }
+    if (char === '"' || char === "'" || char === '`') { quote = char; continue }
+    if (char === '{') depth += 1
+    else if (char === '}') {
+      depth -= 1
+      if (depth === 0) return index + 1
+    }
+  }
+  throw new Error('unbalanced bundle braces')
+}
+
 function loadShellSettings(): { apply(ctx: object): void } {
   // Only the form model is needed here; the primitives barrel also imports
   // browser styles and icon assets that this headless registration never uses.
-  const source = readFileSync(new URL(import.meta.resolve('@deepseek-ai/dsh-client-ui-primitives')), 'utf8')
-  const model = source.match(/\/\/#region lib\/types\/settings-form\/form-model\.js\n([\s\S]*?)\/\/#endregion/u)?.[1]
-  if (model === undefined) throw new Error('installed settings form model changed')
-  const primitives: unknown = runInNewContext(`${model}\n({ SettingsFormModel, settingsNumberField })`, {
-    createSnapshotStore(initial: unknown) {
-      let snapshot = initial
-      return { getSnapshot: () => snapshot, set(next: unknown) { snapshot = next } }
+  // 0.2.3 moved the browser bundle to the `client` entry and dropped the
+  // `//#region` markers, so slice the model out by its own symbols.
+  const source = readFileSync(new URL(import.meta.resolve('@deepseek-ai/dsh-client-ui-primitives/client')), 'utf8')
+  const begin = source.indexOf('function settingsNumberField(field){')
+  const modelStart = source.indexOf('var SettingsFormModel=class', begin)
+  if (begin < 0 || modelStart < 0) throw new Error('installed settings form model changed')
+  const model = source.slice(begin, closeOf(source, source.indexOf('{', modelStart)))
+  const primitives: unknown = runInNewContext(`${model}\n;({ SettingsFormModel, settingsNumberField })`, {
+    // 0.2.3 keeps the bundle's own module aliases in the emitted code, so satisfy
+    // the store import under the name the factory actually references.
+    _deepseek_ai_dsh_client_store: {
+      createSnapshotStore(initial: unknown) {
+        let snapshot = initial
+        return { getSnapshot: () => snapshot, set(next: unknown) { snapshot = next } }
+      },
     },
   })
   let plugin: { apply(ctx: object): void } | undefined
@@ -23,7 +52,7 @@ function loadShellSettings(): { apply(ctx: object): void } {
     window: { __ModuleLoader__: { load({ factory }: { factory(require: (name: string) => unknown): typeof plugin }) {
       plugin = factory(name => {
         if (name === 'react/jsx-runtime') return jsxRuntime
-        if (name === '@deepseek-ai/dsh-client-ui-primitives') return primitives
+        if (name === '@deepseek-ai/dsh-client-ui-primitives' || name === '@deepseek-ai/dsh-client-ui-primitives/client') return primitives
         throw new Error(`unexpected shell settings import: ${name}`)
       })
     } } },

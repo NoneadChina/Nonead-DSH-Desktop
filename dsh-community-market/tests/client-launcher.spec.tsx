@@ -40,6 +40,8 @@ describe('community market launcher', () => {
       useWorkspaces: (() => undefined) as MarketLauncherProps['useWorkspaces'],
       useWorkspaceAccess: (() => true) as MarketLauncherProps['useWorkspaceAccess'],
       usePanelInfo: (select => select({ activePanelId: null })) as MarketLauncherProps['usePanelInfo'],
+      useDocumentPortal: (() => (({ children }: { children?: ReactNode }) => <>{children}</>)) as unknown as MarketLauncherProps['useDocumentPortal'],
+      useDocumentViewport: (() => ({ width: 1280, height: 800 })) as MarketLauncherProps['useDocumentViewport'],
     } satisfies MarketLauncherProps
 
     const { rerender } = render(<MarketLauncher {...props} />)
