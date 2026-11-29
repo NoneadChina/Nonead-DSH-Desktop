@@ -113,7 +113,7 @@ vi.mock('electron', async () => {
   }
   return { app, BrowserWindow, Tray, autoUpdater: Object.assign(new EventEmitter(), { setFeedURL: vi.fn(), checkForUpdates: vi.fn(), quitAndInstall: vi.fn() }), net: { fetch: vi.fn() },
     Notification: class { static isSupported() { return false } },
-    clipboard: {}, dialog: { showMessageBox: vi.fn(async () => ({ response: 0 })) }, shell: {}, safeStorage: {}, nativeTheme: { shouldUseDarkColors: true, on() {} },
+    clipboard: {}, dialog: { showMessageBox: vi.fn(async () => ({ response: 0 })), showErrorBox: vi.fn() }, shell: {}, safeStorage: {}, nativeTheme: { shouldUseDarkColors: true, on() {} },
     nativeImage: { createFromPath: () => ({ isEmpty: () => false, setTemplateImage() {} }) },
     // Templates stay plain arrays for tray assertions; the popup spy is non-enumerable.
     Menu: { buildFromTemplate: (items: any) => Object.defineProperty(items, 'popup', { value: (options: unknown) => fixture.popup(items, options), configurable: true }), setApplicationMenu() {} },
@@ -888,6 +888,26 @@ it('opens recovery instead of onboarding when a Profile manifest is broken', asy
     expect(fixture.windows[0].webContents.mainFrame.url).toMatch(/#recovery$/)
     expect(fixture.start).not.toHaveBeenCalled()
     expect(fixture.trays).toHaveLength(1)
+    // A failed startup keeps the first-run wizard armed so a later launch can still show it.
+    const window = fixture.windows[0]
+    const state = fixture.handlers.get('nonead-dsh-desktop:state')!({ sender: window.webContents, senderFrame: window.webContents.mainFrame })
+    expect(state.onboarding).toBe(true)
+  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+})
+
+it('reports a native error when the recovery surface cannot open', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-onboarding-recovery-fallback-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  fixture.needsOnboarding = true; fixture.corruptProfile = true
+  fixture.load.mockImplementation(async (_window: unknown, url: string) => {
+    if (url.includes('#recovery')) throw new Error('shell unavailable')
+  })
+  const { dialog } = await import('electron')
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(dialog.showErrorBox).toHaveBeenCalled())
+    const [title] = vi.mocked(dialog.showErrorBox).mock.calls[0]!
+    expect(String(title)).toContain('Nonead DSH Desktop')
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
 

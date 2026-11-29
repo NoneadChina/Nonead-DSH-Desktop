@@ -70,24 +70,45 @@ const locationFile = join(locationRoot, 'nonead-dsh-desktop-location.json')
 const dataLocation = readDataDirectory(defaultHome, locationRoot, legacyLocationRoot)
 const home = dataLocation.home
 const normalElectronData = join(home, 'electron-user-data')
-privateDirectory(normalElectronData)
+// Chromium storage must exist before `ready`, so a hard failure here would otherwise
+// surface as Electron's default "A JavaScript error occurred in the main process"
+// dialog. Keep the failure and move Chromium to a writable directory so the app can
+// still explain the problem in the user's language.
+let earlyStartupFailure: unknown
+let electronDataRoot = normalElectronData
+try { privateDirectory(normalElectronData) }
+catch (error) {
+  earlyStartupFailure = error
+  const fallback = join(app.getPath('temp'), `nonead-dsh-desktop-user-data-${process.pid}`)
+  try {
+    privateDirectory(fallback)
+    electronDataRoot = fallback
+  } catch (fallbackError) { console.error('Next user data directory unavailable', fallbackError) }
+}
 app.setName('Nonead DSH Desktop')
 // Keep one application owner across normal and safe launches, before switching
 // Chromium storage to the disposable environment.
-app.setPath('userData', normalElectronData)
+app.setPath('userData', electronDataRoot)
 const ownsInstance = claimDesktopSingleInstance(app, focusFromArguments)
 const safeModeRequested = process.argv.includes(SAFE_ARGUMENT)
-const safeElectronData = join(normalElectronData, 'safe-mode')
+let safeElectronData = join(electronDataRoot, 'safe-mode')
+let safeModeFailed = false
 if (ownsInstance) {
   if (safeModeRequested) {
-    cleanupDisposableTree(safeElectronData)
-    privateDirectory(safeElectronData)
+    try {
+      cleanupDisposableTree(safeElectronData)
+      privateDirectory(safeElectronData)
+    } catch (error) {
+      // Without a disposable environment, run in the selected one and report why.
+      earlyStartupFailure ??= error
+      safeModeFailed = true
+    }
   } else {
     try { cleanupDisposableTree(safeElectronData) }
     catch (error) { console.error('Next Safe Mode state cleanup failed', error) }
   }
 }
-const electronData = ownsInstance && safeModeRequested ? safeElectronData : normalElectronData
+const electronData = ownsInstance && safeModeRequested && !safeModeFailed ? safeElectronData : electronDataRoot
 const nativeLocale = new NativeLocaleStore(safeModeRequested ? electronData : home)
 app.setPath('userData', electronData)
 app.setPath('sessionData', electronData)
@@ -110,6 +131,8 @@ let recoveryRunner: ReturnType<typeof createPackageRunner> | undefined
 let replacingWindow = false
 let diagnosticsFile: string | undefined
 let recoveryNotice: NonNullable<DesktopState['recovery']>['notice']
+/** The startup failure that forced recovery mode, if any. */
+let startupFailure: unknown = earlyStartupFailure
 let recoveryStopping: Promise<void> | undefined
 let recoveryRequest: Promise<void> | undefined
 let pendingSettings: DesktopSettingsPage | undefined
@@ -121,7 +144,7 @@ let relaunch: string[] | undefined
 /** Link waiting for the application or the page to become ready; one request at a time. */
 let pendingDeepLink: DesktopDeepLink | undefined
 // Geometry lives beside the normal userData, so a Safe Mode session never overwrites it.
-const windowState = new DesktopWindowStateStore(normalElectronData)
+const windowState = new DesktopWindowStateStore(electronDataRoot)
 let installingUpdate = false
 let systemProxy: DesktopSystemProxyProbe = {}
 let windowsLanguage = 'en'
@@ -295,6 +318,22 @@ function state(): DesktopState {
     openAtLogin: readOpenAtLogin(app), trayAvailable: native.available, notificationsAvailable: Notification.isSupported() }
 }
 function run(value: DesktopCommand): void { void command(value, 'native').catch(error => runtime.report(error)) }
+/**
+ * A startup failure must never leave the first launch with no visible surface. Recovery
+ * Assistant is the normal carrier; if even that cannot be opened (for example the home
+ * directory is unreadable), fall back to a native message instead of a silent process.
+ */
+async function reportStartupFailure(error: unknown): Promise<void> {
+  if (error !== undefined) runtime.report(error)
+  try {
+    await openControls('recovery', true)
+  } catch (failure) {
+    runtime.diagnostics.append(`Recovery Assistant could not open: ${String(failure)}`, 'error')
+    const detail = error === undefined ? '' : `\n\n${String(error).slice(0, 2000)}`
+    dialog.showErrorBox(t('无法启动 Nonead DSH Desktop', 'Nonead DSH Desktop could not start'),
+      t('应用无法准备数据目录或 Profile，请检查目录权限后重试。', 'The app could not prepare its data directory or Profile. Check the folder permissions and try again.') + detail)
+  }
+}
 
 function assertSender(event: Pick<IpcMainInvokeEvent, 'sender' | 'senderFrame'>, owner: BrowserWindow | undefined, origin: string): void {
   if (!owner || owner.isDestroyed() || event.sender !== owner.webContents
@@ -429,9 +468,9 @@ function openSettings(page: DesktopSettingsPage = 'general'): void {
   mainWindow?.webContents.send(IPC.settingsOpen)
 }
 
-function openControls(page: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' | 'permissions' = 'general'): void {
-  if (quitting) return
-  if (page === 'general' || page === 'tools' || page === 'permissions') { openSettings(page === 'permissions' ? 'permissions' : 'general'); return }
+function openControls(page: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' | 'permissions' = 'general', strict = false): Promise<void> {
+  if (quitting) return Promise.resolve()
+  if (page === 'general' || page === 'tools' || page === 'permissions') { openSettings(page === 'permissions' ? 'permissions' : 'general'); return Promise.resolve() }
   if (page === 'recovery' && !runtime.safeMode && !runtime.recoveryMode) {
     runtime.recoveryMode = true
     onboarding = false
@@ -456,15 +495,22 @@ function openControls(page: 'general' | 'profiles' | 'create-profile' | 'tools' 
     window.setMinimumSize(creating ? 420 : 680, creating ? 330 : 560)
     window.setSize(creating ? 480 : 850, creating ? 360 : 800)
   }
+  // A failed shell load would otherwise leave a hidden window; `strict` lets the startup
+  // fallback turn that into a visible native message.
+  const load = (window: BrowserWindow): Promise<void> => window.loadURL(url).then(() => {}, (error: unknown) => {
+    runtime.diagnostics.append(String(error), 'error')
+    if (strict) throw error
+  })
   if (shellWindow && !shellWindow.isDestroyed()) {
     resize(shellWindow)
-    void shellWindow.loadURL(url).catch(error => runtime.diagnostics.append(String(error), 'error'))
-    show(shellWindow); return
+    const loading = load(shellWindow)
+    show(shellWindow)
+    return loading
   }
   shellWindow = createWindow('preload-shell.cjs')
   resize(shellWindow)
   shellWindow.on('closed', () => { shellWindow = undefined })
-  void shellWindow.loadURL(url).catch(error => runtime.diagnostics.append(String(error), 'error'))
+  return load(shellWindow)
 }
 /** A later launch focuses the owner window and forwards any `dsh-desktop://` argument. */
 function focusFromArguments(argv: string[] = []): void {
@@ -1019,22 +1065,33 @@ async function main(): Promise<void> {
       return
     }
     if (value.action === 'read') {
-      if (runtime.safeMode || runtime.recoveryMode) return null
-      const features = runtime.profiles.features(runtime.selected)
-      return { required: onboarding, edition: 'next', profile: runtime.selected,
-        accountPending: !onboarding && runtime.profiles.accountSetupPending(runtime.selected),
-        computerUse: runtime.profiles.computerUseEnabled(runtime.selected),
-        input: { appVersion: version, profileName: runtime.selected, platform: process.platform,
-          mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback',
-          market: features.market ? 'community-market' : features.dshMarket ? 'dsh-market' : 'disabled', aaEnabled: features.remoteControl,
-          notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false, notifyOnScheduleCompletion: true, notifyOnScheduleFailure: true } } }
+      if (runtime.safeMode) return null
+      // Recovery keeps the first-run wizard reachable: a launch that cannot prepare its Profile
+      // must still show where to start, and a failed exchange later reports the real error.
+      const required = onboarding
+      let accountPending = false
+      let computerUse = false
+      let input = { appVersion: version, profileName: runtime.selected, platform: process.platform,
+        mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback',
+        market: 'disabled' as 'disabled' | 'community-market' | 'dsh-market', aaEnabled: false,
+        notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false, notifyOnScheduleCompletion: true, notifyOnScheduleFailure: true } }
+      try {
+        const features = runtime.profiles.features(runtime.selected)
+        accountPending = !onboarding && runtime.profiles.accountSetupPending(runtime.selected)
+        computerUse = runtime.profiles.computerUseEnabled(runtime.selected)
+        input = { ...input, market: features.market ? 'community-market' : features.dshMarket ? 'dsh-market' : 'disabled', aaEnabled: features.remoteControl }
+      } catch (error) {
+        runtime.diagnostics.append(`Onboarding settings unavailable: ${String(error)}`, 'warn')
+      }
+      return { required, edition: 'next', profile: runtime.selected, accountPending, computerUse, input,
+        ...(runtime.recoveryMode ? { recovery: String(startupFailure ?? 'Recovery mode') } : {}) }
     }
     if (value.action === 'dismiss-account') {
-      if (onboarding || value.profile !== runtime.selected || runtime.safeMode || runtime.recoveryMode) throw new Error('Account setup is unavailable')
+      if (onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Account setup is unavailable')
       runtime.profiles.dismissAccountSetup(runtime.selected)
       return
     }
-    if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode || runtime.recoveryMode) throw new Error('Setup is unavailable')
+    if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Setup is unavailable')
     if (value.selection === undefined) return command({ type: 'onboarding-skip', profile: value.profile })
     const choice = value.selection as Record<string, unknown>
     if (!choice || typeof choice !== 'object' || !['disabled', 'community-market', 'dsh-market'].includes(String(choice.market))
@@ -1130,14 +1187,18 @@ async function main(): Promise<void> {
   nativeTheme.on('updated', () => { if (mainWindow && !mainWindow.isDestroyed()) applyWindowMaterial(mainWindow, runtime.preferences) })
   runtime.safeMode = safeModeRequested
   runtime.recoveryMode = process.argv.includes(RECOVERY_ARGUMENT)
-  runtime.initialize()
+  try { runtime.initialize() } catch (error) { runtime.recoveryMode = true; startupFailure ??= error }
   runtime.diagnostics.record({ source: 'desktop', event: 'shell-environment.resolved', fields: { source: shellEnvironment.source,
     fallbackReason: shellEnvironment.fallbackReason ?? null, recovered: Object.keys(shellEnvironment.updates).join(' ') || null, fallbackLocale: fallbackLocale ?? null } })
-  if (dataLocation.error && !runtime.safeMode) { runtime.recoveryMode = true; runtime.report(dataLocation.error) }
+  if (dataLocation.error && !runtime.safeMode) { runtime.recoveryMode = true; startupFailure = dataLocation.error }
+  // Chromium could not use the selected data directory; the app is running from a
+  // throwaway one, so recovery must explain the real problem instead of pretending
+  // the profile is healthy.
+  if (earlyStartupFailure !== undefined && !runtime.safeMode) { runtime.recoveryMode = true; startupFailure ??= earlyStartupFailure }
   if (app.isPackaged) {
     // Packaging sealed the payload with the shell, dsh, platform and architectures it was released for.
     try { verifyPackagedRuntimeIdentity(join(root, DESKTOP_RUNTIME_FILE), { version, dshVersion: readInstalledPackageVersion(root, '@deepseek-ai/dsh'), platform: process.platform, arch: process.arch }) }
-    catch (error) { runtime.recoveryMode = true; runtime.report(error) }
+    catch (error) { runtime.recoveryMode = true; startupFailure ??= error }
   }
   if (!runtime.safeMode && !runtime.recoveryMode) {
     try {
@@ -1145,13 +1206,15 @@ async function main(): Promise<void> {
       onboarding = process.argv.includes(ONBOARDING_ARGUMENT) || runtime.profiles.onboardingRequired(runtime.selected)
       if (onboarding) onboardingComputerUse = runtime.profiles.computerUseEnabled(runtime.selected)
     } catch (error) {
-      onboarding = false
+      // Keep the first-run wizard reachable: when the completion marker cannot be read,
+      // treating the launch as never onboarded is what the user can act on.
+      startupFailure ??= error
       runtime.recoveryMode = true
-      runtime.report(error)
+      try { onboarding = process.argv.includes(ONBOARDING_ARGUMENT) || runtime.profiles.onboardingRequired(runtime.selected) } catch { onboarding = true }
     }
   }
-  native.createTray()
-  updates.start()
+  try { native.createTray() } catch (error) { runtime.diagnostics.append(`Tray unavailable: ${String(error)}`, 'warn') }
+  try { updates.start() } catch (error) { runtime.diagnostics.append(`Updater unavailable: ${String(error)}`, 'warn') }
   Menu.setApplicationMenu(process.platform === 'win32' ? null : Menu.buildFromTemplate([
     { label: 'Nonead DSH Desktop', submenu: native.items() }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' },
   ]))
@@ -1186,7 +1249,7 @@ async function main(): Promise<void> {
       if (validColor(symbolColor)) mainWindow!.setTitleBarOverlay({ color: WINDOWS_CAPTION_FILL, symbolColor })
     })
   }
-  if (runtime.recoveryMode) openControls('recovery')
+  if (runtime.recoveryMode) void reportStartupFailure(startupFailure)
   else { void runtime.start().catch(() => {}); openMain() }
   app.on('activate', openMain)
   // Deliver a protocol launch (argv) or an `open-url` that arrived before a window existed.

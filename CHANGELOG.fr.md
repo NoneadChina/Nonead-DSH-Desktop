@@ -24,6 +24,7 @@ Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, l
 - **Greffons intégrés** les 27 greffons ont été revérifiés sur npm (13 mis à jour) ; `@deepseek-ai/dsh-tool-subagent` suit le noyau en `0.2.3-alpha.3`.
 - **Place de marché** dshmarket passe à `1.85.1`, correctif de bureau réappliqué.
 - **Programme d'installation** toujours un fichier unique par architecture et huit langues ; le manifeste gère les chemins longs et, si l'ancien désinstalleur renvoie 2, le remplacement sur place non atomique se poursuit.
+- **Récupération** Un premier démarrage qui ne peut pas préparer son dossier de données ou son profil ne saute plus l’assistant en silence : l’assistant de première utilisation reste actif et une erreur native s’affiche si l’Assistant de récupération ne peut pas s’ouvrir.
 
 ## 2.3.3 — 2026-11-25
 

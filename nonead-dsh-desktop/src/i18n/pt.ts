@@ -62,6 +62,8 @@ export const pt: DesktopDictionary = {
   'Reset the current data directory and restart?': 'Redefinir o diretório de dados atual e reiniciar?',
   'Profiles, sessions, settings and credentials will move to a recovery backup. The app will initialize again.': 'Perfis, sessões, configurações e credenciais serão movidos para um backup de recuperação. O aplicativo será inicializado novamente.',
   'Update could not be installed': 'Não foi possível instalar a atualização',
+  'Nonead DSH Desktop could not start': 'Não foi possível iniciar o Nonead DSH Desktop',
+  'The app could not prepare its data directory or Profile. Check the folder permissions and try again.': 'O aplicativo não conseguiu preparar o diretório de dados ou o perfil. Verifique as permissões da pasta e tente novamente.',
   'The application will reopen. Retry the update in Settings.': 'O aplicativo será reaberto. Tente a atualização novamente em Configurações.',
   'Checking for updates…': 'Verificando atualizações…',
   'Up to date': 'Atualizado',

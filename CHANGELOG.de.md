@@ -24,6 +24,7 @@ Der Kern steigt auf dsh `0.2.3-alpha.3` (`841f76d3`) – zusammen mit der mitgel
 - **Mitgelieferte Plugins** 27 Plugins gegen npm geprüft (13 aktualisiert); `@deepseek-ai/dsh-tool-subagent` folgt dem Kern auf `0.2.3-alpha.3`.
 - **Plugin-Markt** dshmarket auf `1.85.1` mit neu aufgelegtem Desktop-Patch.
 - **Installer** weiterhin eine Datei pro Architektur und acht Sprachen; das Manifest ist langpfadfähig, und ein altes Deinstallationsprogramm mit Rückgabewert 2 setzt die nicht-atomare Ersetzung an Ort und Stelle fort.
+- **Wiederherstellung** Ein erster Start, der sein Datenverzeichnis oder Profil nicht vorbereiten kann, überspringt den Assistenten nicht mehr still: Der Erststart-Assistent bleibt aktiv, und wenn der Wiederherstellungsassistent nicht geöffnet werden kann, erscheint ein nativer Fehler.
 
 ## 2.3.3 — 2026-11-25
 

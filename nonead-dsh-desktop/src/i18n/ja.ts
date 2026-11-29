@@ -62,6 +62,8 @@ export const ja: DesktopDictionary = {
   'Reset the current data directory and restart?': '現在のデータディレクトリをリセットして再起動しますか？',
   'Profiles, sessions, settings and credentials will move to a recovery backup. The app will initialize again.': 'プロファイル、セッション、設定、認証情報は復旧バックアップに移動し、アプリは再初期化されます。',
   'Update could not be installed': 'アップデートをインストールできませんでした',
+  'Nonead DSH Desktop could not start': 'Nonead DSH Desktop を起動できませんでした',
+  'The app could not prepare its data directory or Profile. Check the folder permissions and try again.': 'アプリはデータディレクトリまたはプロファイルを準備できませんでした。フォルダーのアクセス許可を確認して、もう一度お試しください。',
   'The application will reopen. Retry the update in Settings.': 'アプリを再起動します。設定でアップデートを再試行してください。',
   'Checking for updates…': 'アップデートを確認中…',
   'Up to date': '最新版です',

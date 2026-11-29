@@ -24,6 +24,7 @@ O núcleo passa para dsh `0.2.3-alpha.3` (`841f76d3`), junto com o runtime inclu
 - **Plugins incluídos** os 27 plugins foram conferidos no npm (13 atualizados); `@deepseek-ai/dsh-tool-subagent` acompanha o núcleo em `0.2.3-alpha.3`.
 - **Loja de plugins** dshmarket vai para `1.85.1`, com o patch do desktop reaplicado.
 - **Instalador** continua um único arquivo por arquitetura e oito idiomas; o manifesto aceita caminhos longos e, se o desinstalador antigo retornar 2, a substituição não atômica no local continua.
+- **Recuperação** Uma primeira inicialização que não consegue preparar o diretório de dados ou o perfil não ignora mais o assistente em silêncio: o assistente de primeira execução permanece ativo e um erro nativo aparece quando o Assistente de Recuperação não pode abrir.
 
 ## 2.3.3 — 2026-11-25
 

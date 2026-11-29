@@ -11,6 +11,8 @@ export interface DesktopOnboardingSnapshot {
   edition: 'desktop' | 'next'
   input: DesktopSetupWizardInput
   computerUse?: boolean
+  /** Present when startup entered recovery; the wizard still renders and reports the cause. */
+  recovery?: string
 }
 export interface DesktopOnboardingBridge {
   read(): Promise<DesktopOnboardingSnapshot | null>

@@ -24,6 +24,7 @@ The runtime moved to dsh `0.2.3-alpha.3` (`841f76d3`), and the bundled runtime, 
 - **Bundled plugins** 27 plugins were re-checked against npm (13 upgraded); `@deepseek-ai/dsh-tool-subagent` follows the runtime to `0.2.3-alpha.3`.
 - **Plugin market** dshmarket moved to `1.85.1` with the desktop patch rebased.
 - **Installer** still one file per architecture and eight languages; the manifest is long-path aware, and a legacy uninstaller returning 2 now continues with an in-place non-atomic replacement.
+- **Recovery** A first launch that cannot prepare its data directory or Profile no longer skips the wizard silently: the first-run wizard stays armed, and a native error appears when Recovery Assistant cannot open.
 
 ## 2.3.3 — 2026-11-25
 
