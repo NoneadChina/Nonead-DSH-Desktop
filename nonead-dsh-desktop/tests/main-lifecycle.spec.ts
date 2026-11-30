@@ -115,6 +115,7 @@ vi.mock('electron', async () => {
     Notification: class { static isSupported() { return false } },
     clipboard: {}, dialog: { showMessageBox: vi.fn(async () => ({ response: 0 })), showErrorBox: vi.fn() }, shell: {}, safeStorage: {}, nativeTheme: { shouldUseDarkColors: true, on() {} },
     nativeImage: { createFromPath: () => ({ isEmpty: () => false, setTemplateImage() {} }) },
+    powerMonitor: new EventEmitter(),
     // Templates stay plain arrays for tray assertions; the popup spy is non-enumerable.
     Menu: { buildFromTemplate: (items: any) => Object.defineProperty(items, 'popup', { value: (options: unknown) => fixture.popup(items, options), configurable: true }), setApplicationMenu() {} },
     protocol: { registerSchemesAsPrivileged() {}, handle() {} },
@@ -227,7 +228,9 @@ it('captures scoped client errors with either Electron console-message signature
   const home = mkdtempSync(join(tmpdir(), 'next-console-message-'))
   vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
   try {
-    await import('../src/main.ts')
+    const { mainDocumentTiming } = await import('../src/main.ts')
+    // This test exercises developer logging, not the boot window that records every level.
+    mainDocumentTiming.bootLogMs = 0
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const consoleMessage = fixture.windows[0].webContents
     // Startup records how the login-shell environment and locale were resolved before any Host starts.
@@ -241,6 +244,25 @@ it('captures scoped client errors with either Electron console-message signature
     expect(fixture.diagnosticAppend).toHaveBeenCalledTimes(3)
     expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'console', message: '[next-ui-diagnostic] aa=false', level: 'warn', developer: true }))
     expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', level: 'error', developer: false }))
+  } finally {
+    const { mainDocumentTiming } = await import('../src/main.ts')
+    mainDocumentTiming.bootLogMs = 60_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('records every renderer console level during the boot window without developer logging', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-boot-console-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    fixture.diagnosticAppend.mockClear()
+    const consoleMessage = fixture.windows[0].webContents
+    // A module that fails before the client mounts logs here; nothing enabled developer mode.
+    consoleMessage.emit('console-message', {}, 1, '[dsh-boot] failed to evaluate module graph')
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'console',
+      level: 'info', developer: false, fields: expect.objectContaining({ boot: true }) }))
   } finally {
     vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
   }
@@ -256,6 +278,8 @@ it('keeps the Windows caption buttons transparent so full-window official surfac
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
     expect(window.options.titleBarOverlay).toEqual({ height: 40, color: '#00000000', symbolColor: '#f9fafb' })
+    // The first frame is painted by the window itself, not by Chromium's white default.
+    expect(window.options.backgroundColor).toBe('#0f1115')
     const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     const appearance = fixture.handlers.get('nonead-dsh-desktop:windows-appearance')!
     // The recorded preload reports the language, the sidebar fill and the primary label color.
@@ -1377,4 +1401,111 @@ it('keeps a document that rendered content without probing it twice', async () =
     expect(window.webContents.reloadIgnoringCache).not.toHaveBeenCalled()
     expect(fixture.report).not.toHaveBeenCalled()
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+})
+
+it('reports a boot that never mounts when its deadline expires', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-boot-deadline-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    // The renderer answers, but `#root` never receives a child: the client did not mount.
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: false, rootChildren: 0, splashVisible: true, readyState: 'loading' })
+    mainDocumentTiming.bootDeadlineMs = 60
+    mainDocumentTiming.bootTraceIntervalMs = 10_000
+    mainDocumentTiming.bootTraceMs = 10_000
+    mainDocumentTiming.stallMs = 10_000
+    window.webContents.emit('did-start-loading')
+    await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/启动期限|boot deadline/)
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'desktop', event: 'boot-deadline', level: 'error',
+      fields: expect.objectContaining({ rootChildren: 0, splashVisible: true }) }))
+  } finally {
+    mainDocumentTiming.bootDeadlineMs = 120_000
+    mainDocumentTiming.bootTraceIntervalMs = 1_000
+    mainDocumentTiming.bootTraceMs = 90_000
+    mainDocumentTiming.stallMs = 20_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('repaints once and reloads a mounted window whose captured surface is uniformly blank', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-blank-surface-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    Object.assign(window, { isVisible: () => true })
+    const bitmap = Buffer.alloc(64 * 64 * 4, 255)
+    window.webContents.capturePage = vi.fn(async () => ({ getSize: () => ({ width: 64, height: 64 }), toBitmap: () => bitmap }))
+    window.webContents.invalidate = vi.fn()
+    window.webContents.reload = vi.fn()
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, rootChildren: 2, splashVisible: false, readyState: 'complete' })
+    mainDocumentTiming.surfaceDelayMs = 10
+    mainDocumentTiming.surfaceRepaintMs = 5
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(window.webContents.reload).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(window.webContents.invalidate).toHaveBeenCalledOnce()
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'desktop', event: 'surface-blank', level: 'warn',
+      fields: expect.objectContaining({ reason: 'load', rootChildren: 2, readyState: 'complete' }) }))
+  } finally {
+    mainDocumentTiming.surfaceDelayMs = 2_000
+    mainDocumentTiming.surfaceRepaintMs = 400
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('leaves a mounted window whose captured surface has content alone', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-painted-surface-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    Object.assign(window, { isVisible: () => true })
+    const bitmap = Buffer.alloc(16 * 16 * 4)
+    for (let pixel = 0; pixel < 16 * 16; pixel += 1) {
+      bitmap[pixel * 4] = pixel % 251
+      bitmap[pixel * 4 + 1] = (pixel * 7) % 251
+      bitmap[pixel * 4 + 2] = (pixel * 13) % 251
+    }
+    window.webContents.capturePage = vi.fn(async () => ({ getSize: () => ({ width: 16, height: 16 }), toBitmap: () => bitmap }))
+    window.webContents.invalidate = vi.fn()
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, rootChildren: 2, splashVisible: false, readyState: 'complete' })
+    mainDocumentTiming.surfaceDelayMs = 10
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(window.webContents.capturePage).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(window.webContents.invalidate).not.toHaveBeenCalled()
+  } finally {
+    mainDocumentTiming.surfaceDelayMs = 2_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('reloads a window whose hidden root has no onboarding surface portal', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-hidden-root-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    Object.assign(window, { isVisible: () => true })
+    window.webContents.capturePage = vi.fn()
+    window.webContents.reload = vi.fn()
+    // The onboarding wizard hides #root and expects a body portal; when that portal is missing the
+    // document looks mounted while the user sees only the background.
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, rootChildren: 1, rootOpacity: 0,
+      splashVisible: false, hasOnboardingSurface: false, onboardingSurfaceVisible: false, readyState: 'complete' })
+    mainDocumentTiming.surfaceDelayMs = 10
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(window.webContents.reload).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(window.webContents.capturePage).not.toHaveBeenCalled()
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'desktop', event: 'onboarding-surface-hidden', level: 'error',
+      fields: expect.objectContaining({ rootChildren: 1, hasOnboardingSurface: false }) }))
+  } finally {
+    mainDocumentTiming.surfaceDelayMs = 2_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
 })

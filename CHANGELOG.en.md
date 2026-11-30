@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
+## 2.3.7 — 2026-11-30
+
+Fixes the blank window after a first install: the alpha.3 setup-wizard patch lost its body portal, so the wizard rendered inside the `#root` that the same flow hides, leaving only a dark empty window.
+
+- **Onboarding** The setup wizard renders through a body portal again and carries the `data-desktop-onboarding-surface` marker, so it stays visible while `#root` is hidden.
+- **First frame** The main window paints `#0f1115` from creation and shows a branded boot page (NONEAD DEEPSEEK HARNESS + progress bar) while loading, so the window is never white.
+- **Reporting** The boot script registers `error` / `unhandledrejection` first and reports to the main process through the desktop bridge before mount, so a boot crash opens the recovery assistant instead of failing silently.
+- **Diagnostics** A 120-second boot deadline, per-second `boot-trace` samples and all console output during boot; a hidden `#root` without a visible wizard records `onboarding-surface-hidden` and self-heals once.
+- **Fallback** After resume or tray residence the shell samples a screenshot for a uniform frame, repaints and then reloads if needed, so window chrome no longer masks a blank page.
+
 ## 2.3.6 — 2026-11-30
 
 Fixes the white main window some installations showed after launch: the startup window now watches both "did the document finish loading" and "did anything render", instead of treating a finished load as a usable window.

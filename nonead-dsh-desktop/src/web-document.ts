@@ -23,20 +23,77 @@ const MIME: Readonly<Record<string, string>> = {
  */
 export const APP_BOOT_SCRIPT = '<script>globalThis.__DSH_BOOT_READY__ = Promise.withResolvers();'
   + 'globalThis.__DSH_FILE_UPLOAD__ = { fetch: (input, init) => fetch(input, init) }</script>'
+/**
+ * Report an uncaught boot failure to the native shell.
+ *
+ * A module that fails while its graph is still being evaluated never reaches the official boot
+ * screen, so the renderer stays on the last painted frame with no log line anywhere: Electron does
+ * not forward uncaught exceptions to the main process. This listener is the earliest code in the
+ * document, so every failure before the application mounts reaches the Desktop diagnostics.
+ * Failures after the mount belong to the client's own watcher and are ignored here.
+ */
+export const BOOT_ERROR_SCRIPT = `<script>(() => {
+  const mounted = () => {
+    const root = document.getElementById('root')
+    if (root === null) return false
+    for (const child of root.children) if (!child.hasAttribute('data-dsh-boot')) return true
+    return false
+  }
+  const report = (value) => {
+    if (mounted()) return
+    const message = String(value).slice(0, 4096)
+    try { globalThis.dshDesktopBoot?.failed?.(message) } catch (error) { console.error('[dsh-boot] report failed', error) }
+    try { console.error('[dsh-boot] ' + message) } catch {}
+  }
+  addEventListener('error', (event) => {
+    if (event.error == null) return
+    report(event.error.stack || event.error.message || event.message)
+  })
+  addEventListener('unhandledrejection', (event) => {
+    if (event.reason == null) return
+    report(event.reason.stack || event.reason.message || String(event.reason))
+  })
+})()</script>`
 // Cover both the empty document and the official boot page; normal UI keeps its own palette.
+// The splash is painted markup rather than a client component: it must exist before any module
+// (including the client's own boot screen) has been evaluated.
 const LOADING_STYLE = `<style id="nonead-dsh-desktop-loading-style">
-html:has(#root:empty), html:has([data-dsh-boot]) { color-scheme: dark; background: #000 !important; }
-body:has(#root:empty), body:has([data-dsh-boot]) { background: #000 !important; }
+html:has(#root:empty), html:has([data-dsh-boot]) { color-scheme: dark; background: #0f1115 !important; }
+body:has(#root:empty), body:has([data-dsh-boot]) { background: #0f1115 !important; }
 [data-dsh-boot] {
-  background: #000 !important;
-  --dsw-alias-bg-base: #000;
+  background: #0f1115 !important;
+  --dsw-alias-bg-base: #0f1115;
   --dsw-alias-label-primary: #f9fafb;
   --dsw-alias-label-secondary: #cfd3d6;
   --dsw-alias-label-tertiary: #adb2b8;
   --dsw-alias-border-l2: rgb(255 255 255 / 12%);
   --dsw-alias-brand-primary: #f9fafb;
 }
+#dsh-boot-splash {
+  position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center;
+  background: #0f1115; color: #f9fafb; pointer-events: none;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+#dsh-boot-splash .dsh-boot-splash-card { display: grid; justify-items: center; gap: 16px; }
+#dsh-boot-splash .dsh-boot-splash-wordmark { font-size: 12px; font-weight: 600; letter-spacing: .34em; color: #f9fafb; }
+#dsh-boot-splash .dsh-boot-splash-wordmark span { font-weight: 400; color: #8a919c; }
+#dsh-boot-splash .dsh-boot-splash-status { font-size: 13px; color: #adb2b8; letter-spacing: .04em; }
+#dsh-boot-splash .dsh-boot-splash-track { width: 148px; height: 3px; border-radius: 999px; overflow: hidden; background: #1c2029; }
+#dsh-boot-splash .dsh-boot-splash-track span {
+  display: block; width: 34%; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, #4d6bfe, #8aa4ff); animation: dsh-boot-sweep 1.15s ease-in-out infinite;
+}
+@keyframes dsh-boot-sweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+html:has(#root > *) #dsh-boot-splash, html:has([data-dsh-boot]) #dsh-boot-splash { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { #dsh-boot-splash .dsh-boot-splash-track span { animation: none; width: 46%; } }
 </style>`
+/** First paint while no client module has run; removed from view by the selectors above. */
+export const SPLASH_MARKUP = `<div id="dsh-boot-splash" aria-hidden="true"><div class="dsh-boot-splash-card">`
+  + '<div class="dsh-boot-splash-wordmark">NONEAD <span>DEEPSEEK HARNESS</span></div>'
+  + '<div class="dsh-boot-splash-status">正在启动…</div>'
+  + '<div class="dsh-boot-splash-track"><span></span></div>'
+  + '</div></div>'
 
 /** Mark live same-origin frames in the owned window; strip the marker from other targets and redirects. */
 export function appRequestHeaders(
@@ -55,7 +112,7 @@ export function appRequestHeaders(
 }
 
 /** Markers injected into the application index, in the order the renderer must see them. */
-const INDEX_MARKERS = LOADING_STYLE + APP_BOOT_SCRIPT
+const INDEX_MARKERS = LOADING_STYLE + BOOT_ERROR_SCRIPT + APP_BOOT_SCRIPT
 
 /**
  * Insert the boot markers where the document can actually see them. The previous version replaced
@@ -64,6 +121,10 @@ const INDEX_MARKERS = LOADING_STYLE + APP_BOOT_SCRIPT
  * white window with no error anywhere. Fall back to the `<html>` open tag, then to the very front.
  */
 export function injectIndexMarkers(html: string): string {
+  return injectSplash(injectHeadMarkers(html))
+}
+
+function injectHeadMarkers(html: string): string {
   const head = /<head(?:\s[^>]*)?>/iu.exec(html)
   if (head !== null) {
     const at = head.index + head[0].length
@@ -75,6 +136,22 @@ export function injectIndexMarkers(html: string): string {
     return html.slice(0, at) + INDEX_MARKERS + html.slice(at)
   }
   return INDEX_MARKERS + html
+}
+
+/**
+ * Put the pre-paint splash at the top of `<body>`. It has to be parsed markup, not a client
+ * component, because the frame it covers is painted before any module evaluates. An index without
+ * a body tag still receives it: the trailing fallback keeps the same guarantee.
+ */
+function injectSplash(html: string): string {
+  const body = /<body(?:\s[^>]*)?>/iu.exec(html)
+  if (body !== null) {
+    const at = body.index + body[0].length
+    return html.slice(0, at) + SPLASH_MARKUP + html.slice(at)
+  }
+  const end = /<\/body>/iu.exec(html)
+  if (end !== null) return html.slice(0, end.index) + SPLASH_MARKUP + html.slice(end.index)
+  return html + SPLASH_MARKUP
 }
 
 /**

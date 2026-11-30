@@ -3,6 +3,7 @@ import type { DesktopDictionary } from '../desktop-i18n.ts'
 
 export const de: DesktopDictionary = {
   'The application window loaded without rendering any content': 'Das Anwendungsfenster wurde geladen, hat aber keine Inhalte dargestellt',
+  'The application window did not display anything before the boot deadline': 'Das Anwendungsfenster hat vor Ablauf der Startfrist nichts angezeigt',
   'Open Nonead DSH Desktop': 'Nonead DSH Desktop öffnen',
   'Reload Interface': 'Benutzeroberfläche neu laden',
   'Open DSH Terminal': 'DSH-Terminal öffnen',

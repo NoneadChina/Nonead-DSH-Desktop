@@ -5,7 +5,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, cpSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import extractZip from 'extract-zip'
 import { x as extractTar } from 'tar'
@@ -354,17 +354,27 @@ export function smokePrimaryRuntime(root: string, options: PrimaryRuntimeSmokeOp
   if (Object.keys(manifest.pythonPackages).length === 0) throw new Error('primary runtime: missing Python distribution versions; prepare the payload before running its smoke checks.')
   const entries = workspaceDependencyPaths(root, manifest)
   if (entries.node === undefined || entries.pnpm === undefined) throw new Error('primary runtime: the Next payload must declare node and pnpm components.')
-  const environment = options.environment ?? Object.fromEntries(Object.entries(process.env).filter(([name]) => !/(?:KEY|SECRET|TOKEN|PASSWORD)/iu.test(name)))
+  const scrubbed = options.environment ?? Object.fromEntries(Object.entries(process.env).filter(([name]) => !/(?:KEY|SECRET|TOKEN|PASSWORD)/iu.test(name)))
+  // The payload's Python may be confined to this checkout, so its temporary directory must live
+  // inside it. The working directory must not: a repository that declares another package manager
+  // makes the bundled pnpm refuse to run (`--version` included), so both are separated here.
+  const scratch = mkdtempSync(join(dirname(root), 'smoke-'))
+  const environment = { ...scrubbed, TEMP: scratch, TMP: scratch, TMPDIR: scratch }
+  const cwd = homedir()
   const run = (file: string, args: readonly string[]): void => {
     const [command, ...prefix] = launcher.length === 0 ? [file] : [...launcher, file]
-    execFileSync(command!, [...prefix, ...args], { stdio: 'inherit', timeout: 120_000, env: environment })
+    execFileSync(command!, [...prefix, ...args], { stdio: 'inherit', timeout: 120_000, env: environment, cwd })
   }
-  run(entries.python, ['-I', '-B', '-c', 'import decimal, xml.parsers.expat, lzma, uuid, numpy, pandas; assert numpy.arange(4).sum() == 6; assert pandas.DataFrame({"n": [1, 2]}).n.sum() == 3'])
-  run(entries.python, ['-I', '-B', join(UPSTREAM_PRIMARY_RUNTIME, 'smoke.py'), JSON.stringify(manifest.pythonPackages),
-    manifest.python, join(dirname(root), 'office-skills', 'scripts', 'check_office.py')])
-  run(entries.python, ['-I', '-B', '-m', 'pip', 'check'])
-  run(entries.node, ['-e', `if (process.versions.node !== ${JSON.stringify(manifest.node)}) process.exit(1)`])
-  run(entries.node, [entries.pnpm, '--version'])
+  try {
+    run(entries.python, ['-I', '-B', '-c', 'import decimal, xml.parsers.expat, lzma, uuid, numpy, pandas; assert numpy.arange(4).sum() == 6; assert pandas.DataFrame({"n": [1, 2]}).n.sum() == 3'])
+    run(entries.python, ['-I', '-B', join(UPSTREAM_PRIMARY_RUNTIME, 'smoke.py'), JSON.stringify(manifest.pythonPackages),
+      manifest.python, join(dirname(root), 'office-skills', 'scripts', 'check_office.py')])
+    run(entries.python, ['-I', '-B', '-m', 'pip', 'check'])
+    run(entries.node, ['-e', `if (process.versions.node !== ${JSON.stringify(manifest.node)}) process.exit(1)`])
+    run(entries.node, [entries.pnpm, '--version'])
+  } finally {
+    rmSync(scratch, { recursive: true, force: true })
+  }
   return true
 }
 

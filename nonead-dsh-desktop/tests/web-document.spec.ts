@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { WebContents } from 'electron'
-import { APP_BOOT_SCRIPT, appRequestHeaders, forwardWebRequest, serveWebDocument } from '../src/web-document.ts'
+import { APP_BOOT_SCRIPT, BOOT_ERROR_SCRIPT, appRequestHeaders, forwardWebRequest, serveWebDocument } from '../src/web-document.ts'
 import { NATIVE_ACCESS_HEADER } from '../src/desktop-contract.ts'
 
 const roots: string[] = []
@@ -32,6 +32,10 @@ it('serves the Web entry and assets without starting or contacting a Host', asyn
   const response = await serveWebDocument(new Request('dsh-app://app/'), root)
   const html = await response.text()
   expect(html.indexOf('Promise.withResolvers()')).toBeLessThan(html.indexOf('assets/entry.js'))
+  // The splash is parsed markup in the body, so the very first paint already has a brand surface.
+  expect(html.indexOf('id="dsh-boot-splash"')).toBeGreaterThan(html.indexOf('<body>'))
+  expect(html.indexOf('id="dsh-boot-splash"')).toBeLessThan(html.indexOf('assets/entry.js'))
+  expect(html).toContain('正在启动…')
   expect(await (await serveWebDocument(new Request('dsh-app://app/assets/entry.js'), root)).text()).toContain('entryLoaded')
   expect(fetch).not.toHaveBeenCalled()
   expect((await serveWebDocument(new Request('dsh-app://app/%2e%2e%2fprivate'), root)).status).toBe(403)
@@ -49,6 +53,8 @@ it('injects the boot markers into an index that omits or renames the head tag', 
   await writeFile(join(root, 'index.html'), '<div id="root"></div>')
   const bare = await (await serveWebDocument(new Request('dsh-app://app/'), root)).text()
   expect(bare.startsWith('<style id="nonead-dsh-desktop-loading-style">')).toBe(true)
+  // The splash does not depend on a body tag either; it is appended when there is nowhere to insert.
+  expect(bare).toContain('id="dsh-boot-splash"')
 })
 
 it('installs the file-upload page carrier before the application entry', async () => {
@@ -67,6 +73,32 @@ it('installs the file-upload page carrier before the application entry', async (
   expect(carrier.fetch('api/session/uploadFileBinary?sessionId=s', init)).toBe(response)
   expect(page.fetch).toHaveBeenCalledWith('api/session/uploadFileBinary?sessionId=s', init)
   expect(await serveWebDocument(new Request('dsh-app://app/'), root, false).then(r => r.text())).not.toContain('__DSH_FILE_UPLOAD__')
+})
+
+it('reports an uncaught boot failure only until the client mounts', () => {
+  const listeners = new Map<string, (event: Record<string, unknown>) => void>()
+  const failed = vi.fn()
+  const children: { hasAttribute: () => boolean }[] = []
+  const context: Record<string, unknown> = {
+    dshDesktopBoot: { failed },
+    console: { error: vi.fn() },
+    addEventListener: (name: string, listener: (event: Record<string, unknown>) => void) => { listeners.set(name, listener) },
+    document: { getElementById: () => ({ children }) },
+  }
+  context.globalThis = context
+  runInNewContext(BOOT_ERROR_SCRIPT.slice('<script>'.length, -'</script>'.length), context)
+  listeners.get('error')!({ error: { stack: 'boot stack' } })
+  expect(failed).toHaveBeenCalledWith('boot stack')
+  // The official boot page is still the only child, so a rejection in it is a boot failure.
+  children.push({ hasAttribute: () => true })
+  listeners.get('unhandledrejection')!({ reason: { message: 'module rejected' } })
+  expect(failed).toHaveBeenLastCalledWith('module rejected')
+  // Once an application node exists the client owns its errors.
+  children.splice(0, children.length, { hasAttribute: () => false })
+  listeners.get('error')!({ error: new Error('after mount') })
+  // A failed subresource has no Error object and is not a boot crash.
+  listeners.get('error')!({ error: null })
+  expect(failed).toHaveBeenCalledTimes(2)
 })
 
 

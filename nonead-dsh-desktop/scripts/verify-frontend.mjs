@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
-import { APP_BOOT_SCRIPT, serveWebDocument } from '../lib/web-document.js'
+import { APP_BOOT_SCRIPT, BOOT_ERROR_SCRIPT, SPLASH_MARKUP, serveWebDocument } from '../lib/web-document.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
@@ -16,6 +16,8 @@ const html = await local.text()
 assert.equal(local.status, 200)
 assert.ok(html.includes('<style id="nonead-dsh-desktop-loading-style">'), 'Next must style the document before the official boot page loads')
 assert.equal(html.replace(/<style id="nonead-dsh-desktop-loading-style">[\s\S]*?<\/style>/u, '')
+  .replace(BOOT_ERROR_SCRIPT, '')
+  .replace(SPLASH_MARKUP, '')
   .replace(APP_BOOT_SCRIPT, ''), official)
 assert.ok(html.includes('/assets/'), 'Official production frontend must carry built assets')
 

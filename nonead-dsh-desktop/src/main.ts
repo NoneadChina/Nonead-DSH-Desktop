@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeTheme, net, Notification, protocol, safeStorage, screen, session, shell, type IpcMainInvokeEvent, type MenuItemConstructorOptions } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeTheme, net, Notification, powerMonitor, protocol, safeStorage, screen, session, shell, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type WebContents } from 'electron'
 import { appRequestHeaders, forwardWebRequest, serveWebDocument } from './web-document.ts'
+import { PRE_PAINT_FILL, SURFACE_PROBE, interpretSurfaceProbe, isUniformFrame, type SurfaceProbe } from './blank-surface.ts'
 import { installAppDownloads } from './app-downloads.ts'
 import { claimDesktopSingleInstance } from './single-instance.ts'
 import { DesktopWindowStateStore, trackWindowState, visibleWindowBounds, type DesktopWorkArea } from './window-state.ts'
@@ -383,6 +384,9 @@ function createWindow(preload: string, primary = false): BrowserWindow {
     ...(restored ? { x: restored.bounds.x, y: restored.bounds.y } : {}),
     minWidth: 800, minHeight: 580,
     show: false, title: 'Nonead DSH Desktop',
+    // Windows and Linux paint the native window white until the document's first frame. A fill on
+    // the window itself removes that frame window entirely; macOS composites its vibrancy material.
+    ...(process.platform !== 'darwin' && primary ? { backgroundColor: PRE_PAINT_FILL } : {}),
     ...(process.platform !== 'darwin' ? { icon: unpackedPath(join(root, 'build', process.platform === 'win32' ? 'app-icon.ico' : 'app-icon.png')) } : {}),
     ...(!primary ? auxiliaryWindowChromeOptions() : {}),
     ...(process.platform === 'win32' && primary ? {
@@ -404,22 +408,33 @@ function createWindow(preload: string, primary = false): BrowserWindow {
   let failureCount = 0
   // The Host log otherwise misses client slot failures: the renderer can retire
   // an entry (and its portalled dialog) without crashing the Electron process.
-  window.webContents.on('console-message', (event, _level, legacyMessage) => {
+  // Boot failures reach the main process only if the renderer survives long enough to log them.
+  // Before the client mounts, keep every level: an uncaught module error or a failed resource read
+  // otherwise leaves a blank window with no line at all.
+  const bootLogStartedAt = Date.now()
+  const contents = window.webContents
+  const contentsId = contents.id
+  contents.on('console-message', (event, _level, legacyMessage) => {
+    // Recovery can destroy this window while Electron still drains its console queue.
+    if (window.isDestroyed() || contents.isDestroyed()) return
     // Electron versions differ: older runtimes pass the message as the third
     // argument, newer ones put it on the event. Never assume either exists.
     const message = typeof legacyMessage === 'string' ? legacyMessage : event?.message
     if (typeof message !== 'string') return
     const level = typeof event?.level === 'string' ? event.level : _level
     const failure = level === 'error' || level === 3 || message.includes('[next-ui-error]') || message.includes('slot entry crashed') || message.includes('slot factory occurrence crashed')
-    if (!failure && !runtime.preferences.developerLogging) return
+    const booting = Date.now() - bootLogStartedAt <= mainDocumentTiming.bootLogMs
+    if (!failure && !booting && !runtime.preferences.developerLogging) return
     if (Date.now() - intervalStart >= 1000) { intervalStart = Date.now(); count = 0; failureCount = 0 }
     const currentCount = failure ? ++failureCount : ++count
     if (currentCount > 100) {
       if (currentCount === 101) runtime.diagnostics.record({ source: 'renderer', event: 'console.rate-limited', level: 'warn' })
       return
     }
+    // Boot-period lines are ordinary diagnostics, not developer-only noise: a support report needs
+    // them without the user enabling developer logging first.
     runtime.diagnostics.record({ source: 'renderer', event: 'console', level: failure ? 'error' : level === 'warning' || level === 2 ? 'warn' : 'info',
-      message: message.slice(0, 8192), developer: !failure, fields: { webContentsId: window.webContents.id } })
+      message: message.slice(0, 8192), developer: !failure && !booting, fields: { webContentsId: contentsId, boot: booting } })
   })
   // Maximize once the content is ready: doing it earlier flashes the restored normal size.
   window.once('ready-to-show', () => { if (restored?.maximized) window.maximize(); show(window) })
@@ -568,6 +583,8 @@ function openMain(): void {
   })
   void loadMainDocument(owner).catch(error => runtime.report(error))
   watchMainDocument(owner)
+  watchBootDiagnostics(owner)
+  watchBlankSurface(owner)
 }
 /**
  * Timing for the main-document watchdog. Tests shorten these to exercise the stall path without
@@ -582,6 +599,18 @@ export const mainDocumentTiming = {
   probeIntervalMs: 500,
   /** Bound a renderer read so a stalled window cannot stall the report about it. */
   captureMs: 1_500,
+  /** A boot that never mounts by this deadline is reported even when every load finished. */
+  bootDeadlineMs: 120_000,
+  /** Sample the boot state at this interval until the client mounts or the window closes. */
+  bootTraceIntervalMs: 1_000,
+  /** Stop sampling after this long; the deadline above still applies. */
+  bootTraceMs: 90_000,
+  /** Record every renderer console line for this long after window creation, not only errors. */
+  bootLogMs: 60_000,
+  /** Wait after a load or wake-up before reading the surface, so its paint can settle. */
+  surfaceDelayMs: 2_000,
+  /** Give `invalidate()` this long to produce a frame before reloading. */
+  surfaceRepaintMs: 400,
 }
 
 interface MainDocumentProbe {
@@ -744,6 +773,160 @@ function watchMainDocument(owner: BrowserWindow): void {
   owner.once('closed', clearDeadline)
   arm()
 }
+/** Read the surface probe, bounded: a navigating or wedged renderer must not stall the caller. */
+async function readSurface(contents: WebContents): Promise<SurfaceProbe | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    const value = await Promise.race([
+      contents.executeJavaScript(SURFACE_PROBE, true) as Promise<unknown>,
+      new Promise<undefined>(resolve => { timer = setTimeout(() => { resolve(undefined) }, mainDocumentTiming.captureMs); timer.unref() }),
+    ])
+    return interpretSurfaceProbe(value)
+  } catch { return undefined } finally { if (timer !== undefined) clearTimeout(timer) }
+}
+
+/**
+ * Trace a boot that may never mount.
+ *
+ * The document watchdog starts at the first load, so a boot that finishes loading while the client
+ * never mounts is eventually reported. Two states still escape it: a boot that stalls before any
+ * load event, and a boot that mounts nothing but never finishes loading. This window keeps one
+ * changing `boot-trace` line per state and reports at the deadline, so a support report says how
+ * far the client got instead of showing an empty log.
+ */
+function watchBootDiagnostics(owner: BrowserWindow): void {
+  const contents = owner.webContents
+  const diagnostics = runtime.diagnostics
+  const startedAt = Date.now()
+  let last = ''
+  let stopped = false
+  let trace: ReturnType<typeof setInterval> | undefined
+  let traceEnd: ReturnType<typeof setTimeout> | undefined
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  const alive = (): boolean => !quitting && !owner.isDestroyed() && mainWindow === owner
+  const stop = (): void => {
+    if (stopped) return
+    stopped = true
+    if (trace !== undefined) clearInterval(trace)
+    if (traceEnd !== undefined) clearTimeout(traceEnd)
+    if (deadline !== undefined) clearTimeout(deadline)
+  }
+  const sample = async (): Promise<void> => {
+    if (stopped || !alive()) { stop(); return }
+    const probe = await readSurface(contents)
+    if (stopped || !alive()) { stop(); return }
+    // A renderer that cannot answer is not evidence of a blank window; the document watchdog owns
+    // that state. Only a complete answer is recorded, so one healthy boot leaves one trace line.
+    if (probe === undefined) return
+    if (probe.rootChildren > 0) { stop(); return }
+    const line = `${probe.readyState}|${String(probe.rootChildren)}|${String(probe.splashVisible)}`
+    if (line === last) return
+    last = line
+    diagnostics.record({ source: 'renderer', event: 'boot-trace',
+      fields: { elapsedMs: Date.now() - startedAt, readyState: probe.readyState, rootChildren: probe.rootChildren, splashVisible: probe.splashVisible } })
+  }
+  // A new load restarts the window: a slow reload is not the previous attempt's timeout.
+  const arm = (): void => {
+    if (stopped || !alive()) return
+    if (trace !== undefined) clearInterval(trace)
+    if (traceEnd !== undefined) clearTimeout(traceEnd)
+    if (deadline !== undefined) clearTimeout(deadline)
+    trace = setInterval(() => { void sample() }, mainDocumentTiming.bootTraceIntervalMs)
+    trace.unref()
+    traceEnd = setTimeout(() => { if (trace !== undefined) clearInterval(trace) }, mainDocumentTiming.bootTraceMs)
+    traceEnd.unref()
+    deadline = setTimeout(() => {
+      void (async () => {
+        if (!alive()) { stop(); return }
+        const probe = await readSurface(contents)
+        if (!alive()) { stop(); return }
+        if (probe === undefined || probe.rootChildren > 0) { stop(); return }
+        diagnostics.record({ source: 'desktop', event: 'boot-deadline', level: 'error',
+          fields: { elapsedMs: Date.now() - startedAt, readyState: probe.readyState, rootChildren: probe.rootChildren, splashVisible: probe.splashVisible } })
+        runtime.report(new Error(t('应用窗口在启动期限内没有显示任何内容', 'The application window did not display anything before the boot deadline')))
+        stop()
+      })()
+    }, mainDocumentTiming.bootDeadlineMs)
+    deadline.unref()
+  }
+  contents.on('did-start-loading', arm)
+  owner.once('closed', stop)
+  arm()
+}
+
+/**
+ * Detect and repair a surface that stays uniformly blank while the document reports content.
+ *
+ * This is a different failure from the document watchdog's: the DOM is mounted, so every DOM read
+ * looks healthy, but the compositor produces no frame after a wake-up, a GPU reset or a long tray
+ * residence. Only the pixels can tell. One repaint is forced first, and only a second uniform frame
+ * reloads the document, so a single stale frame does not cost the user a reload.
+ */
+function watchBlankSurface(owner: BrowserWindow): void {
+  const contents = owner.webContents
+  let running = false
+  let reloaded = false
+  const alive = (): boolean => !quitting && !owner.isDestroyed() && mainWindow === owner
+  const reloadOnce = (reason: string): void => {
+    if (reloaded) {
+      runtime.diagnostics.record({ source: 'desktop', event: 'surface-still-blank', level: 'error', fields: { reason } })
+      return
+    }
+    reloaded = true
+    runtime.diagnostics.append('The window had no visible surface after a repair attempt; reloading once', 'warn')
+    contents.reload()
+  }
+  const inspect = async (reason: string): Promise<void> => {
+    if (running || !alive()) return
+    // The test fixture and a platform without screen capture lack these; absence is not a blank
+    // frame, so the probe reports nothing instead of guessing.
+    if (typeof owner.isVisible !== 'function' || typeof contents.capturePage !== 'function') return
+    if (!owner.isVisible() || owner.isMinimized()) return
+    running = true
+    try {
+      const documents = await readSurface(contents)
+      // An empty document belongs to the document watchdog, and the splash is meant to be a solid
+      // brand fill until the client mounts.
+      if (documents === undefined || documents.rootChildren <= 0 || documents.splashVisible) return
+      // Official onboarding hides #root and paints its wizard through a body portal. Without that
+      // portal the DOM still looks mounted while the user sees only the background, and pixel
+      // sampling cannot see it because the caption band already makes the frame non-uniform.
+      if (documents.rootOpacity === 0 && !documents.onboardingSurfaceVisible) {
+        runtime.diagnostics.record({ source: 'desktop', event: 'onboarding-surface-hidden', level: 'error',
+          fields: { reason, readyState: documents.readyState, rootChildren: documents.rootChildren, hasOnboardingSurface: documents.hasOnboardingSurface } })
+        reloadOnce(reason)
+        return
+      }
+      const first = await contents.capturePage()
+      const size = first.getSize()
+      if (size.width < 1 || size.height < 1 || !isUniformFrame(first.toBitmap())) return
+      runtime.diagnostics.record({ source: 'desktop', event: 'surface-blank', level: 'warn',
+        fields: { reason, width: size.width, height: size.height, readyState: documents.readyState, rootChildren: documents.rootChildren } })
+      contents.invalidate()
+      await new Promise<void>(resolve => { const timer = setTimeout(resolve, mainDocumentTiming.surfaceRepaintMs); timer.unref() })
+      if (!alive()) return
+      const second = await contents.capturePage()
+      if (!isUniformFrame(second.toBitmap())) return
+      reloadOnce(reason)
+    } catch (error) {
+      runtime.diagnostics.append(`Surface probe failed: ${String(error)}`, 'warn')
+    } finally { running = false }
+  }
+  const schedule = (reason: string): void => {
+    if (quitting || owner.isDestroyed()) return
+    const timer = setTimeout(() => { void inspect(reason) }, mainDocumentTiming.surfaceDelayMs)
+    timer.unref()
+  }
+  contents.on('did-finish-load', () => { schedule('load') })
+  owner.on('show', () => { schedule('show') })
+  owner.on('restore', () => { schedule('restore') })
+  // Sleep and long tray residence can stop the compositor without any DOM change; the wake-up
+  // path is the only place that can observe it.
+  const resume = (): void => { schedule('resume') }
+  powerMonitor.on('resume', resume)
+  owner.once('closed', () => { powerMonitor.removeListener('resume', resume) })
+}
+
 /** Cancelled or retired window navigations are not Host failures. */
 async function loadMainDocument(owner: BrowserWindow): Promise<void> {
   try { await owner.loadURL(APP_URL) } catch (error) {

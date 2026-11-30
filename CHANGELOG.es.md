@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
+## 2.3.7 — 2026-11-30
+
+Corrige la ventana en blanco tras la primera instalación: el parche del asistente de configuración de alpha.3 perdió su portal al body, así que el asistente se dibujaba dentro del `#root` que ese mismo flujo oculta y solo quedaba una ventana oscura vacía.
+
+- **Asistente** El asistente vuelve a usar un portal al body y lleva la marca `data-desktop-onboarding-surface`, por lo que sigue visible mientras `#root` está oculto.
+- **Primer fotograma** La ventana principal pinta `#0f1115` desde su creación y muestra una página de arranque de marca (NONEAD DEEPSEEK HARNESS + barra de progreso) durante la carga; nunca queda en blanco.
+- **Notificación** El script de arranque registra primero `error` / `unhandledrejection` y avisa al proceso principal mediante el puente de escritorio antes de montar, de modo que un fallo abre el asistente de recuperación.
+- **Diagnóstico** Límite de arranque de 120 segundos, muestras `boot-trace` cada segundo y todo el console durante el arranque; si `#root` está oculto y no hay asistente visible se registra `onboarding-surface-hidden` y se autorrepara una vez.
+- **Respaldo** Tras reanudar o permanecer en la bandeja se analiza una captura en busca de un fotograma uniforme, se repinta y, si hace falta, se recarga.
+
 ## 2.3.6 — 2026-11-30
 
 Corrige la ventana principal en blanco que algunas instalaciones mostraban tras el arranque: la ventana ahora vigila tanto «¿terminó de cargar?» como «¿se dibujó algo?», en lugar de suponer que una carga completada implica una ventana utilizable.

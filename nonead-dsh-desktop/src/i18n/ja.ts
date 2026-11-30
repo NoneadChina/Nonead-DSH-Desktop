@@ -3,6 +3,7 @@ import type { DesktopDictionary } from '../desktop-i18n.ts'
 
 export const ja: DesktopDictionary = {
   'The application window loaded without rendering any content': 'アプリケーションウィンドウは読み込まれましたが、何も描画されませんでした',
+  'The application window did not display anything before the boot deadline': 'アプリケーションウィンドウは起動期限までに何も表示しませんでした',
   'Open Nonead DSH Desktop': 'Nonead DSH Desktop を開く',
   'Reload Interface': 'インターフェースを再読み込み',
   'Open DSH Terminal': 'DSH ターミナルを開く',
