@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { assertPortableExecutable } from '../../dsh-plugin-desktop-beta/scripts/verify-win-installer.ts'
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -11,7 +11,9 @@ const version = process.env.DSH_NONEAD_BUILD_VERSION ?? process.env.DSH_NEXT_BUI
 // A cross-arch build writes its own output directory and unpacked folder, and names the artifact
 // after the requested CPU; the verifier always reads what electron-builder actually produced.
 const arch = process.env.DSH_PACKAGE_ARCH ?? 'x64'
-const output = process.env.DSH_PACKAGE_OUTPUT_DIR ?? 'dist'
+// `resolve` keeps an absolute override absolute; `join` would append it to the package root and
+// double the path when a local build writes to its own output directory.
+const output = resolve(root, process.env.DSH_PACKAGE_OUTPUT_DIR ?? 'dist')
 const unpacked = arch === 'x64' ? 'win-unpacked' : `win-${arch}-unpacked`
-assertPortableExecutable(join(root, output, `Nonead-DSH-Desktop-${version}-${arch}-Setup.exe`), 'Next NSIS installer')
-assertPortableExecutable(join(root, output, unpacked, 'Nonead DSH Desktop.exe'), 'Next application')
+assertPortableExecutable(join(output, `Nonead-DSH-Desktop-${version}-${arch}-Setup.exe`), 'Next NSIS installer')
+assertPortableExecutable(join(output, unpacked, 'Nonead DSH Desktop.exe'), 'Next application')

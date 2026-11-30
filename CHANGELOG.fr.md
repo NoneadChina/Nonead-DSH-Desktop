@@ -13,6 +13,15 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
+## 2.3.6 — 2026-11-30
+
+Corrige la fenêtre principale blanche observée après installation : la fenêtre de démarrage surveille désormais à la fois « le document a-t-il fini de charger ? » et « quelque chose a-t-il été rendu ? », au lieu de supposer qu'un chargement terminé suffit.
+
+- **Fenêtre** Un document principal qui n'a pas fini de charger au bout de 20 secondes, ou qui a fini sans rien rendre dans `#root` (y compris un simple espace réservé au démarrage), est rechargé une fois sans cache. En cas de second échec, l'Assistant de récupération s'ouvre et un diagnostic `load-stalled` / `blank-document` est enregistré avec `readyState`, le nombre d'enfants et la longueur du texte de `#root`, l'espace réservé et l'état des sous-ressources en échec.
+- **Diagnostic** Chaque chargement terminé du document principal enregistre `load-finish` avec sa durée et le nombre de tentatives ; un démarrage qui s'arrête avant que l'Host soit prêt n'est plus une seule ligne d'indice.
+- **Démarrage** Le style de chargement et le script d'amorçage sont insérés en localisant `<head>` ou `<html>` au lieu de la balise littérale `<head>` ; un index sans head ou écrit en `<HTML>` ne les perd plus silencieusement, et une fenêtre vide affiche au moins l'état de chargement.
+- **Runtime** Correction du guetteur de connexion à la plateforme qui s'arrêtait sur `undefined.phase` avec dsh `0.2.3-alpha.3` ; la connexion automatique par navigateur ne s'arrête plus après le premier démarrage.
+
 ## 2.3.5 — 2026-11-29
 
 Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, les correctifs de bureau, la famille de dépendances et les greffons préinstallés.

@@ -570,36 +570,179 @@ function openMain(): void {
   watchMainDocument(owner)
 }
 /**
- * Probe the loaded document for the state a user reports as "blank window": the page finished
- * loading, the window is visible, and nothing was ever rendered into it. A client bundle that
- * refuses to boot produces exactly that, leaves the caption buttons over an empty body, and is
- * indistinguishable from a hung application. Renderer console errors are already recorded, but
- * no diagnostic line names this state, and the window offers no way out. Drop the HTTP cache and
- * load once more for the first blank document; a second one means the page cannot render at all,
- * so it goes to the recovery surface, which shows the log location and can repair the Profile.
- * The delay lets an asynchronously mounted client paint first, so a slow boot is never blank.
+ * Timing for the main-document watchdog. Tests shorten these to exercise the stall path without
+ * waiting twenty seconds; production always uses the defaults.
  */
-const blankProbeDelay = 700
-async function probeMainDocument(owner: BrowserWindow, blanks: () => number): Promise<void> {
-  await new Promise(resolve => setTimeout(resolve, blankProbeDelay))
-  if (quitting || owner.isDestroyed() || mainWindow !== owner) return
-  let blank = false
-  try {
-    // A destroyed, navigating or cross-origin document cannot answer; the next load probes again.
-    blank = await owner.webContents.executeJavaScript(`(() => { const body = document.body
-      return document.readyState === 'complete' && body !== null && body.querySelectorAll('*').length === 0 })()`, true) === true
-  } catch { return }
-  if (!blank || quitting || owner.isDestroyed() || mainWindow !== owner) return
-  const attempt = blanks()
-  runtime.diagnostics.record({ source: 'renderer', event: 'blank-document', level: 'error', fields: { attempt } })
-  if (attempt === 1) { owner.webContents.reloadIgnoringCache(); return }
-  runtime.report(new Error(t('应用窗口已加载，但没有渲染出任何内容', 'The application window loaded without rendering any content')))
+export const mainDocumentTiming = {
+  /** A load that has not finished after this long is stalled, not slow. */
+  stallMs: 20_000,
+  /** A client mounts asynchronously; poll this long before calling the document blank. */
+  probeWaitMs: 12_000,
+  /** Poll interval while waiting for the client to mount. */
+  probeIntervalMs: 500,
+  /** Bound a renderer read so a stalled window cannot stall the report about it. */
+  captureMs: 1_500,
 }
+
+interface MainDocumentProbe {
+  readonly readyState?: string
+  readonly bodyElements?: number
+  readonly rootFound?: boolean
+  readonly rootElements?: number
+  readonly rootTextLength?: number
+  readonly bootPlaceholder?: boolean
+  readonly mounted?: boolean
+  readonly rootHtml?: string
+  readonly resources?: string
+}
+
+/**
+ * Report what the document actually contains. `mounted` is the only success signal: a client that
+ * renders into an app-owned container other than `#root` still produces text, a canvas, or an
+ * image, while a failed boot leaves the boot placeholder or an empty container behind.
+ */
+const MAIN_DOCUMENT_PROBE = `(() => {
+  const root = document.getElementById('root')
+  const body = document.body
+  const text = root === null ? '' : (root.innerText || root.textContent || '').replace(/\\s+/gu, ' ').trim()
+  let resources = ''
+  try {
+    resources = performance.getEntriesByType('resource')
+      .filter(entry => (entry.responseStatus || 0) >= 400)
+      .slice(-6).map(entry => (entry.responseStatus || 0) + ' ' + entry.name).join(' | ')
+  } catch (error) { resources = 'unreadable: ' + String(error).slice(0, 120) }
+  return {
+    readyState: document.readyState,
+    bodyElements: body === null ? -1 : body.querySelectorAll('*').length,
+    rootFound: root !== null,
+    rootElements: root === null ? -1 : root.childElementCount,
+    rootTextLength: text.length,
+    bootPlaceholder: document.querySelector('[data-dsh-boot]') !== null,
+    mounted: root !== null && root.childElementCount > 0
+      && (text.length > 0 || root.querySelector('canvas,svg,img,video,iframe') !== null),
+    rootHtml: root === null ? '' : root.innerHTML.slice(0, 400),
+    resources: resources,
+  }
+})()`
+
+/**
+ * Diagnose and repair a main window that shows the user nothing.
+ *
+ * Two different states reach the user as "blank window". The document may never finish loading —
+ * the `dsh-app:` handler resolves the index locally and forwards every other route to the Host, so
+ * a stalled Host connection or a renderer that cannot commit leaves the window on Chromium's
+ * default background, which is white. Or the document finishes while the client never mounts, so
+ * `#root` stays empty; the loading stylesheet paints that state black instead. The previous probe
+ * only recognised the second one, and only when the whole body was empty, so a document whose
+ * scripts failed to boot left no diagnostic line at all. A stalled first load left no line either,
+ * because nothing was listening before `did-finish-load`.
+ *
+ * Every outcome now leaves one `renderer` record with the state a support report needs: load
+ * attempt, elapsed time, committed URL, `#root` size and text length, whether the boot placeholder
+ * is still there, and the failed subresources. The first failure clears the HTTP cache and reloads
+ * once (a damaged cache entry is the one thing a reload can repair without touching the Profile);
+ * a second failure hands the window to the recovery surface, which shows the log location and can
+ * repair the Profile. The probe polls for a bounded time so an asynchronously mounted client can
+ * paint first; a slow but healthy boot is never punished.
+ */
 function watchMainDocument(owner: BrowserWindow): void {
-  let blanks = 0
-  owner.webContents.on('did-finish-load', () => {
-    void probeMainDocument(owner, () => ++blanks).catch(() => {})
+  const webContents = owner.webContents
+  const diagnostics = runtime.diagnostics
+  let attempts = 0
+  let startedAt = Date.now()
+  let finished = false
+  let loadId = 0
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  const alive = (): boolean => !quitting && !owner.isDestroyed() && mainWindow === owner
+  const clearDeadline = (): void => {
+    if (deadline !== undefined) { clearTimeout(deadline); deadline = undefined }
+  }
+  /** Arm the stall deadline for a load that has not finished yet. */
+  const arm = (): void => {
+    clearDeadline()
+    loadId += 1
+    startedAt = Date.now()
+    finished = false
+    deadline = setTimeout(() => { void fail('load-stalled') }, mainDocumentTiming.stallMs)
+    deadline.unref()
+  }
+  /**
+   * Read the renderer for the log. `executeJavaScript` never settles while a document is still
+   * navigating, so the read is bounded: a stalled window must not stall the report about it.
+   */
+  const capture = async (): Promise<Record<string, string | number | boolean>> => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      const probe = await Promise.race([
+        webContents.executeJavaScript(MAIN_DOCUMENT_PROBE, true) as Promise<MainDocumentProbe | undefined>,
+        new Promise<undefined>(resolve => { timer = setTimeout(() => resolve(undefined), mainDocumentTiming.captureMs); timer.unref() }),
+      ])
+      if (probe === undefined || probe === null) return { readable: false }
+      return {
+        readable: true,
+        readyState: probe.readyState ?? 'unknown',
+        bodyElements: probe.bodyElements ?? -1,
+        rootFound: probe.rootFound === true,
+        rootElements: probe.rootElements ?? -1,
+        rootTextLength: probe.rootTextLength ?? -1,
+        bootPlaceholder: probe.bootPlaceholder === true,
+        rootHtml: (probe.rootHtml ?? '').slice(0, 400),
+        resources: (probe.resources ?? '').slice(0, 600),
+      }
+    } catch (error) {
+      return { readable: false, failure: String(error).slice(0, 200) }
+    } finally {
+      if (timer !== undefined) clearTimeout(timer)
+    }
+  }
+  const fail = async (event: 'load-stalled' | 'blank-document'): Promise<void> => {
+    if (!alive()) return
+    clearDeadline()
+    const attempt = ++attempts
+    const details = await capture()
+    if (!alive()) return
+    diagnostics.record({ source: 'renderer', event, level: 'error',
+      fields: { attempt, elapsedMs: Date.now() - startedAt, finished, url: webContents.getURL(), ...details } })
+    if (attempt === 1) {
+      try { await session.defaultSession.clearCache() } catch { /* Clearing the cache is best effort. */ }
+      if (!alive()) return
+      diagnostics.append('The main window did not render; cleared the HTTP cache and reloading once', 'warn')
+      webContents.reloadIgnoringCache()
+      arm()
+      return
+    }
+    runtime.report(new Error(t('应用窗口已加载，但没有渲染出任何内容', 'The application window loaded without rendering any content')))
+  }
+  /**
+   * A client mounts asynchronously, so one glance right after `did-finish-load` cannot tell a slow
+   * paint from a broken one. Poll until it paints, a new load starts, or the wait runs out.
+   */
+  const probe = async (id: number): Promise<void> => {
+    const until = Date.now() + mainDocumentTiming.probeWaitMs
+    while (alive() && loadId === id && Date.now() < until) {
+      await new Promise(resolve => setTimeout(resolve, mainDocumentTiming.probeIntervalMs))
+      if (!alive() || loadId !== id) return
+      let state: MainDocumentProbe | undefined
+      try {
+        // A destroyed, navigating or cross-origin document cannot answer; keep polling this load.
+        state = await webContents.executeJavaScript(MAIN_DOCUMENT_PROBE, true) as MainDocumentProbe | undefined
+      } catch { continue }
+      if (!alive() || loadId !== id) return
+      if (state !== null && typeof state === 'object' && state.mounted === true) return
+    }
+    if (!alive() || loadId !== id) return
+    await fail('blank-document')
+  }
+  webContents.on('did-start-loading', () => { arm() })
+  webContents.on('did-finish-load', () => {
+    finished = true
+    clearDeadline()
+    const id = loadId
+    diagnostics.record({ source: 'renderer', event: 'load-finish', fields: { attempt: attempts, elapsedMs: Date.now() - startedAt } })
+    void probe(id).catch(() => {})
   })
+  owner.once('closed', clearDeadline)
+  arm()
 }
 /** Cancelled or retired window navigations are not Host failures. */
 async function loadMainDocument(owner: BrowserWindow): Promise<void> {

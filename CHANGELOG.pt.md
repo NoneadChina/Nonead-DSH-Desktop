@@ -13,6 +13,15 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) e no log de commits.
 
+## 2.3.6 — 2026-11-30
+
+Corrige a janela principal em branco que algumas instalações exibiam após o arranque: a janela agora verifica tanto «o documento terminou de carregar?» quanto «algo foi renderizado?», em vez de supor que uma carga concluída basta.
+
+- **Janela** Um documento principal que não termina de carregar em 20 segundos, ou que termina sem conteúdo renderizado em `#root` (incluindo apenas o marcador de arranque), é recarregado uma vez sem cache. Se falhar de novo, o Assistente de recuperação abre e um diagnóstico `load-stalled` / `blank-document` é registado com `readyState`, contagens de filhos e texto de `#root`, o marcador de arranque e os estados dos sub-recursos falhados.
+- **Diagnóstico** Cada carga concluída do documento principal registra `load-finish` com duração e número de tentativas; um arranque que para antes de o Host estar pronto deixa de ser uma única linha de evidência.
+- **Arranque** O estilo de carregamento e o script de boot passam a ser injetados localizando `<head>` ou `<html>` em vez da tag literal `<head>`; um índice sem head ou com `<HTML>` deixa de os perder em silêncio e uma janela vazia mostra ao menos o estado de carregamento.
+- **Runtime** Corrigido o observador de login da plataforma que parava em `undefined.phase` com dsh `0.2.3-alpha.3`; o login automático pelo navegador deixa de parar após o primeiro arranque.
+
 ## 2.3.5 — 2026-11-29
 
 O núcleo passa para dsh `0.2.3-alpha.3` (`841f76d3`), junto com o runtime incluído, os patches do desktop, a família de dependências e os plugins pré-instalados.

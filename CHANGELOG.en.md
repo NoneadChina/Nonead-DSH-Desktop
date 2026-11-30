@@ -13,6 +13,15 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
+## 2.3.6 — 2026-11-30
+
+Fixes the white main window some installations showed after launch: the startup window now watches both "did the document finish loading" and "did anything render", instead of treating a finished load as a usable window.
+
+- **Window** A main document that has not finished loading after 20 seconds, or that finished without rendering content into `#root` (including a bare boot placeholder), is reloaded once without cache. A second failure opens Recovery Assistant and records a `load-stalled` / `blank-document` diagnostic with `readyState`, the `#root` child and text counts, the boot placeholder flag and the failed subresource statuses.
+- **Diagnostics** Every completed main-document load now records `load-finish` with its duration and attempt count, so a startup that stops before Host readiness is no longer a single line of evidence.
+- **Boot** The loading style and boot script are located through `<head>` or `<html>` instead of a literal `<head>` tag, so an index that omits the head or writes `<HTML>` no longer loses them silently and an empty window at least shows the loading state.
+- **Runtime** Fixed the platform-login watcher crashing on `undefined.phase` under dsh `0.2.3-alpha.3`; automatic browser sign-in no longer stops after the first launch.
+
 ## 2.3.5 — 2026-11-29
 
 The runtime moved to dsh `0.2.3-alpha.3` (`841f76d3`), and the bundled runtime, desktop patches, dependency family and bundled plugins moved with it.

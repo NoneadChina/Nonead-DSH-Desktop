@@ -1321,22 +1321,47 @@ it('keeps the prepared installer when a quit overtakes the native stage', async 
 it('reloads a document that rendered nothing once, then hands a second blank document to recovery', async () => {
   const home = mkdtempSync(join(tmpdir(), 'next-blank-document-'))
   vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  // The window polls for a client that mounts asynchronously; keep the unit test fast.
+  mainDocumentTiming.probeWaitMs = 800
   try {
-    await import('../src/main.ts')
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
     // The page finished loading and the probe still finds an empty body.
-    window.webContents.executeJavaScript.mockResolvedValue(true)
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: false, rootFound: true, rootElements: 0, bootPlaceholder: true })
     window.webContents.emit('did-finish-load')
-    await vi.waitFor(() => expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce(), { timeout: 3000 })
-    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'blank-document', level: 'error', fields: { attempt: 1 } }))
+    await vi.waitFor(() => expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce(), { timeout: 5000 })
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'blank-document', level: 'error', fields: expect.objectContaining({ attempt: 1 }) }))
     expect(fixture.report).not.toHaveBeenCalled()
     window.webContents.emit('did-finish-load')
-    await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
+    await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 5000 })
     // The message is localized from the Windows language, so match either wording.
     expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/没有渲染出任何内容|loaded without rendering/)
     expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce()
-  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+  } finally {
+    mainDocumentTiming.probeWaitMs = 12_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('reloads a load that never finishes and reports a second stall', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-stalled-document-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    mainDocumentTiming.stallMs = 25
+    const window = fixture.windows[0]
+    // A document that never reaches `did-finish-load` used to stay white with no record at all.
+    window.webContents.emit('did-start-loading')
+    await vi.waitFor(() => expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'load-stalled', level: 'error', fields: expect.objectContaining({ attempt: 1, finished: false }) }))
+    // The reload arms the same deadline; a second stall goes to recovery.
+    await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
+  } finally {
+    mainDocumentTiming.stallMs = 20_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
 })
 
 it('keeps a document that rendered content without probing it twice', async () => {
@@ -1346,9 +1371,9 @@ it('keeps a document that rendered content without probing it twice', async () =
     await import('../src/main.ts')
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
-    window.webContents.executeJavaScript.mockResolvedValue(false)
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, rootFound: true, rootElements: 1, rootTextLength: 42 })
     window.webContents.emit('did-finish-load')
-    await vi.waitFor(() => expect(window.webContents.executeJavaScript).toHaveBeenCalledOnce(), { timeout: 3000 })
+    await vi.waitFor(() => expect(window.webContents.executeJavaScript).toHaveBeenCalledOnce(), { timeout: 5000 })
     expect(window.webContents.reloadIgnoringCache).not.toHaveBeenCalled()
     expect(fixture.report).not.toHaveBeenCalled()
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }

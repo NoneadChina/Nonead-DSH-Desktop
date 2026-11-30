@@ -9,6 +9,21 @@ import { electronBuilderEnvironment } from './electron-builder-environment.ts'
 import { prepareDesktopInterpreters, verifyPreparedDesktopRuntime } from './prepare-runtime.ts'
 import { ensureNsisStubFix } from './nsis-stub-fix.ts'
 
+/**
+ * Resolve the electron-builder CLI installed for one desktop package.
+ *
+ * `electron-builder/cli.js` loads `app-builder-lib` relative to its own location, so the runner
+ * has to patch the copy that belongs to the package it starts the CLI from. Returns `undefined`
+ * when that package has no electron-builder of its own; the caller then keeps its fallback.
+ */
+function resolveBuilderCli(desktopRoot: string): string | undefined {
+  try {
+    return createRequire(import.meta.url).resolve('electron-builder/cli.js', { paths: [desktopRoot] })
+  } catch {
+    return undefined
+  }
+}
+
 const WINDOWS_SIGNING_KEYS = [
   'CSC_IDENTITY_AUTO_DISCOVERY',
   'CSC_KEY_PASSWORD',
@@ -221,7 +236,12 @@ export function packageWindowsArtifact(
   // electron-builder builds the NSIS uninstaller by running a stub it just compiled. On a native
   // Windows host that stub has to be launched from a copy and awaited by artifact instead of exit
   // code, so make sure the installed app-builder-lib carries that fix before it runs.
-  if (target === 'nsis') ensureNsisStubFix(options.builderCli, message => options.log(message))
+  // electron-builder resolves app-builder-lib relative to the CLI it is started with, and this
+  // runner always starts it with `desktopRoot` as the cwd. Resolve the CLI from that package so the
+  // uninstaller-stub fix lands on the copy the build actually loads; a workspace-level
+  // app-builder-lib copy is not the one electron-builder uses here.
+  const builderCli = resolveBuilderCli(options.desktopRoot) ?? options.builderCli
+  if (target === 'nsis') ensureNsisStubFix(builderCli, message => options.log(message))
   // A running installation keeps the previous `resources/app.asar` mapped, and electron-builder
   // cannot unlink that file while it is mapped. `DSH_PACKAGE_OUTPUT_DIR` lets a local build write
   // to a fresh directory instead; the verifier reads electron-builder's own `outDir`, so it follows
@@ -231,7 +251,7 @@ export function packageWindowsArtifact(
   options.run(
     options.nodeExecutable,
     [
-      options.builderCli,
+      builderCli,
       '--win',
       target,
       `--${options.targetArch}`,

@@ -35,6 +35,20 @@ it('opens the authorization page once per attempt, only after the Host has the U
   ])).toEqual([{ action: 'open', url: URL_A }, { action: 'close', focus: false }])
 })
 
+it('keeps watching when the Host publishes no attempt yet', async () => {
+  // dsh 0.2.3-alpha.3 yields `{ attempt: undefined }`; reading `phase` there threw and stopped the
+  // watcher for the rest of the session in 2.3.5.
+  const seen: PlatformLoginRequest[] = []
+  const source = {
+    async *watch() {
+      yield { attempt: undefined as unknown as null }
+      yield { attempt: { id: 'a', phase: 'waiting-browser', authorizeUrl: URL_A } }
+    },
+  }
+  await watchPlatformLogin(source, request => seen.push(request), new AbortController().signal)
+  expect(seen).toEqual([{ action: 'open', url: URL_A }])
+})
+
 it('opens a retried attempt again after closing the cancelled one', async () => {
   const urlB = 'https://platform.deepseek.com/dsh/authorize?state=b'
   expect(await requests([

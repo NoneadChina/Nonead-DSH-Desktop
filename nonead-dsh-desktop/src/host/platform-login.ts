@@ -43,8 +43,11 @@ export async function watchPlatformLogin(
   let opened: string | undefined
   let ended: string | undefined
   for await (const view of account.watch(signal)) {
-    const attempt = view.attempt
-    if (attempt === null) continue
+    // The kernel may publish a view before an attempt exists, and an upgraded Host can hand back
+    // `undefined` where the declared type says `null` (dsh 0.2.3-alpha.3 did: reading `phase` here
+    // threw and permanently stopped this watcher with a TypeError). Treat both as "nothing yet".
+    const attempt = (view as { readonly attempt?: PlatformLoginAttempt | null } | undefined)?.attempt
+    if (attempt === null || attempt === undefined || typeof attempt.id !== 'string' || typeof attempt.phase !== 'string') continue
     if (attempt.phase === 'waiting-browser' && attempt.authorizeUrl !== undefined && opened !== attempt.id) {
       opened = attempt.id
       request({ action: 'open', url: attempt.authorizeUrl })

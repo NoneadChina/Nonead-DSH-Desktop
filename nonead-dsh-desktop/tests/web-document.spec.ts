@@ -38,6 +38,19 @@ it('serves the Web entry and assets without starting or contacting a Host', asyn
   expect((await serveWebDocument(new Request('dsh-app://app/missing.js'), root)).status).toBe(404)
 })
 
+it('injects the boot markers into an index that omits or renames the head tag', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'desktop-web-'))
+  roots.push(root)
+  await writeFile(join(root, 'index.html'), '<HTML lang="zh"><body><div id="root"></div><script src="assets/entry.js"></script></body></HTML>')
+  const html = await (await serveWebDocument(new Request('dsh-app://app/'), root)).text()
+  expect(html.indexOf('nonead-dsh-desktop-loading-style')).toBeGreaterThan(html.indexOf('<HTML'))
+  expect(html.indexOf('Promise.withResolvers()')).toBeLessThan(html.indexOf('assets/entry.js'))
+  // An index without any root element still gets the loading surface first, so it never shows white.
+  await writeFile(join(root, 'index.html'), '<div id="root"></div>')
+  const bare = await (await serveWebDocument(new Request('dsh-app://app/'), root)).text()
+  expect(bare.startsWith('<style id="nonead-dsh-desktop-loading-style">')).toBe(true)
+})
+
 it('installs the file-upload page carrier before the application entry', async () => {
   const root = await mkdtemp(join(tmpdir(), 'desktop-web-'))
   roots.push(root)

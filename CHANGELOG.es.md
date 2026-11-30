@@ -13,6 +13,15 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
+## 2.3.6 — 2026-11-30
+
+Corrige la ventana principal en blanco que algunas instalaciones mostraban tras el arranque: la ventana ahora vigila tanto «¿terminó de cargar?» como «¿se dibujó algo?», en lugar de suponer que una carga completada implica una ventana utilizable.
+
+- **Ventana** Si el documento principal no termina de cargar en 20 segundos, o termina sin dibujar contenido en `#root` (incluido un marcador de arranque vacío), se recarga una vez sin caché. Si vuelve a fallar, se abre el Asistente de recuperación y se registra un diagnóstico `load-stalled` / `blank-document` con `readyState`, los recuentos de hijos y texto de `#root`, el marcador de arranque y los estados de los subrecursos fallidos.
+- **Diagnóstico** Cada carga completada del documento principal registra `load-finish` con su duración y número de intentos, de modo que un arranque que se detiene antes de que el Host esté listo ya no es una sola línea de evidencia.
+- **Arranque** El estilo de carga y el script de arranque se insertan buscando `<head>` o `<html>` en lugar de la etiqueta literal `<head>`; un índice sin head o con `<HTML>` ya no los pierde en silencio y una ventana vacía al menos muestra el estado de carga.
+- **Runtime** Se corrigió el vigilante de inicio de sesión de plataforma que se detenía con `undefined.phase` en dsh `0.2.3-alpha.3`; el inicio de sesión automático del navegador ya no se detiene tras el primer arranque.
+
 ## 2.3.5 — 2026-11-29
 
 El núcleo pasa a dsh `0.2.3-alpha.3` (`841f76d3`), y con él el runtime incluido, los parches de escritorio, las dependencias y los plugins preinstalados.

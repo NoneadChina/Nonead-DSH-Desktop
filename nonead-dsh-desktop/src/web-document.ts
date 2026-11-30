@@ -54,6 +54,29 @@ export function appRequestHeaders(
   return headers
 }
 
+/** Markers injected into the application index, in the order the renderer must see them. */
+const INDEX_MARKERS = LOADING_STYLE + APP_BOOT_SCRIPT
+
+/**
+ * Insert the boot markers where the document can actually see them. The previous version replaced
+ * the literal `<head>` string, so an index that spells the tag differently, or ships without one,
+ * silently lost both the loading surface and the boot carrier — the failure mode that looks like a
+ * white window with no error anywhere. Fall back to the `<html>` open tag, then to the very front.
+ */
+export function injectIndexMarkers(html: string): string {
+  const head = /<head(?:\s[^>]*)?>/iu.exec(html)
+  if (head !== null) {
+    const at = head.index + head[0].length
+    return html.slice(0, at) + INDEX_MARKERS + html.slice(at)
+  }
+  const root = /<html(?:\s[^>]*)?>/iu.exec(html)
+  if (root !== null) {
+    const at = root.index + root[0].length
+    return html.slice(0, at) + INDEX_MARKERS + html.slice(at)
+  }
+  return INDEX_MARKERS + html
+}
+
 /**
  * Read an application-owned static asset; the index waits for asynchronous Host injections.
  * @param request - Local application request.
@@ -74,7 +97,7 @@ export async function serveWebDocument(request: Request, root: string, waitForHo
     throw error
   }
   const content = waitForHost && (pathname === '/' || pathname === '/index.html')
-    ? body.toString().replace('<head>', '<head>' + LOADING_STYLE + APP_BOOT_SCRIPT) : new Uint8Array(body)
+    ? injectIndexMarkers(body.toString()) : new Uint8Array(body)
   return new Response(request.method === 'HEAD' ? null : content, {
     headers: { 'content-type': MIME[extname(target)] ?? 'application/octet-stream' },
   })
