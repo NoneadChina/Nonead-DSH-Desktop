@@ -2,6 +2,7 @@
 import type { DesktopDictionary } from '../desktop-i18n.ts'
 
 export const ru: DesktopDictionary = {
+  'The application window loaded without rendering any content': 'Окно приложения загрузилось, но не отобразило никакого содержимого',
   'Open Nonead DSH Desktop': 'Открыть Nonead DSH Desktop',
   'Reload Interface': 'Перезагрузить интерфейс',
   'Open DSH Terminal': 'Открыть терминал DSH',

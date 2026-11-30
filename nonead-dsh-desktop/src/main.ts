@@ -567,6 +567,39 @@ function openMain(): void {
     if (isMain && code !== -3 && !quitting && mainWindow === owner && !owner.isDestroyed()) runtime.report(new Error(message))
   })
   void loadMainDocument(owner).catch(error => runtime.report(error))
+  watchMainDocument(owner)
+}
+/**
+ * Probe the loaded document for the state a user reports as "blank window": the page finished
+ * loading, the window is visible, and nothing was ever rendered into it. A client bundle that
+ * refuses to boot produces exactly that, leaves the caption buttons over an empty body, and is
+ * indistinguishable from a hung application. Renderer console errors are already recorded, but
+ * no diagnostic line names this state, and the window offers no way out. Drop the HTTP cache and
+ * load once more for the first blank document; a second one means the page cannot render at all,
+ * so it goes to the recovery surface, which shows the log location and can repair the Profile.
+ * The delay lets an asynchronously mounted client paint first, so a slow boot is never blank.
+ */
+const blankProbeDelay = 700
+async function probeMainDocument(owner: BrowserWindow, blanks: () => number): Promise<void> {
+  await new Promise(resolve => setTimeout(resolve, blankProbeDelay))
+  if (quitting || owner.isDestroyed() || mainWindow !== owner) return
+  let blank = false
+  try {
+    // A destroyed, navigating or cross-origin document cannot answer; the next load probes again.
+    blank = await owner.webContents.executeJavaScript(`(() => { const body = document.body
+      return document.readyState === 'complete' && body !== null && body.querySelectorAll('*').length === 0 })()`, true) === true
+  } catch { return }
+  if (!blank || quitting || owner.isDestroyed() || mainWindow !== owner) return
+  const attempt = blanks()
+  runtime.diagnostics.record({ source: 'renderer', event: 'blank-document', level: 'error', fields: { attempt } })
+  if (attempt === 1) { owner.webContents.reloadIgnoringCache(); return }
+  runtime.report(new Error(t('应用窗口已加载，但没有渲染出任何内容', 'The application window loaded without rendering any content')))
+}
+function watchMainDocument(owner: BrowserWindow): void {
+  let blanks = 0
+  owner.webContents.on('did-finish-load', () => {
+    void probeMainDocument(owner, () => ++blanks).catch(() => {})
+  })
 }
 /** Cancelled or retired window navigations are not Host failures. */
 async function loadMainDocument(owner: BrowserWindow): Promise<void> {

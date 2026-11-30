@@ -2,6 +2,7 @@
 import type { DesktopDictionary } from '../desktop-i18n.ts'
 
 export const pt: DesktopDictionary = {
+  'The application window loaded without rendering any content': 'A janela do aplicativo carregou sem renderizar nenhum conteúdo',
   'Open Nonead DSH Desktop': 'Abrir o Nonead DSH Desktop',
   'Reload Interface': 'Recarregar a interface',
   'Open DSH Terminal': 'Abrir o terminal do DSH',

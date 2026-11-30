@@ -80,7 +80,7 @@ vi.mock('electron', async () => {
     loadedUrls: string[] = []
     webContents = Object.assign(new EventEmitter(), { id: fixture.windows.length + 1,
       mainFrame: { url: '' }, getURL: () => this.webContents.mainFrame.url, setWindowOpenHandler() {}, send: vi.fn(), isDestroyed: () => false,
-      setIgnoreMenuShortcuts() {}, isFocused: () => true, executeJavaScript: vi.fn(async () => true) })
+      setIgnoreMenuShortcuts() {}, isFocused: () => true, executeJavaScript: vi.fn(async () => true), reloadIgnoringCache: vi.fn() })
     constructor(readonly options: any) { super(); fixture.windows.push(this) }
     destroyed = false
     isDestroyed() { return this.destroyed }
@@ -1316,4 +1316,40 @@ it('keeps the prepared installer when a quit overtakes the native stage', async 
     vi.doUnmock('../src/update-installer.ts'); vi.doUnmock('../src/updates.ts')
     vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
   }
+})
+
+it('reloads a document that rendered nothing once, then hands a second blank document to recovery', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-blank-document-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    // The page finished loading and the probe still finds an empty body.
+    window.webContents.executeJavaScript.mockResolvedValue(true)
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'blank-document', level: 'error', fields: { attempt: 1 } }))
+    expect(fixture.report).not.toHaveBeenCalled()
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
+    // The message is localized from the Windows language, so match either wording.
+    expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/没有渲染出任何内容|loaded without rendering/)
+    expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce()
+  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+})
+
+it('keeps a document that rendered content without probing it twice', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-rendered-document-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    window.webContents.executeJavaScript.mockResolvedValue(false)
+    window.webContents.emit('did-finish-load')
+    await vi.waitFor(() => expect(window.webContents.executeJavaScript).toHaveBeenCalledOnce(), { timeout: 3000 })
+    expect(window.webContents.reloadIgnoringCache).not.toHaveBeenCalled()
+    expect(fixture.report).not.toHaveBeenCalled()
+  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
