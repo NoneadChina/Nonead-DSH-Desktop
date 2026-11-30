@@ -13,16 +13,6 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
-## 2.3.7 — 2026-11-30
-
-Corrige la fenêtre blanche après une première installation : le correctif de l’assistant de configuration d’alpha.3 a perdu son portail vers le body, si bien que l’assistant s’affichait dans le `#root` que ce même flux masque, ne laissant qu’une fenêtre sombre et vide.
-
-- **Assistant** L’assistant repasse par un portail vers le body et porte le marqueur `data-desktop-onboarding-surface`, donc il reste visible pendant que `#root` est masqué.
-- **Première image** La fenêtre principale peint `#0f1115` dès sa création et affiche une page de démarrage de marque (NONEAD DEEPSEEK HARNESS + barre de progression) pendant le chargement ; elle n’est plus jamais blanche.
-- **Signalement** Le script de démarrage enregistre d’abord `error` / `unhandledrejection` et prévient le processus principal via le pont de bureau avant le montage : un plantage ouvre l’assistant de récupération.
-- **Diagnostic** Échéance de démarrage de 120 secondes, échantillons `boot-trace` chaque seconde et tout le console pendant le démarrage ; un `#root` masqué sans assistant visible enregistre `onboarding-surface-hidden` et s’autorépare une fois.
-- **Secours** Après reprise ou séjour dans la zone de notification, une capture est analysée pour détecter une image uniforme, puis repeinte et rechargée si nécessaire.
-
 ## 2.3.6 — 2026-11-30
 
 Corrige la fenêtre principale blanche observée après installation : la fenêtre de démarrage surveille désormais à la fois « le document a-t-il fini de charger ? » et « quelque chose a-t-il été rendu ? », au lieu de supposer qu'un chargement terminé suffit.
@@ -32,7 +22,16 @@ Corrige la fenêtre principale blanche observée après installation : la fenêt
 - **Démarrage** Le style de chargement et le script d'amorçage sont insérés en localisant `<head>` ou `<html>` au lieu de la balise littérale `<head>` ; un index sans head ou écrit en `<HTML>` ne les perd plus silencieusement, et une fenêtre vide affiche au moins l'état de chargement.
 - **Runtime** Correction du guetteur de connexion à la plateforme qui s'arrêtait sur `undefined.phase` avec dsh `0.2.3-alpha.3` ; la connexion automatique par navigateur ne s'arrête plus après le premier démarrage.
 
-## 2.3.5 — 2026-11-29
+## 2.3.5 — 2026-11-30
+
+Corrige la fenêtre blanche après une première installation : le correctif de l’assistant de configuration d’alpha.3 a perdu son portail vers le body, si bien que l’assistant s’affichait dans le `#root` que ce même flux masque, ne laissant qu’une fenêtre sombre et vide.
+
+- **Assistant** L’assistant repasse par un portail vers le body et porte le marqueur `data-desktop-onboarding-surface`, donc il reste visible pendant que `#root` est masqué.
+- **Première image** La fenêtre principale peint `#0f1115` dès sa création et affiche une page de démarrage de marque (NONEAD DEEPSEEK HARNESS + barre de progression) pendant le chargement ; elle n’est plus jamais blanche.
+- **Signalement** Le script de démarrage enregistre d’abord `error` / `unhandledrejection` et prévient le processus principal via le pont de bureau avant le montage : un plantage ouvre l’assistant de récupération.
+- **Diagnostic** Échéance de démarrage de 120 secondes, échantillons `boot-trace` chaque seconde et tout le console pendant le démarrage ; un `#root` masqué sans assistant visible enregistre `onboarding-surface-hidden` et s’autorépare une fois.
+- **Secours** Après reprise ou séjour dans la zone de notification, une capture est analysée pour détecter une image uniforme, puis repeinte et rechargée si nécessaire.
+
 
 Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, les correctifs de bureau, la famille de dépendances et les greffons préinstallés.
 
@@ -284,7 +283,6 @@ La coque de bureau est désormais localisée en huit langues (chinois simplifié
 - Limite : l’assistant de récupération et le sélecteur de Profil proviennent de l’espace de travail partagé `dsh-plugin-desktop-beta` et restent en chinois et en anglais uniquement.
 - Version : le produit passe de 2.2.2 à **2.2.3** dans les deux espaces de travail de bureau.
 - Documentation : le README et le CHANGELOG sont désormais aussi publiés en japonais, espagnol, français, allemand, russe et portugais du Brésil ; la porte bilingue accepte désormais des enregistrements multilingues (au moins deux documents par enregistrement).
-
 
 ## 2.2.2 — 2026-10-28
 

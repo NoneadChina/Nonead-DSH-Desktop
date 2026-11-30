@@ -13,16 +13,6 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) und in der Commit-Historie.
 
-## 2.3.7 — 2026-11-30
-
-Behebt das leere Fenster nach der Erstinstallation: Der Setup-Assistent-Patch in alpha.3 hatte sein Body-Portal verloren, sodass der Assistent in dem `#root` gerendert wurde, das derselbe Ablauf ausblendet – übrig blieb ein dunkles, leeres Fenster.
-
-- **Assistent** Der Setup-Assistent nutzt wieder ein Body-Portal und trägt die Markierung `data-desktop-onboarding-surface`; er bleibt sichtbar, während `#root` ausgeblendet ist.
-- **Erstes Bild** Das Hauptfenster zeichnet ab der Erstellung `#0f1115` und zeigt während des Ladens eine Marken-Startseite (NONEAD DEEPSEEK HARNESS + Fortschrittsbalken); es ist nie mehr weiß.
-- **Meldung** Das Startskript registriert zuerst `error` / `unhandledrejection` und meldet vor dem Mounten über die Desktop-Brücke an den Hauptprozess; ein Startabsturz öffnet den Wiederherstellungsassistenten.
-- **Diagnose** 120-Sekunden-Startfrist, `boot-trace`-Proben pro Sekunde und alle Konsolenausgaben während des Starts; ein ausgeblendetes `#root` ohne sichtbaren Assistenten erfasst `onboarding-surface-hidden` und heilt sich einmal selbst.
-- **Absicherung** Nach Resume oder Tray-Verweilen wird ein Screenshot auf ein einfarbiges Bild geprüft, neu gezeichnet und bei Bedarf neu geladen.
-
 ## 2.3.6 — 2026-11-30
 
 Behebt das weiße Hauptfenster, das nach der Installation auftreten konnte: Das Startfenster prüft jetzt sowohl „ist das Dokument fertig geladen?" als auch „wurde etwas gerendert?", statt aus einem abgeschlossenen Ladevorgang auf ein nutzbares Fenster zu schließen.
@@ -32,7 +22,16 @@ Behebt das weiße Hauptfenster, das nach der Installation auftreten konnte: Das 
 - **Start** Ladestil und Boot-Skript werden über `<head>` bzw. `<html>` eingefügt statt über das wörtliche `<head>`-Tag; ein Index ohne Head oder mit `<HTML>` verliert sie nicht mehr still, und ein leeres Fenster zeigt zumindest den Ladezustand.
 - **Laufzeit** Der Plattform-Anmeldewächter, der unter dsh `0.2.3-alpha.3` mit `undefined.phase` abbrach, ist behoben; die automatische Browser-Anmeldung endet nicht mehr nach dem ersten Start.
 
-## 2.3.5 — 2026-11-29
+## 2.3.5 — 2026-11-30
+
+Behebt das leere Fenster nach der Erstinstallation: Der Setup-Assistent-Patch in alpha.3 hatte sein Body-Portal verloren, sodass der Assistent in dem `#root` gerendert wurde, das derselbe Ablauf ausblendet – übrig blieb ein dunkles, leeres Fenster.
+
+- **Assistent** Der Setup-Assistent nutzt wieder ein Body-Portal und trägt die Markierung `data-desktop-onboarding-surface`; er bleibt sichtbar, während `#root` ausgeblendet ist.
+- **Erstes Bild** Das Hauptfenster zeichnet ab der Erstellung `#0f1115` und zeigt während des Ladens eine Marken-Startseite (NONEAD DEEPSEEK HARNESS + Fortschrittsbalken); es ist nie mehr weiß.
+- **Meldung** Das Startskript registriert zuerst `error` / `unhandledrejection` und meldet vor dem Mounten über die Desktop-Brücke an den Hauptprozess; ein Startabsturz öffnet den Wiederherstellungsassistenten.
+- **Diagnose** 120-Sekunden-Startfrist, `boot-trace`-Proben pro Sekunde und alle Konsolenausgaben während des Starts; ein ausgeblendetes `#root` ohne sichtbaren Assistenten erfasst `onboarding-surface-hidden` und heilt sich einmal selbst.
+- **Absicherung** Nach Resume oder Tray-Verweilen wird ein Screenshot auf ein einfarbiges Bild geprüft, neu gezeichnet und bei Bedarf neu geladen.
+
 
 Der Kern steigt auf dsh `0.2.3-alpha.3` (`841f76d3`) – zusammen mit der mitgelieferten Laufzeit, den Desktop-Patches, der Abhängigkeitsfamilie und den mitgelieferten Plugins.
 
@@ -284,7 +283,6 @@ Die Desktop-Shell ist in acht Sprachen lokalisiert (vereinfachtes Chinesisch, En
 - Abgrenzung: Der Wiederherstellungsassistent und die Profilauswahl stammen aus dem gemeinsamen Workspace `dsh-plugin-desktop-beta` und bleiben ausschließlich chinesisch/englisch.
 - Version: Das Produkt wechselt in beiden Desktop-Workspaces von 2.2.2 auf **2.2.3**.
 - Dokumentation: README und CHANGELOG erscheinen jetzt auch auf Japanisch, Spanisch, Französisch, Deutsch, Russisch und brasilianischem Portugiesisch; das Bilingual-Gate akzeptiert jetzt mehrsprachige Datensätze (mindestens zwei Dokumente pro Datensatz).
-
 
 ## 2.2.2 — 2026-10-28
 

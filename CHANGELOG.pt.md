@@ -13,16 +13,6 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) e no log de commits.
 
-## 2.3.7 — 2026-11-30
-
-Corrige a janela em branco após a primeira instalação: o patch do assistente de configuração no alpha.3 perdeu o portal para o body, então o assistente era renderizado dentro do `#root` que o mesmo fluxo oculta, deixando apenas uma janela escura e vazia.
-
-- **Assistente** O assistente de configuração volta a usar um portal para o body e carrega a marca `data-desktop-onboarding-surface`, permanecendo visível enquanto `#root` está oculto.
-- **Primeiro quadro** A janela principal pinta `#0f1115` desde a criação e mostra uma página de inicialização da marca (NONEAD DEEPSEEK HARNESS + barra de progresso) durante o carregamento; nunca fica branca.
-- **Comunicação** O script de inicialização registra primeiro `error` / `unhandledrejection` e avisa o processo principal pelo bridge da área de trabalho antes da montagem, abrindo o assistente de recuperação em caso de falha.
-- **Diagnóstico** Prazo de inicialização de 120 segundos, amostras `boot-trace` a cada segundo e todo o console durante a inicialização; um `#root` oculto sem assistente visível registra `onboarding-surface-hidden` e se autorrecupera uma vez.
-- **Reserva** Após retomar ou ficar na bandeja, uma captura é analisada para detectar quadro uniforme, repinta e recarrega se necessário.
-
 ## 2.3.6 — 2026-11-30
 
 Corrige a janela principal em branco que algumas instalações exibiam após o arranque: a janela agora verifica tanto «o documento terminou de carregar?» quanto «algo foi renderizado?», em vez de supor que uma carga concluída basta.
@@ -32,7 +22,16 @@ Corrige a janela principal em branco que algumas instalações exibiam após o a
 - **Arranque** O estilo de carregamento e o script de boot passam a ser injetados localizando `<head>` ou `<html>` em vez da tag literal `<head>`; um índice sem head ou com `<HTML>` deixa de os perder em silêncio e uma janela vazia mostra ao menos o estado de carregamento.
 - **Runtime** Corrigido o observador de login da plataforma que parava em `undefined.phase` com dsh `0.2.3-alpha.3`; o login automático pelo navegador deixa de parar após o primeiro arranque.
 
-## 2.3.5 — 2026-11-29
+## 2.3.5 — 2026-11-30
+
+Corrige a janela em branco após a primeira instalação: o patch do assistente de configuração no alpha.3 perdeu o portal para o body, então o assistente era renderizado dentro do `#root` que o mesmo fluxo oculta, deixando apenas uma janela escura e vazia.
+
+- **Assistente** O assistente de configuração volta a usar um portal para o body e carrega a marca `data-desktop-onboarding-surface`, permanecendo visível enquanto `#root` está oculto.
+- **Primeiro quadro** A janela principal pinta `#0f1115` desde a criação e mostra uma página de inicialização da marca (NONEAD DEEPSEEK HARNESS + barra de progresso) durante o carregamento; nunca fica branca.
+- **Comunicação** O script de inicialização registra primeiro `error` / `unhandledrejection` e avisa o processo principal pelo bridge da área de trabalho antes da montagem, abrindo o assistente de recuperação em caso de falha.
+- **Diagnóstico** Prazo de inicialização de 120 segundos, amostras `boot-trace` a cada segundo e todo o console durante a inicialização; um `#root` oculto sem assistente visível registra `onboarding-surface-hidden` e se autorrecupera uma vez.
+- **Reserva** Após retomar ou ficar na bandeja, uma captura é analisada para detectar quadro uniforme, repinta e recarrega se necessário.
+
 
 O núcleo passa para dsh `0.2.3-alpha.3` (`841f76d3`), junto com o runtime incluído, os patches do desktop, a família de dependências e os plugins pré-instalados.
 
@@ -284,7 +283,6 @@ O shell do desktop foi localizado em oito idiomas (chinês simplificado, inglês
 - Limite: o assistente de recuperação e o seletor de Perfil ficam no workspace compartilhado `dsh-plugin-desktop-beta` e continuam apenas em chinês e inglês.
 - Versão: o produto passa de 2.2.2 para **2.2.3** nos dois workspaces de desktop.
 - Documentação: o README e o CHANGELOG agora também são publicados em japonês, espanhol, francês, alemão, russo e português do Brasil; o gate bilíngue agora aceita registros multilíngues (pelo menos dois documentos por registro).
-
 
 ## 2.2.2 — 2026-10-28
 
