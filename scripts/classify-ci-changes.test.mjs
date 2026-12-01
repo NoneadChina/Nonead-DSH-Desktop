@@ -20,7 +20,6 @@ function classify(paths, separator = '\0') {
 test('documentation formats are documentation wherever they live', () => {
   for (const path of [
     'README.md',
-    'CHANGELOG.en.md',
     'docs/user-guide.md',
     'docs/faq.mdx',
     'docs/faq.i18n.yaml',
@@ -70,6 +69,12 @@ test('source changes require the product gates', () => {
 test('product-critical documents require the product gates', () => {
   assert.equal(classify(['LICENSE']), 'true')
   assert.equal(classify(['vendor/x/THIRD_PARTY_NOTICES.md']), 'true')
+  // The changelog is release state rather than documentation: verify-layout reads its newest
+  // heading and the bilingual ledger hashes every entry, so a changelog-only pull request that
+  // skipped the product gates could rename the release and merge green.
+  assert.equal(classify(['CHANGELOG.md']), 'true')
+  assert.equal(classify(['CHANGELOG.en.md']), 'true')
+  assert.equal(classify(['CHANGELOG.i18n.yaml']), 'true')
 })
 
 test('newline and CRLF input classify the same paths', () => {

@@ -998,5 +998,3 @@ export function clearDesktopProfileCheckpoint(userDataDir: string, profileDir: s
   if (isLinkedPath(profileRoot) || !item.isDirectory()) fail('profile checkpoint directory has unsafe type')
   rmSync(profileRoot, { recursive: true, force: false })
 }
-
-export { DesktopProfileCheckpoint as HealthProfileCheckpoint, DesktopProfileCheckpoint as ProfileHealthCheckpoint }

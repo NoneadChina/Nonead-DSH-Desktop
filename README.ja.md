@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>2.2.14</code> · DSH ランタイム <code>0.2.2-rc.5</code> · Electron 44 · MIT License
+  製品バージョン <code>2.3.5</code> · DSH ランタイム <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -65,19 +65,19 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `2.2.14`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `2.3.5`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.2.2-rc.5`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.2.2-rc.5/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `9c2670d3bce5275e0d1610272958121af87787bb`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
-| Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` にパッチあり） |
+| DSH ランタイム | `0.2.3-alpha.3`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.3/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
+| Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
-| プラグインマーケット | `dshmarket` `1.73.20`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
+| プラグインマーケット | `dshmarket` `1.85.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
 | スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.2.0-rc.2`、`beta` は上流 `0.2.2-rc.5` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.2-rc.5` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は `stable` と `beta` の 2 本の vendored ランタイム系列を記録しており、現在はどちらも上流 `0.2.3-alpha.3`（`841f76d3c51966375ebed9b25512ebce4ac02079`）を指しています。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.3` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 

@@ -179,9 +179,13 @@ class DesktopUpdateLifecycleOwner implements DesktopUpdateLifecycle {
     channel: DesktopReleaseChannel = this.options.adapter.releaseChannel ?? 'stable',
     allowDowngrade: boolean = false,
   ): Promise<UpdateCheckResult | null> {
+    if (this.disposed) return Promise.resolve(null)
     if (this.checkTask !== undefined) {
       if (this.checkChannel === channel) return this.checkTask
-      return this.checkTask.then(() => this.startCheck(channel, allowDowngrade))
+      // The queued continuation has to re-check disposal: the running check resets checkTask in
+      // its own finally, so a teardown between here and the continuation would otherwise let it
+      // start a fresh request and leave a new timer behind after dispose() resolved.
+      return this.checkTask.then(() => this.disposed ? null : this.startCheck(channel, allowDowngrade))
     }
     this.checking = true
     this.checkChannel = channel

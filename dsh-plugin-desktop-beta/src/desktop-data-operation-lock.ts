@@ -140,24 +140,26 @@ export function acquireDesktopDataOperationLock(
       release: () => {
         if (released) return
         released = true
-        const current = readRecord(path)
+        let current: LockRecord
+        try {
+          current = readRecord(path)
+        } catch (cause) {
+          // The lock file is already gone — released earlier, or removed with the data directory.
+          // Every caller releases from `finally`, so raising ENOENT here replaced the real
+          // failure with "no such file" and broke the idempotent-disposal contract.
+          if ((cause as NodeJS.ErrnoException).code === 'ENOENT') return
+          throw cause
+        }
         if (current.id !== id || current.pid !== process.pid) {
           throw new DesktopDataDirectoryError('busy', 'Desktop data operation lock ownership changed')
         }
-        unlinkSync(path)
+        try {
+          unlinkSync(path)
+        } catch (cause) {
+          if ((cause as NodeJS.ErrnoException).code !== 'ENOENT') throw cause
+        }
       },
     })
   }
   throw new DesktopDataDirectoryError('busy', 'Desktop data is busy')
-}
-
-/** Verify that a managed child belongs to the currently held outer operation. */
-export function assertDesktopDataOperationLockOwner(userDataDir: string, id: string): void {
-  if (id.length === 0 || id.includes('\0')) {
-    throw new DesktopDataDirectoryError('busy', 'Desktop data operation token is invalid')
-  }
-  const owner = readRecord(desktopDataOperationLockPath(userDataDir))
-  if (owner.id !== id || !processExists(owner.pid)) {
-    throw new DesktopDataDirectoryError('busy', 'Desktop data operation token is stale')
-  }
 }

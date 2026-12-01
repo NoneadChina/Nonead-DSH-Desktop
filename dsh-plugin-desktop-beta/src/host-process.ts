@@ -92,7 +92,7 @@ export async function startIsolatedDesktopHost(options: IsolatedHostOptions): Pr
     }
   })
   let stopTask: Promise<void> | undefined
-  const stop = (): Promise<void> => stopTask ??= (async () => {
+  const shutdown = async (): Promise<void> => {
     stopping = true
     if (!exited) {
       const controller = new AbortController()
@@ -108,14 +108,25 @@ export async function startIsolatedDesktopHost(options: IsolatedHostOptions): Pr
     }
     await releaseNative()
     rpc.close()
-  })()
+  }
+  const stop = (): Promise<void> => {
+    if (stopTask !== undefined) return stopTask
+    const task = shutdown()
+    stopTask = task
+    // A failed stop stays retryable. Remembering the rejection would make the launch-failure path
+    // await it again (masking the real cause) and, through the fiber dispose hook, turn it into an
+    // unhandled rejection that the fail-loud logger answers by terminating the process.
+    void task.catch(() => { if (stopTask === task) stopTask = undefined })
+    return task
+  }
   options.bindHost({ fiber: { dispose: stop } })
   try {
     const { desktopLaunchEnvironment, ...host } = options.host
     await rpc.call('boot', [{ ...host, launchEnvironmentLayers: serializeHostEnvironment(desktopLaunchEnvironment) }, runtimeSnapshot(options.runtime), options.rendererToken])
     booted = true
   } catch (cause) {
-    await stop()
+    // Termination failure must not replace the reason the Host failed to boot.
+    try { await stop() } catch { /* keep the launch failure */ }
     throw cause
   }
 }

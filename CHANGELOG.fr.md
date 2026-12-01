@@ -13,7 +13,7 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
-## 2.3.6 — 2026-11-30
+## 2.3.5 — 2026-11-30
 
 Corrige la fenêtre principale blanche observée après installation : la fenêtre de démarrage surveille désormais à la fois « le document a-t-il fini de charger ? » et « quelque chose a-t-il été rendu ? », au lieu de supposer qu'un chargement terminé suffit.
 
@@ -21,8 +21,6 @@ Corrige la fenêtre principale blanche observée après installation : la fenêt
 - **Diagnostic** Chaque chargement terminé du document principal enregistre `load-finish` avec sa durée et le nombre de tentatives ; un démarrage qui s'arrête avant que l'Host soit prêt n'est plus une seule ligne d'indice.
 - **Démarrage** Le style de chargement et le script d'amorçage sont insérés en localisant `<head>` ou `<html>` au lieu de la balise littérale `<head>` ; un index sans head ou écrit en `<HTML>` ne les perd plus silencieusement, et une fenêtre vide affiche au moins l'état de chargement.
 - **Runtime** Correction du guetteur de connexion à la plateforme qui s'arrêtait sur `undefined.phase` avec dsh `0.2.3-alpha.3` ; la connexion automatique par navigateur ne s'arrête plus après le premier démarrage.
-
-## 2.3.5 — 2026-11-30
 
 Corrige la fenêtre blanche après une première installation : le correctif de l’assistant de configuration d’alpha.3 a perdu son portail vers le body, si bien que l’assistant s’affichait dans le `#root` que ce même flux masque, ne laissant qu’une fenêtre sombre et vide.
 

@@ -13,7 +13,7 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
-## 2.3.6 — 2026-11-30
+## 2.3.5 — 2026-11-30
 
 Fixes the white main window some installations showed after launch: the startup window now watches both "did the document finish loading" and "did anything render", instead of treating a finished load as a usable window.
 
@@ -21,8 +21,6 @@ Fixes the white main window some installations showed after launch: the startup 
 - **Diagnostics** Every completed main-document load now records `load-finish` with its duration and attempt count, so a startup that stops before Host readiness is no longer a single line of evidence.
 - **Boot** The loading style and boot script are located through `<head>` or `<html>` instead of a literal `<head>` tag, so an index that omits the head or writes `<HTML>` no longer loses them silently and an empty window at least shows the loading state.
 - **Runtime** Fixed the platform-login watcher crashing on `undefined.phase` under dsh `0.2.3-alpha.3`; automatic browser sign-in no longer stops after the first launch.
-
-## 2.3.5 — 2026-11-30
 
 Fixes the blank window after a first install: the alpha.3 setup-wizard patch lost its body portal, so the wizard rendered inside the `#root` that the same flow hides, leaving only a dark empty window.
 

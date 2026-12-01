@@ -2,15 +2,11 @@
  * Compare every bundled plugin against its npm dist-tag.
  * Reports only entries whose expected version differs from the one inside the archive.
  *
- * Most packages follow `latest`; the exceptions below are pinned for the same reason
- * `update-plugin-archives.mjs` pins them (runtime lockstep / same-name different product).
+ * Most packages follow `latest`; the exceptions live in `plugin-pins.mjs`, which
+ * `update-plugin-archives.mjs` imports too, so the reporter and the writer cannot disagree.
  */
 import { readFileSync } from 'node:fs'
-
-const PINNED = {
-  '@deepseek-ai/dsh-tool-subagent': '0.2.2-rc.3',
-  'dsh-ppt-master': '6.1.0',
-}
+import { PINNED } from './plugin-pins.mjs'
 
 const manifest = JSON.parse(readFileSync('plugin/manifest.json', 'utf8'))
 const rows = []
@@ -18,6 +14,12 @@ const rows = []
 for (const plugin of manifest.plugins) {
   const path = plugin.name.replace('/', '%2F')
   const pinned = PINNED[plugin.name]
+  if (pinned !== undefined && plugin.version !== pinned) {
+    // The pin is the source of truth for versions that must not follow `latest`; an archive that
+    // drifted from it is a defect in plugin/, not an available update.
+    rows.push({ name: plugin.name, current: plugin.version, latest: pinned, pinned: true, note: `local archive drifted from PINNED ${pinned}` })
+    continue
+  }
   const url = pinned === undefined
     ? `https://registry.npmjs.org/${path}/latest`
     : `https://registry.npmjs.org/${path}/${pinned}`

@@ -13,7 +13,7 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) und in der Commit-Historie.
 
-## 2.3.6 — 2026-11-30
+## 2.3.5 — 2026-11-30
 
 Behebt das weiße Hauptfenster, das nach der Installation auftreten konnte: Das Startfenster prüft jetzt sowohl „ist das Dokument fertig geladen?" als auch „wurde etwas gerendert?", statt aus einem abgeschlossenen Ladevorgang auf ein nutzbares Fenster zu schließen.
 
@@ -21,8 +21,6 @@ Behebt das weiße Hauptfenster, das nach der Installation auftreten konnte: Das 
 - **Diagnose** Jeder abgeschlossene Ladevorgang des Hauptdokuments schreibt `load-finish` mit Dauer und Versuchszahl; ein Start, der vor der Host-Bereitschaft stehen bleibt, ist damit nicht mehr nur eine einzelne Zeile.
 - **Start** Ladestil und Boot-Skript werden über `<head>` bzw. `<html>` eingefügt statt über das wörtliche `<head>`-Tag; ein Index ohne Head oder mit `<HTML>` verliert sie nicht mehr still, und ein leeres Fenster zeigt zumindest den Ladezustand.
 - **Laufzeit** Der Plattform-Anmeldewächter, der unter dsh `0.2.3-alpha.3` mit `undefined.phase` abbrach, ist behoben; die automatische Browser-Anmeldung endet nicht mehr nach dem ersten Start.
-
-## 2.3.5 — 2026-11-30
 
 Behebt das leere Fenster nach der Erstinstallation: Der Setup-Assistent-Patch in alpha.3 hatte sein Body-Portal verloren, sodass der Assistent in dem `#root` gerendert wurde, das derselbe Ablauf ausblendet – übrig blieb ein dunkles, leeres Fenster.
 

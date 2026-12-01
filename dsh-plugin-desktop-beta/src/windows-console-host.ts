@@ -90,7 +90,10 @@ function launchWindowsConsoleDonor(): Promise<WindowsConsoleDonor> {
   }
   return new Promise((resolve, reject) => {
     let output = ''
+    let settled = false
     const fail = (cause: Error): void => {
+      if (settled) return
+      settled = true
       clearTimeout(timer)
       release()
       reject(cause)
@@ -102,7 +105,13 @@ function launchWindowsConsoleDonor(): Promise<WindowsConsoleDonor> {
     donor.stdout.on('data', (chunk: string) => {
       output += chunk
       if (!output.includes(DONOR_READY) || donor.pid === undefined) return
+      if (settled) return
+      settled = true
       clearTimeout(timer)
+      // Every listener that can still fire `fail` must go: `fail` kills the donor through the
+      // outer `release`, and the donor's console is already handing it to the managed child by
+      // the time we resolve, so one late 'error' would tear that console down under it.
+      donor.removeAllListeners('error')
       donor.removeAllListeners('exit')
       donor.stdout.removeAllListeners('data')
       // cmd.exe exits once its stdin closes; the console survives while the runner stays attached.

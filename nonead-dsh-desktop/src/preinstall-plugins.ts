@@ -169,14 +169,19 @@ async function addPlugins(options: InstallBundledPluginsOptions, specs: readonly
 
 /**
  * Dependency names currently recorded in a Profile manifest.
+ *
+ * A missing manifest means "nothing installed yet" and yields an empty set. Any other failure —
+ * unreadable file, malformed JSON — is raised instead: reporting it as an empty set made the
+ * caller blame pnpm (`exit N but the Profile was not updated`) for a corrupt manifest.
  * @param dir - Profile directory.
  */
 function profileDependencies(dir: string): Set<string> {
   try {
     const decoded = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { dependencies?: Record<string, unknown> }
     return new Set(Object.keys(decoded.dependencies ?? {}))
-  } catch {
-    return new Set()
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code === 'ENOENT') return new Set()
+    throw cause
   }
 }
 
@@ -239,6 +244,8 @@ export async function installBundledPlugins(options: InstallBundledPluginsOption
     }
     options.onProgress?.(`${entry.name} handled`, { done: index + 1, total: entries.length, current: entry.name })
   }
-  ensureBundles(options.profileDir, entries.map(entry => entry.name))
+  // Only what actually installed: a failed plugin must not be enabled, or the next launch tries
+  // to load a bundle that is not in the Profile.
+  ensureBundles(options.profileDir, installed)
   return { installed, failed }
 }

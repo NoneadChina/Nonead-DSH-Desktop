@@ -528,6 +528,14 @@ export class MarketInstallService {
     if (this.candidates.get(key) !== candidate) {
       throw new MarketInstallError('not-available', 'The catalog source changed during verification. Refresh it and try again.')
     }
+    const packageName = verification.packageName ?? candidate.packageName
+    if (packageName === undefined || !safePackageName(packageName)) {
+      throw new MarketInstallError('verification-failed', 'The verified package name is invalid.')
+    }
+    await this.assertNotInstalled(packageName)
+    // Issued only once every refusal above has passed: a thrown validation used to leave the
+    // intent behind, so repeatedly confirming an installed item could fill the 256-entry table
+    // and evict the intent the user was actually about to use.
     const token = this.issueIntent({
       kind: 'install',
       candidate,
@@ -535,11 +543,6 @@ export class MarketInstallService {
       profile,
       expiresAt: this.now() + this.intentTtlMs,
     })
-    const packageName = verification.packageName ?? candidate.packageName
-    if (packageName === undefined || !safePackageName(packageName)) {
-      throw new MarketInstallError('verification-failed', 'The verified package name is invalid.')
-    }
-    await this.assertNotInstalled(packageName)
     return {
       intent: token,
       action: 'install',

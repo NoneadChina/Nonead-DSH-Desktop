@@ -17,26 +17,12 @@ import { existsSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFil
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
+import { PINNED } from './plugin-pins.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const pluginDir = join(root, 'plugin')
 const registry = 'https://registry.npmjs.org'
 const ARCHIVE = /\.(?:tgz|tar\.gz)$/u
-
-/**
- * Packages that must not follow the `latest` dist-tag:
- *
- * - `@deepseek-ai/dsh-tool-subagent` ships in lockstep with the bundled dsh runtime, and its
- *   `latest` tag still points at the ancient 0.0.1-rc.1. Its peerDependencies pin the exact
- *   runtime version, so this entry moves only when `vendor/dsh-runtime` moves.
- * - `dsh-ppt-master` 6.1.0 is the locally maintained 6.x line. The npm package with the same
- *   name is a different product whose only published line is 1.0.x, so `latest` must never
- *   replace it.
- */
-const PINNED = {
-  '@deepseek-ai/dsh-tool-subagent': '0.2.3-alpha.3',
-  'dsh-ppt-master': '6.1.0',
-}
 
 /** Minimal ustar reader, matching build-plugin-manifest.mjs (Windows bsdtar mishandles -O). */
 function readTarMember(archive, target) {
@@ -59,13 +45,19 @@ function readTarMember(archive, target) {
 /** `@scope/name` + `1.2.3` → `scope-name-1.2.3.tgz`, the same shape the directory already uses. */
 const archiveName = (name, version) => `${name.replace(/^@/u, '').replace(/\//gu, '-')}-${version}.tgz`
 
+/**
+ * Read an archive's `package/package.json` identity.
+ *
+ * Returns `undefined` when the archive carries no manifest member at all. A member that exists
+ * but cannot be extracted or parsed throws: the caller must be able to tell "no identity here"
+ * (expected for a partial download) from "this archive is corrupt", which the directory
+ * invariant — exactly one version per package — depends on.
+ */
 function archivedIdentity(file) {
-  try {
-    const raw = readTarMember(join(pluginDir, file), 'package/package.json')
-    if (raw === undefined) return undefined
-    const decoded = JSON.parse(raw)
-    return { name: decoded.name, version: decoded.version }
-  } catch { return undefined }
+  const raw = readTarMember(join(pluginDir, file), 'package/package.json')
+  if (raw === undefined) return undefined
+  const decoded = JSON.parse(raw)
+  return { name: decoded.name, version: decoded.version }
 }
 
 async function packageMeta(name) {
@@ -123,11 +115,24 @@ for (const plugin of manifest.plugins) {
       throw new Error(`downloaded archive identity mismatch (${JSON.stringify(identity)})`)
     }
     renameSync(temporary, targetPath)
+    const unreadable = []
     for (const file of readdirSync(pluginDir).filter(name => ARCHIVE.test(name) && name !== targetFile)) {
-      const other = archivedIdentity(file)
+      let other
+      try {
+        other = archivedIdentity(file)
+      } catch (cause) {
+        // Keep a corrupt sibling instead of deleting a file whose identity is unknown, and name it
+        // so the directory invariant can be repaired by hand.
+        unreadable.push(`${file} (${cause instanceof Error ? cause.message : String(cause)})`)
+        continue
+      }
       if (other && other.name === plugin.name) unlinkSync(join(pluginDir, file))
     }
     entry.action = entry.from === meta.version ? 'refreshed' : 'updated'
+    if (unreadable.length > 0) {
+      entry.note = `${unreadable.length} 个同目录归档无法识别身份，未删除：${unreadable.join('; ')}`
+      console.warn(`警告：${plugin.name} ${entry.note}`)
+    }
     report.push(entry)
   } catch (error) {
     entry.action = 'skipped'
@@ -149,3 +154,6 @@ console.log(`\n${report.length} 个插件：${updated} 个更新，${report.leng
 
 const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
 if (rebuilt.status !== 0) process.exitCode = rebuilt.status ?? 1
+// A skipped plugin means plugin/ did not reach the requested state; a zero exit would report the
+// refresh as complete to `yarn plugins:update` and to anyone scripting around it.
+if (report.some(row => row.action === 'skipped')) process.exitCode = 1

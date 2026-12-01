@@ -388,7 +388,13 @@ export function apply(ctx: Context, config: DesktopShellConfig): void {
     return () => {
       stopWatching()
       if (pending !== undefined) clearImmediate(pending)
-      void lanHttps.stop()
+      // Returning the promise lets the disposal wait for the port, and the catch keeps a rejected
+      // stop (the runtime's current one never rejects) from becoming an unhandled rejection that
+      // the fail-loud logger answers by terminating the process.
+      return lanHttps.stop().catch((cause: unknown) => {
+        ctx.logger.error('dsh-plugin-desktop: failed to stop the LAN HTTPS ingress during disposal')
+        ctx.logger.error(cause)
+      })
     }
   }, 'dsh-plugin-desktop: live browser access and restart-applied native settings')
   if (runtime.platform !== 'linux') {
@@ -489,4 +495,3 @@ export function apply(ctx: Context, config: DesktopShellConfig): void {
     'dsh-plugin-desktop: native shell generation',
   )
 }
-

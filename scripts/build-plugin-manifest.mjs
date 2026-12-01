@@ -8,7 +8,7 @@
  * The member is decoded in-process rather than through `tar`: Windows ships bsdtar, which
  * parses `-O` after the member name as another member name instead of stdout.
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 
@@ -209,24 +209,42 @@ for (const entry of readdirSync(pluginDir).filter(name => ARCHIVE.test(name)).so
   })
 }
 
+// Fail before publishing: a manifest that drops entries while the command exits non-zero leaves
+// the working tree in a state no gate describes (the archives and the manifest disagree, and the
+// next reader cannot tell which side is stale).
 if (uncategorised.length > 0) {
   console.error('错误：以下归档在 CATEGORY_BY_NAME 中没有分类，已停止写入 plugin/manifest.json：')
   for (const line of uncategorised) console.error(`  ${line}`)
   console.error('请在 scripts/build-plugin-manifest.mjs 的 CATEGORY_BY_NAME 中补齐分类后重新运行。')
   process.exitCode = 1
-} else {
+}
+if (skipped.length > 0) {
+  console.error(`\n跳过 ${skipped.length} 个归档，已停止写入 plugin/manifest.json：`)
+  for (const line of skipped) console.error(`  ${line}`)
+  process.exitCode = 1
+}
+if (process.exitCode === undefined) {
   plugins.sort((a, b) => a.name.localeCompare(b.name))
-  writeFileSync(join(pluginDir, 'manifest.json'), `${JSON.stringify({
+  const manifestPath = join(pluginDir, 'manifest.json')
+  const rendered = `${JSON.stringify({
     schema: SCHEMA,
     count: plugins.length,
     plugins,
-  }, null, 2)}\n`)
-
-  console.log(`plugin/manifest.json: ${plugins.length} 个插件（${SCHEMA}）`)
-  for (const plugin of plugins) console.log(`  ${plugin.category.padEnd(11)} ${plugin.name.padEnd(44)} ${plugin.version.padEnd(20)} ${plugin.file}`)
-  if (skipped.length > 0) {
-    console.error(`\n跳过 ${skipped.length} 个：`)
-    for (const line of skipped) console.error(`  ${line}`)
-    process.exitCode = 1
+  }, null, 2)}\n`
+  // `--check` is the gate. The manifest ships inside the installer and is read at runtime
+  // (`nonead-dsh-desktop/src/main.ts` locates archives through it), so a stale copy has to fail the
+  // build instead of being repaired silently by whoever happens to run this script next.
+  if (process.argv.includes('--check')) {
+    const current = existsSync(manifestPath) ? readFileSync(manifestPath, 'utf8') : ''
+    if (current !== rendered) {
+      console.error('plugin/manifest.json 与 plugin/*.tgz 不一致：请运行 `corepack yarn plugins:update` 重新生成（本检查不会写入文件）。')
+      process.exitCode = 1
+    } else {
+      console.log(`plugin/manifest.json: 与 ${plugins.length} 个归档一致（${SCHEMA}）`)
+    }
+  } else {
+    writeFileSync(manifestPath, rendered)
+    console.log(`plugin/manifest.json: ${plugins.length} 个插件（${SCHEMA}）`)
+    for (const plugin of plugins) console.log(`  ${plugin.category.padEnd(11)} ${plugin.name.padEnd(44)} ${plugin.version.padEnd(20)} ${plugin.file}`)
   }
 }

@@ -49,8 +49,12 @@ function assertNoRunnerEnvironment(label, env) {
 function verifyResult(label, result, expectedOutput) {
   if (result.error !== undefined) throw result.error
   if (result.status !== 0) {
-    // `--reporter=silent` moves failure details onto stdout, so surface both streams.
-    throw new Error(`${label} artifact smoke exited ${String(result.status)}: stdout=${result.stdout.trim()} stderr=${result.stderr.trim()}`)
+    // `--reporter=silent` moves failure details onto stdout, so surface both streams and say so
+    // explicitly when the child wrote nothing at all: an empty pair is a dead end for the reader.
+    const stdout = result.stdout.trim()
+    const stderr = result.stderr.trim()
+    const detail = stdout === '' && stderr === '' ? '(no stdout and no stderr)' : `stdout=${stdout} stderr=${stderr}`
+    throw new Error(`${label} artifact smoke exited ${String(result.status)}: ${detail}`)
   }
   if (expectedOutput === undefined) return
   const output = result.stdout.trim()
@@ -119,6 +123,20 @@ function verifyLifecycleEnvironment(stateRoot, installation, env) {
   ].join('\n'))
 
   const result = runPnpm(env, ['install', '--offline', '--reporter=silent'], project)
+  if (result.status !== 0) {
+    // `--reporter=silent` keeps the cause inside pnpm, so the bare failure reads `exited 1` with two
+    // empty streams. Replay with a reporter that prints it: a denied store or temp write, an
+    // unusable SQLite store index, or a broken shim all need to name themselves here.
+    const replay = runPnpm(env, ['install', '--offline', '--reporter=append-only'], project)
+    const detail = `${replay.stdout}\n${replay.stderr}`.trim()
+    // pnpm opens its SQLite store index before it reports anything else, so a denied write surfaces
+    // as `unable to open database file`. Name the policies that cause it instead of leaving the
+    // reader with a pnpm stack trace about a database they never asked for.
+    const denied = detail === '' || /unable to open database file|EPERM|EACCES/iu.test(detail)
+      ? ' — pnpm could not create or write its store index: confirm this Electron binary may write to its temp and store directories (an enterprise DLP/AV policy can deny an unsigned dev build while allowing the signed application).'
+      : ''
+    throw new Error(`pnpm lifecycle smoke exited ${String(result.status)} in ${project}: ${detail === '' ? '(both reporters were silent)' : detail}${denied}`)
+  }
   verifyResult('pnpm lifecycle smoke', result, '')
   const actual = JSON.parse(readFileSync(resultPath, 'utf8'))
   const expected = {

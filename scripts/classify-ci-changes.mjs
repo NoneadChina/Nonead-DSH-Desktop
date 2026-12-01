@@ -10,7 +10,14 @@ const changedPaths = readFileSync(0)
   .split(/\0|\r?\n/u)
   .filter(Boolean)
 
-const productCriticalDocument = /(?:^|\/)(?:LICENSE(?:\.[^/]*)?|THIRD_PARTY_NOTICES\.md)$/u
+/*
+ * `CHANGELOG*.md` and its translation ledger look like documentation, but they are release
+ * state: `verify-layout.mjs` reads the newest `## <version> — <date>` heading and fails when
+ * either desktop workspace disagrees, and `check:bilingual-docs` hashes every entry. A
+ * changelog-only pull request that skipped the product gates could rename the release and
+ * merge green.
+ */
+const productCriticalDocument = /(?:^|\/)(?:LICENSE(?:\.[^/]*)?|THIRD_PARTY_NOTICES\.md|CHANGELOG(?:\.[a-z]{2})?\.md|CHANGELOG\.i18n\.yaml)$/u
 /*
  * JSON Schemas under `docs/schemas/` are runtime assets: dsh-community-market loads
  * them through `new URL('../../docs/schemas/${name}.schema.json', import.meta.url)`
