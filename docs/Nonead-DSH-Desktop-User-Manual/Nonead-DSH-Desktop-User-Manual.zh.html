@@ -33,9 +33,9 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">从安装到日常使用，一册讲清怎么用、去哪里找、出问题怎么办。</p>
         <div class="cover-meta">
-          适用版本 2.2.15（DSH 运行时 0.2.2-rc.5）<br>
+          适用版本 2.3.6（DSH 运行时 0.2.3-alpha.3）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64（实验性）<br>
-          拓德科技（NONEAD）出品 · 2026 年 11 月<br>
+          拓德科技（NONEAD）出品 · 2026 年 12 月<br>
           出厂不含第三方插件 · 按需安装（见第九节）
         </div>
       </div>
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">官网</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">下载</a>
-          <span class="badge badge-ver">2.2.15 · DSH 0.2.2-rc.5</span>
+          <span class="badge badge-ver">2.3.6 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Nonead DSH Desktop 用户使用手册</h1>
       <p class="lede lead">这是一份给普通使用者的操作手册。它不要求你会写代码，也不需要事先安装 Node.js、pnpm 或任何开发工具——安装包里已经带好了全部运行环境，装完就能用。</p>
       <div class="meta">
-        <div><strong>适用版本</strong>：2.2.15（DSH 运行时 0.2.2-rc.5） · 2026 年 11 月</div>
+        <div><strong>适用版本</strong>：2.3.6（DSH 运行时 0.2.3-alpha.3） · 2026 年 12 月</div>
         <div><strong>适用对象</strong>：第一次接触本产品的使用者；按章节顺序读，或直接跳到需要的那一节</div>
       </div>
     </section>
@@ -83,7 +83,7 @@
       <ul>
         <li><strong>一 · 这是什么</strong>——三层结构，日常只碰最上面那一层。</li>
         <li><strong>二 · 安装</strong>——三个平台各取哪个包、怎么装。</li>
-        <li><strong>三 · 第一次打开</strong>——七步向导，以及「关闭不等于退出」。</li>
+        <li><strong>三 · 第一次打开</strong>——五步向导，以及「关闭不等于退出」。</li>
         <li><strong>四 · 主界面速览</strong>——四个区域各自管什么。</li>
         <li><strong>五 · 第一次对话</strong>——怎么把需求说清楚。</li>
         <li><strong>六 · 托盘菜单</strong>——系统级入口都在这里。</li>
@@ -133,7 +133,7 @@
 
     <section class="flow-block">
       <h2>二、安装</h2>
-      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.21.0、pnpm 11.8.0、Python 3.12.14，以及 DSH 运行时 <code>0.2.2-rc.5</code>。</p>
+      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14，以及 DSH 运行时 <code>0.2.3-alpha.3</code>。</p>
 
       <table>
         <thead>
@@ -150,14 +150,14 @@
 
       <p><strong>升级安装不需要手动关旧版。</strong>安装器会先请求正在运行的旧版本退出，等不到就强制结束它，再覆盖文件；如果确实关不掉，安装会明确报错并停下，而不是装完打不开。升级前仍建议先保存手上的工作。</p>
 
-      <p class="small">Windows 安装包是一个 Inno Setup 打包的单文件 .exe：默认装到 <code>C:\Program Files\Nonead DSH Desktop</code>（按「所有用户」安装需确认管理员权限；在首个页面选「仅为我安装」则装到用户目录，无需管理员权限），向导支持简体中文、English、日本語、Español、Français、Deutsch、Русский、Português (Brasil) 八种语言（默认跟随系统界面语言，可在向导首页切换）；运行安装包或卸载程序时，会先关闭正在运行的 Nonead DSH Desktop，再动文件。</p>
+      <p class="small">Windows 安装包是一个 NSIS 打包的单文件 .exe：默认装到 <code>C:\Program Files\Nonead DSH Desktop</code>（按「所有用户」安装需确认管理员权限；在首个页面选「仅为我安装」则装到用户目录，无需管理员权限），向导支持简体中文、English、日本語、Español、Français、Deutsch、Русский、Português (Brasil) 八种语言（默认跟随系统界面语言，可在向导首页切换）；运行安装包或卸载程序时，会先关闭正在运行的 Nonead DSH Desktop，再动文件。</p>
 
       <p class="small">注：Windows ARM64 目前是实验性构建。主程序是 ARM64 原生，但包内部分载荷（内置 Python / Node 解释器与 Office 文档库、部分原生模块）仍是 x64，未在 ARM 设备上完成完整验证，普通用户建议使用 x64 版本。ARM64 有独立的单文件安装包，其中的解释器载荷按设计复用 x64 版本。</p>
     </section>
 
     <section class="flow-block">
       <h2>三、第一次打开</h2>
-      <p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到一段向导，共七步，随时可以「跳过设置」，之后在设置页里补。</p>
+      <p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到一段向导，共五步，随时可以「跳过设置」，之后在设置页里补。</p>
 
       <table>
         <thead>
@@ -165,14 +165,12 @@
         </thead>
         <tbody>
           <tr><td>1 欢迎</td><td>说明向导会配置哪些内容</td><td>点「开始设置」</td></tr>
-          <tr><td>2 窗口模式</td><td>兼容 / 扩展 / 增强，决定窗口布局与桌面操作方式</td><td>拿不准选「兼容模式」，兼容性最好；扩展与增强不支持 Linux</td></tr>
-          <tr><td>3 窗口材质</td><td>纯色背景或玻璃背景</td><td>老旧显卡或远程桌面下选纯色更稳</td></tr>
-          <tr><td>4 插件市场</td><td>关闭 / dsh-market / dsh-community-market，一次只能启用一个</td><td>先关掉也能用，需要时再开</td></tr>
-          <tr><td>5 手机连接</td><td>是否用 Agents-Anywhere（Beta）从手机或浏览器访问这台电脑</td><td>不清楚就先关；开启后需在侧边栏「手机连接」里完成配对</td></tr>
-          <tr><td>6 桌面通知</td><td>本轮任务、后台任务、自动化任务完成或失败时是否发系统通知</td><td>建议全开，长任务跑着不用盯着</td></tr>
-          <tr><td>7 浏览器访问</td><td>是否允许在浏览器中打开当前 Profile，以及仅本机还是整个局域网</td><td>只给自己用就选「仅这台电脑」；局域网需 HTTPS 证书</td></tr>
+          <tr><td>2 插件市场</td><td>关闭 / dsh-market / dsh-community-market，一次只能启用一个</td><td>先关掉也能用，需要时再开</td></tr>
+          <tr><td>3 远程控制</td><td>是否用 Agents Anywhere（Beta）从手机、平板或其他电脑继续对话</td><td>不清楚就先关；开启后需在侧边栏「远程控制」里配对</td></tr>
+          <tr><td>4 Computer Use</td><td>是否允许 AI 查看屏幕、操作鼠标与键盘（看懂截图需要支持图片输入的模型）</td><td>不打算用就先关，之后可在设置里开启</td></tr>
+          <tr><td>5 恢复模式</td><td>说明 Profile 无法启动时如何进入恢复助手</td><td>了解即可，出问题时可从托盘菜单进入</td></tr>
         </tbody>
-        <caption>表 2　首次启动向导的七步。</caption>
+        <caption>表 2　首次启动向导的五步。</caption>
       </table>
 
       <p>向导完成后会进入主界面。<strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
@@ -355,7 +353,7 @@
 
       <p>有一部分插件是<strong>随 DSH 一起提供的</strong>：它们显示为「插件已随 DSH 提供 · 无需下载，启用即可使用」，点启用就生效；当它比当前 DSH 版本旧时会出现「更新」。属于这一类的有专家团、语音输入、插件市场、自动审查、终端、会话搜索、会话标题、徽章技能、Ralph、思维链翻译、Inspector、LiveShare、Forge、工作树工具、个性化推荐等。体积或依赖较重、默认不装的（Claude Code 子代理、Codex 子代理、Computer Use 桌面控制）同样从插件页按需启用。</p>
 
-      <p>随 DSH 内置的基础组件（<code>dsh-base</code>、<code>dsh-web-app</code> 这类）不出现在插件页的可管理列表里，它们的运行状态在<strong>设置 →「内置插件」</strong>查看。</p>
+      <p>随 DSH 内置的基础组件（<code>dsh-base</code>、<code>dsh-web-app</code> 这类）不出现在插件页的可管理列表里——它们随应用提供，无需安装，也不单独管理。</p>
 
       <p><strong>插件市场</strong>当前有两个可选：<code>dsh-community-market</code>（内置的开放市场，支持自定义数据源）与 <code>dsh-market</code>（社区热门市场，数据来自 awesome-dsh-plugin）。两者一次只能启用一个。</p>
 
@@ -382,7 +380,7 @@
       <h3>9.4 停用与卸载</h3>
       <ul>
         <li><strong>先停用、再卸载</strong>：停用只让它下次启动不加载，安装文件和配置都还在，随时能开回来；卸载会走 <code>dsh plugin remove</code> 把包删掉，界面会问一句「卸载后它提供的功能会消失」。恢复助手里把「停用」叫作「禁用」，是同一件事。</li>
-        <li>插件管理器本身需要的组件（Host、Web 服务、文件访问等）会标着「插件管理所需，不能停用或卸载」——这是防止把应用卸成砖。<code>dsh-base</code>、<code>dsh-web-app</code> 这类内置基础组件则根本不进可管理列表，只能在「设置 → 内置插件」里看状态。</li>
+        <li>插件管理器本身需要的组件（Host、Web 服务、文件访问等）会标着「插件管理所需，不能停用或卸载」——这是防止把应用卸成砖。而 <code>dsh-base</code>、<code>dsh-web-app</code> 这类内置基础组件根本不进可管理列表。</li>
         <li>从旧版升级上来的 Profile，插件市场默认保持关闭，直到你在设置里明确选一次。这不是故障。</li>
       </ul>
 

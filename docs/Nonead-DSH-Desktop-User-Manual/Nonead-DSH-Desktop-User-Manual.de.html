@@ -33,9 +33,9 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">Von der Installation bis zum Alltag: in einem Handbuch erklärt, wie es benutzt wird, wo die Funktionen liegen und was bei Problemen zu tun ist.</p>
         <div class="cover-meta">
-          Für Version 2.2.15 (DSH-Laufzeit 0.2.2-rc.5)<br>
+          Für Version 2.3.6 (DSH-Laufzeit 0.2.3-alpha.3)<br>
           Unterstützt Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimentell)<br>
-          Ein Produkt von NONEAD · November 2026<br>
+          Ein Produkt von NONEAD · Dezember 2026<br>
           Ab Werk ohne Drittanbieter-Plugins · Installation nach Bedarf (siehe Abschnitt neun)
         </div>
       </div>
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">2.2.15 · DSH 0.2.2-rc.5</span>
+          <span class="badge badge-ver">2.3.6 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Nonead DSH Desktop – Benutzerhandbuch</h1>
       <p class="lede lead">Dies ist ein Handbuch für normale Anwender. Es setzt keine Programmierkenntnisse voraus und verlangt keine vorab installierten Werkzeuge wie Node.js oder pnpm – die gesamte Laufzeitumgebung steckt bereits im Installationspaket, nach dem Installieren kann es sofort verwendet werden.</p>
       <div class="meta">
-        <div><strong>Für Version</strong>: 2.2.15 (DSH-Laufzeit 0.2.2-rc.5) · November 2026</div>
+        <div><strong>Für Version</strong>: 2.3.6 (DSH-Laufzeit 0.2.3-alpha.3) · Dezember 2026</div>
         <div><strong>Zielgruppe</strong>: Anwender, die dieses Produkt zum ersten Mal verwenden; der Reihe nach lesen oder direkt zu dem Abschnitt springen, den Sie brauchen</div>
       </div>
     </section>
@@ -83,7 +83,7 @@
       <ul>
         <li><strong>1 · Was ist das</strong> – drei Schichten; im Alltag berühren Sie nur die oberste.</li>
         <li><strong>2 · Installation</strong> – welches Paket für welche Plattform, und wie es installiert wird.</li>
-        <li><strong>3 · Der erste Start</strong> – der Assistent in sieben Schritten und „Schließen ist nicht Beenden“.</li>
+        <li><strong>3 · Der erste Start</strong> – der Assistent in fünf Schritten und „Schließen ist nicht Beenden“.</li>
         <li><strong>4 · Die Hauptoberfläche</strong> – was die vier Bereiche jeweils steuern.</li>
         <li><strong>5 · Die erste Unterhaltung</strong> – wie Sie Ihre Anforderung klar formulieren.</li>
         <li><strong>6 · Das Tray-Menü</strong> – hier liegen alle systemweiten Zugänge.</li>
@@ -133,7 +133,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Auf der Produkt-Download-Seite das Paket für Ihre Plattform wählen, ein Doppelklick genügt. Das Paket enthält bereits Electron, Node.js, pnpm und die festgelegte DSH-Laufzeit – <strong>es muss nichts zusätzlich installiert werden</strong>. Konkret sind dies Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14 und die DSH-Laufzeit <code>0.2.2-rc.5</code>.</p>
+      <p>Auf der Produkt-Download-Seite das Paket für Ihre Plattform wählen, ein Doppelklick genügt. Das Paket enthält bereits Electron, Node.js, pnpm und die festgelegte DSH-Laufzeit – <strong>es muss nichts zusätzlich installiert werden</strong>. Konkret sind dies Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 und die DSH-Laufzeit <code>0.2.3-alpha.3</code>.</p>
 
       <table>
         <thead>
@@ -150,29 +150,27 @@
 
       <p><strong>Für ein Update muss die alte Version nicht von Hand beendet werden.</strong> Der Installer fordert die laufende alte Version zuerst zum Beenden auf, beendet sie notfalls gewaltsam und überschreibt danach die Dateien; lässt sie sich wirklich nicht beenden, bricht die Installation mit einer klaren Fehlermeldung ab, statt ein unbrauchbares Paket zu hinterlassen. Vor dem Aktualisieren trotzdem die laufende Arbeit speichern.</p>
 
-      <p class="small">Der Windows-Installer ist eine einzelne .exe-Datei aus Inno Setup: Er installiert standardmäßig nach <code>C:\Program Files\Nonead DSH Desktop</code> (die Installation für alle Benutzer verlangt eine Administratorbestätigung; wählen Sie auf der ersten Seite „Nur für mich“, um ohne Administratorrechte für den aktuellen Benutzer zu installieren), sein Assistent spricht Vereinfachtes Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch (Brasilien) – er folgt der Systemsprache, auf der ersten Seite lässt sich die Sprache wechseln – und Installer wie Deinstaller beenden zuerst ein laufendes Nonead DSH Desktop.</p>
+      <p class="small">Der Windows-Installer ist eine einzelne .exe-Datei aus NSIS: Er installiert standardmäßig nach <code>C:\Program Files\Nonead DSH Desktop</code> (die Installation für alle Benutzer verlangt eine Administratorbestätigung; wählen Sie auf der ersten Seite „Nur für mich“, um ohne Administratorrechte für den aktuellen Benutzer zu installieren), sein Assistent spricht Vereinfachtes Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch (Brasilien) – er folgt der Systemsprache, auf der ersten Seite lässt sich die Sprache wechseln – und Installer wie Deinstaller beenden zuerst ein laufendes Nonead DSH Desktop.</p>
 
       <p class="small">Hinweis: Windows ARM64 ist derzeit ein experimenteller Build. Das Hauptprogramm ist ARM64-nativ, Teile der Nutzlast im Paket (eingebaute Python- und Node-Interpreter und die Office-Dokumentbibliotheken, einige native Module) sind jedoch weiterhin x64 und wurden auf ARM-Geräten nicht vollständig geprüft; normalen Anwendern ist die x64-Version empfohlen. Für ARM64 gibt es ein eigenes Einzeldatei-Paket; seine Interpreter-Nutzlast nutzt bewusst die x64-Version.</p>
     </section>
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration vorbereitet (ein Profil namens <code>desktop</code>) und der lokale Dienst für die Oberfläche gestartet. Zuerst erscheint ein Assistent mit sieben Schritten; „Einrichtung überspringen“ ist jederzeit möglich, die Angaben lassen sich später auf der Einstellungsseite nachholen.</p>
+      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit fünf Schritten; Sie können jederzeit „Setup überspringen“ wählen und alles später in den Einstellungen nachholen.</p>
 
       <table>
         <thead>
           <tr><th class="w-20">Schritt</th><th class="w-46">Was hier gefragt wird</th><th>Empfehlung</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Willkommen</td><td>Erklärt, was der Assistent einrichtet</td><td>„Einrichtung starten“ antippen</td></tr>
-          <tr><td>2 Fenstermodus</td><td>Kompatibel / Erweitert / Verstärkt – bestimmt Fensterlayout und Bedienung am Desktop</td><td>Im Zweifel „Kompatibler Modus“, er verträgt sich am besten; Erweitert und Verstärkt werden unter Linux nicht unterstützt</td></tr>
-          <tr><td>3 Fenstermaterial</td><td>Einfarbiger oder gläserner Hintergrund</td><td>Bei alten Grafikchips oder über Remote-Desktop ist eine einfarbige Oberfläche stabiler</td></tr>
-          <tr><td>4 Plugin-Markt</td><td>Aus / dsh-market / dsh-community-market – es lässt sich immer nur einer aktivieren</td><td>Zunächst aus lassen; bei Bedarf später einschalten</td></tr>
-          <tr><td>5 Telefonverbindung</td><td>Ob Agents-Anywhere (Beta) den Zugriff von Telefon oder Browser auf diesen Computer erlaubt</td><td>Bei Unsicherheit zunächst aus; nach dem Einschalten in der Seitenleiste unter „Telefonverbindung“ koppeln</td></tr>
-          <tr><td>6 Desktop-Benachrichtigungen</td><td>Ob Abschluss oder Fehlschlag von Aufgaben, Hintergrundaufgaben und Automatisierungen als Systemmeldung erscheinen</td><td>Alle einschalten; lange Aufgaben müssen dann nicht beaufsichtigt werden</td></tr>
-          <tr><td>7 Browserzugriff</td><td>Ob das aktuelle Profil im Browser geöffnet werden darf und ob nur lokal oder im ganzen LAN</td><td>Für den Eigengebrauch „Nur dieser Computer“ wählen; für das LAN ist ein HTTPS-Zertifikat nötig</td></tr>
+          <tr><td>1 Willkommen</td><td>Was der Assistent einrichtet</td><td>„Setup starten“ klicken</td></tr>
+          <tr><td>2 Plugin-Markt</td><td>Aus / dsh-market / dsh-community-market – immer nur einer</td><td>Aus lassen ist in Ordnung; später umschalten</td></tr>
+          <tr><td>3 Fernsteuerung</td><td>Ob Sie über Agents Anywhere (Beta) von Handy, Tablet oder einem anderen Rechner weiterreden wollen</td><td>Im Zweifel aus; nach dem Einschalten im Seitenleisten-Eintrag „Fernsteuerung“ koppeln</td></tr>
+          <tr><td>4 Computer Use</td><td>Ob der Agent den Bildschirm sehen und Maus und Tastatur bedienen darf (Screenshots lesen erfordert ein Modell mit Bild-Eingabe)</td><td>Aus lassen, wenn Sie es nicht vorhaben</td></tr>
+          <tr><td>5 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
-        <caption>Tab. 2　Der Assistent beim ersten Start in sieben Schritten.</caption>
+        <caption>Tabelle 2　Die fünf Schritte des Assistenten beim ersten Start.</caption>
       </table>
 
       <p>Danach öffnet sich die Hauptoberfläche. <strong>Das Fenster zu schließen bedeutet nicht, die Anwendung zu beenden</strong>: Standardmäßig wandert es nur ins Tray, Hintergrunddienst und laufende Aufgaben arbeiten weiter. Zum echten Beenden im Tray-Menü „Beenden“ wählen.</p>
@@ -356,7 +354,7 @@
 
       <p>Ein Teil der Plugins ist <strong>mit DSH zusammen ausgeliefert</strong>: Sie erscheinen als „Dieses Plugin wird mit DSH geliefert“ mit dem Hinweis, dass kein weiterer Download nötig ist und Aktivieren genügt; ist es älter als die aktuelle DSH-Version, erscheint „Update verfügbar“. Dazu gehören unter anderem Expertenteams, Spracheingabe, Plugin-Markt, automatische Prüfung, Terminal, Sitzungssuche, Sitzungstitel, Badge-Skills, Ralph, Übersetzung der Gedankenkette, Inspector, LiveShare, Forge, Werkzeuge für Arbeitsbäume und personalisierte Empfehlungen. Auch die schwereren, standardmäßig nicht installierten (Claude-Code-Subagent, Codex-Subagent, Computer-Use-Desktopsteuerung) werden auf der Plugin-Seite nach Bedarf aktiviert.</p>
 
-      <p>Die mit DSH eingebauten Grundkomponenten (wie <code>dsh-base</code> und <code>dsh-web-app</code>) erscheinen nicht in der verwaltbaren Liste der Plugin-Seite; ihr Laufzustand steht unter <strong>Einstellungen → „Integrierte Plugins“</strong>.</p>
+      <p>Mit DSH gelieferte Basisbausteine (etwa <code>dsh-base</code> und <code>dsh-web-app</code>) erscheinen nicht in der verwaltbaren Liste der Plugin-Seite – sie gehören zur App, müssen nicht installiert und nicht einzeln verwaltet werden.</p>
 
       <p><strong>Für den Plugin-Markt stehen derzeit zwei zur Wahl:</strong> <code>dsh-community-market</code> (der eingebaute offene Markt, eigene Datenquellen möglich) und <code>dsh-market</code> (der beliebte Community-Markt, Daten von awesome-dsh-plugin). Es lässt sich immer nur einer aktivieren.</p>
 
@@ -383,7 +381,7 @@
       <h3>9.4 Deaktivieren und deinstallieren</h3>
       <ul>
         <li><strong>Erst deaktivieren, dann deinstallieren</strong>: Deaktivieren sorgt nur dafür, dass es beim nächsten Start nicht geladen wird; Installationsdateien und Konfiguration bleiben erhalten, und es lässt sich jederzeit wieder einschalten. Deinstallieren entfernt das Paket über <code>dsh plugin remove</code>; die Oberfläche fragt vorher „Was es bietet, verschwindet, sobald es deinstalliert wird.“ Im Wiederherstellungsassistenten heißt Deaktivieren schlicht „Deaktivieren“ – gemeint ist dasselbe.</li>
-        <li>Komponenten, die der Plugin-Manager selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Das Plugin-Management braucht es; Es kann nicht ausgeschaltet oder deinstalliert werden.“ – damit die Anwendung nicht unbrauchbar wird. Eingebaute Grundkomponenten wie <code>dsh-base</code> und <code>dsh-web-app</code> erscheinen gar nicht in der verwaltbaren Liste; ihr Zustand steht nur unter „Einstellungen → Integrierte Plugins“.</li>
+        <li>Bausteine, die die Plugin-Verwaltung selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Für die Plugin-Verwaltung nötig; kann nicht deaktiviert oder deinstalliert werden“ – das verhindert, dass die App unbrauchbar wird. Basisbausteine wie <code>dsh-base</code> und <code>dsh-web-app</code> landen gar nicht erst in der verwaltbaren Liste.</li>
         <li>Bei Profilen, die von einer älteren Version übernommen wurden, bleibt der Plugin-Markt standardmäßig aus, bis Sie ihn in den Einstellungen einmal bewusst wählen. Das ist kein Fehler.</li>
       </ul>
 

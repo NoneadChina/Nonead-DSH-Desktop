@@ -33,9 +33,9 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">설치부터 일상 사용까지 — 사용법, 찾아갈 곳, 문제가 생겼을 때의 대처를 한 권에 정리했습니다.</p>
         <div class="cover-meta">
-          적용 버전 2.2.15 (DSH 런타임 0.2.2-rc.5)<br>
+          적용 버전 2.3.6 (DSH 런타임 0.2.3-alpha.3)<br>
           지원 Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (실험적)<br>
-          Suzhou Nonead Robot Technology Co., Ltd. 제작 · 2026년 11월<br>
+          Suzhou Nonead Robot Technology Co., Ltd. 제작 · 2026년 12월<br>
           출고 시 타사 플러그인을 포함하지 않음 · 필요에 따라 설치(제9장 참조)
         </div>
       </div>
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">공식 웹사이트</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">다운로드</a>
-          <span class="badge badge-ver">2.2.15 · DSH 0.2.2-rc.5</span>
+          <span class="badge badge-ver">2.3.6 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -71,7 +71,7 @@
       <h1>Nonead DSH Desktop 사용자 매뉴얼</h1>
       <p class="lede lead">이 문서는 일반 사용자를 위한 조작 설명서입니다. 코드를 쓸 줄 몰라도 되고, Node.js나 pnpm 같은 개발 도구를 미리 설치할 필요도 없습니다. 설치 패키지에 실행 환경이 모두 들어 있어서 설치하면 바로 쓸 수 있습니다.</p>
       <div class="meta">
-        <div><strong>적용 버전</strong>: 2.2.15 (DSH 런타임 0.2.2-rc.5) · 2026년 11월</div>
+        <div><strong>적용 버전</strong>: 2.3.6 (DSH 런타임 0.2.3-alpha.3) · 2026년 12월</div>
         <div><strong>대상 독자</strong>: 이 제품을 처음 접하는 사용자. 장 순서대로 읽어도 되고, 필요한 절로 바로 건너뛰어도 됩니다.</div>
       </div>
     </section>
@@ -82,7 +82,7 @@
       <ul>
         <li><strong>1 · 무엇인가</strong> — 세 계층 구조, 일상에서는 맨 위 계층만 다룹니다.</li>
         <li><strong>2 · 설치</strong> — 세 플랫폼에서 어떤 패키지를 받아 어떻게 설치하는지.</li>
-        <li><strong>3 · 처음 실행</strong> — 일곱 단계 마법사, 그리고 「창을 닫는 것은 종료가 아닙니다」.</li>
+        <li><strong>3 · 처음 실행</strong> — 다섯 단계 마법사, 그리고 「창을 닫는 것은 종료가 아닙니다」.</li>
         <li><strong>4 · 메인 화면 한눈에</strong> — 네 영역이 각각 무엇을 맡는지.</li>
         <li><strong>5 · 첫 대화</strong> — 요구 사항을 명확하게 전달하는 방법.</li>
         <li><strong>6 · 트레이 메뉴</strong> — 시스템 수준의 진입점이 모두 여기에 있습니다.</li>
@@ -132,7 +132,7 @@
 
     <section class="flow-block">
       <h2>2. 설치</h2>
-      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14, 그리고 DSH 런타임 <code>0.2.2-rc.5</code>입니다.</p>
+      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, 그리고 DSH 런타임 <code>0.2.3-alpha.3</code>입니다.</p>
 
       <table>
         <thead>
@@ -149,29 +149,27 @@
 
       <p><strong>업그레이드 설치에 이전 버전을 직접 끌 필요가 없습니다.</strong> 설치 프로그램이 먼저 실행 중인 이전 버전에 종료를 요청하고, 응답이 없으면 강제로 끝낸 뒤 파일을 덮어씁니다. 정말로 종료할 수 없으면 설치가 분명하게 오류를 내고 멈춥니다. 설치만 끝나고 앱이 열리지 않는 일은 없습니다. 그래도 업그레이드 전에 하던 작업을 저장해 두는 편이 좋습니다.</p>
 
-      <p class="small">Windows 설치 프로그램은 Inno Setup으로 만든 단일 .exe입니다. 기본 설치 위치는 <code>C:\Program Files\Nonead DSH Desktop</code> (모든 사용자 설치에는 관리자 확인이 필요합니다. 첫 화면에서 "나만"을 선택하면 관리자 권한 없이 현재 사용자 기준으로 설치됩니다)이고, 마법사는 중국어 간체, 영어, 일본어, 스페인어, 프랑스어, 독일어, 러시아어, 포르투갈어(브라질) 8개 언어를 지원합니다(시스템 표시 언어를 따르며 첫 화면에서 바꿀 수 있습니다). 설치 프로그램과 제거 프로그램 모두 파일을 건드리기 전에 실행 중인 Nonead DSH Desktop을 먼저 종료합니다.</p>
+      <p class="small">Windows 설치 프로그램은 NSIS으로 만든 단일 .exe입니다. 기본 설치 위치는 <code>C:\Program Files\Nonead DSH Desktop</code> (모든 사용자 설치에는 관리자 확인이 필요합니다. 첫 화면에서 "나만"을 선택하면 관리자 권한 없이 현재 사용자 기준으로 설치됩니다)이고, 마법사는 중국어 간체, 영어, 일본어, 스페인어, 프랑스어, 독일어, 러시아어, 포르투갈어(브라질) 8개 언어를 지원합니다(시스템 표시 언어를 따르며 첫 화면에서 바꿀 수 있습니다). 설치 프로그램과 제거 프로그램 모두 파일을 건드리기 전에 실행 중인 Nonead DSH Desktop을 먼저 종료합니다.</p>
 
       <p class="small">참고: Windows ARM64는 현재 실험적 빌드입니다. 본체는 ARM64 네이티브지만 패키지 안의 일부 페이로드(내장 Python / Node 인터프리터와 Office 문서 라이브러리, 일부 네이티브 모듈)는 여전히 x64라서 ARM 기기에서 완전한 검증을 마치지 않았습니다. 일반 사용자는 x64 버전을 권장합니다. ARM64용 단일 파일 설치 프로그램도 있으며, 그 인터프리터 페이로드는 설계상 x64 버전을 재사용합니다.</p>
     </section>
 
     <section class="flow-block">
       <h2>3. 처음 실행</h2>
-      <p>처음 시작하면 기본 설정 한 벌(<code>desktop</code>이라는 Profile)을 자동으로 준비하고, 이 PC에서 인터페이스 서비스를 띄웁니다. 먼저 마법사가 나오는데 모두 일곱 단계이고, 언제든 「설정 건너뛰기」를 눌렀다가 나중에 설정 페이지에서 채울 수 있습니다.</p>
+      <p>처음 실행하면 기본 구성(<code>desktop</code> 이라는 Profile)이 자동으로 준비되고 화면 서비스가 로컬에서 시작됩니다. 먼저 5단계 마법사가 나타나며, 언제든 「설정 건너뛰기」를 골라 나중에 설정 페이지에서 채울 수 있습니다.</p>
 
       <table>
         <thead>
           <tr><th class="w-20">단계</th><th class="w-46">무엇을 묻는가</th><th>권장</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 환영</td><td>마법사가 무엇을 설정하는지 안내</td><td>「설정 시작」 누르기</td></tr>
-          <tr><td>2 창 모드</td><td>호환 / 확장 / 강화 — 창 레이아웃과 데스크톱 조작 방식 결정</td><td>잘 모르면 「호환 모드」. 호환성이 가장 좋고, 확장과 강화는 Linux를 지원하지 않음</td></tr>
-          <tr><td>3 창 재질</td><td>단색 배경 또는 글래스 배경</td><td>오래된 GPU나 원격 데스크톱에서는 단색이 더 안정적</td></tr>
-          <tr><td>4 플러그인 마켓</td><td>사용 안 함 / dsh-market / dsh-community-market — 한 번에 하나만</td><td>꺼 두어도 사용 가능. 필요할 때 켜기</td></tr>
-          <tr><td>5 휴대폰 연결</td><td>Agents-Anywhere(Beta)로 휴대폰이나 브라우저에서 이 PC에 접속할지</td><td>모르면 일단 끄기. 켜면 사이드바 「휴대폰 연결」에서 페어링</td></tr>
-          <tr><td>6 데스크톱 알림</td><td>이번 작업, 백그라운드 작업, 자동화 작업의 완료·실패 시 시스템 알림을 보낼지</td><td>모두 켜는 것을 권장. 긴 작업을 지켜보지 않아도 됨</td></tr>
-          <tr><td>7 브라우저 접근</td><td>브라우저에서 현재 Profile을 열 수 있게 할지, 이 PC만인지 LAN 전체인지</td><td>혼자 쓸 거면 「이 컴퓨터만」. LAN은 HTTPS 인증서 필요</td></tr>
+          <tr><td>1 환영</td><td>마법사가 무엇을 설정하는지</td><td>「설정 시작」을 누릅니다</td></tr>
+          <tr><td>2 플러그인 마켓</td><td>끔 / dsh-market / dsh-community-market, 한 번에 하나만</td><td>꺼 두어도 그대로 쓸 수 있고, 나중에 바꿀 수 있습니다</td></tr>
+          <tr><td>3 원격 제어</td><td>휴대폰·태블릿·다른 컴퓨터에서 Agents Anywhere(Beta)로 대화를 이어갈지</td><td>확실하지 않으면 끄세요. 켜면 사이드바 「원격 제어」에서 페어링합니다</td></tr>
+          <tr><td>4 Computer Use</td><td>Agent가 화면을 보고 마우스와 키보드를 조작해도 되는지 (스크린샷 이해에는 이미지 입력을 지원하는 모델 필요)</td><td>쓸 계획이 없으면 끄세요</td></tr>
+          <tr><td>5 복구</td><td>Profile이 시작되지 않을 때 복구 도우미를 여는 방법</td><td>지금 할 일은 없습니다. 필요하면 트레이 메뉴에서</td></tr>
         </tbody>
-        <caption>표 2　처음 시작할 때 나오는 마법사의 일곱 단계.</caption>
+        <caption>표 2　첫 실행 마법사의 5단계.</caption>
       </table>
 
       <p>마법사가 끝나면 메인 화면으로 들어갑니다. <strong>창을 닫는 것은 앱을 종료하는 것이 아닙니다</strong>. 기본 설정에서는 창만 트레이로 들어가고 백그라운드 서비스와 실행 중인 작업은 계속 돌아갑니다. 정말로 끝내려면 트레이 메뉴의 「종료」를 쓰세요.</p>
@@ -354,7 +352,7 @@
 
       <p>일부 플러그인은 <strong>DSH와 함께 제공됩니다</strong>. 이런 항목에는 「플러그인은 DSH와 함께 제공됩니다 · 다운로드할 필요 없이 활성화하면 바로 사용할 수 있습니다」라고 표시되고, 활성화를 누르면 바로 적용됩니다. 현재 DSH 버전보다 오래된 경우에는 「업데이트」가 나타납니다. 여기에 해당하는 것은 전문가 팀, 음성 입력, 플러그인 마켓, 자동 검토, 터미널, 세션 검색, 세션 제목, 배지 스킬, Ralph, 사고 과정 번역, Inspector, LiveShare, Forge, 워크트리 도구, 개인화 추천 등입니다. 부피나 의존성이 커서 기본으로 설치되지 않는 것(Claude Code 서브에이전트, Codex 서브에이전트, Computer Use 데스크톱 제어)도 플러그인 페이지에서 필요할 때 활성화합니다.</p>
 
-      <p>DSH에 내장된 기본 구성(<code>dsh-base</code>, <code>dsh-web-app</code> 같은 것)은 플러그인 페이지의 관리 가능한 목록에 나타나지 않습니다. 이들의 실행 상태는 <strong>설정 → 「내장 플러그인」</strong>에서 확인합니다.</p>
+      <p>DSH에 포함된 기본 구성 요소(<code>dsh-base</code>, <code>dsh-web-app</code> 등)는 플러그인 페이지의 관리 목록에 나타나지 않습니다. 앱과 함께 제공되며 설치도, 개별 관리도 필요하지 않습니다.</p>
 
       <p><strong>플러그인 마켓</strong>은 현재 두 가지 중에서 고를 수 있습니다: <code>dsh-community-market</code>(내장 개방형 마켓, 사용자 지정 데이터 소스 지원)와 <code>dsh-market</code>(커뮤니티 인기 마켓, 데이터는 awesome-dsh-plugin에서 옴). 둘은 한 번에 하나만 활성화할 수 있습니다.</p>
 
@@ -381,7 +379,7 @@
       <h3>9.4 비활성화와 제거</h3>
       <ul>
         <li><strong>먼저 비활성화, 그다음 제거</strong>: 비활성화는 다음 시작에 로드하지 않게 할 뿐이고 설치 파일과 설정은 그대로 남아 언제든 되살릴 수 있습니다. 제거는 <code>dsh plugin remove</code>로 패키지를 지우며, 인터페이스가 「제거하면 이 플러그인이 제공하는 기능이 사라집니다」라고 한 번 묻습니다. 복구 도우미에서는 비활성화를 「사용 안 함」이라고 부르는데 같은 동작입니다.</li>
-        <li>플러그인 관리자 자체에 필요한 구성(Host, 웹 서비스, 파일 접근 등)에는 「플러그인 관리에 필요하므로 비활성화하거나 제거할 수 없습니다」라고 표시됩니다. 앱을 못 쓰게 만드는 일을 막기 위해서입니다. <code>dsh-base</code>, <code>dsh-web-app</code> 같은 내장 기본 구성은 관리 목록에 아예 들어오지 않고, 「설정 → 내장 플러그인」에서만 상태를 볼 수 있습니다.</li>
+        <li>플러그인 관리 자체에 필요한 구성 요소(Host, 웹 서비스, 파일 접근 등)에는 「플러그인 관리에 필요하며 끄거나 제거할 수 없습니다」라는 표시가 붙습니다. 앱을 못 쓰게 되는 일을 막기 위해서입니다. 반면 <code>dsh-base</code>나 <code>dsh-web-app</code> 같은 기본 구성 요소는 관리 목록에 아예 들어가지 않습니다.</li>
         <li>이전 버전에서 올라온 Profile은 설정에서 한 번 직접 고르기 전까지 플러그인 마켓이 기본으로 꺼져 있습니다. 고장이 아닙니다.</li>
       </ul>
 

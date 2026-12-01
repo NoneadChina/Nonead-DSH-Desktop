@@ -33,9 +33,9 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
-          Applies to 2.2.15 (DSH runtime 0.2.2-rc.5)<br>
+          Applies to 2.3.6 (DSH runtime 0.2.3-alpha.3)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimental)<br>
-          Made by NONEAD · November 2026<br>
+          Made by NONEAD · December 2026<br>
           Ships without third-party plugins · install them as needed (see Section 9)
         </div>
       </div>
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">2.2.15 · DSH 0.2.2-rc.5</span>
+          <span class="badge badge-ver">2.3.6 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Nonead DSH Desktop User Manual</h1>
       <p class="lede lead">This is an operations manual for everyday users. It does not assume you can write code, and it does not require Node.js, pnpm, or any development tool installed beforehand — the installer bundles the whole runtime, so it works as soon as you install it.</p>
       <div class="meta">
-        <div><strong>Applies to</strong>: 2.2.15 (DSH runtime 0.2.2-rc.5) · November 2026</div>
+        <div><strong>Applies to</strong>: 2.3.6 (DSH runtime 0.2.3-alpha.3) · December 2026</div>
         <div><strong>For</strong>: users meeting this product for the first time; read the sections in order, or jump straight to the one you need</div>
       </div>
     </section>
@@ -83,7 +83,7 @@
       <ul>
         <li><strong>1 · What this is</strong> — three layers; everyday use touches only the top one.</li>
         <li><strong>2 · Installation</strong> — which package for each platform, and how to install it.</li>
-        <li><strong>3 · First launch</strong> — the seven-step wizard, and "closing the window is not quitting".</li>
+        <li><strong>3 · First launch</strong> — the five-step wizard, and "closing the window is not quitting".</li>
         <li><strong>4 · Main interface at a glance</strong> — what each of the four areas handles.</li>
         <li><strong>5 · Your first conversation</strong> — how to state a request clearly.</li>
         <li><strong>6 · Tray menu</strong> — every system-level entry point lives here.</li>
@@ -133,7 +133,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14, and DSH runtime <code>0.2.2-rc.5</code>.</p>
+      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.2.3-alpha.3</code>.</p>
 
       <table>
         <thead>
@@ -150,14 +150,14 @@
 
       <p><strong>Upgrading does not mean closing the old version by hand.</strong> The installer first asks the running copy to quit, force-closes it if it does not, and only then overwrites the files; if it genuinely cannot be closed, the installation reports an explicit error and stops, rather than leaving you with an app that will not open after the install. Saving your work first is still worth the habit.</p>
 
-      <p class="small">The Windows installer is a single-file .exe built with Inno Setup: it installs to <code>C:\Program Files\Nonead DSH Desktop</code> (installing for all users asks for administrator approval; choose "Only for me" on the first page to install per user without administrator rights) by default, its wizard speaks Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese (Brazil) — it follows the system display language and you can switch it on the first page — and running the installer or the uninstaller closes a running Nonead DSH Desktop before touching any files.</p>
+      <p class="small">The Windows installer is a single-file .exe built with NSIS: it installs to <code>C:\Program Files\Nonead DSH Desktop</code> (installing for all users asks for administrator approval; choose "Only for me" on the first page to install per user without administrator rights) by default, its wizard speaks Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese (Brazil) — it follows the system display language and you can switch it on the first page — and running the installer or the uninstaller closes a running Nonead DSH Desktop before touching any files.</p>
 
       <p class="small">Note: Windows ARM64 is currently an experimental build. The main program is ARM64-native, but some of the bundled payloads (the built-in Python / Node interpreters and the Office document libraries, some native modules) are still x64, and it has not been fully validated on ARM devices — everyday users should use the x64 build. A separate single-file ARM64 installer ships too; its interpreter payload intentionally reuses the x64 build.</p>
     </section>
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a wizard first — seven steps in all, and you can choose "Skip setup" at any point and fill things in later on the settings page.</p>
+      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point and fill things in later on the settings page.</p>
 
       <table>
         <thead>
@@ -165,14 +165,12 @@
         </thead>
         <tbody>
           <tr><td>1 Welcome</td><td>What the wizard is going to configure</td><td>Click "Start setup"</td></tr>
-          <tr><td>2 Window mode</td><td>Compatible / Extended / Enhanced; decides the window layout and how desktop control works</td><td>If unsure, pick "Compatible mode" — it is the most compatible; Extended and Enhanced are not supported on Linux</td></tr>
-          <tr><td>3 Window material</td><td>Solid background or glass background</td><td>Solid is steadier on older GPUs or over remote desktop</td></tr>
-          <tr><td>4 Plugin marketplace</td><td>Off / dsh-market / dsh-community-market; only one can be enabled at a time</td><td>Leaving it off works fine; turn one on when you need it</td></tr>
-          <tr><td>5 Phone connection</td><td>Whether to use Agents-Anywhere (Beta) to reach this computer from a phone or a browser</td><td>Leave it off if unsure; once it is on, finish pairing in the sidebar's "Phone connection"</td></tr>
-          <tr><td>6 Desktop notifications</td><td>Whether to send system notifications when this turn, a background task or an automation finishes or fails</td><td>Worth turning all of them on, so long tasks do not need watching</td></tr>
-          <tr><td>7 Browser access</td><td>Whether the current Profile may be opened in a browser, and whether that is this computer only or the whole LAN</td><td>For your own use pick "This computer only"; LAN access needs an HTTPS certificate</td></tr>
+          <tr><td>2 Plugin market</td><td>Off / dsh-market / dsh-community-market; only one can be on at a time</td><td>Leaving it off works fine — switch one on later</td></tr>
+          <tr><td>3 Remote control</td><td>Whether to keep talking to your Agent from a phone, tablet or another computer via Agents Anywhere (Beta)</td><td>Leave it off if unsure; once on, pair it in the sidebar's "Remote control"</td></tr>
+          <tr><td>4 Computer Use</td><td>Whether the Agent may view the screen and drive the mouse and keyboard (reading screenshots needs a model with image input)</td><td>Leave it off if you do not plan to use it</td></tr>
+          <tr><td>5 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
-        <caption>Table 2　The seven steps of the first-launch wizard.</caption>
+        <caption>Table 2　The five steps of the first-launch wizard.</caption>
       </table>
 
       <p>When the wizard finishes you land in the main interface. <strong>Closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
@@ -355,7 +353,7 @@
 
       <p>Some plugins are <strong>shipped together with DSH</strong>: they show "This plugin ships with DSH" — "Enable it without downloading another copy", and enabling one is all it takes. When such a plugin is older than the current DSH version, an "Update" action appears. This group includes expert teams, voice input, the plugin marketplace, automatic review, the terminal, session search, session titles, badge skills, Ralph, chain-of-thought translation, Inspector, LiveShare, Forge, worktree tools and personalised recommendations. The heavier ones that are not installed by default (the Claude Code subagent, the Codex subagent, Computer Use desktop control) are enabled from the same page when you need them.</p>
 
-      <p>Base components bundled with DSH (such as <code>dsh-base</code> and <code>dsh-web-app</code>) do not appear in the manageable list on the plugins page; their runtime status is shown under <strong>Settings → "Built-in plugins"</strong>.</p>
+      <p>Base components bundled with DSH (such as <code>dsh-base</code> and <code>dsh-web-app</code>) do not appear in the manageable list on the plugins page — they ship with the app, need no install, and are not managed individually.</p>
 
       <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dsh-market</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one of them can be enabled at a time.</p>
 
@@ -382,7 +380,7 @@
       <h3>9.4 Disabling and uninstalling</h3>
       <ul>
         <li><strong>Disable first, uninstall second.</strong> Disabling only stops a plugin from loading at the next start: its files and configuration stay put, so you can switch it back on whenever you like. Uninstalling removes the package through <code>dsh plugin remove</code>, and the interface asks "Uninstall '&lt;name&gt;'?" and warns that what it provides goes away once it is uninstalled. The recovery assistant calls the same action "Disable".</li>
-        <li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Built-in base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all; their status is visible only under Settings → "Built-in plugins".</li>
+        <li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all.</li>
         <li>A Profile upgraded from an older version keeps the plugin marketplace off until you explicitly pick one in settings. That is not a fault.</li>
       </ul>
 

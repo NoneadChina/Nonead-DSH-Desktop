@@ -33,9 +33,9 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">De l'installation à l'usage quotidien : ce manuel explique comment faire, où chercher, et que faire en cas de problème.</p>
         <div class="cover-meta">
-          Version applicable 2.2.15 (runtime DSH 0.2.2-rc.5)<br>
+          Version applicable 2.3.6 (runtime DSH 0.2.3-alpha.3)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (expérimental) pris en charge<br>
-          Édité par Tuode Technology (NONEAD) · novembre 2026<br>
+          Édité par Tuode Technology (NONEAD) · décembre 2026<br>
           Aucun plugin tiers fourni · installez-les selon vos besoins (voir section 9)
         </div>
       </div>
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site web</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Télécharger</a>
-          <span class="badge badge-ver">2.2.15 · DSH 0.2.2-rc.5</span>
+          <span class="badge badge-ver">2.3.6 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -71,7 +71,7 @@
       <h1>Manuel utilisateur de Nonead DSH Desktop</h1>
       <p class="lede lead">Ce manuel s'adresse aux utilisateurs ordinaires. Il ne suppose aucune connaissance de la programmation, ni l'installation préalable de Node.js, pnpm ou d'un quelconque outil de développement : l'installeur embarque déjà tout l'environnement d'exécution, et l'application fonctionne dès l'installation.</p>
       <div class="meta">
-        <div><strong>Version applicable</strong> : 2.2.15 (runtime DSH 0.2.2-rc.5) · novembre 2026</div>
+        <div><strong>Version applicable</strong> : 2.3.6 (runtime DSH 0.2.3-alpha.3) · décembre 2026</div>
         <div><strong>Public visé</strong> : utilisateurs découvrant ce produit ; lisez dans l'ordre, ou allez directement à la section voulue</div>
       </div>
     </section>
@@ -82,7 +82,7 @@
       <ul>
         <li><strong>1 · Qu'est-ce que c'est</strong> — une structure en trois couches ; au quotidien, seule la plus haute est sollicitée.</li>
         <li><strong>2 · Installation</strong> — quel paquet pour quelle plateforme, et comment installer.</li>
-        <li><strong>3 · Première ouverture</strong> — l'assistant en sept étapes, et « fermer ne veut pas dire quitter ».</li>
+        <li><strong>3 · Première ouverture</strong> — l'assistant en cinq étapes, et « fermer ne veut pas dire quitter ».</li>
         <li><strong>4 · Panorama de l'interface</strong> — ce que gère chacune des quatre zones.</li>
         <li><strong>5 · Première conversation</strong> — comment formuler clairement la demande.</li>
         <li><strong>6 · Menu du plateau</strong> — toutes les entrées au niveau système sont ici.</li>
@@ -132,7 +132,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14 et le runtime DSH <code>0.2.2-rc.5</code>.</p>
+      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 et le runtime DSH <code>0.2.3-alpha.3</code>.</p>
 
       <table>
         <thead>
@@ -149,29 +149,27 @@
 
       <p><strong>Une mise à niveau ne demande pas de fermer l'ancienne version à la main.</strong> L'installeur demande d'abord à l'instance en cours de quitter, la force à s'arrêter si elle ne répond pas, puis remplace les fichiers ; s'il n'y arrive vraiment pas, l'installation s'arrête sur une erreur explicite, au lieu de laisser une application qui ne s'ouvre plus. Avant une mise à niveau, pensez tout de même à enregistrer votre travail.</p>
 
-      <p class="small">L&rsquo;installeur Windows est un unique fichier .exe produit par Inno Setup : il s&rsquo;installe par défaut dans <code>C:\Program Files\Nonead DSH Desktop</code> (l’installation pour tous les utilisateurs demande une confirmation administrateur ; choisissez « Pour moi uniquement » sur la première page pour installer pour l’utilisateur courant sans droits administrateur), son assistant parle chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais (Brésil) — il suit la langue du système et reste modifiable sur la première page — et l&rsquo;installeur comme le désinstalleur ferment d&rsquo;abord Nonead DSH Desktop s&rsquo;il tourne.</p>
+      <p class="small">L&rsquo;installeur Windows est un unique fichier .exe produit par NSIS : il s&rsquo;installe par défaut dans <code>C:\Program Files\Nonead DSH Desktop</code> (l’installation pour tous les utilisateurs demande une confirmation administrateur ; choisissez « Pour moi uniquement » sur la première page pour installer pour l’utilisateur courant sans droits administrateur), son assistant parle chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais (Brésil) — il suit la langue du système et reste modifiable sur la première page — et l&rsquo;installeur comme le désinstalleur ferment d&rsquo;abord Nonead DSH Desktop s&rsquo;il tourne.</p>
 
       <p class="small">Note : la build Windows ARM64 reste expérimentale. Le programme principal est natif ARM64, mais une partie des charges du paquet (interpréteurs Python / Node et bibliothèques de documents Office intégrées, certains modules natifs) reste en x64 et n'a pas été entièrement vérifiée sur machine ARM ; pour un usage courant, préférez la version x64. Un installeur ARM64 unique existe aussi, dont la charge d'interpréteur réutilise volontairement la version x64.</p>
     </section>
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier lancement, une configuration par défaut (un profil nommé <code>desktop</code>) est préparée automatiquement et le service d'interface démarre sur la machine locale. Un assistant s'affiche d'abord, en sept étapes ; vous pouvez à tout moment « ignorer la configuration » et compléter plus tard dans la page des réglages.</p>
+      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de cinq étapes s'affiche d'abord ; vous pouvez choisir « Ignorer la configuration » à tout moment et compléter plus tard dans les réglages.</p>
 
       <table>
         <thead>
           <tr><th class="w-20">Étape</th><th class="w-46">Ce qu'elle demande</th><th>Conseil</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Accueil</td><td>Présente ce que l'assistant va configurer</td><td>Cliquez sur « Commencer la configuration »</td></tr>
-          <tr><td>2 Mode de fenêtre</td><td>Compatible / Étendu / Renforcé : détermine la disposition de la fenêtre et le mode d'exploitation du bureau</td><td>En cas de doute, « Mode compatible », le plus compatible ; les modes Étendu et Renforcé ne sont pas pris en charge sous Linux</td></tr>
-          <tr><td>3 Matériau de la fenêtre</td><td>Fond uni ou fond verre</td><td>Sur une carte graphique ancienne ou en bureau à distance, le fond uni est plus stable</td></tr>
-          <tr><td>4 Marché des plugins</td><td>Désactivé / dsh-market / dsh-community-market : un seul peut être actif</td><td>On peut le laisser désactivé pour l'instant et l'activer au besoin</td></tr>
-          <tr><td>5 Connexion téléphone</td><td>Faut-il accéder à cet ordinateur depuis un téléphone ou un navigateur via Agents-Anywhere (Beta) ?</td><td>Si vous ne savez pas, laissez désactivé ; une fois activé, l'appairage se fait dans « Connexion téléphone » de la barre latérale</td></tr>
-          <tr><td>6 Notifications de bureau</td><td>Faut-il une notification système à la fin ou en cas d'échec des tâches de la conversation, des tâches d'arrière-plan et des tâches automatisées ?</td><td>Recommander de tout activer : inutile de surveiller une tâche longue</td></tr>
-          <tr><td>7 Accès par navigateur</td><td>Autorise l'ouverture du profil actuel dans un navigateur, et choisit « cet ordinateur seulement » ou tout le réseau local</td><td>Pour un usage personnel, « Cet ordinateur seulement » ; le réseau local exige un certificat HTTPS</td></tr>
+          <tr><td>1 Bienvenue</td><td>Ce que l'assistant va configurer</td><td>Cliquez sur « Commencer »</td></tr>
+          <tr><td>2 Place de marché</td><td>Désactivée / dsh-market / dsh-community-market ; un seul à la fois</td><td>La laisser désactivée ne gêne pas ; activez-la plus tard</td></tr>
+          <tr><td>3 Contrôle à distance</td><td>Voulez-vous continuer à dialoguer depuis un téléphone, une tablette ou un autre ordinateur via Agents Anywhere (Beta)</td><td>En cas de doute, laissez désactivé ; une fois activé, associez l'appareil dans « Contrôle à distance » de la barre latérale</td></tr>
+          <tr><td>4 Computer Use</td><td>Si l'Agent peut voir l'écran et piloter souris et clavier (lire une capture exige un modèle acceptant les images)</td><td>Laissez désactivé si vous ne comptez pas l'utiliser</td></tr>
+          <tr><td>5 Récupération</td><td>Comment ouvrir l'assistant de récupération quand un Profile ne démarre pas</td><td>Rien à faire maintenant ; accessible depuis le menu de la barre d'état</td></tr>
         </tbody>
-        <caption>Tableau 2 Les sept étapes de l'assistant de premier démarrage.</caption>
+        <caption>Tableau 2　Les cinq étapes de l'assistant au premier démarrage.</caption>
       </table>
 
       <p>Une fois l'assistant terminé, l'interface principale apparaît. <strong>Fermer la fenêtre ne veut pas dire quitter l'application</strong> : par défaut, la fermeture ne fait que replier la fenêtre dans le plateau système, tandis que le service d'arrière-plan et les tâches en cours continuent de tourner ; pour quitter réellement, utilisez « Quitter » dans le menu du plateau.</p>
@@ -355,7 +353,7 @@
 
       <p>Certains plugins sont <strong>livrés avec DSH</strong> : ils affichent « Ce plugin est livré avec DSH · Activez-le sans télécharger une autre copie », et l'activation suffit ; lorsqu'ils sont plus anciens que la version de DSH en cours, une « Mise à jour » apparaît. Entrent dans cette catégorie les équipes d'experts, la saisie vocale, le marché des plugins, la revue automatique, le terminal, la recherche de sessions, les titres de session, les compétences-badges, Ralph, la traduction de chaîne de pensée, Inspector, LiveShare, Forge, les outils de worktree et les recommandations personnalisées. Ceux qui sont volumineux ou lourds en dépendances et ne sont pas installés par défaut (sous-agent Claude Code, sous-agent Codex, contrôle du bureau Computer Use) s'activent de la même façon, à la demande, depuis la page des plugins.</p>
 
-      <p>Les composants de base intégrés à DSH (comme <code>dsh-base</code> et <code>dsh-web-app</code>) n'apparaissent pas dans la liste gérable de la page des plugins ; leur état d'exécution se consulte dans <strong>Paramètres → « Plugins intégrés »</strong>.</p>
+      <p>Les composants de base fournis avec DSH (comme <code>dsh-base</code> et <code>dsh-web-app</code>) n'apparaissent pas dans la liste gérable de la page Plugins : ils font partie de l'application, ne s'installent pas et ne se gèrent pas séparément.</p>
 
       <p><strong>Le marché des plugins</strong> compte actuellement deux options : <code>dsh-community-market</code> (le marché ouvert intégré, qui accepte des sources de données personnalisées) et <code>dsh-market</code> (le marché des projets populaires de la communauté, alimenté par awesome-dsh-plugin). Un seul peut être actif à la fois.</p>
 
@@ -382,7 +380,7 @@
       <h3>9.4 Désactiver et désinstaller</h3>
       <ul>
         <li><strong>Désactiver d'abord, désinstaller ensuite</strong> : la désactivation empêche seulement le chargement au prochain démarrage, les fichiers d'installation et la configuration restent, et l'on peut réactiver à tout moment ; la désinstallation passe par <code>dsh plugin remove</code> et supprime le package, l'interface demandant alors « Désinstaller "…" ? » — ce qu'il fournit disparaît une fois désinstallé. Dans l'assistant de récupération, la même action porte le libellé « Désactiver ».</li>
-        <li>Les composants dont la gestion des plugins a besoin (Host, service web, accès aux fichiers, etc.) portent la mention « La gestion des plugins en a besoin ; il ne peut pas être éteint ou désinstallé » — c'est ce qui empêche de réduire l'application à l'état de brique. Les composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent pas dans la liste gérable : leur état se consulte uniquement dans Paramètres → « Plugins intégrés ».</li>
+        <li>Les composants dont la gestion des plugins a besoin (le Host, le service web, l'accès aux fichiers, etc.) portent la mention « Nécessaire à la gestion des plugins ; ne peut pas être désactivé ni désinstallé », ce qui évite de rendre l'application inutilisable. En revanche, des composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent jamais dans la liste gérable.</li>
         <li>Un profil issu d'une mise à niveau garde le marché des plugins désactivé par défaut, jusqu'à ce que vous fassiez un choix explicite dans les réglages. Ce n'est pas une panne.</li>
       </ul>
 
