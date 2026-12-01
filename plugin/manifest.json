@@ -1,6 +1,6 @@
 {
   "schema": "nonead-dsh-desktop/plugin-bundle/v4",
-  "count": 27,
+  "count": 26,
   "plugins": [
     {
       "name": "@a9i5k4/dsh-auto-memory",
@@ -10,15 +10,6 @@
       "author": "a9i5k4",
       "description": "主动联想记忆：开工前自动唤回相关历史并注入上下文，无需手动提示。内置三层自动沉淀与技能固化，还提供交接账本、PLAN 白板与上下文水位感知，适合让长任务跨会话接着做。",
       "descriptionEn": "Proactive associative memory for DSH: zero-prompt recall injected before the model speaks, three-layer auto-consolidation, skill crystallization, and Astra-style context management - handoff ledgers, PLAN whiteboard, water-level sensing. Local-first, model-agnostic, zero deps. 主动联想记忆+Astra 式上下文管理:自动唤回/自动沉淀/技能固化/交接账本与白板跨窗口续命/水位感知。"
-    },
-    {
-      "name": "@changfenhuang/dsh-genui",
-      "version": "0.17.0",
-      "file": "changfenhuang-dsh-genui-0.17.0.tgz",
-      "category": "workspace",
-      "author": "changfenhuang",
-      "description": "生成式 UI：模型可在回复里用 dsh-ui 围栏渲染布局、图表、表单、测验、mermaid 与 3D 场景，交互事件还能回传给模型。适合把说明变成可点的面板。",
-      "descriptionEn": "GenUI for DeepSeek Harness: interactive UI components rendered inline in assistant replies via the ```dsh-ui fence — layout, charts, plots, forms, quizzes, mermaid, 3D scenes, and an action event loop back to the model. Ships the fence-teaching host plugin, the browser renderer (client half), and the genui skill."
     },
     {
       "name": "@deepseek-ai/dsh-tool-subagent",
@@ -238,8 +229,8 @@
     },
     {
       "name": "dsh-remotion",
-      "version": "0.13.6",
-      "file": "dsh-remotion-0.13.6.tgz",
+      "version": "0.13.7",
+      "file": "dsh-remotion-0.13.7.tgz",
       "category": "docs",
       "author": "stardustlc",
       "description": "视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。",

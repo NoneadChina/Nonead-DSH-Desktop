@@ -52,7 +52,6 @@ const CATEGORY_BY_NAME = {
   'dsh-better-sidebar': 'workspace',
   '@linxin666/dsh-client-ui-skill-explorer': 'workspace',
   '@linxin666/dsh-client-ui-task-board': 'workspace',
-  '@changfenhuang/dsh-genui': 'workspace',
   'dsh-client-auto-continue': 'workspace',
   'dsh-cost-meter': 'workspace',
   'dsh-find-plugins': 'workspace',
@@ -129,7 +128,6 @@ function resolveAuthor(name, pkg) {
 const DESCRIPTION_ZH = {
   '@a9i5k4/dsh-auto-memory': '主动联想记忆：开工前自动唤回相关历史并注入上下文，无需手动提示。内置三层自动沉淀与技能固化，还提供交接账本、PLAN 白板与上下文水位感知，适合让长任务跨会话接着做。',
   'billion-context': '上下文压缩插件：把长会话折叠成摘要，用更小的上下文窗口和更少的 token 跑完。官方称可支撑数月长的单次会话、累计数十亿 token，适合长时间连续作业。',
-  '@changfenhuang/dsh-genui': '生成式 UI：模型可在回复里用 dsh-ui 围栏渲染布局、图表、表单、测验、mermaid 与 3D 场景，交互事件还能回传给模型。适合把说明变成可点的面板。',
   '@deepseek-ai/dsh-tool-subagent': '子 Agent 委派工具：给模型一个命名工具，把任务交给指定的子 Agent 后端执行。每次调用返回子 id，完成通知与清理由运行时负责，适合把独立工作拆出去跑。',
   'dsh-better-sidebar': '增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。',
   'dsh-client-auto-continue': '自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。',
