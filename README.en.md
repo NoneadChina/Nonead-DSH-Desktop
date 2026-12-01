@@ -5,11 +5,25 @@
 <h1 align="center">Nonead DSH Desktop</h1>
 
 <p align="center">
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NoneadChina/Nonead-DSH-Desktop/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/tags"><img src="https://img.shields.io/github/v/tag/NoneadChina/Nonead-DSH-Desktop?label=tag&amp;logo=git&amp;logoColor=white" alt="latest tag"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/stargazers"><img src="https://img.shields.io/github/stars/NoneadChina/Nonead-DSH-Desktop?logo=github" alt="stars"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange" alt="license: MIT"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
+  <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.1-4B32C3" alt="DSH runtime 0.2.3-alpha.2">
+  <img src="https://img.shields.io/badge/node-%5E22.19%20%7C%20%3E%3D24-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+</p>
+
+<p align="center">
   <strong>An open-source desktop client for Windows, macOS and Linux, built on DeepSeek Harness.</strong>
 </p>
 
 <p align="center">
-  Product <code>2.3.5</code> · DSH runtime <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  Product <code>2.3.6</code> · DSH runtime <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -65,19 +79,19 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `2.3.5` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `2.3.6` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.2.3-alpha.3`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.2.3-alpha.3/` (several historical version directories are kept) |
-| Upstream pin | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
-| Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
-| Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Plugin market | `dshmarket` `1.85.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
+| DSH runtime | `0.2.3-alpha.2`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.2.3-alpha.2/` (several historical version directories are kept) |
+| Upstream pin | `d98f5d68519215da48f3002da2cb9c9d2068d81d` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
+| Electron / packager | Electron `44.0.0` / electron-builder `26.15.7` (patched `app-builder-lib`) |
+| Node / Yarn | Node `^22.19.0` or `>=24.0.0`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
+| Plugin market | `dshmarket` `1.80.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
 | Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (upstream commit `aa12e7a`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines, `stable` and `beta`; both currently point at upstream `0.2.3-alpha.3` (`841f76d3c51966375ebed9b25512ebce4ac02079`). What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.2.3-alpha.3`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.2.0-rc.2` and `beta` to upstream `0.2.3-alpha.2`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.2.3-alpha.2`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -179,9 +193,9 @@ The root is a Yarn `4.18.0` workspace (`nodeLinker: node-modules`) with the foll
 | `patches/` | Yarn patches for the Electron packager, pnpm, `open`, `fs-ext`, DSH subprocess and more |
 | `scripts/` | Root gates and release scripts (bilingual docs, market dependency direction, vendored runtime, icons, layout, AA release) |
 | `docs/` | Product documentation; `docs/evidence/` keeps measured release and installer records |
-| `deepseek-harness/` | Optional local upstream source directory (a plain directory, not shipped; the runtime is vendored) |
+| `deepseek-harness/` | Read-only upstream submodule, pinned to `channels.beta.commit` in `upstream.json` |
 
-**The upstream source directory is not required for everyday development.** The runtime is vendored, so `corepack yarn install`, `build`, `typecheck`, `test`, `dev:*` and `dist:*` do not need it; only the `upstream:*` scripts (rebuild and repack the runtime) do. It is no longer a submodule: a clean clone leaves it empty, and `corepack yarn check:layout` no longer depends on it.
+**The submodule is not required for everyday development.** The runtime is vendored, so `corepack yarn install`, `build`, `typecheck`, `test`, `dev:*` and `dist:*` do not need it; only the `upstream:*` scripts (rebuild and repack the runtime) do. `corepack yarn check:layout` does verify the submodule commit and worktree, so it necessarily fails in an uninitialised clone — that is expected.
 
 <a id="dev"></a>
 
@@ -189,22 +203,22 @@ The root is a Yarn `4.18.0` workspace (`nodeLinker: node-modules`) with the foll
 
 ### Requirements
 
-- Node.js `^24.22.3` or `>=26.13.1`
+- Node.js `^22.19.0` or `>=24.0.0`
 - Root Yarn `4.18.0` through Corepack (do not install root dependencies with pnpm or npm)
-- Git; only needed to clone this repository
+- Git; only needed to initialise the upstream submodule when rebuilding the runtime
 
 ```sh
-git clone git@git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials.git
-cd nonead-dsh-desktop-essentials
+git clone https://github.com/NoneadChina/Nonead-DSH-Desktop.git
+cd Nonead-DSH-Desktop
 corepack yarn install
 corepack yarn dev:beta     # Beta workspace
 # corepack yarn dev:stable # stable-channel workspace (nonead-dsh-desktop)
 ```
 
-When rebuilding the runtime (`upstream:*`), take an upstream source snapshot from the internal mirror and place it under `deepseek-harness/`:
+When you actually need upstream source:
 
 ```sh
-# the directory is a plain, untracked checkout; unpack or clone the snapshot, then run corepack yarn upstream:install
+git submodule update --init --recursive
 ```
 
 ### Common commands
@@ -217,7 +231,7 @@ When rebuilding the runtime (`upstream:*`), take an upstream source snapshot fro
 | `corepack yarn test` | Unit tests for all three workspaces |
 | `corepack yarn check` | Full headless gate: layout, architecture direction, vendored runtime, bilingual docs, AA connector, per-workspace checks |
 | `corepack yarn check:ci` | The chain CI actually runs: same as `check`, but the Beta workspace uses `check:ci` (drops the upstream-paused `verify:aa`) instead of rewriting the manifest inside CI |
-| `corepack yarn check:layout` | Workspace topology, exact pins, vendored runtime, icons and layout gates |
+| `corepack yarn check:layout` | Workspace topology, exact pins, submodule, vendored runtime, icons and layout gates |
 | `corepack yarn check:bilingual-docs` | Verify that the Git blob hashes recorded in `*.i18n.yaml` match the documents |
 | `corepack yarn check:vendored-runtime` | Verify `vendor/dsh-runtime/` against `upstream.json` |
 | `corepack yarn market:prepare` / `market:check` | `market:prepare` moves `dshmarket` to npm `latest` (only the two desktop workspaces' `resolutions`/dependencies and `yarn.lock`); `market:check` is the offline consistency check every build runs, and only `--latest` reaches the network |
@@ -231,7 +245,7 @@ Conventions:
 - Root `build`, `dev:*` and `dist:*` run `corepack yarn market:check` first: it verifies offline that the committed `dshmarket` version, lockfile and compatibility patch agree, without reaching the network or rewriting manifests. Moving the pin requires a human to run `corepack yarn market:prepare` and commit the version, lockfile and patch together.
 - `nonead-dsh-desktop` and `dsh-plugin-desktop-beta` are **separate workspaces**: shared changes must land in both while preserving their declared differences; run `corepack yarn check` and each workspace check before release.
 - After editing `README*.md` or `CHANGELOG*.md` in any language, refresh the Git blob hashes in the matching `*.i18n.yaml` (take them with `git hash-object`), otherwise `check:bilingual-docs` fails.
-- `corepack yarn check:layout` no longer needs an upstream checkout; in a purely headless environment run it directly, or validate business code with `typecheck` / `test` / per-workspace `check`.
+- `corepack yarn check:layout` needs an initialised submodule; in a purely headless environment, validate business code with `typecheck` / `test` / per-workspace `check` instead.
 - **CI must not let the code under review decide what runs**: the `changes` job restores `scripts/` from the **pull request base** before running the classifier and the documentation/market gates (documents still come from the working tree); `workflow_dispatch` has no base, so it falls back to the head copy with a warning. CI runs `corepack yarn check:ci` (= local `check` without `verify:aa`) instead of rewriting `dsh-plugin-desktop-beta/package.json` at run time.
 - **Version parity is part of the gate**: `scripts/verify-layout.mjs` requires both workspaces' `version` to equal the newest `## <version> — <date>` heading in `CHANGELOG.md`, so missing either side on a release fails.
 
@@ -283,10 +297,13 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| `2.2.14` | 2026-11-19 | Runtime raised to DSH `0.2.2-rc.5` (375 packages re-vendored, 24 patches rebased); the Agents Anywhere bridge is re-staged for rc.5 peers; 27 bundled plugins (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
-| `2.2.12` | 2026-11-14 | Runtime raised to DSH `0.2.2-rc.3` (375 packages re-vendored, 24 patches rebased); the Agents Anywhere bridge moves to 2.2.0 with rc.3 peers; every bundled plugin checked against npm latest (13 updated); `dshmarket` 1.73.19 |
-| `2.2.10` | 2026-11-12 | Runtime raised to DSH `0.2.2-rc.2` (374 packages re-vendored, 24 patches rebased), adapting the promoted agent-team package and peer-dependency changes; the Agents Anywhere bridge keeps loading through a profile exemption; 27 bundled plugins |
-| `2.2.9` | 2026-11-10 | Runtime raised to DSH `0.2.2-rc.1` (373 packages re-vendored, 24 patches rebased), bundled plugins expanded to 35 with category-based onboarding that credits each author; Agents Anywhere bridge raised to 2.1.0 |
+| `2.3.6` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (upstream `841f76d3c5`, 420 packages) with all 24 desktop patches rebased and verified both ways; bundled `dshmarket` raised to 1.85.1 with its update context migrated; AA bridge rebuilt for the alpha.3 peers as `ra5308528`; Fixes a blank application window on a first install (no `.dsh`): a blank document reloads once and then goes to Recovery, and the platform-login watcher no longer stops on a missing `attempt` |
+| `2.3.4` | 2026-11-26 | Runtime raised to DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 packages) and all 24 desktop patches rebased line by line; Node.js floor raised to 24.22.3; bundled `dshmarket` raised to 1.84.1; AA bridge rebuilt for the alpha.2 peers |
+| `2.3.2` | 2026-11-24 | Runtime raised to DSH `0.2.3-alpha.1` (upstream `d98f5d6851`, 398 packages), all 24 desktop patches rebased and the shell moved to the IPC credential handoff; bundled `dshmarket` raised to 1.80.1; AA bridge rebuilt against the new peers |
+| `2.2.11` | 2026-11-12 | Runtime upgraded to DSH `0.2.2-rc.2` (upstream `ddac96760b`, 374 packages) with all 24 desktop patches rebased and the upstream whitespace minifier disabled; bundled market `dshmarket` raised to 1.73.17; AA bridge gains an exact-version exemption |
+| `2.2.8` | 2026-11-04 | Runtime upgraded to DSH `0.2.2-rc.1` (upstream `66491b05`) with the vendored runtime repacked (373 packages); bundled market `dshmarket` raised to 1.73.10; all 24 desktop customisation patches renamed and re-applied |
+| `2.2.7` | 2026-11-03 | Runtime upgraded to DSH `0.2.2-alpha.3` (upstream `05b1cae8`), bundled market `dshmarket` raised to 1.73.9, and all 24 desktop customization patches regenerated against the new build output |
+| `2.2.6` | 2026-11-02 | Stability and gate maintenance: lifecycle evidence no longer stops after a day of uptime, the launcher no longer exits silently from an npm/pnpm global bin, private files and the data-operation lock bind to the validated inode, factory reset cannot leave the installation without a data directory, the LAN dialog gains focus management, and the market page limit matches its published schema; new gates cover release pins, eight-language version parity and third-party notices |
 | `2.1.15` | 2026-10-22 | Release notes in the update card, tray and native dialogs, skip-a-version, install retry and snapshot rollback; remembered window state, layered `.env`, `dsh-desktop://` deep links and launch at login; market media preview and install-by-name; `dshmarket` `1.66.45` |
 | `2.2.3` | 2026-10-29 | The desktop shell is fully localized into eight languages (Chinese, English, Japanese, Spanish, French, German, Russian, Brazilian Portuguese): five new shell dictionaries plus settings-page dictionaries in six languages, template-based lookups for interpolated dialogs, and the client locale namespace and native menus follow the same set |
 | `2.2.2` | 2026-10-28 | Runtime moved to DSH `0.2.2-alpha.2` (370 packages re-vendored, 24 version patches and the market patch rebased), dshmarket moves to 1.73.1, and the Agents Anywhere bridge is rebuilt for the new peer ranges |

@@ -2,7 +2,7 @@
 
 [中文文档](README.md)
 
-This directory is the product and developer documentation index for Nonead DSH Desktop, version **2.3.5**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
+This directory is the product and developer documentation index for Nonead DSH Desktop, version **2.2.6**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
 
 ## Read by goal
 
@@ -39,7 +39,7 @@ Ordinary users can start with the [user guide](user-guide.en.md) and never need 
 ## Naming and bilingual conventions
 
 - Paired pages in this directory are `X.md` (Chinese) and `X.en.md` (English). Both sides are equivalent, so every change must land on both.
-- `*.i18n.yaml` files record the Git blob hashes of the paired documents. All seven `docs/` pairs, the root `README`/`CHANGELOG` and the package READMEs are covered (57 records for 114 documents today). The verifier only walks records hit by `git ls-files`, so a new `*.i18n.yaml` must be `git add`ed before it is checked; `corepack yarn check:bilingual-docs` verifies the hashes, so after editing a document recompute them as described in [“Building from source”](../README.en.md#building-from-source) of the root README.
+- `*.i18n.yaml` files record the Git blob hashes of the paired documents. All seven `docs/` pairs, the root `README`/`CHANGELOG` and the package READMEs are covered (57 records for 126 documents today). The verifier only walks records hit by `git ls-files`, so a new `*.i18n.yaml` must be `git add`ed before it is checked; `corepack yarn check:bilingual-docs` verifies the hashes, so after editing a document recompute them as described in [“Building from source”](../README.en.md#building-from-source) of the root README.
 - At the repository root `README.md` is Chinese and `README.en.md` is English; packages use the opposite convention (`README.md` English, `README.zh.md` Chinese), so check the directory before linking.
 
 ## How the README files are organized
@@ -53,7 +53,7 @@ The outer repository has two formal product READMEs plus one legacy compatibilit
 
 `dsh-plugin-desktop-beta/README.md` and `dsh-plugin-desktop-beta/README.zh.md` ship with the npm package and are the more technical package reference. `nonead-dsh-desktop/README.md` and `nonead-dsh-desktop/README.zh.md` describe the Nonead DSH Desktop workspace. `dsh-plugin-desktop-beta/docs/` contains stable API contracts rather than marketing copy. `.agents/notes/implemented/` contains dated maintainer decision records and does not replace user documentation.
 
-`deepseek-harness/` is an optional local upstream source directory (a plain directory, not shipped with this repository): the runtime is vendored, the active channel is `beta` with DSH `0.2.3-alpha.3` (`841f76d3c51966375ebed9b25512ebce4ac02079`) at `vendor/dsh-runtime/0.2.3-alpha.3/`, and the other channel, `stable`, currently records the same runtime line (`0.2.3-alpha.3`, `841f76d3`). The root `upstream.json` records both channels. Normal builds, typecheck and tests do **not** need that directory; only `corepack yarn upstream:*` (rebuilding the runtime) does. Its README and `docs/` belong to the upstream project and are not Desktop documentation.
+`deepseek-harness/` is the pinned upstream submodule: its active channel is `beta`, its current pin is DSH `0.2.2-rc.5` (`9c2670d3bce5275e0d1610272958121af87787bb`), and it ships the vendored runtime at `vendor/dsh-runtime/0.2.2-rc.5/`; the other channel, `stable`, is recorded as DSH `0.2.0-rc.2` (`639ed015`). The root `upstream.json` records both channels. Normal builds, typecheck and tests do **not** need that submodule; only `corepack yarn upstream:*` does. Its README and `docs/` belong to the upstream project and are not Desktop documentation.
 
 ## Status convention
 

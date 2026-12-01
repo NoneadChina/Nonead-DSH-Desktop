@@ -14,7 +14,6 @@ import { DesktopWindowStateStore, trackWindowState, visibleWindowBounds, type De
 import { readOpenAtLogin, writeOpenAtLogin } from './login-item.ts'
 import { deepLinkFromArgv, isSupportedDeepLinkAction, parseDeepLink, registerDeepLinkProtocol, type DesktopDeepLink } from './deep-link.ts'
 import { NEXT_PACKAGE, parseFeatures, profileName } from './profiles.ts'
-import { installBundledPlugins, readBundledPlugins, type InstalledBundledPlugins } from './preinstall-plugins.ts'
 import { APP_URL, IPC, SHELL_URL } from './ipc.ts'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { preferredDesktopLocale, resolveDesktopLocale } from './menu-locale.ts'
@@ -165,13 +164,6 @@ const t = (zh: string, en: string, values?: Readonly<Record<string, string>>): s
  */
 const runtimeArch = process.platform === 'win32' && process.arch === 'arm64' ? 'x64' : process.arch
 const primaryRuntime = join(app.isPackaged ? join(process.resourcesPath, 'runtime') : join(root, '.desktop-build', 'runtime'), runtimeArch, 'primary-runtime')
-// Plugins shipped beside the application. The setup wizard lists them and the completion
-// step installs them into the new Profile through the official `dsh plugin add` operation.
-const bundledPluginsDir = app.isPackaged ? join(process.resourcesPath, 'plugins') : join(dirname(root), 'plugin')
-// Reading never throws, so a damaged or absent manifest cannot stop the application starting;
-// whatever went wrong travels to the setup wizard as `bundledPluginIssue`.
-const bundledBundle = readBundledPlugins(join(bundledPluginsDir, 'manifest.json'))
-const bundledPlugins = bundledBundle.plugins
 // Variables a user can edit without changing the system environment. They only fill
 // in what the real environment leaves unset; a packaged app has no repository to read.
 const hostEnvFiles: EnvLayer[] = [
@@ -180,8 +172,7 @@ const hostEnvFiles: EnvLayer[] = [
 ]
 const runtime = new NextDesktopRuntime({
   home, root, primaryRuntime, executable: process.execPath, addresses: () => [...desktopLanAddresses()], systemProxy: () => systemProxy,
-  envFiles: hostEnvFiles, bundledPlugins,
-  ...(bundledBundle.issue === undefined ? {} : { bundledPluginIssue: bundledBundle.issue }),
+  envFiles: hostEnvFiles,
   ...(safeModeRequested ? { stateHome: electronData } : {}),
   certificate: async addresses => {
     try {
@@ -226,43 +217,6 @@ const runtime = new NextDesktopRuntime({
     return snapshot
   },
 })
-/**
- * Install the plugins this build ships into the selected Profile.
- *
- * Runs after the setup choices are saved and before the Host starts, so the first start
- * already sees them. Every failure is reported to the Desktop log instead of thrown: the
- * wizard is finished at this point and a plugin problem must not block the first launch.
- */
-async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins | undefined> {
-  const manifest = readBundledPlugins(join(bundledPluginsDir, 'manifest.json'))
-  if (manifest.count === 0) {
-    runtime.diagnostics.append(`bundled plugins: ${manifest.issue ?? 'none shipped'}`, 'warn')
-    return undefined
-  }
-  try {
-    const report = await installBundledPlugins({
-      pluginDir: bundledPluginsDir,
-      manifest,
-      profileName: runtime.selected,
-      profileDir: runtime.profiles.directory(runtime.selected),
-      homeDir: home,
-      cwd: root,
-      onProgress: (message, progress) => {
-        runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug')
-        if (progress !== undefined) runtime.bundledPluginProgress = progress
-      },
-    })
-    runtime.diagnostics.append(`bundled plugins installed: ${String(report.installed.length)}/${String(manifest.count)}`)
-    for (const failure of report.failed) {
-      runtime.diagnostics.append(`bundled plugin not installed: ${failure.name}: ${failure.error}`, 'warn')
-    }
-    runtime.bundledPluginProgress = undefined
-    return report
-  } catch (error) {
-    runtime.diagnostics.append(`bundled plugin installation failed: ${error instanceof Error ? error.message : String(error)}`, 'warn')
-    return undefined
-  }
-}
 const platformLogin = new PlatformLoginWindow({
   BrowserWindow, session: partition => session.fromPartition(partition), host: () => runtime.auth,
   parent: () => mainWindow, title: () => t('登录 DeepSeek', 'Sign in to DeepSeek'), dark: () => nativeTheme.shouldUseDarkColors,
@@ -1061,26 +1015,12 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
   try {
     if (type === 'onboarding-complete' || type === 'onboarding-skip') {
       if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
-      let bundledReport: InstalledBundledPlugins | undefined
       await runtime.restart(async () => {
         runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete'
           ? { features: input.features, computerUse: input.computerUse } : undefined)
         onboarding = false
-        // Only a completed wizard installs the bundled plugins; skipping it leaves the
-        // Profile exactly as the user found it.
-        if (type === 'onboarding-complete') bundledReport = await installBundledProfilePlugins()
       })
       await reloadMain()
-      // A silent failure here looks exactly like "the installer had no plugins", so report it.
-      if (bundledReport !== undefined && bundledReport.failed.length > 0) {
-        const detail = bundledReport.failed.map(failure => `${failure.name}\n  ${failure.error}`).join('\n\n').slice(0, 3000)
-        void dialog.showMessageBox({
-          type: 'warning',
-          title: '部分内置插件未安装',
-          message: `已安装 ${String(bundledReport.installed.length)} 个，失败 ${String(bundledReport.failed.length)} 个`,
-          detail,
-        })
-      }
       return
     }
     if (type === 'restart-onboarding') {

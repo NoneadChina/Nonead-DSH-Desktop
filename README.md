@@ -5,11 +5,25 @@
 <h1 align="center">Nonead DSH Desktop</h1>
 
 <p align="center">
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NoneadChina/Nonead-DSH-Desktop/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/tags"><img src="https://img.shields.io/github/v/tag/NoneadChina/Nonead-DSH-Desktop?label=tag&amp;logo=git&amp;logoColor=white" alt="latest tag"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/stargazers"><img src="https://img.shields.io/github/stars/NoneadChina/Nonead-DSH-Desktop?logo=github" alt="stars"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange" alt="license: MIT"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
+  <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.1-4B32C3" alt="DSH runtime 0.2.3-alpha.2">
+  <img src="https://img.shields.io/badge/node-%5E22.19%20%7C%20%3E%3D24-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+</p>
+
+<p align="center">
   <strong>基于 DeepSeek Harness 构建的 Windows、macOS 与 Linux 开源桌面客户端。</strong>
 </p>
 
 <p align="center">
-  产品版本 <code>2.3.5</code> · DSH 运行时 <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  产品版本 <code>2.3.6</code> · DSH 运行时 <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -65,19 +79,19 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `2.3.5`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `2.3.6`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.2.3-alpha.3`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.3/`（另有若干历史版本目录保留） |
-| 上游 pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
-| Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
-| Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
-| 插件市场 | `dshmarket` `1.85.1`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
+| DSH 运行时 | `0.2.3-alpha.2`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.2/`（另有若干历史版本目录保留） |
+| 上游 pin | `d98f5d68519215da48f3002da2cb9c9d2068d81d`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| Electron / 打包器 | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` 带补丁） |
+| Node / Yarn | Node `^22.19.0` 或 `>=24.0.0`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
+| 插件市场 | `dshmarket` `1.80.1`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
 | 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上游提交 `aa12e7a`） |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录 `stable` 与 `beta` 两条 vendored 运行时线，当前两条都指向上游 `0.2.3-alpha.3`（`841f76d3c51966375ebed9b25512ebce4ac02079`）；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.3`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.2.0-rc.2`，`beta` 对应上游 `0.2.3-alpha.2`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.2`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -179,9 +193,9 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | `patches/` | Yarn patch：Electron 打包器、pnpm、`open`、`fs-ext`、DSH 子进程等 |
 | `scripts/` | 根级门禁与发布脚本（双语文档、市场依赖方向、vendored runtime、图标、layout、AA 发布） |
 | `docs/` | 产品文档；`docs/evidence/` 存放发布与安装器相关的实测记录 |
-| `deepseek-harness/` | 可选的本地上游源码目录（普通目录，不随仓库分发；运行时已 vendored） |
+| `deepseek-harness/` | 上游只读子模块，pin 与 `upstream.json` 的 `channels.beta.commit` 一致 |
 
-**上游源码目录不是日常开发的必需品**：运行时已 vendored，`corepack yarn install`、`build`、`typecheck`、`test`、`dev:*`、`dist:*` 都不需要它，只有 `upstream:*` 脚本（重新构建并打包运行时）需要。该目录不再是子模块：干净克隆里它是空的，`corepack yarn check:layout` 也不再依赖它。
+**子模块不是日常开发的必需品**：运行时已 vendored，`corepack yarn install`、`build`、`typecheck`、`test`、`dev:*`、`dist:*` 都不需要它；只有 `upstream:*` 脚本（重新构建并打包运行时）需要初始化的子模块。而 `corepack yarn check:layout` 会校验子模块的 commit 与工作树状态，因此在未初始化的克隆里它必然失败，这属预期。
 
 <a id="dev"></a>
 
@@ -189,22 +203,22 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 
 ### 环境要求
 
-- Node.js `^24.22.3` 或 `>=26.13.1`
+- Node.js `^22.19.0` 或 `>=24.0.0`
 - 根 Yarn `4.18.0`（经 Corepack，不要用 pnpm 或 npm 安装根依赖）
-- Git；仅用于克隆本仓库
+- Git；只有需要重新构建运行时时才初始化上游子模块
 
 ```sh
-git clone git@git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials.git
-cd nonead-dsh-desktop-essentials
+git clone https://github.com/NoneadChina/Nonead-DSH-Desktop.git
+cd Nonead-DSH-Desktop
 corepack yarn install
 corepack yarn dev:beta     # Beta 工作区
 # corepack yarn dev:stable # 稳定通道工作区（nonead-dsh-desktop）
 ```
 
-需要重建运行时（`upstream:*`）时，从内网镜像取上游源码快照并放进 `deepseek-harness/`：
+需要上游源码时再执行：
 
 ```sh
-# 该目录是普通目录、不入库；放入快照后即可运行 corepack yarn upstream:install
+git submodule update --init --recursive
 ```
 
 ### 常用命令
@@ -217,7 +231,7 @@ corepack yarn dev:beta     # Beta 工作区
 | `corepack yarn test` | 三个工作区的单元测试 |
 | `corepack yarn check` | 完整 headless 门禁：layout、架构方向、vendored runtime、双语文档、AA connector、各工作区 check |
 | `corepack yarn check:ci` | CI 实际执行的链：与 `check` 相同，但 Beta 工作区走 `check:ci`（去掉上游尚未修复的 `verify:aa`），不再在 CI 里改写 manifest |
-| `corepack yarn check:layout` | 工作区拓扑、精确 pin、vendored runtime 与图标/布局门禁 |
+| `corepack yarn check:layout` | 工作区拓扑、精确 pin、子模块、vendored runtime 与图标/布局门禁 |
 | `corepack yarn check:bilingual-docs` | 校验 `*.i18n.yaml` 记录的 Git blob 哈希与对应文档一致 |
 | `corepack yarn check:vendored-runtime` | 校验 `vendor/dsh-runtime/` 与 `upstream.json` 一致 |
 | `corepack yarn market:prepare` / `market:check` | `market:prepare` 才把 `dshmarket` 升级到 npm `latest`（只改两个桌面 workspace 的 `resolutions`/依赖与 `yarn.lock`）；`market:check` 是构建用的离线一致性校验，加 `--latest` 才联网比对 |
@@ -231,7 +245,7 @@ corepack yarn dev:beta     # Beta 工作区
 - 根 `build`、`dev:*`、`dist:*` 会先运行 `corepack yarn market:check`：它离线校验已提交的 `dshmarket` 版本、lockfile 与兼容性补丁是否一致，既不联网也不改写 manifest。移动该 pin 必须由人工执行 `corepack yarn market:prepare`，并一起提交版本、lockfile 与补丁。
 - `nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 是**两个独立工作区**：共享改动需要在两边分别落地，并保持各自声明的差异；发布前跑 `corepack yarn check` 与两边各自的 check。
 - 修改任一语言的 `README*.md` 或 `CHANGELOG*.md` 后，必须同步对应 `*.i18n.yaml` 里的 Git blob 哈希（用 `git hash-object` 取），否则 `check:bilingual-docs` 会失败。
-- `corepack yarn check:layout` 不依赖上游源码目录；纯 headless 环境可直接运行它，或用 `typecheck` / `test` / 工作区 `check`。
+- `corepack yarn check:layout` 需要已初始化的子模块；纯 headless 环境里若只验证业务代码，可单独跑 `typecheck` / `test` / 工作区 `check`。
 - **CI 不能由被审代码自己决定跑什么**：`changes` 作业先把 `scripts/` 恢复成 **PR 基线**那版再跑分类器与文档/市场门禁（文档仍取工作树），`workflow_dispatch` 没有基线时回退 head 并打一条 warning。CI 跑的是 `corepack yarn check:ci`（= 本地 `check` 去掉 `verify:aa`），不再在运行时改写 `dsh-plugin-desktop-beta/package.json`。
 - **版本一致性是门禁的一部分**：`scripts/verify-layout.mjs` 要求两个工作区的 `version` 都等于 `CHANGELOG.md` 最新的 `## <版本> — <日期>` 标题，发版时漏改任一侧都会失败。
 
@@ -283,10 +297,13 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `2.2.14` | 2026-11-19 | 运行时升到 DSH `0.2.2-rc.5`（375 包重新 vendored、24 个补丁重定基），Agents Anywhere 桥接按 rc.5 peer 重新打包；随包插件 27 个（`dsh-context` 0.86.0）；`dshmarket` 1.73.21 |
-| `2.2.12` | 2026-11-14 | 运行时升到 DSH `0.2.2-rc.3`（375 包重新 vendored、24 个补丁重定基），Agents Anywhere 桥接升到 2.2.0 并对齐 rc.3 peer；随包插件全部对过 npm latest（13 个更新）；`dshmarket` 1.73.19 |
-| `2.2.10` | 2026-11-12 | 运行时升到 DSH `0.2.2-rc.2`（374 包重新 vendored、24 个补丁重定基），适配 agent-team 转正与 peer 依赖变更；Agents Anywhere 桥接经 Profile 豁免继续可用；随包插件 27 个 |
-| `2.2.9` | 2026-11-10 | 运行时升到 DSH `0.2.2-rc.1`（373 包重新 vendored、24 个补丁重定基），内置插件补到 35 个，引导页改为按大类介绍并逐个致谢作者；Agents Anywhere 桥接升到 2.1.0 |
+| `2.3.6` | 2026-11-30 | 运行时升级到 DSH `0.2.3-alpha.3`（上游 `841f76d3c5`，420 个包），24 个桌面定制补丁逐行重定基并双向校验；随包市场 `dshmarket` 升到 1.85.1 并迁移更新上下文；AA 桥按 alpha.3 的 peers 重建为 `ra5308528`; 修复首次安装（无 `.dsh`）时应用窗口可能停在空白页的问题：空白文档自动重载一次，仍空白则进入恢复模式；平台登录监视器不再因缺失 `attempt` 抛 `TypeError` |
+| `2.3.4` | 2026-11-26 | 运行时升级到 DSH `0.2.3-alpha.2`（上游 `4b399c39a6`，398 个包），24 个桌面定制补丁在新内核上逐行重定基；Node.js 下限提高到 24.22.3；随包市场 `dshmarket` 升到 1.84.1；AA 桥按 alpha.2 的 peers 重建 |
+| `2.3.2` | 2026-11-24 | 运行时升级到 DSH `0.2.3-alpha.1`（上游 `d98f5d6851`，398 个包），24 个桌面定制补丁重定基、桌面外壳改用 IPC 凭据交接；随包市场 `dshmarket` 升到 1.80.1；AA 桥按新 peers 重建 |
+| `2.2.11` | 2026-11-12 | 运行时升级到 DSH `0.2.2-rc.2`（上游 `ddac96760b`，374 个包），24 个桌面定制补丁重定基并关闭上游空白压缩；随包市场 `dshmarket` 升到 1.73.17；AA 桥增加精确版本豁免 |
+| `2.2.8` | 2026-11-04 | 运行时升级到 DSH `0.2.2-rc.1`（上游 `66491b05`），预置运行时重打包（373 个包）；随包市场 `dshmarket` 升到 1.73.10；24 个桌面定制补丁随版本改名并重新应用 |
+| `2.2.7` | 2026-11-03 | 运行时升级到 DSH `0.2.2-alpha.3`（上游 `05b1cae8`），随包市场 `dshmarket` 升到 1.73.9，24 个桌面定制补丁按新构建产物重新生成 |
+| `2.2.6` | 2026-11-02 | 稳定性与门禁维护：修复长期运行后生命周期证据停写、启动器在 npm/pnpm 全局 bin 下静默退出、私有文件与数据锁未绑定 inode、恢复出厂失败后没有数据目录、LAN 确认框无焦点管理、市场页上限与 schema 不一致；新增发布 pin、八语言版本一致性与第三方声明一致性门禁 |
 | `2.1.15` | 2026-10-22 | 更新卡片/托盘/原生对话框展示发行说明，可跳过版本、安装失败重试与快照回滚；记住窗口位置、`.env` 分层、`dsh-desktop://` 深链接与开机自启；市场支持非图片媒体预览与按名字安装；`dshmarket` `1.66.45` |
 | `2.2.3` | 2026-10-29 | 桌面外壳完成八语言本地化（中/英/日/西/法/德/俄/巴葡）：新增五种语言外壳字典与六种语言设置页字典，插值对话框改用模板查表，客户端语言命名空间与原生菜单同步八语言 |
 | `2.2.2` | 2026-10-28 | 运行时升到 DSH `0.2.2-alpha.2`（370 包重新 vendored、24 个版本补丁与市场补丁重定基），dshmarket 升到 1.73.1，Agents Anywhere bridge 按新 peer 范围重建，产品版本号跨到 2.2.2 |

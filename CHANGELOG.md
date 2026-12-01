@@ -13,263 +13,110 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）与提交记录。
 
-## 2.3.5 — 2026-11-30
+## 2.3.6 — 2026-11-30
 
-修复安装后主窗口白屏：启动窗口现在同时盯住「加载是否完成」与「内容是否渲染」，不再把「加载完成」当作可用窗口。
+一次内核跟进发布，桌面外壳与随包组件同步到新内核：
 
-- **窗口** 主文档 20 秒内没有加载完成，或加载完成后 `#root` 没有渲染出任何内容（包括只剩启动占位符），先清缓存并重载一次；再次失败则自动打开恢复助手，并写入 `load-stalled` / `blank-document` 诊断（`readyState`、`#root` 子节点数与文本长度、启动占位符、失败子资源状态）。
-- **诊断** 每次主文档加载完成都记录 `load-finish`（含耗时与尝试次数），启动停在 Host 就绪之前不再只有一条线索。
-- **引导** 加载样式与 boot 脚本改为按 `<head>` / `<html>` 定位注入，索引页省略 `<head>` 或写成大写 `<HTML>` 时不再静默丢失；空窗口至少能看到加载态。
-- **运行** 修复内核 `0.2.3-alpha.3` 下平台登录看门狗把 `undefined` 当对象读取 `phase` 而崩溃的问题，浏览器自动登录不再在首次启动后失效。
+- 运行时：DSH 升级到 `0.2.3-alpha.3`，上游 pin 改为 `841f76d3c51966375ebed9b25512ebce4ac02079`，预置运行时重新打包为 420 个包（新增 25 个、退役 3 个）；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖同步 pin 到该版本。
+- 构建：24 个桌面定制补丁逐行重定基到 `@0.2.3-alpha.3`，并逐条通过正向应用与反向校验；客户端产物继续保留多行。
+- 工具链：`@deepseek-ai/cordis` 4.2.0-alpha.2、`@deepseek-ai/schemastery` 3.20.0-alpha.2 与 `cosmokit` 1.10.0-alpha.2 对齐内核声明的 peer 范围；`dsh-community-fabric` 的 Node.js 下限统一为 `>=24.22.3`。
+- 随包组件：`dshmarket` 升到 1.85.1，桌面补丁迁到新的清单上下文——宿主在检查期间填入代理或区域偏好不再改变更新身份；AA 手机远控桥按 alpha.3 的 peer 重建为 `2.2.0-desktop.c65aa2214d340.ra5308528`。
+- 内核接口：两个桌面工作区接入新内核的 IM、文档处理、朗读与语音合成、SSH 环境、共享纹理与原生/PTC 工具注册表等包，退役 `dsh-tool-executor-*` 与 `dsh-tool-office`；桌面 Host 进程对新出现的共享纹理 IPC 请求回复明确的「不可用」，不再按未知 IPC 失败。
+- 安装包：Windows x64 与 arm64 的 NSIS 单文件安装包按新运行时重打，八语种界面、跟随 Windows 显示语言、安装与卸载前关闭运行中的程序、升级沿用原安装目录等行为保持不变。
+- 修复：窗口在睡眠唤醒或长时间闲置后只画出界面框架、内容区全白时，现在会检测绘制面并原地重绘恢复；重绘无效才重载一次，仍空白则上报并可由恢复模式接手。
+- 修复：桌面 Host 的平台登录监视器把缺失的 `attempt` 视为空值，不再因读取 `phase` 抛出 `TypeError` 而停止监视。
+- **向导** 删除「内置插件」安装页，设置向导恢复为 5 步（欢迎、插件市场、远程控制、Computer Use、恢复模式）；完成向导后不再自动安装随包插件，也不再出现「部分内置插件未安装」的提示。
+- **安装包** 移除随包插件目录 `plugin/` 与它的预装机制（向导读取的插件清单、安装进度回传、三平台 `extraResources` 映射），安装包不再携带任何插件副本；插件统一从插件市场安装。
+- **维护** 移除 `plugins:update`、`build-plugin-manifest`、`check-plugin-updates`、`plugin-pins` 四个仓库脚本，`check:layout` 不再校验插件清单，`plugin/*.tgz` 的历史文件随之从仓库删除。
 
-彻底修复首次安装后白屏：alpha.3 的设置向导补丁丢失了 body portal，向导渲染在随后被隐藏的 `#root` 内，窗口只剩深色空屏。
+## 2.3.4 — 2026-11-26
 
-- **向导** 设置向导重新 portal 到 body 并带上 `data-desktop-onboarding-surface` 标记；`#root` 隐藏期间向导仍然可见。
-- **首帧** 主窗口创建即绘制 `#0f1115` 深色底，加载期显示品牌启动页（NONEAD DEEPSEEK HARNESS + 进度条），任何时候都不再是白屏。
-- **上报** 引导脚本最早注册 `error` / `unhandledrejection`，应用挂载前经桌面桥接上报主进程并打开恢复助手，引导崩溃不再静默。
-- **诊断** 启动期限 120 秒、每秒 `boot-trace` 采样、引导期全部 console 入日志；窗口隐藏 `#root` 且没有可见向导时记录 `onboarding-surface-hidden` 并自愈一次。
-- **兜底** 唤醒或托盘久置后截图判断整帧纯色，先强制重绘、仍空白再重载；顶部菜单等非页面像素不会再把空白伪装成正常画面。
+一次内核跟进发布，桌面外壳与随包组件同步到新内核：
 
+- 运行时：DSH 升级到 `0.2.3-alpha.2`，上游 pin 改为 `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`，预置运行时重新打包为 398 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖同步 pin 到该版本。
+- 构建：客户端产物改为保留多行（关闭上游的空白压缩），24 个桌面定制补丁因此可以继续逐行重定基到 `@0.2.3-alpha.2`，并逐条通过正向应用与反向校验。
+- 环境：Node.js 要求提高到 `>=24.22.3`（内核声明的下限），`@deepseek-ai/cordis` 4.2.0-alpha.1 与 `@deepseek-ai/schemastery` 3.20.0-alpha.1 对齐内核声明的 peer 范围。
+- 随包组件：`dshmarket` 升到 1.84.1（桌面补丁在 1.84.1 上重放通过），AA 手机远控桥按 alpha.2 的 peer 重建为 `r7d47d227`。
+- 安装包：Windows x64 与 arm64 的 NSIS 单文件安装包按新运行时重打，安装界面语言、关闭正在运行的程序、升级沿用原安装目录等行为与 2.3.2 一致。
 
-内核升级到 dsh `0.2.3-alpha.3`（`841f76d3`），随包运行时、桌面补丁、依赖族与预装插件一起对齐新内核。
+## 2.3.2 — 2026-11-24
 
-- **运行时** 内核 `0.2.3-alpha.3`（`841f76d3`）；随包运行时重装为 420 个包，新增 IM、朗读/语音、SSH 环境、frame forwarding、shared-texture、tool registry 等 25 个包，移除 `tool-executor-native`、`tool-executor-ptc`、`tool-office`。
-- **依赖** cordis 家族升到 `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2`、schemastery `3.20.0-alpha.2`；pnpm 升到 `11.28.5`，electron-builder / app-builder-lib 升到 `26.17.0`，`@earendil-works/pi-ai` 升到 `1.3.0`，对应补丁同步重定基。
-- **桌面** 24 个桌面补丁按 alpha.3 发布产物重写，原生目录选择、插件管理器、设置页与会话头的改动逐条移植到新压缩产物。
-- **桥接** Agents Anywhere 桥接按 alpha.3 的 peer 范围重打，上游来源不变。
-- **内置插件** 27 个预装插件对齐 npm 最新版（13 个升级）；`@deepseek-ai/dsh-tool-subagent` 随内核升到 `0.2.3-alpha.3`。
-- **插件市场** dshmarket 升到 `1.85.1`，桌面侧补丁同步到新版。
-- **安装器** 双架构单文件与 8 语言保持不变；清单启用长路径感知，旧卸载器返回 2 时改为就地非原子替换继续。
-- **恢复** 首次启动无法准备数据目录或 Profile 时不再静默跳过向导：仍保留首次运行向导，恢复助手无法打开时给出原生错误提示。
-- **窗口** 主窗口加载完成却一个元素都没渲染时不再无声等待：先无缓存重载自愈一次，再次为空则自动打开恢复助手并记录 `blank-document` 诊断（含尝试次数），不再把白屏留给用户（2026-11-30 补丁）。
+一次跨度较大的内核升级发布：
 
-## 2.3.3 — 2026-11-25
+- 运行时：DSH 升级到 `0.2.3-alpha.1`，上游 pin 改为 `d98f5d68519215da48f3002da2cb9c9d2068d81d`，预置运行时重新打包为 398 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖同步 pin 到该版本，cordis 家族跟进上游的 `next` 线（`@deepseek-ai/cordis` 4.2.0-alpha.1，loader/group/include 1.2.0-alpha.1，timer 1.3.0-alpha.1）。
+- 桌面定制：24 个构建产物补丁全部重定基到 `@0.2.3-alpha.1` 并逐条复核；新增 `dsh-host-authentication-token` 补丁，把进程级启动令牌导出给桌面外壳，`dsh-host-open-in-app` 的补丁点已被上游采纳因而不再需要补丁。
+- 桌面外壳：改用新内核的 IPC 凭据交接——Host 先上报 `starting` 与运行标识，父进程经 IPC 交付会话密钥，浏览器地址仍由 `webserver/entry-url` 派生的带令牌链接提供；HTTP 授权改成内核声明的路由策略，桌面浏览器门保留原有 403 文案。
+- 随包市场：`dshmarket` 由 1.73.21 升到 1.80.1，桌面补丁按新产物重定基；随包市场改用 `settings.section` 注册设置页。
+- 兼容性：随包的 AA 桥按同一上游提交以 `0.2.3-alpha.1` peers 重建（`2.2.0-desktop.caa12e7a2c181.r46c6025b`）；补齐 `dsh-deepseek-auth`、`dsh-client-config`、`dsh-client-script-realm`、`dsh-cua-mcp`、`dsh-timeline`、`dsh-computer-use`、`dsh-tool-executor-ptc`、`dsh-host-authentication-desktop` 等新内核拆分包。
+- 门禁：typecheck、两支测试（桌面 94 个文件 / 758 个用例、beta 173 个文件 / 1881 个用例）、构建、`verify:host`、`verify:desktop-runtime`、`verify:frontend`、`verify:safe-cleanup` 与 `check:vendored-runtime` 全绿。
+- Windows 安装包：NSIS 安装器改为跟随 Windows 显示语言的 8 语种界面（简中、英、日、西、法、德、俄、巴西葡语），仅在判定不出语言时才弹出选择框；安装与卸载前主动结束正在运行的程序，关不掉时改用各语言的提示，替代原先写死的中文对话框；升级安装沿用已有安装目录，首次安装仍落在 `C:\Program Files\Nonead DSH Desktop`；安装包图标由 `app-icon.png` 派生。
+- 版本号：产品 2.2.15 → **2.3.2**（两个桌面工作区同步）。
 
-内核升级到 dsh `0.2.3-alpha.2`（`4b399c39`），同时把随包组件与预装插件刷新到当前可用版本。
+## 2.2.15 — 2026-11-19
 
-- **运行时** 内核 `0.2.3-alpha.2`（`4b399c39`）；`engines.node` 提升到 `^24.22.3 || >=26.13.1`，主运行时锁定 Node `24.22.3`。
-- **依赖** cordis 家族升到 `4.2.0-alpha.1` / `1.2.0-alpha.1` / `1.3.0-alpha.1`，schemastery `3.20.0-alpha.1`；loader 与 include 回归 npm 官方包，仓库只保留 cordis 自身的构建。
-- **桌面** 父进程凭据握手保持新协议；`/api` RPC 与 `/api/remote.mux` 的 Peer 全程四参透传，断线重连不再被 `1001` 关闭。
-- **桥接** Agents Anywhere 桥接随内核重打（`aa12e7a2c181`），三个 peer 指向 `0.2.3-alpha.2`。
-- **内置插件** 27 个预装插件刷新到当前 npm 版本（12 个升级）；`@deepseek-ai/dsh-tool-subagent` 随内核升到 `0.2.3-alpha.2`。
-- **插件市场** dshmarket 维持 `1.83.3`：`1.84.1` 已发布但仍在 24 小时冷静期内，按仓库供应链策略暂不采纳。
-- **安装器** 双架构单文件、8 语言、装/卸前关闭运行实例、默认 `C:\Program Files\Nonead DSH Desktop`、已装沿用原路径，均保持不变。
+一次以内核与随包依赖跟进为主的发布：
 
-## 2.3.1 — 2026-11-24
+- 运行时：DSH 升级到 `0.2.2-rc.5`，上游 pin 改为 `9c2670d3bce5275e0d1610272958121af87787bb`，预置运行时重新打包为 375 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖同步 pin 到该版本。
+- 桌面定制：24 个构建产物补丁全部重定基到 `@0.2.2-rc.5`。rc.5 未改动补丁触点，补丁按新产物逐条复核后直接再生；`dsh-client-ui-workspace` 的类型声明仍只保留新增 toast 契约的那一行。
+- 随包市场：`dshmarket` 由 1.73.19 升到 1.73.21。1.73.21 把更新检查收敛进 `createUpdateNotificationMonitor`，桌面补丁的 `hostProvidedNpmVersions` 注入点随之移到 monitor 唯一调用 `checkUpdates` 的位置，缓存键一并纳入注入版本。
+- 兼容性：随包的 AA 桥按上游 v2.2.0 提交 `aa12e7a` 以 `0.2.2-rc.5` peers 重建（`2.2.0-desktop.caa12e7a2c181.r97f2390e`）；connector 补丁对新产物无需改动。
+- 门禁：typecheck、两支测试（94 个文件 / 747 个用例）、构建、`check:layout` 与 `check:ci` 全绿。
+- 版本号：产品 2.2.13 → **2.2.15**（两个桌面工作区同步）。
 
-运行时升到 DSH 0.2.3-alpha.1，整个桌面项目随之重建，并处理了内核的破坏性变更：
+## 2.2.13 — 2026-11-14
 
-- 运行时：内置 DeepSeek Harness 从 0.2.2-rc.5 升到 **0.2.3-alpha.1**（上游 commit `d98f5d685`，398 包重新 vendored、24 个桌面补丁全部重定基到新产物）。
-- 桌面认证：内核改为父进程随机凭据 + 私有 `desktop-auth` IPC 握手，桌面外壳同步移植——Host 先注册认证 Provider，再发布普通 URL；旧的「Token URL 换 Cookie」流程已随内核移除。
-- 桥接：Agents Anywhere 桥接按新内核的 peer 范围（`0.2.3-alpha.1`）重新生成，上游 commit 不变。
-- 内置插件：27 个插件全部对照 npm latest，18 个升级（`@a9i5k4/dsh-auto-memory` 3.4.4、`dsh-cost-meter` 1.9.87、`dsh-mcp-connector` 0.2.120、`dsh-context` 0.87.1、`dsh-excel-chat` 0.45.0 等）；`@deepseek-ai/dsh-tool-subagent` 随内核升到 **0.2.3-alpha.1**。
-- 插件市场：`dshmarket` 1.73.21 → **1.83.3**。
-- 安装器：Windows 安装包按架构各出一份单文件安装包（x64 与 arm64）；安装与卸载前会先关闭正在运行的应用，关不掉时按系统语言说明原因（简体中文、English、日本語、Español、Français、Deutsch、Русский、Português (Brasil)）；语言默认跟随 Windows 显示语言，判定不出时才询问。
-- 版本号：产品 2.2.14 → **2.3.1**（两个桌面工作区同步）。
+一次以内核与打包跟进为主的发布：
 
-## 2.2.14 — 2026-11-19
+- 运行时：DSH 升级到 `0.2.2-rc.3`，上游 pin 改为 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`，预置运行时重新打包为 375 个包；上游新增的可选包 `@deepseek-ai/dsh-deepseek-chat-import` 已在安装清单中按版本声明。
+- 桌面定制：24 个构建产物补丁全部重定基到 `@0.2.2-rc.3`。上游只改动了补丁触点附近的打包元数据：`dsh-web-frontend` 的入口资产随构建改名（`index-ghOpC9uV.js` → `index-Ciz7DZxv.js`），`dsh-client-ui-workspace` 的类型声明因新增 toast 契约多一行插入。
+- Linux 打包：恢复 AppImage / deb / rpm 的双架构构建，`meshcall` router 的原生二进制移出 `app.asar`，afterPack 审计不再以 native code is packed 失败。
+- 随包市场：`dshmarket` 由 1.73.17 升到 1.73.19，自更新补丁无需改动即可套用。
+- Windows 打包：fuses 校验不再从 `win-arm64-unpacked` 推断运行时 CPU。Windows 发布只带 x64 运行时载荷，此前按目录名推断会让 arm64 安装包声明一个它从未构建过的 arm64 运行时并失败；arm64 安装包由此重新通过完整校验。
+- 兼容性：随包的 AA 桥按上游 v2.2.0 提交 `aa12e7a`（许可证随上游改为 Apache-2.0）以 `0.2.2-rc.3` peers 重建；`upstream-reference.json` 复核后保留 35 条。
+- 版本号：产品 2.2.11 → **2.2.13**（两个桌面工作区同步）。
+## 2.2.11 — 2026-11-12
 
-运行时升到 DSH 0.2.2-rc.5，桥接与随包依赖同步重建：
+一次以内核跟进为主的发布：
 
-- 运行时：内置 DeepSeek Harness 从 0.2.2-rc.3 升到 **0.2.2-rc.5**（上游 commit `9c2670d3b`，375 包重新 vendored，24 个桌面补丁按新产物全部重定基）。
-- 桥接：Agents Anywhere 桥接按 rc.5 peer 范围重新打包（`2.2.0-desktop.caa12e7a2c181.r97f2390e`）。
-- 内置插件：27 个随包插件对过 npm latest，`dsh-context` 升到 **0.86.0**，其余 26 个已最新。
-- 插件市场：`dshmarket` 1.73.20 → **1.73.21**；桌面补丁适配新的 host-provided 市场更新链路。
-- 应用内升级：Windows 安装器恢复传递 NSIS 的 `--updated` 开关，原位升级不再落入「安装包仍保留」状态。
-- 安装器启动：安装包改由系统 shell 启动（不再直接创建进程），需要管理员权限时由 Windows 弹出用户账户控制确认；安装器没能启动时，更新卡片会显示首个失败原因与已尝试次数，并提供「手动下载安装包」按钮。
-- 版本号：产品 2.2.12 → **2.2.14**（两个桌面工作区同步）。
+- 运行时：DSH 升级到 `0.2.2-rc.2`，上游 pin 改为 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`，预置运行时按新版源码重新打包（374 个包）；新增 `scripts/disable-client-minify.mjs`，构建前关掉上游新加的空白压缩，让产物保持多行、桌面补丁仍可按行寻址。
+- 桌面定制：24 个构建产物补丁重定基到 `@0.2.2-rc.2`。上游把 CLI 拆成启动器与哈希实现文件、把 Agent Team 收进核心组合（`dsh-agent-team` 与 `dsh-client-ui-agent-team`，原 `dsh-experimental-agent-team-profile` 退役）、把 `plugins.bundle.hidden` 从 slot 契约移除，补丁、d.ts 与 `verify:host` 断言随新结构重写。
+- 随包市场：`dshmarket` 由 1.73.10 升到 1.73.17，自更新补丁按新增的 `releaseSources` 通道重定基；市场把 `zod` 钉到 4.6.6，与内核类型对齐。
+- 兼容性：随包的 AA 桥（`@agents-anywhere/dsh-bridge-next`）按上游 v2.1.0 提交 `e8f0cb9` 重建，peer 直接声明 `0.2.2-rc.2`，不再需要版本豁免；`compatibility.json` 的精确版本豁免仅作为旧桥的兜底保留。`dsh-skill-office` 的配置收敛为 `assetRoot` 与 `pythonEnvironment`。
+- 门禁：`verify:closure` 补上 3 个未声明的一等 peer（终端控制器、Office Kit、会话投影缓存）；`upstream-reference.json` 复核后保留 35 条、丢弃 4 条已随上游删除的文件。
+- 版本号：产品 2.2.8 → **2.2.11**（两个桌面工作区同步）。
 
-## 2.2.12 — 2026-11-14
+## 2.2.8 — 2026-11-04
 
-运行时升到 DSH 0.2.2-rc.3，Agents Anywhere 桥接同步上到 2.2.0，随包插件再刷一轮：
+一次以运行时跟进为主的发布，面向用户的功能没有变化：
 
-- 运行时：内置 DeepSeek Harness 从 0.2.2-rc.2 升到 **0.2.2-rc.3**（上游 commit `38a6a5c96`，375 包重新 vendored，24 个桌面补丁按新产物全部重定基）。
-- 桥接：Agents Anywhere 桥接从 2.1.0 升到 **2.2.0**（上游 commit `aa12e7a2c1`），peer 范围直接对齐 rc.3，启用远程控制不再需要写版本豁免；连接器健壮性补丁只剩 SyncFeed 溢出降级一处，其余改动已被上游实现。
-- 内置插件：27 个随包插件逐个对过 npm latest，14 个更新（如 `dsh-better-sidebar` 0.32.1 0.2.106、`@michengai/dsh-agency-agents` 1.3.1 随内核到 0.2.2-rc.3；`dsh-ppt-master` 保持 6.1.0（npm 上同名包已是另一个产品）。
-- 插件市场：`dshmarket` 1.73.17 → 1.73.19。
-- 依赖：补上 rc.3 新增的可选包 `@deepseek-ai/dsh-deepseek-chat-import`，以及它运行时闭包里的 `@deepseek-ai/dsh-tool-web`。
-- 版本号：产品 2.2.10 → **2.2.12**（两个桌面工作区同步）。
+- 运行时：DSH 升级到 `0.2.2-rc.1`，上游 pin 改为 `66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db`，预置运行时按新版源码重新打包（373 个包）；`upstream-reference.json` 记录的 39 条上游复制文件哈希复核后全部未变。
+- 随包市场：`dshmarket` 由 1.73.9 升到 1.73.10，桌面自更新补丁按新版代码结构重定基。
+- 桌面定制：24 个构建产物补丁随运行时版本改名为 `@0.2.2-rc.1` 并重新应用，补丁代码与 2.2.7 相同；本次上游变更只是版本号提升，构建产物无实质差异。
+- 版本号：产品 2.2.7 → **2.2.8**（两个桌面工作区同步）。
 
-### 内置插件清单（27 个）
+## 2.2.7 — 2026-11-03
 
-以下 27 个插件随安装包一起分发，首次启动后可在「插件」页随时启用、停用或卸载；名称后的数字是随包版本。
+一次以运行时跟进为主的发布：
 
-- `@a9i5k4/dsh-auto-memory` 3.4.5 — 自动记忆。开工前唤回相关历史与已定决策，并把日志自动沉淀成笔记、账本与白板；长任务可以跨会话接着做。
-- `@changfenhuang/dsh-genui` 0.17.0 — 生成式 UI。模型可用围栏在回复里渲染布局、图表、表单与流程图，面板上的点击还能回传给模型。
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.2 — 子 Agent 委派。给模型一个命名工具，把独立任务交给指定后端执行，完成通知与清理由运行时负责。
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Git 图谱。在空白会话里切换分支，查看提交图与 worktree 隔离，分支操作带安全守卫。
-- `@linxin666/dsh-client-ui-task-board` 0.4.22 — 任务看板。卡片由宿主托管并真实开会话执行，支持 cron 定时与休眠抑制，适合无人值守的巡检。
-- `@michengai/dsh-agency-agents` 1.3.2 — 专家库。内置 331 位可召唤的专业智能体与 5 个专家团，需要专业视角时直接点名。
-- `@michengai/dsh-archive-manager` 1.5.0 — 会话归档。归档、恢复、收藏与永久删除会话，并能诊断损坏的会话日志。
-- `@michengai/dsh-code-review` 1.0.15 — 代码审查。由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话，报告支持中英文。
-- `@michengai/dsh-skills-manager` 1.5.5 — 技能管理。统一加载并安全管理本机技能，支持从 GitHub 安装、预览更新与备份回退。
-- `@tt-a1i/archify-dsh` 1.2.0 — 架构图。以纯技能包接入 Archify，按描述生成架构图，用来梳理系统结构或表达技术方案。
-- `@wenaixi/dsh-superpower` 8.1.3 — 工程技能包。移植 obra/superpowers 的 15 个工程纪律技能，中英双语描述，每个都能单独开关。
-- `@yolk_vat-y/dsh-project-memory` 0.7.2 — 项目记忆。把文档与代码符号索引进本地库，检索带 path:line 出处；任务、读过的文件与踩坑经验也会留下。
-- `billion-context` 0.1.216 — 上下文压缩。把长会话折叠成摘要，用更小的窗口和更少的 token 跑完，官方称可支撑数月的单次会话。
-- `dsh-better-sidebar` 0.33.0 — 增强侧边栏。把文件树、编辑器、改动、任务与侧边聊天收进同一列，每个会话独立，并向其他插件开放侧栏注册服务。
-- `dsh-client-auto-continue` 0.20.2 — 自动续跑。请求被网络错误等非人为原因中断时自动补一条继续提示，也可开启成功后循环继续。
-- `dsh-config-manager` 0.12.0 — 配置管理。备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。
-- `dsh-context` 0.87.1 — 上下文洞察。用仪表板看清上下文由什么组成、怎么增长，需要时压缩，也可用 /context 命令。
-- `dsh-cost-meter` 1.9.92 — 费用看板。统计本会话、当日与历史的 token 与成本，内置 170+ 模型价格目录，还能查订阅额度与 Provider 余额。
-- `dsh-excel-chat` 0.45.0 — 表格对话。用自然语言读取、编辑与清洗表格，每次编辑后自动复查公式，核心操作不依赖本机装 Excel。
-- `dsh-find-plugins` 0.3.0 — 插件发现。聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序。
-- `dsh-github-skills` 0.2.1 — GitHub 工作流技能。以 OpenAI Codex 的语义为上游基线，适配 DSH 的多 provider、审批与按需加载。
-- `dsh-markitdown` 0.2.2 — 文档转 Markdown。调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址转成模型可读的正文。
-- `dsh-mcp-connector` 0.2.121 — MCP 连接器。内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。
-- `dsh-nonead-prompt-recall` 0.8.8 — 输入历史。空输入框按 ↑ 召回上一条指令，按工作区保存且重启不丢；改写按钮可在保留 @ 引用时优化草稿。
-- `dsh-nonead-prompt-rewind` 0.6.1 — 对话回退。一键就地回退到任意更早的用户消息并回填输入框，写类工具改过的文件也能一并还原。
-- `dsh-ppt-master` 6.1.0 — PPT 生成。按内容产出可编辑 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。
-- `dsh-remotion` 0.13.4 — 视频工作台。把 React 工程做成视频，内置官方技能、模板、素材排序、Studio 预览与 MP4 导出。
+- 运行时：DSH 升级到 `0.2.2-alpha.3`，上游 pin 改为 `05b1cae8db6e674c5685101494d4eec24652424a`，预置运行时按新版源码重新打包（373 个包）；`upstream-reference.json` 记录的 39 条上游复制文件哈希复核后全部未变。
+- 随包市场：`dshmarket` 由 1.73.1 升到 1.73.9。
+- 桌面定制：24 个构建产物补丁按 `0.2.2-alpha.3` 重新生成，其中会话标题行、设置页桌面图标与引导页 wordmark（`NONEAD DEEPSEEK`）三处按新代码结构重写。
+- 版本号：产品 2.2.6 → **2.2.7**（两个桌面工作区同步）。
 
-## 2.2.10 — 2026-11-12
+## 2.2.6 — 2026-11-02
 
-运行时升到 DSH 0.2.2-rc.2，并适配了新内核的一批破坏性变更：
+一次以稳定性与门禁强度为主的维护发布，功能范围不变：
 
-- 运行时：内置 DeepSeek Harness 从 0.2.2-rc.1 升到 **0.2.2-rc.2**（上游 commit `ddac96760`，374 包重新 vendored、24 个桌面补丁重定基）。`dsh-experimental-agent-team` 转正为 `@deepseek-ai/dsh-agent-team`；`dsh-error` 等改为 peer 依赖，由应用显式声明。
-- 桥接：Agents Anywhere 桥接仍为 2.1.0 线，peer 范围早于 rc.2；启用远程控制时应用会向 Profile 的 `compatibility.json` 写入精确版本豁免，桥接继续正常加载。
-- 内置插件：`@deepseek-ai/dsh-tool-subagent` 随内核升到 0.2.2-rc.2，与运行时依赖链一致；随包插件从 35 个减到 **27 个**：`@linxin666/dsh-client-ui-skill-explorer`、`@weibaohui/skills-management`、`dsh-image-gen`、`dsh-nonead-ursim`、`dsh-nonead-universal-robots`、`dsh-superagent`、`dsh-univer-office` 与 `dshmarket` 退出预装清单，另 7 个随 npm 升级（`dshmarket` 仍按 pin 随安装包构建插件市场，只是不再预装）；完整清单见下文。
-- 文档：8 语 README 与 `THIRD_PARTY_NOTICES` 同步到新版本事实。
-- 版本号：产品 2.2.9 → **2.2.10**（两个桌面工作区同步）。
-
-### 内置插件清单（27 个）
-
-以下 27 个插件随安装包一起分发，首次启动后可在「插件」页随时启用、停用或卸载；名称后的数字是随包版本。
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — 自动记忆。开工前唤回相关历史与已定决策，并把日志自动沉淀成笔记、账本与白板；长任务可以跨会话接着做。
-- `@changfenhuang/dsh-genui` 0.17.0 — 生成式 UI。模型可用围栏在回复里渲染布局、图表、表单与流程图，面板上的点击还能回传给模型。
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.1 — 子 Agent 委派。给模型一个命名工具，把独立任务交给指定后端执行，完成通知与清理由运行时负责。
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Git 图谱。在空白会话里切换分支，查看提交图与 worktree 隔离，分支操作带安全守卫。
-- `@linxin666/dsh-client-ui-task-board` 0.4.21 — 任务看板。卡片由宿主托管并真实开会话执行，支持 cron 定时与休眠抑制，适合无人值守的巡检。
-- `@michengai/dsh-agency-agents` 1.3.1 — 专家库。内置 331 位可召唤的专业智能体与 5 个专家团，需要专业视角时直接点名。
-- `@michengai/dsh-archive-manager` 1.4.1 — 会话归档。归档、恢复、收藏与永久删除会话，并能诊断损坏的会话日志。
-- `@michengai/dsh-code-review` 1.0.14 — 代码审查。由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话，报告支持中英文。
-- `@michengai/dsh-skills-manager` 1.5.3 — 技能管理。统一加载并安全管理本机技能，支持从 GitHub 安装、预览更新与备份回退。
-- `@tt-a1i/archify-dsh` 1.2.0 — 架构图。以纯技能包接入 Archify，按描述生成架构图，用来梳理系统结构或表达技术方案。
-- `@wenaixi/dsh-superpower` 8.1.2 — 工程技能包。移植 obra/superpowers 的 15 个工程纪律技能，中英双语描述，每个都能单独开关。
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — 项目记忆。把文档与代码符号索引进本地库，检索带 path:line 出处；任务、读过的文件与踩坑经验也会留下。
-- `billion-context` 0.1.216 — 上下文压缩。把长会话折叠成摘要，用更小的窗口和更少的 token 跑完，官方称可支撑数月的单次会话。
-- `dsh-better-sidebar` 0.32.1 — 增强侧边栏。把文件树、编辑器、改动、任务与侧边聊天收进同一列，每个会话独立，并向其他插件开放侧栏注册服务。
-- `dsh-client-auto-continue` 0.20.2 — 自动续跑。请求被网络错误等非人为原因中断时自动补一条继续提示，也可开启成功后循环继续。
-- `dsh-config-manager` 0.12.0 — 配置管理。备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。
-- `dsh-context` 0.87.1 — 上下文洞察。用仪表板看清上下文由什么组成、怎么增长，需要时压缩，也可用 /context 命令。
-- `dsh-cost-meter` 1.9.87 — 费用看板。统计本会话、当日与历史的 token 与成本，内置 170+ 模型价格目录，还能查订阅额度与 Provider 余额。
-- `dsh-excel-chat` 0.45.0 — 表格对话。用自然语言读取、编辑与清洗表格，每次编辑后自动复查公式，核心操作不依赖本机装 Excel。
-- `dsh-find-plugins` 0.3.0 — 插件发现。聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序。
-- `dsh-github-skills` 0.2.1 — GitHub 工作流技能。以 OpenAI Codex 的语义为上游基线，适配 DSH 的多 provider、审批与按需加载。
-- `dsh-markitdown` 0.2.2 — 文档转 Markdown。调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址转成模型可读的正文。
-- `dsh-mcp-connector` 0.2.120 — MCP 连接器。内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。
-- `dsh-nonead-prompt-recall` 0.8.8 — 输入历史。空输入框按 ↑ 召回上一条指令，按工作区保存且重启不丢；改写按钮可在保留 @ 引用时优化草稿。
-- `dsh-nonead-prompt-rewind` 0.6.1 — 对话回退。一键就地回退到任意更早的用户消息并回填输入框，写类工具改过的文件也能一并还原。
-- `dsh-ppt-master` 6.1.0 — PPT 生成。按内容产出可编辑 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。
-- `dsh-remotion` 0.13.1 — 视频工作台。把 React 工程做成视频，内置官方技能、模板、素材排序、Studio 预览与 MP4 导出。
-
-## 2.2.9 — 2026-11-10
-
-运行时升到 DSH 0.2.2-rc.1，内置插件补到 35 个，开箱即用的引导页也换了讲法：
-
-- 运行时：内置 DeepSeek Harness 从 0.2.2-alpha.3 升到 **0.2.2-rc.1**（上游 commit `66491b0`，cordis 家族转正到 4.1.0、schemastery 3.19.0）。`vendor/dsh-runtime/0.2.2-rc.1` 由本地上游源码重建为 373 个包，包集合与上一版完全一致；24 个桌面补丁全部重定基到新产物，根 `resolutions` 与两个桌面工作区的 DSH 依赖一并指向新版本，`yarn check:vendored-runtime` 双通道通过。
-- 引导页：装机向导的「开箱即用」不再先列出全部插件，只按大类说明这批预装插件能做什么；点开始安装后，每个插件轮到时展示名称、版本、所属大类与完整说明，并致谢作者——「感谢 X 带来这个插件」。
-- 内置插件：随包插件从 30 个补到 **35 个**，新增 `@changfenhuang/dsh-genui`、`@deepseek-ai/dsh-tool-subagent`、`@linxin666/dsh-client-ui-task-board`、`@weibaohui/skills-management`、`billion-context`、`dsh-client-auto-continue`、`dsh-cost-meter`、`dsh-markitdown`、`dsh-nonead-prompt-rewind`、`dshmarket`；`dsh-api-client`、`dsh-design`、`dsh-doc-reader`、`dsh-rewind-plugin` 与 `@kenz1117/dsh-ui-usage-billing` 退出随包清单。
-- 插件升级：`dsh-ppt-master` 6.1.0 → 6.1.0，`dsh-config-manager` 0.12.0 → 0.6.0，`@michengai/dsh-skills-manager` 1.5.3 → 1.4.0，`dsh-better-sidebar` 0.32.1 → 0.30.1，`dsh-context` 0.87.1 → 0.83.0，其余随 npm latest。
-- 插件清单：`plugin/manifest.json` 升到 v4，每个条目带上分类与作者，安装向导据此分组与致谢。
-- 版本号：产品 2.2.6 → **2.2.9**（两个桌面工作区同步）。
-- 启动告警：未启用远程控制的 Profile 不再把桥接条目写进 cordis 覆盖层，`patch: entry "agents-anywhere-bridge-next" not found` 不再出现在每次启动的日志里；已启用该功能的 Profile 行为不变，仍写 `dshHome` 与打包安装的重定向路径。
-- 内置插件：`dsh-nonead-ursim` 升到 **0.3.15**，描述改为离线仿真定位（此前与真机插件 `dsh-nonead-universal-robots` 逐字节相同，容易让人在真机场景误装）。
-- 内置桥接：`Agents Anywhere` 桥接插件升到 **2.1.0** 线（上游 tag `v2.1.0`）。AA 明确要求 Desktop/Connector 升 MINOR 版本时插件同步升级，否则本机连接会一直停在等待状态；随包产物仍是自建的 desktop 变体，连接器健壮性补丁已按 2.1.0 重做。
-- 插件升级：`@michengai/dsh-archive-manager` 1.4.1 0.7.0，`dsh-context` 0.87.1 1.73.17。
-
-### 内置插件清单（35 个）
-
-以下 35 个插件随安装包一起分发，首次启动后可在「插件」页随时启用、停用或卸载；名称后的数字是随包版本。
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — 自动记忆。开工前唤回相关历史与已定决策，并把日志自动沉淀成笔记、账本与白板；长任务可以跨会话接着做。
-- `@changfenhuang/dsh-genui` 0.17.0 — 生成式 UI。模型可用围栏在回复里渲染布局、图表、表单与流程图，面板上的点击还能回传给模型。
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.1 — 子 Agent 委派。给模型一个命名工具，把独立任务交给指定后端执行，完成通知与清理由运行时负责。
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Git 图谱。在空白会话里切换分支，查看提交图与 worktree 隔离，分支操作带安全守卫。
-- `@linxin666/dsh-client-ui-skill-explorer` 0.4.16 — 技能中心。按来源浏览已加载的技能，可开关模型调用，也能新建或删除技能。
-- `@linxin666/dsh-client-ui-task-board` 0.4.21 — 任务看板。卡片由宿主托管并真实开会话执行，支持 cron 定时与休眠抑制，适合无人值守的巡检。
-- `@michengai/dsh-agency-agents` 1.3.1 — 专家库。内置 331 位可召唤的专业智能体与 5 个专家团，需要专业视角时直接点名。
-- `@michengai/dsh-archive-manager` 1.4.1 — 会话归档。归档、恢复、收藏与永久删除会话，并能诊断损坏的会话日志。
-- `@michengai/dsh-code-review` 1.0.14 — 代码审查。由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话，报告支持中英文。
-- `@michengai/dsh-skills-manager` 1.5.3 — 技能管理。统一加载并安全管理本机技能，支持从 GitHub 安装、预览更新与备份回退。
-- `@tt-a1i/archify-dsh` 1.2.0 — 架构图。以纯技能包接入 Archify，按描述生成架构图，用来梳理系统结构或表达技术方案。
-- `@weibaohui/skills-management` 0.9.3 — 技能市场。一个页面管理本机各类 coding agent 的技能，内置 6600+ 技能市场，并统计每个技能的注入开销。
-- `@wenaixi/dsh-superpower` 8.1.2 — 工程技能包。移植 obra/superpowers 的 15 个工程纪律技能，中英双语描述，每个都能单独开关。
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — 项目记忆。把文档与代码符号索引进本地库，检索带 path:line 出处；任务、读过的文件与踩坑经验也会留下。
-- `billion-context` 0.1.216 — 上下文压缩。把长会话折叠成摘要，用更小的窗口和更少的 token 跑完，官方称可支撑数月的单次会话。
-- `dsh-better-sidebar` 0.32.1 — 增强侧边栏。把文件树、编辑器、改动、任务与侧边聊天收进同一列，每个会话独立，并向其他插件开放侧栏注册服务。
-- `dsh-client-auto-continue` 0.20.2 — 自动续跑。请求被网络错误等非人为原因中断时自动补一条继续提示，也可开启成功后循环继续。
-- `dsh-config-manager` 0.12.0 — 配置管理。备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。
-- `dsh-context` 0.87.1 — 上下文洞察。用仪表板看清上下文由什么组成、怎么增长，需要时压缩，也可用 /context 命令。
-- `dsh-cost-meter` 1.9.87 — 费用看板。统计本会话、当日与历史的 token 与成本，内置 170+ 模型价格目录，还能查订阅额度与 Provider 余额。
-- `dsh-excel-chat` 0.45.0 — 表格对话。用自然语言读取、编辑与清洗表格，每次编辑后自动复查公式，核心操作不依赖本机装 Excel。
-- `dsh-find-plugins` 0.3.0 — 插件发现。聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序。
-- `dsh-github-skills` 0.2.1 — GitHub 工作流技能。以 OpenAI Codex 的语义为上游基线，适配 DSH 的多 provider、审批与按需加载。
-- `dsh-image-gen` 0.11.1 — 图片生成。用说话的方式画图与改图，支持 Gemini、OpenAI、Seedream、DashScope 与本地 ComfyUI，也能用订阅账号免 Key。
-- `dsh-markitdown` 0.2.2 — 文档转 Markdown。调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址转成模型可读的正文。
-- `dsh-mcp-connector` 0.2.120 — MCP 连接器。内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。
-- `dsh-nonead-prompt-recall` 0.8.8 — 输入历史。空输入框按 ↑ 召回上一条指令，按工作区保存且重启不丢；改写按钮可在保留 @ 引用时优化草稿。
-- `dsh-nonead-prompt-rewind` 0.6.1 — 对话回退。一键就地回退到任意更早的用户消息并回填输入框，写类工具改过的文件也能一并还原。
-- `dsh-nonead-universal-robots` 0.8.6 — UR 机械臂。用自然语言驱动 Universal Robots 协作臂，读位姿、关节运动、画图与 I/O 都能做。
-- `dsh-nonead-ursim` 0.3.15 — UR 仿真。在离线仿真里编排并验证机械臂动作，先把轨迹与逻辑跑通再上真机。
-- `dsh-ppt-master` 6.1.0 — PPT 生成。按内容产出可编辑 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。
-- `dsh-remotion` 0.13.1 — 视频工作台。把 React 工程做成视频，内置官方技能、模板、素材排序、Studio 预览与 MP4 导出。
-- `dsh-superagent` 0.1.0 — 主动式智能体原型。监听一个 GitHub 仓库（可选飞书），按 Policy 把被授权的请求转成工单并在独立会话执行（DeepSeek 研究原型，非官方产品）。
-- `dsh-univer-office` 0.4.0 — Office 集成。把表格、文档、演示、画布与多维表接进 DSH，改动可在对话里预览、批准或丢弃。
-- `dshmarket` 1.73.17 — 可视化插件市场。在 DSH 里浏览、搜索社区插件并一键安装，装错了也能在插件页停用。
-
-## 2.2.6 — 2026-11-03
-
-运行时升级到 DSH 0.2.2-alpha.3，并把内置插件补到 30 个：
-
-- 运行时：内置 DeepSeek Harness 从 0.2.2-alpha.2 升到 **0.2.2-alpha.3**（上游 commit `05b1cae`，含 cordis 4.0.6-alpha.2、cosmokit 1.8.7-alpha.2 等 vendor 更新）。`vendor/dsh-runtime/0.2.2-alpha.3` 由本地上游源码重建为 373 个包，根 `resolutions` 与两个桌面工作区的 DSH 依赖一并指向新版本，`yarn check:vendored-runtime` 双通道通过。
-- 新增插件：`dsh-superagent` 0.1.0（DeepSeek 研究原型：监听 GitHub 与飞书，把被授权的请求转成工单并在独立会话中执行，Web 面板汇总待人工处理项；由 `deepseek-ai/dsh-superagent-prototype` 的官方构建链产出）。
-- 插件刷新：`dsh-remotion` 升到 0.10.4；未发布的 `dsh-design-skills` 由 `dsh-design` 取代；其余 `@michengai/dsh-agency-agents` 1.3.1 1.2.0、`@michengai/dsh-code-review` 1.0.14 1.2.28、`dsh-config-manager` 0.12.0 0.80.3、`dsh-rewind-plugin` 0.19.2 跟随 npm latest。
-- 内置市场：`dshmarket` 升到 1.73.9。
-- 工具：新增 `yarn plugins:update`，把 `plugin/` 下全部插件刷新到 npm latest 并重建清单。
-- 版本号：产品 2.2.5 → **2.2.6**（两个桌面工作区同步）。
-
-### 内置插件清单（30 个）
-
-以下 30 个插件随安装包一起分发，首次启动后可在「插件」页随时启用、停用或卸载；名称后的数字是随包版本。
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — 自动记忆。开工前自动注入相关的历史工作记录与已定决策，不必手动提示；跨会话累积的上下文留在本机，随时可检索。
-- `@kenz1117/dsh-ui-usage-billing` 1.8.1 — 用量与费用看板。在侧边栏集中展示调用用量指标与开销明细，便于随时核对成本。
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Git 分支图谱。以图形展示提交历史与分支走向，并可在空白会话中直接切换分支，不必回到终端执行 git 命令。
-- `@linxin666/dsh-client-ui-skill-explorer` 0.4.14 — 技能中心。按来源浏览当前已加载的技能，查看每个技能的用途，判断某个能力由谁提供。
-- `@michengai/dsh-agency-agents` 1.3.1 — 专家库。内置 331 位可召唤的专业智能体，覆盖工程、设计、市场、法务等多个职能；需要某一领域的判断时直接召唤对应专家执行，而不是让主会话代为分析。
-- `@michengai/dsh-archive-manager` 1.4.1 — 会话归档。归档、恢复、收藏与永久删除会话，并能诊断损坏的会话日志；日常清理不必删掉还想留着的记录。
-- `@michengai/dsh-code-review` 1.0.14 — 代码审查。采用 Codex 风格的审查流程，由原生独立子 Agent 执行，审查范围可灵活选定（改动、提交区间或整个仓库）。
-- `@michengai/dsh-skills-manager` 1.5.3 — 技能管理。统一加载并安全管理本机的 Agent 技能，启停与来源一目了然。
-- `@tt-a1i/archify-dsh` 1.2.0 — 架构图。把系统结构或业务流程转成可交互的架构图、流程图、时序图、数据流图与状态图。
-- `@wenaixi/dsh-superpower` 8.1.2 — 工程技能包。包含 15 个 superpowers 工程技能，中英双语可用。
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — 项目记忆。为文档（PDF、Markdown）与代码符号建立索引，之后用检索代替反复通读。
-- `dsh-api-client` 0.2.0 — API 调试。在编辑器内发起 HTTP 请求并查看响应，用于接口联调。
-- `dsh-better-sidebar` 0.32.1 — 更好用的侧边栏。把文件树、编辑器、改动、任务与侧边聊天合成一栏，每个会话相互独立；同时向其他插件开放侧栏标签与文件查看器的注册服务。
-- `dsh-config-manager` 0.12.0 — 配置管理。备份、恢复、导出、导入、迁移与同步 DSH 配置，换机或重装后可整体搬回。
-- `dsh-context` 0.87.1 — 上下文洞察与管理。查看当前上下文占用，并在接近上限时进行压缩。
-- `dsh-design` 0.2.0 — 设计系统技能。约束设计选择，并用 `design_audit` 实测渲染页面的字阶、对比度、间距与配色漂移。
-- `dsh-doc-reader` 0.2.0 — 文档读取。解析 PDF、Word 等文件的正文内容，让模型直接读到文档文字，而不是只有文件名。
-- `dsh-excel-chat` 0.45.0 — 表格对话。用自然语言操作 Excel 工作表，不必记忆函数与单元格坐标。
-- `dsh-find-plugins` 0.3.0 — 插件搜索。跨五个社区目录检索插件，同时用 GitHub 与 npm 做实时搜索。
-- `dsh-github-skills` 0.2.1 — GitHub 工作流技能。改编自 OpenAI Codex 的 GitHub 相关技能。
-- `dsh-image-gen` 0.10.2 — 图片生成。接入 Gemini、OpenAI 等渠道，完成画图与改图。
-- `dsh-mcp-connector` 0.2.120 — MCP 连接器。连接 MCP 服务，并在多个服务之间统一搜索与调用工具。
-- `dsh-nonead-prompt-recall` 0.8.8 — 输入历史。输入框为空时按 ↑ 召回上一条指令。
-- `dsh-nonead-universal-robots` 0.8.5 — UR 机械臂。用自然语言直接控制 Universal Robots 机械臂，省去手写脚本。
-- `dsh-nonead-ursim` 0.3.13 — UR 仿真。在离线仿真中编排机械臂动作，不接真机也能先验证轨迹。
-- `dsh-ppt-master` 6.1.0 — PPT 生成。根据给定内容生成演示文稿。
-- `dsh-remotion` 0.13.1 — 视频制作。在 DSH 里用 React 工程渲染视频。
-- `dsh-rewind-plugin` 0.19.2 — 对话回退。在同一窗口内回退对话，并同步恢复工作区文件。
-- `dsh-superagent` 0.1.0 — 超级智能体原型。监听 GitHub 与飞书，把被授权的请求转成工单并在独立会话中执行，Web 面板汇总待人工处理项（DeepSeek 研究原型，非官方产品）。
-- `dsh-univer-office` 0.4.0 — Office 文档。DSH 与 Univer 集成，支持表格、文档与演示。
-
-## 2.2.4 — 2026-10-31
-
-版本号推进，无功能变更：
-
-- 版本号：产品 2.2.3 → **2.2.4**（两个桌面工作区同步）。
+- 长期运行：生命周期证据把 `monotonicMs` 按 24 小时上限校验，桌面连续运行超过一天后所有证据停写（包括宿主退出）；改用宿主在线时长上限，单次启动时长仍保留 24 小时限制。
+- 启动器：入口判定改为 `realpath` 归一并对 Windows 大小写兜底，修复 npm/pnpm 全局 bin 符号链接下 `dsh-plugin-desktop-beta` 静默退出。
+- 资源释放：宿主未确认退出时不再跳过 native 绑定与 RPC 监听器的释放；启动失败保留原始原因而不是被清理错误覆盖。
+- 安全：日志与诊断包的遮蔽补上 base64 与 JWT 凭证明文；私有文件读取改为校验后读取同一 inode（TOCTOU）；数据目录嵌套守卫修复 `..cache` 子目录绕过。
+- 数据安全：数据操作锁按 inode 校验记录，记录消失映射为既有的 `busy` 错误；恢复出厂设置在清理外部偏好之前先重建空数据目录，失败不再留下没有数据目录的安装。
+- 更新检查：非 200 响应显式释放 body，避免连接滞留到垃圾回收。
+- 设置页：LAN 确认对话框补齐初始焦点、Escape、Tab 循环与关闭后的焦点归还。
+- 插件市场：provider 页有效上限与已发布 schema 对齐为 200，修复合法的 `defaultLimit: 150` 来源永久不可用。
+- 门禁：新增发布 pin 校验（溯源记录的提交、仓库与 39 条上游文件哈希用上游实际字节复核）、八语言 README/CHANGELOG 版本一致性、第三方声明一致性（`verify:notices:check` 接入 check/CI 与五个打包入口）；第三方声明重新生成（DSH `0.2.1-rc.2` → `0.2.2-alpha.2`，市场 1.73.1），并允许 Blue Oak 许可证。
+- 版本号：产品 2.2.3 → **2.2.6**（两个桌面工作区同步）。
 
 ## 2.2.3 — 2026-10-29
 
@@ -282,6 +129,7 @@
 - 边界：恢复助手与 Profile 选择页来自共享工作区 `dsh-plugin-desktop-beta`，仍只有中英双语。
 - 版本号：产品 2.2.2 → **2.2.3**（两个桌面工作区同步）。
 - 文档：README 与 CHANGELOG 新增日语、西班牙语、法语、德语、俄语与巴西葡萄牙语版本；双语门禁扩展为多语言记录（每条记录至少两份文档）。
+
 
 ## 2.2.2 — 2026-10-28
 

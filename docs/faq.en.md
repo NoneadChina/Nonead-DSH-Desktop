@@ -1,6 +1,6 @@
 # Nonead DSH Desktop FAQ
 
-This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 2.2.14. The feature scope follows the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
+This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 2.2.15. The feature scope follows the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
 
 ## What is Nonead DSH Desktop?
 
@@ -72,7 +72,7 @@ Choose "Skip this version" on the update card. The choice is written into the ap
 
 ## What if an update fails or the new version misbehaves?
 
-Download and installer failures never damage the running version. When an installation fails, the tray and the update card offer "Retry install"; the downloaded, prepared installer is kept, so retrying does not download it again. When the installer never starts (for example because the User Account Control prompt on Windows was cancelled), the update card shows the first line of the reason the installer reported and how many times this process has attempted it, and offers a "Download installer manually" button so you can fetch the installer again outside the in-app installation. If you already installed a version that misbehaves, the recovery assistant can roll back to a saved configuration snapshot — the selectable snapshots are not limited to the last successful start but also include those taken before installation and plugin changes or before a profile repair, and every restore first backs up the current configuration, so the rollback itself can be rolled back.
+Download and installer failures never damage the running version. When an installation fails, the tray and the update card offer "Retry install"; the downloaded, prepared installer is kept, so retrying does not download it again. The card also shows the first line the installer reported (for example a refused administrator elevation) and how many attempts have run, which separates a failure that recurs every time from a transient one. If every retry stops on the same line, retrying will not start working — that is what happens when the installer asks for administrator rights and the system or a group policy refuses — so use "Download the installer manually" on the card to open the official download page and install once by hand. If you already installed a version that misbehaves, the recovery assistant can roll back to a saved configuration snapshot — the selectable snapshots are not limited to the last successful start but also include those taken before installation and plugin changes or before a profile repair, and every restore first backs up the current configuration, so the rollback itself can be rolled back.
 
 ## Is the installer signature checked?
 

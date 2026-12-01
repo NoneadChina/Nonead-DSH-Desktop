@@ -13,262 +13,110 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
-## 2.3.5 — 2026-11-30
+## 2.3.6 — 2026-11-30
 
-Corrige la ventana principal en blanco que algunas instalaciones mostraban tras el arranque: la ventana ahora vigila tanto «¿terminó de cargar?» como «¿se dibujó algo?», en lugar de suponer que una carga completada implica una ventana utilizable.
+Una versión de seguimiento del núcleo que lleva los shells de escritorio y los componentes incluidos al nuevo runtime:
 
-- **Ventana** Si el documento principal no termina de cargar en 20 segundos, o termina sin dibujar contenido en `#root` (incluido un marcador de arranque vacío), se recarga una vez sin caché. Si vuelve a fallar, se abre el Asistente de recuperación y se registra un diagnóstico `load-stalled` / `blank-document` con `readyState`, los recuentos de hijos y texto de `#root`, el marcador de arranque y los estados de los subrecursos fallidos.
-- **Diagnóstico** Cada carga completada del documento principal registra `load-finish` con su duración y número de intentos, de modo que un arranque que se detiene antes de que el Host esté listo ya no es una sola línea de evidencia.
-- **Arranque** El estilo de carga y el script de arranque se insertan buscando `<head>` o `<html>` en lugar de la etiqueta literal `<head>`; un índice sin head o con `<HTML>` ya no los pierde en silencio y una ventana vacía al menos muestra el estado de carga.
-- **Runtime** Se corrigió el vigilante de inicio de sesión de plataforma que se detenía con `undefined.phase` en dsh `0.2.3-alpha.3`; el inicio de sesión automático del navegador ya no se detiene tras el primer arranque.
+- Runtime: DSH sube a `0.2.3-alpha.3`, el pin de origen pasa a `841f76d3c51966375ebed9b25512ebce4ac02079` y el runtime incluido se reempaqueta en 420 paquetes (25 nuevos, 3 retirados); todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo quedan fijadas a esa versión.
+- Compilación: los 24 parches de escritorio se rebasan línea por línea a `@0.2.3-alpha.3` y superan la aplicación directa y la verificación inversa; los paquetes de cliente siguen en varias líneas.
+- Cadena de herramientas: `@deepseek-ai/cordis` 4.2.0-alpha.2, `@deepseek-ai/schemastery` 3.20.0-alpha.2 y `cosmokit` 1.10.0-alpha.2 siguen los rangos peer declarados por el núcleo, y `dsh-community-fabric` adopta el mismo mínimo `>=24.22.3`.
+- Componentes incluidos: `dshmarket` sube a 1.85.1 con su parche migrado al nuevo contexto de inventario (una comprobación deja de cambiar de identidad cuando el host rellena preferencias de proxy o región), y el puente AA se reconstruye para los peers de alpha.3 como `2.2.0-desktop.c65aa2214d340.ra5308528`.
+- Superficie del núcleo: los shells incorporan los nuevos paquetes de IM, herramientas de documentos, lectura en voz alta y síntesis de voz, entornos SSH, texturas compartidas y registros de herramientas nativas/PTC, retiran `dsh-tool-executor-*` y `dsh-tool-office`, y el proceso Host responde a la nueva petición IPC de textura compartida con un error explícito de no disponible.
+- Instaladores: se reconstruyen los NSIS de archivo único para Windows x64 y arm64, manteniendo la interfaz en ocho idiomas, el idioma de Windows por defecto, el cierre de la aplicación en ejecución antes de instalar y desinstalar, y la reutilización del directorio existente.
+- Corrección: cuando una ventana vuelve de la suspensión o de un periodo largo de inactividad con solo el marco pintado, ahora detecta la superficie de dibujo inactiva y la repinta en el sitio; solo si la zona de cliente sigue vacía recarga una vez, y un documento aún en blanco se notifica para que Recovery lo retome.
+- Corrección: el vigía de inicio de sesión de plataforma del Host de escritorio trata un `attempt` ausente como vacío en el nuevo kernel, por lo que ya no se detiene con `TypeError` al leer `phase`.
+- **Asistente** Se elimina la página de instalación de «Plugins incluidos»: el asistente vuelve a cinco pasos (Bienvenida, Mercado de plugins, Control remoto, Computer Use, Recuperación) y, al terminar, ya no instala plugins desde el instalador ni informa de fallos parciales.
+- **Instalador** Se eliminan el directorio `plugin/` y su mecanismo de preinstalación (el manifiesto que leía el asistente, el progreso de instalación y las `extraResources` de las tres plataformas), así que el instalador ya no incluye copias de plugins; los plugins se instalan desde el mercado.
+- **Mantenimiento** Desaparecen los scripts `plugins:update`, `build-plugin-manifest`, `check-plugin-updates` y `plugin-pins`, `check:layout` ya no valida un manifiesto de plugins y los archivos `plugin/*.tgz` rastreados salen del repositorio.
 
-Corrige la ventana en blanco tras la primera instalación: el parche del asistente de configuración de alpha.3 perdió su portal al body, así que el asistente se dibujaba dentro del `#root` que ese mismo flujo oculta y solo quedaba una ventana oscura vacía.
+## 2.3.4 — 2026-11-26
 
-- **Asistente** El asistente vuelve a usar un portal al body y lleva la marca `data-desktop-onboarding-surface`, por lo que sigue visible mientras `#root` está oculto.
-- **Primer fotograma** La ventana principal pinta `#0f1115` desde su creación y muestra una página de arranque de marca (NONEAD DEEPSEEK HARNESS + barra de progreso) durante la carga; nunca queda en blanco.
-- **Notificación** El script de arranque registra primero `error` / `unhandledrejection` y avisa al proceso principal mediante el puente de escritorio antes de montar, de modo que un fallo abre el asistente de recuperación.
-- **Diagnóstico** Límite de arranque de 120 segundos, muestras `boot-trace` cada segundo y todo el console durante el arranque; si `#root` está oculto y no hay asistente visible se registra `onboarding-surface-hidden` y se autorrepara una vez.
-- **Respaldo** Tras reanudar o permanecer en la bandeja se analiza una captura en busca de un fotograma uniforme, se repinta y, si hace falta, se recarga.
+Una versión de seguimiento del kernel que lleva las shells de escritorio y los componentes incluidos al nuevo runtime:
 
+- Runtime: DSH sube a `0.2.3-alpha.2`, el pin upstream pasa a `4b399c39a6d1479cd84ca591b4d7c88e24d38a96` y el runtime incluido se reempaqueta con 398 paquetes; todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo de escritorio quedan fijadas a esa versión.
+- Compilación: los bundles de cliente se mantienen en varias líneas (se desactiva la minificación de espacios de upstream), de modo que los 24 parches de escritorio se rebasan línea por línea sobre `@0.2.3-alpha.2` y pasan tanto la aplicación directa como la verificación inversa.
+- Entorno: el requisito de Node.js sube a `>=24.22.3` (el mínimo que declara el kernel) y `@deepseek-ai/cordis` 4.2.0-alpha.1 / `@deepseek-ai/schemastery` 3.20.0-alpha.1 se alinean con los rangos de peers que declara el kernel.
+- Componentes incluidos: `dshmarket` sube a 1.84.1 (su parche de escritorio se reaplica sin conflictos) y el puente AA de control remoto por móvil se reconstruye para los peers de alpha.2 como `r7d47d227`.
+- Instaladores: los instaladores NSIS de archivo único para Windows x64 y arm64 se reconstruyen con el nuevo runtime, manteniendo el comportamiento de 2.3.2 en idiomas del instalador, cierre de la aplicación en ejecución y reutilización del directorio de instalación existente al actualizar.
 
-El núcleo pasa a dsh `0.2.3-alpha.3` (`841f76d3`), y con él el runtime incluido, los parches de escritorio, las dependencias y los plugins preinstalados.
+## 2.3.2 — 2026-11-24
 
-- **Runtime** dsh `0.2.3-alpha.3` (`841f76d3`); el runtime incluido se recompuso con 420 paquetes: 25 añadidos (IM, lectura en voz alta y voz, entornos SSH, frame forwarding, shared-texture, registro de herramientas) y se retiraron `tool-executor-native`, `tool-executor-ptc` y `tool-office`.
-- **Dependencias** la familia cordis pasa a `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` y schemastery a `3.20.0-alpha.2`; pnpm a `11.28.5`, electron-builder y app-builder-lib a `26.17.0` y `@earendil-works/pi-ai` a `1.3.0`, con sus parches reaplicados.
-- **Escritorio** los 24 parches de escritorio se reescribieron sobre los artefactos publicados de alpha.3, trasladando el selector nativo de carpetas, el gestor de plugins, las páginas de ajustes y la cabecera de conversación a los nuevos paquetes.
-- **Puente** el puente de Agents Anywhere se regeneró para el rango de peers de alpha.3; el origen upstream no cambia.
-- **Plugins incluidos** los 27 plugins se revisaron contra npm (13 actualizados); `@deepseek-ai/dsh-tool-subagent` sigue al núcleo hasta `0.2.3-alpha.3`.
-- **Mercado de plugins** dshmarket pasa a `1.85.1` con el parche de escritorio reaplicado.
-- **Instalador** sigue siendo un único archivo por arquitectura y ocho idiomas; el manifiesto admite rutas largas y, si un desinstalador anterior devuelve 2, continúa con una sustitución en el sitio no atómica.
-- **Recuperación** Un primer inicio que no puede preparar su directorio de datos o perfil ya no omite el asistente en silencio: el asistente de primer uso sigue activo y se muestra un error nativo si el Asistente de recuperación no puede abrirse.
+Una versión con una actualización profunda del runtime:
 
-## 2.3.3 — 2026-11-25
+- Runtime: DSH sube a `0.2.3-alpha.1`, el pin de upstream pasa a `d98f5d68519215da48f3002da2cb9c9d2068d81d` y el runtime empaquetado se reconstruye con 398 paquetes. Todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo de escritorio quedan fijadas a esa versión, y la familia cordis sigue la línea `next` de upstream (`@deepseek-ai/cordis` 4.2.0-alpha.1, loader/group/include 1.2.0-alpha.1, timer 1.3.0-alpha.1).
+- Personalización de escritorio: los 24 parches de artefactos se rebasan a `@0.2.3-alpha.1` y se verifican uno a uno. Un parche nuevo de `dsh-host-authentication-token` expone al shell el token de inicio del proceso; el punto de parcheo de `dsh-host-open-in-app` ya lo resolvió upstream, así que ese parche desaparece.
+- Shell de escritorio: adopta el traspaso de credenciales por IPC del nuevo kernel — el Host anuncia primero `starting` con su identidad de ejecución, el proceso padre entrega el secreto de sesión por IPC y los enlaces de navegador siguen saliendo de la URL con token derivada de `webserver/entry-url`. La autorización HTTP pasa a las políticas de ruta declaradas por el kernel, mientras la puerta de navegador de escritorio conserva su texto 403.
+- Mercado incluido: `dshmarket` pasa de 1.73.21 a 1.80.1, con el parche de escritorio rebasado sobre el nuevo artefacto; el mercado incluido registra su página de ajustes mediante `settings.section`.
+- Compatibilidad: el puente AA incluido se reconstruye contra los peers de `0.2.3-alpha.1` desde el mismo commit de upstream (`2.2.0-desktop.caa12e7a2c181.r46c6025b`), y los shells incorporan los paquetes del kernel recién divididos (`dsh-deepseek-auth`, `dsh-client-config`, `dsh-client-script-realm`, `dsh-cua-mcp`, `dsh-timeline`, `dsh-computer-use`, `dsh-tool-executor-ptc`, `dsh-host-authentication-desktop`).
+- Puertas: typecheck, las dos suites (94 archivos / 758 casos en escritorio, 173 archivos / 1881 casos en beta), las compilaciones, `verify:host`, `verify:desktop-runtime`, `verify:frontend`, `verify:safe-cleanup` y `check:vendored-runtime` pasan.
+- Instalador de Windows: el instalador NSIS ofrece una interfaz en 8 idiomas que sigue el idioma de presentación de Windows (chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués de Brasil) y solo muestra el selector cuando no puede determinarlo. Tanto la instalación como la desinstalación cierran antes la aplicación en ejecución, y los avisos de "no se pudo cerrar" están traducidos en lugar de los diálogos fijos en chino. Una actualización conserva el directorio ya instalado, la primera instalación sigue yendo a `C:\Program Files\Nonead DSH Desktop` y el icono del instalador se deriva de `app-icon.png`.
+- Versión: el producto pasa de 2.2.15 a **2.3.2** (ambos espacios de trabajo de escritorio a la vez).
 
-El runtime pasa a dsh `0.2.3-alpha.2` (`4b399c39`) y los componentes incluidos y los plugins preinstalados se actualizan a las versiones adoptables actuales.
+## 2.2.15 — 2026-11-19
 
-- **Runtime** dsh `0.2.3-alpha.2` (`4b399c39`); `engines.node` exige `^24.22.3 || >=26.13.1` y el runtime gestionado fija Node `24.22.3`.
-- **Dependencias** la familia cordis pasa a `4.2.0-alpha.1` / `1.2.0-alpha.1` / `1.3.0-alpha.1` y schemastery a `3.20.0-alpha.1`; loader e include vuelven a los paquetes oficiales de npm y solo cordis sigue siendo una compilación local.
-- **Escritorio** el intercambio de credenciales del proceso principal mantiene el protocolo nuevo; `/api` RPC y `/api/remote.mux` propagan el Peer en los cuatro argumentos, así que una conexión caída ya no se cierra con `1001`.
-- **Puente** el puente de Agents Anywhere se regenera contra el runtime (`aa12e7a2c181`) con sus tres peers en `0.2.3-alpha.2`.
-- **Plugins incluidos** los 27 plugins preinstalados se actualizan a sus versiones actuales de npm (12 mejoras); `@deepseek-ai/dsh-tool-subagent` sigue al runtime a `0.2.3-alpha.2`.
-- **Mercado de plugins** dshmarket se queda en `1.83.3`: `1.84.1` ya está publicado pero sigue dentro de la ventana de 24 horas, así que la política de cadena de suministro del repositorio todavía no lo adopta.
-- **Instalador** archivo único para dos arquitecturas, ocho idiomas, cierre de las instancias en ejecución antes de instalar y desinstalar, ruta predeterminada `C:\Program Files\Nonead DSH Desktop` y reutilización de la existente, sin cambios.
+Una versión centrada en el seguimiento del runtime y de las dependencias incluidas:
 
-## 2.3.1 — 2026-11-24
+- Tiempo de ejecución: DSH sube a `0.2.2-rc.5`, el pin del upstream pasa a `9c2670d3bce5275e0d1610272958121af87787bb` y el tiempo de ejecución empaquetado se reconstruye con 375 paquetes. Todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo de escritorio quedan fijadas a esa versión.
+- Personalización de escritorio: los 24 parches de artefactos de compilación se rebasan a `@0.2.2-rc.5`. rc.5 no tocó los puntos parcheados, por lo que cada parche se verificó de nuevo contra los artefactos y se regeneró directamente; las tipificaciones de `dsh-client-ui-workspace` siguen llevando solo la línea insertada del contrato toast.
+- Mercado incluido: `dshmarket` pasa de 1.73.19 a 1.73.21. 1.73.21 concentra la comprobación de actualizaciones en `createUpdateNotificationMonitor`, así que la inyección de `hostProvidedNpmVersions` del parche de escritorio se traslada a la única llamada a `checkUpdates` del monitor y la clave de caché incorpora las versiones inyectadas.
+- Compatibilidad: el puente AA incluido se reconstruye desde el commit upstream v2.2.0 `aa12e7a` con peers `0.2.2-rc.5` (`2.2.0-desktop.caa12e7a2c181.r97f2390e`); el parche del connector se aplica a los nuevos artefactos sin cambios.
+- Puertas: typecheck, las dos suites de pruebas (94 archivos / 747 casos), la compilación, `check:layout` y `check:ci` pasan.
+- Versión: producto 2.2.13 → **2.2.15** (ambos espacios de trabajo de escritorio sincronizados).
 
-Runtime elevado a DSH 0.2.3-alpha.1: todo el proyecto de escritorio se reconstruyó sobre él, incluida la adaptación a los cambios incompatibles del kernel:
+## 2.2.13 — 2026-11-14
 
-- Runtime: DeepSeek Harness empacotado pasa de 0.2.2-rc.5 a **0.2.3-alpha.1** (commit upstream `d98f5d685`, 398 paquetes re-vendored, los 24 parches de escritorio rebaseados sobre los nuevos artefactos).
-- Autenticación del escritorio: el kernel ahora entrega al Host una credencial aleatoria por inicio mediante un mensaje IPC privado `desktop-auth`, así que el shell se adaptó para registrar el proveedor de autenticación antes de publicar su URL normal; el antiguo intercambio de cookie por URL con token se eliminó con el kernel.
-- Puente: la ponte Agents Anywhere se reempaqueta para el nuevo intervalo de peers del kernel (`0.2.3-alpha.1`) desde el mismo commit upstream.
-- Plugins empacotados: los 27 se compararon con npm latest y 18 se actualizaron (`@a9i5k4/dsh-auto-memory` 3.4.4, `dsh-cost-meter` 1.9.87, `dsh-mcp-connector` 0.2.120, `dsh-context` 0.87.1, `dsh-excel-chat` 0.45.0 y más); `@deepseek-ai/dsh-tool-subagent` sigue al kernel a **0.2.3-alpha.1**.
-- Mercado de plugins: `dshmarket` 1.73.21 → **1.83.3**.
-- Instalador: el instalador de Windows se entrega como un único ejecutable por arquitectura (x64 y arm64); cierra la aplicación en ejecución antes de instalar o desinstalar y, si no puede, explica el motivo en el idioma del sistema: chino simplificado, inglés, japonés, español, francés, alemán, ruso o portugués de Brasil. El idioma sigue el idioma de presentación de Windows y solo pregunta cuando no puede detectarlo.
-- Versión: producto 2.2.14 → **2.3.1** (ambos workspaces de escritorio sincronizados).
+Una versión centrada en seguir el núcleo y el empaquetado:
 
-## 2.2.14 — 2026-11-19
+- Tiempo de ejecución: DSH sube a `0.2.2-rc.3`, el pin del upstream pasa a `38a6a5c965aa99ab525161efb7cc5cf1fe62fced` y el tiempo de ejecución empaquetado se reconstruyó con 375 paquetes. El paquete opcional `@deepseek-ai/dsh-deepseek-chat-import`, añadido upstream, queda declarado con su versión exacta en el manifiesto de instalación.
+- Personalización de escritorio: los 24 parches de artefactos de compilación se rebasaron a `@0.2.2-rc.3`. Upstream solo cambió metadatos de empaquetado cerca de los puntos parcheados: el recurso de entrada de `dsh-web-frontend` cambió de nombre con la compilación (`index-ghOpC9uV.js` → `index-Ciz7DZxv.js`) y las tipificaciones de `dsh-client-ui-workspace` ganaron una línea insertada por el nuevo contrato toast.
+- Empaquetado Linux: se restauran las compilaciones de doble arquitectura AppImage / deb / rpm y los binarios nativos del router `meshcall` quedan fuera de `app.asar`, de modo que la auditoría afterPack ya no falla con «native code is packed».
+- Mercado incluido: `dshmarket` sube de 1.73.17 a 1.73.19; el parche de autoactualización se aplica sin cambios.
+- Empaquetado de Windows: la comprobación de fuses ya no deduce la CPU del directorio `win-arm64-unpacked`. La versión de Windows incluye una única runtime x64, así que inferirla del nombre del directorio obligaba al instalador arm64 a declarar una runtime arm64 inexistente; el instalador arm64 vuelve a superar la verificación completa.
+- Compatibilidad: el puente AA incluido se reconstruye desde el commit `aa12e7a` (licencia cambiada a Apache-2.0 en upstream) de upstream v2.2.0 con peers `0.2.2-rc.3`; `upstream-reference.json` conserva 35 entradas tras la revisión.
+- Versión: producto 2.2.11 → **2.2.13** (ambos espacios de trabajo de escritorio sincronizados).
+## 2.2.11 — 2026-11-12
 
-Runtime elevado a DSH 0.2.2-rc.5, con el puente y las dependencias empaquetadas reconstruidos:
+Una versión centrada en seguir el runtime:
 
-- Runtime: DeepSeek Harness empaquetado pasa de 0.2.2-rc.3 a **0.2.2-rc.5** (commit upstream `9c2670d3b`, 375 paquetes re-vendored, los 24 parches de escritorio rebasados sobre los nuevos artefactos).
-- Puente: el puente de Agents Anywhere se reempaqueta para el rango de peers de rc.5 (`2.2.0-desktop.caa12e7a2c181.r97f2390e`).
-- Plugins incluidos: los 27 se compararon con npm latest; `dsh-context` sube a **0.86.0** y los otros 26 ya están al día.
-- Mercado de plugins: `dshmarket` 1.73.20 → **1.73.21**, con el parche de escritorio adaptado a la nueva ruta de actualización host-provided.
-- Actualizaciones en la app: el instalador de Windows vuelve a pasar el conmutador NSIS `--updated`, así que la actualización in situ ya no cae en el estado de "instalador conservado".
-- Arranque del instalador: en Windows el instalador se inicia ahora a través del shell del sistema en lugar de crear un proceso directo, de modo que Windows muestra su confirmación de control de cuentas de usuario cuando se necesitan permisos de administrador; si el instalador no llega a arrancar, la tarjeta de actualización muestra el primer motivo del fallo, cuántos intentos se han hecho y un botón "Descargar el instalador manualmente".
-- Versión: producto 2.2.12 → **2.2.14** (ambos espacios de trabajo de escritorio sincronizados).
+- Runtime: DSH sube a `0.2.2-rc.2`, el pin de upstream pasa a `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c` y el runtime incluido se reempaqueta desde el código nuevo (374 paquetes). `scripts/disable-client-minify.mjs` desactiva el minificador de espacios añadido upstream para que la salida siga en varias líneas y los parches de escritorio se puedan aplicar por línea.
+- Personalización de escritorio: los 24 parches de artefactos se rebasan a `@0.2.2-rc.2`. Upstream dividió el CLI en un lanzador y un archivo de implementación con hash, integró Agent Team en la composición central (`dsh-agent-team` y `dsh-client-ui-agent-team`; `dsh-experimental-agent-team-profile` queda retirado) y quitó `plugins.bundle.hidden` del contrato de slots; los parches, los tipos y las comprobaciones de `verify:host` se reescribieron para la nueva estructura.
+- Mercado incluido: `dshmarket` pasa de 1.73.10 a 1.73.17, con el parche de autoactualización rebasado sobre el nuevo canal `releaseSources`; el mercado fija `zod` en 4.6.6 para coincidir con los tipos del kernel.
+- Compatibilidad: el puente AA incluido (`@agents-anywhere/dsh-bridge-next`) se reconstruye desde el commit upstream `e8f0cb9` con peers `0.2.2-rc.2`, así que ya no necesita excepción de versión; la excepción de versión exacta en `compatibility.json` se mantiene solo como respaldo para puentes antiguos. La configuración de `dsh-skill-office` se reduce a `assetRoot` y `pythonEnvironment`.
+- Puertas: `verify:closure` declara ahora 3 peers propios que faltaban (controlador de terminal, Office Kit y caché de proyección de sesión); `upstream-reference.json` conserva 35 entradas y descarta 4 archivos eliminados upstream.
+- Versión: producto 2.2.8 → **2.2.11** (ambos espacios de trabajo de escritorio sincronizados).
 
-## 2.2.12 — 2026-11-14
+## 2.2.8 — 2026-11-04
 
-El runtime pasa a DSH 0.2.2-rc.3, el puente de Agents Anywhere sube a 2.2.0 y los plugins incluidos se actualizan otra vez:
+Una publicación centrada en seguir el runtime, sin cambios visibles para el usuario:
 
-- Runtime: DeepSeek Harness incluido pasa de 0.2.2-rc.2 a **0.2.2-rc.3** (commit upstream `38a6a5c96`, 375 paquetes re-vendored, los 24 parches de escritorio rebasados sobre los nuevos artefactos).
-- Puente: el puente de Agents Anywhere pasa de 2.1.0 a **2.2.0** (commit upstream `aa12e7a2c1`) con el rango peer alineado a rc.3, así que activar el control remoto ya no requiere una exención de versión; el parche del conector queda en un único respaldo para el desbordamiento de SyncFeed, el resto ya está upstream.
-- Plugins incluidos: los 27 se contrastaron con npm latest y 14 se actualizan (por ejemplo `dsh-better-sidebar` 0.32.1 `dsh-mcp-connector` 0.2.120 `@michengai/dsh-agency-agents` 1.3.1 `@deepseek-ai/dsh-tool-subagent` sigue al kernel a 0.2.2-rc.3; `dsh-ppt-master` se queda en 6.1.0 (el paquete homónimo de npm es otro producto).
-- Mercado de plugins: `dshmarket` 1.73.17 → 1.73.19.
-- Dependencias: se añade el bundle opcional `@deepseek-ai/dsh-deepseek-chat-import` que introduce rc.3, junto con `@deepseek-ai/dsh-tool-web` de su cierre de ejecución.
-- Versión: producto 2.2.10 → **2.2.12** (ambos espacios de trabajo de escritorio).
+- Runtime: DSH sube a `0.2.2-rc.1`, el pin upstream pasa a `66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db` y el runtime incluido se reempaqueta desde el nuevo código (373 paquetes); los 39 hashes de archivos copiados en `upstream-reference.json` se revalidaron y no cambiaron.
+- Mercado incluido: `dshmarket` pasa de 1.73.9 a 1.73.10, con el parche de autoactualización de escritorio reajustado a la nueva estructura del código.
+- Personalización de escritorio: los 24 parches de artefactos se renombraron a `@0.2.2-rc.1` y se volvieron a aplicar; su código es idéntico al de 2.2.7 porque este cambio upstream solo elevó los números de versión y no alteró el resto de la compilación.
+- Versión: producto 2.2.7 → **2.2.8** (ambos espacios de trabajo de escritorio sincronizados).
 
-### Lista de plugins incluidos (27)
+## 2.2.7 — 2026-11-03
 
-Estos 27 plugins se distribuyen con el instalador; tras el primer arranque puede activarlos, desactivarlos o quitarlos desde la página Plugins. El número tras cada nombre es la versión incluida.
+Una versión centrada en seguir el runtime upstream:
 
-- `@a9i5k4/dsh-auto-memory` 3.4.5 — Memoria automática. Recupera decisiones previas y resume los registros en notas y libros.
-- `@changfenhuang/dsh-genui` 0.17.0 — UI generativa. El modelo dibuja gráficos, formularios y diagramas; los clics vuelven a él.
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.2 — Delegación en subagentes. Pasa trabajo independiente al backend y avisa al terminar.
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Gráfico de Git. Cambia de rama en sesión vacía y muestra el historial y los worktrees.
-- `@linxin666/dsh-client-ui-task-board` 0.4.22 — Tablero de tareas. El host abre sesiones reales para ejecutar tarjetas, con cron y reposo.
-- `@michengai/dsh-agency-agents` 1.3.2 — Biblioteca de expertos. 331 especialistas invocables y cinco equipos de expertos.
-- `@michengai/dsh-archive-manager` 1.5.0 — Archivo de sesiones. Archiva, restaura y borra sesiones y diagnostica registros dañados.
-- `@michengai/dsh-code-review` 1.0.15 — Revisión de código. Un subagente aparte revisa Git, fuentes y pruebas y trae el informe.
-- `@michengai/dsh-skills-manager` 1.5.5 — Gestor de habilidades. Carga y administra las locales, con instalación desde GitHub.
-- `@tt-a1i/archify-dsh` 1.2.0 — Diagramas de arquitectura. Integra Archify para dibujar desde una descripción del sistema.
-- `@wenaixi/dsh-superpower` 8.1.3 — Paquete de ingeniería. Porta 15 habilidades de superpowers, con conmutación individual.
-- `@yolk_vat-y/dsh-project-memory` 0.7.2 — Memoria del proyecto. Indexa documentos y símbolos con citas path:line y guarda lecciones.
-- `billion-context` 0.1.216 — Compresión de contexto. Pliega conversaciones largas en resúmenes para usar menos tokens.
-- `dsh-better-sidebar` 0.33.0 — Barra lateral mejorada. Reúne árbol, editor, cambios, tareas y chat lateral por sesión.
-- `dsh-client-auto-continue` 0.20.2 — Continuación automática. Reenvía la petición de continuar si el fallo no es del usuario.
-- `dsh-config-manager` 0.12.0 — Gestor de configuración. Respalda, restaura, exporta, importa, migra y sincroniza DSH.
-- `dsh-context` 0.87.1 — Perspectiva del contexto. Un panel muestra su composición y comprime cuando hace falta.
-- `dsh-cost-meter` 1.9.92 — Panel de coste. Cuenta tokens y coste por sesión, día e historial, con más de 170 precios.
-- `dsh-excel-chat` 0.45.0 — Chat de hojas de cálculo. Lee, edita y limpia hojas en lenguaje natural y valida fórmulas.
-- `dsh-find-plugins` 0.3.0 — Descubrimiento de plugins. Agrega cinco catálogos y busca en GitHub y npm por relevancia.
-- `dsh-github-skills` 0.2.1 — Habilidades de flujo de GitHub. Parte de la semántica de OpenAI Codex y la adapta a DSH.
-- `dsh-markitdown` 0.2.2 — Documentos a Markdown. Convierte PDF, Word, Excel, PPT, HTML o una URL en texto legible.
-- `dsh-mcp-connector` 0.2.121 — Conector MCP. Incluye más de cien conectores, gestiona autorización y diagnostica fallos.
-- `dsh-nonead-prompt-recall` 0.8.8 — Historial de entrada. Con el compositor vacío, ↑ recupera la instrucción anterior.
-- `dsh-nonead-prompt-rewind` 0.6.1 — Rebobinado de la conversación. Vuelve a un mensaje anterior y restaura los archivos.
-- `dsh-ppt-master` 6.1.0 — Generación de presentaciones. Crea PPTX editable y exporta SVG o mejora el archivo.
-- `dsh-remotion` 0.13.4 — Taller de vídeo. Convierte un proyecto React en vídeo con plantillas, vista previa y MP4.
+- Runtime: DSH sube a `0.2.2-alpha.3`, el pin upstream pasa a `05b1cae8db6e674c5685101494d4eec24652424a` y el runtime incluido se reempaquetó desde el nuevo código (373 paquetes); los 39 hashes de archivos copiados en `upstream-reference.json` se revalidaron y no cambiaron.
+- Mercado incluido: `dshmarket` pasa de 1.73.1 a 1.73.9.
+- Personalización de escritorio: los 24 parches de artefactos se regeneraron para `0.2.2-alpha.3`; la fila de título de conversación, el icono de escritorio de ajustes y el wordmark de arranque (`NONEAD DEEPSEEK`) se reescribieron según la nueva estructura del código.
+- Versión: producto 2.2.6 → **2.2.7** (ambos espacios de trabajo de escritorio sincronizados).
 
-## 2.2.10 — 2026-11-12
+## 2.2.6 — 2026-11-02
 
-Tiempo de ejecución elevado a DSH 0.2.2-rc.2, adaptando los cambios incompatibles del nuevo núcleo:
+Versión de mantenimiento centrada en la estabilidad y en la firmeza de las compuertas; el conjunto de funciones no cambia.
 
-- Runtime: DeepSeek Harness incluido pasa de 0.2.2-rc.1 a **0.2.2-rc.2** (commit upstream `ddac96760`, 374 paquetes re-vendored, 24 parches de escritorio rebasados). `dsh-experimental-agent-team` pasa a ser `@deepseek-ai/dsh-agent-team`; paquetes como `dsh-error` ahora son dependencias peer que la aplicación declara explícitamente.
-- Puente: el puente de Agents Anywhere sigue en la línea 2.1.0, cuyo rango peer es anterior a rc.2; al activar el control remoto la aplicación escribe una excepción de versión exacta en `compatibility.json` del perfil, por lo que el puente sigue cargando.
-- Plugins incluidos: `@deepseek-ai/dsh-tool-subagent` sube a 0.2.2-rc.2 para coincidir con la cadena de dependencias del runtime; el paquete baja de 35 a **27**: `@linxin666/dsh-client-ui-skill-explorer`, `@weibaohui/skills-management`, `dsh-image-gen`, `dsh-nonead-ursim`, `dsh-nonead-universal-robots`, `dsh-superagent`, `dsh-univer-office` y `dshmarket` salen del conjunto (el mercado de plugins se sigue compilando en el instalador con su versión fijada, solo deja de venir preinstalado), y otros siete siguen npm latest; la lista completa está más abajo.
-- Documentación: los README en ocho idiomas y `THIRD_PARTY_NOTICES` se sincronizan con los nuevos datos de versión.
-- Versión: producto 2.2.9 → **2.2.10** (ambos espacios de trabajo de escritorio).
-
-### Lista de plugins incluidos (27)
-
-Estos 27 plugins se distribuyen con el instalador; tras el primer arranque puede activarlos, desactivarlos o quitarlos desde la página Plugins. El número tras cada nombre es la versión incluida.
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — Memoria automática. Recupera decisiones previas y resume los registros en notas y libros.
-- `@changfenhuang/dsh-genui` 0.17.0 — UI generativa. El modelo dibuja gráficos, formularios y diagramas; los clics vuelven a él.
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.1 — Delegación en subagentes. Pasa trabajo independiente al backend y avisa al terminar.
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Gráfico de Git. Cambia de rama en sesión vacía y muestra el historial y los worktrees.
-- `@linxin666/dsh-client-ui-task-board` 0.4.21 — Tablero de tareas. El host abre sesiones reales para ejecutar tarjetas, con cron y reposo.
-- `@michengai/dsh-agency-agents` 1.3.1 — Biblioteca de expertos. 331 especialistas invocables y cinco equipos de expertos.
-- `@michengai/dsh-archive-manager` 1.4.1 — Archivo de sesiones. Archiva, restaura y borra sesiones y diagnostica registros dañados.
-- `@michengai/dsh-code-review` 1.0.14 — Revisión de código. Un subagente aparte revisa Git, fuentes y pruebas y trae el informe.
-- `@michengai/dsh-skills-manager` 1.5.3 — Gestor de habilidades. Carga y administra las locales, con instalación desde GitHub.
-- `@tt-a1i/archify-dsh` 1.2.0 — Diagramas de arquitectura. Integra Archify para dibujar desde una descripción del sistema.
-- `@wenaixi/dsh-superpower` 8.1.2 — Paquete de ingeniería. Porta 15 habilidades de superpowers, con conmutación individual.
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — Memoria del proyecto. Indexa documentos y símbolos con citas path:line y guarda lecciones.
-- `billion-context` 0.1.216 — Compresión de contexto. Pliega conversaciones largas en resúmenes para usar menos tokens.
-- `dsh-better-sidebar` 0.32.1 — Barra lateral mejorada. Reúne árbol, editor, cambios, tareas y chat lateral por sesión.
-- `dsh-client-auto-continue` 0.20.2 — Continuación automática. Reenvía la petición de continuar si el fallo no es del usuario.
-- `dsh-config-manager` 0.12.0 — Gestor de configuración. Respalda, restaura, exporta, importa, migra y sincroniza DSH.
-- `dsh-context` 0.87.1 — Perspectiva del contexto. Un panel muestra su composición y comprime cuando hace falta.
-- `dsh-cost-meter` 1.9.87 — Panel de coste. Cuenta tokens y coste por sesión, día e historial, con más de 170 precios.
-- `dsh-excel-chat` 0.45.0 — Chat de hojas de cálculo. Lee, edita y limpia hojas en lenguaje natural y valida fórmulas.
-- `dsh-find-plugins` 0.3.0 — Descubrimiento de plugins. Agrega cinco catálogos y busca en GitHub y npm por relevancia.
-- `dsh-github-skills` 0.2.1 — Habilidades de flujo de GitHub. Parte de la semántica de OpenAI Codex y la adapta a DSH.
-- `dsh-markitdown` 0.2.2 — Documentos a Markdown. Convierte PDF, Word, Excel, PPT, HTML o una URL en texto legible.
-- `dsh-mcp-connector` 0.2.120 — Conector MCP. Incluye más de cien conectores, gestiona autorización y diagnostica fallos.
-- `dsh-nonead-prompt-recall` 0.8.8 — Historial de entrada. Con el compositor vacío, ↑ recupera la instrucción anterior.
-- `dsh-nonead-prompt-rewind` 0.6.1 — Rebobinado de la conversación. Vuelve a un mensaje anterior y restaura los archivos.
-- `dsh-ppt-master` 6.1.0 — Generación de presentaciones. Crea PPTX editable y exporta SVG o mejora el archivo.
-- `dsh-remotion` 0.13.1 — Taller de vídeo. Convierte un proyecto React en vídeo con plantillas, vista previa y MP4.
-
-## 2.2.9 — 2026-11-10
-
-El tiempo de ejecución pasa a DSH 0.2.2-rc.1, el conjunto de plugins incluidos llega a 35 y la guía de puesta en marcha del instalador cambia de enfoque:
-
-- Tiempo de ejecución: el DeepSeek Harness incluido pasa de 0.2.2-alpha.3 a **0.2.2-rc.1** (commit upstream `66491b0`, con la familia cordis promovida a 4.1.0 y schemastery 3.19.0). `vendor/dsh-runtime/0.2.2-rc.1` se reconstruye desde el código upstream local como 373 paquetes, exactamente el mismo conjunto que la versión anterior; los 24 parches de escritorio se reajustan sobre los nuevos artefactos, el `resolutions` raíz y las dependencias de DSH de los dos espacios de trabajo de escritorio apuntan a la nueva versión, y `yarn check:vendored-runtime` pasa en ambos canales.
-- Guía de inicio: el paso «listo para usar» del instalador ya no enumera todos los plugins de entrada, sino que explica por categorías qué cubre el conjunto incluido; al empezar la instalación, cada plugin muestra al llegar su turno el nombre, la versión, la categoría y la descripción completa, y da crédito a su autor: «Gracias a X por este plugin».
-- Plugins incluidos: el conjunto pasa de 30 a **35**, con la incorporación de `@changfenhuang/dsh-genui`, `@deepseek-ai/dsh-tool-subagent`, `@linxin666/dsh-client-ui-task-board`, `@weibaohui/skills-management`, `billion-context`, `dsh-client-auto-continue`, `dsh-cost-meter`, `dsh-markitdown`, `dsh-nonead-prompt-rewind`, `dshmarket`; salen del conjunto `dsh-api-client`, `dsh-design`, `dsh-doc-reader`, `dsh-rewind-plugin` y `@kenz1117/dsh-ui-usage-billing`.
-- Actualización de plugins: `dsh-ppt-master` 6.1.0 → 6.1.0, `dsh-config-manager` 0.12.0 → 0.6.0, `@michengai/dsh-skills-manager` 1.5.3 → 1.4.0, `dsh-better-sidebar` 0.32.1 → 0.30.1, `dsh-context` 0.87.1 → 0.83.0, y el resto sigue npm latest.
-- Manifiesto de plugins: `plugin/manifest.json` sube a v4 y cada entrada lleva categoría y autor; de ahí salen la agrupación y la línea de crédito del instalador.
-- Versión: producto 2.2.6 → **2.2.9** (los dos espacios de trabajo de escritorio avanzan juntos).
-- Aviso al iniciar: un Profile que no habilita el control remoto ya no escribe la fila del puente en su capa cordis, así que `patch: entry "agents-anywhere-bridge-next" not found` deja de aparecer en cada arranque; los Profile que sí lo habilitan conservan la fila anterior, incluidas las redirecciones de la instalación empaquetada.
-- Complementos incluidos: `dsh-nonead-ursim` pasa a **0.3.15** con una descripción de simulación (antes coincidía byte a byte con el complemento de robot real `dsh-nonead-universal-robots`, lo que invitaba a instalarlo para trabajo con hardware).
-- Puente incluido: el puente de Agents Anywhere pasa a la línea **2.1.0** (tag `v2.1.0`). AA exige actualizar el complemento junto con un salto MINOR de Desktop/Connector; si no, la conexión local se queda esperando. El artefacto sigue siendo la variante desktop de compilación propia, con el parche de robustez del conector reajustado a 2.1.0.
-- Actualizaciones: `@michengai/dsh-archive-manager` 1.4.1 `dsh-config-manager` 0.12.0 `dsh-context` 0.87.1 `dshmarket` 1.73.17.
-
-### Lista de plugins incluidos (35)
-
-Estos 35 plugins se distribuyen con el instalador; tras el primer arranque puede activarlos, desactivarlos o quitarlos desde la página Plugins. El número tras cada nombre es la versión incluida.
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — Memoria automática. Recupera decisiones previas y resume los registros en notas y libros.
-- `@changfenhuang/dsh-genui` 0.17.0 — UI generativa. El modelo dibuja gráficos, formularios y diagramas; los clics vuelven a él.
-- `@deepseek-ai/dsh-tool-subagent` 0.2.3-alpha.1 — Delegación en subagentes. Pasa trabajo independiente al backend y avisa al terminar.
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Gráfico de Git. Cambia de rama en sesión vacía y muestra el historial y los worktrees.
-- `@linxin666/dsh-client-ui-skill-explorer` 0.4.16 — Centro de habilidades. Explora las habilidades por origen y permite crearlas o borrarlas.
-- `@linxin666/dsh-client-ui-task-board` 0.4.21 — Tablero de tareas. El host abre sesiones reales para ejecutar tarjetas, con cron y reposo.
-- `@michengai/dsh-agency-agents` 1.3.1 — Biblioteca de expertos. 331 especialistas invocables y cinco equipos de expertos.
-- `@michengai/dsh-archive-manager` 1.4.1 — Archivo de sesiones. Archiva, restaura y borra sesiones y diagnostica registros dañados.
-- `@michengai/dsh-code-review` 1.0.14 — Revisión de código. Un subagente aparte revisa Git, fuentes y pruebas y trae el informe.
-- `@michengai/dsh-skills-manager` 1.5.3 — Gestor de habilidades. Carga y administra las locales, con instalación desde GitHub.
-- `@tt-a1i/archify-dsh` 1.2.0 — Diagramas de arquitectura. Integra Archify para dibujar desde una descripción del sistema.
-- `@weibaohui/skills-management` 0.9.3 — Mercado de habilidades. Gestiona en una página las de cada agente local, con más de 6600.
-- `@wenaixi/dsh-superpower` 8.1.2 — Paquete de ingeniería. Porta 15 habilidades de superpowers, con conmutación individual.
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — Memoria del proyecto. Indexa documentos y símbolos con citas path:line y guarda lecciones.
-- `billion-context` 0.1.216 — Compresión de contexto. Pliega conversaciones largas en resúmenes para usar menos tokens.
-- `dsh-better-sidebar` 0.32.1 — Barra lateral mejorada. Reúne árbol, editor, cambios, tareas y chat lateral por sesión.
-- `dsh-client-auto-continue` 0.20.2 — Continuación automática. Reenvía la petición de continuar si el fallo no es del usuario.
-- `dsh-config-manager` 0.12.0 — Gestor de configuración. Respalda, restaura, exporta, importa, migra y sincroniza DSH.
-- `dsh-context` 0.87.1 — Perspectiva del contexto. Un panel muestra su composición y comprime cuando hace falta.
-- `dsh-cost-meter` 1.9.87 — Panel de coste. Cuenta tokens y coste por sesión, día e historial, con más de 170 precios.
-- `dsh-excel-chat` 0.45.0 — Chat de hojas de cálculo. Lee, edita y limpia hojas en lenguaje natural y valida fórmulas.
-- `dsh-find-plugins` 0.3.0 — Descubrimiento de plugins. Agrega cinco catálogos y busca en GitHub y npm por relevancia.
-- `dsh-github-skills` 0.2.1 — Habilidades de flujo de GitHub. Parte de la semántica de OpenAI Codex y la adapta a DSH.
-- `dsh-image-gen` 0.11.1 — Generación de imágenes. Dibuja y retoca hablando, con Gemini, OpenAI, Seedream o ComfyUI.
-- `dsh-markitdown` 0.2.2 — Documentos a Markdown. Convierte PDF, Word, Excel, PPT, HTML o una URL en texto legible.
-- `dsh-mcp-connector` 0.2.120 — Conector MCP. Incluye más de cien conectores, gestiona autorización y diagnostica fallos.
-- `dsh-nonead-prompt-recall` 0.8.8 — Historial de entrada. Con el compositor vacío, ↑ recupera la instrucción anterior.
-- `dsh-nonead-prompt-rewind` 0.6.1 — Rebobinado de la conversación. Vuelve a un mensaje anterior y restaura los archivos.
-- `dsh-nonead-universal-robots` 0.8.6 — Brazos UR. Mueve cobots Universal Robots en lenguaje natural: pose, articulaciones y E/S.
-- `dsh-nonead-ursim` 0.3.15 — Simulación UR. Valida movimientos sin conexión antes de tocar la máquina real.
-- `dsh-ppt-master` 6.1.0 — Generación de presentaciones. Crea PPTX editable y exporta SVG o mejora el archivo.
-- `dsh-remotion` 0.13.1 — Taller de vídeo. Convierte un proyecto React en vídeo con plantillas, vista previa y MP4.
-- `dsh-superagent` 0.1.0 — Prototipo de agente proactivo (investigación de DeepSeek, no un producto oficial). Vigila un repositorio de GitHub (opcionalmente Feishu) y ejecuta las peticiones autorizadas como tareas en sesiones propias.
-- `dsh-univer-office` 0.4.0 — Integración con Office. Trae hojas, documentos, presentaciones, lienzos y bases a DSH.
-- `dshmarket` 1.73.17 — Mercado visual de plugins. Explora, busca e instala plugins dentro de DSH en un clic.
-
-## 2.2.6 — 2026-11-03
-
-El tiempo de ejecución pasa a DSH 0.2.2-alpha.3 y el conjunto de plugins incluidos llega a 30:
-
-- Tiempo de ejecución: el DeepSeek Harness incluido pasa de 0.2.2-alpha.2 a **0.2.2-alpha.3** (commit upstream `05b1cae`, con la actualización de vendor cordis 4.0.6-alpha.2 y cosmokit 1.8.7-alpha.2). `vendor/dsh-runtime/0.2.2-alpha.3` se reconstruye desde el código upstream local como 373 paquetes, y tanto el `resolutions` raíz como los dos espacios de trabajo de escritorio apuntan a la nueva versión; `yarn check:vendored-runtime` pasa en ambos canales.
-- Plugin nuevo: `dsh-superagent` 0.1.0 (prototipo de investigación de DeepSeek: vigila GitHub y Feishu, convierte las solicitudes autorizadas en tareas que se ejecutan en sesiones propias y un panel web reúne lo que necesita a una persona; creado desde `deepseek-ai/dsh-superagent-prototype` con su cadena de compilación oficial).
-- Actualización de plugins: `dsh-remotion` pasa a 0.10.4 y `dsh-design` sustituye al no publicado `dsh-design-skills`; `@michengai/dsh-agency-agents` 1.3.1 `@michengai/dsh-archive-manager` 1.4.1 `@michengai/dsh-code-review` 1.0.14 `@michengai/dsh-skills-manager` 1.5.3 `dsh-config-manager` 0.12.0 `dsh-context` 0.87.1 y `dsh-rewind-plugin` 0.19.2 siguen npm latest.
-- Mercado incluido: `dshmarket` pasa a 1.73.9.
-- Herramientas: el nuevo `yarn plugins:update` actualiza todos los archivos de `plugin/` a npm latest y reconstruye el manifiesto.
-- Versión: producto 2.2.5 → **2.2.6** (los dos espacios de trabajo de escritorio avanzan juntos).
-
-### Lista de plugins incluidos (30)
-
-Estos 30 plugins se distribuyen con el instalador; tras el primer arranque puede activarlos, desactivarlos o quitarlos desde la página Plugins. El número tras cada nombre es la versión incluida.
-
-- `@a9i5k4/dsh-auto-memory` 3.4.4 — Memoria automática. Inyecta el trabajo pasado relevante y las decisiones ya tomadas antes de empezar una tarea, sin necesidad de pedirlo; el contexto acumulado permanece en este equipo y sigue siendo consultable entre sesiones.
-- `@kenz1117/dsh-ui-usage-billing` 1.8.1 — Panel de uso y coste. Reúne las métricas de consumo y el detalle del gasto en la barra lateral para poder revisar el coste en cualquier momento.
-- `@linxin666/dsh-client-ui-git-graph` 0.4.14 — Gráfico de ramas de Git. Dibuja el historial de confirmaciones y el flujo de ramas, y permite cambiar de rama desde una sesión vacía sin volver al terminal.
-- `@linxin666/dsh-client-ui-skill-explorer` 0.4.14 — Centro de habilidades. Explora las habilidades cargadas por origen, muestra qué hace cada una y aclara qué componente aporta una capacidad concreta.
-- `@michengai/dsh-agency-agents` 1.3.1 — Biblioteca de expertos. Incluye 331 agentes especialistas invocables de ingeniería, diseño, marketing, legal y más; para un juicio de un área concreta se invoca al experto correspondiente en lugar de dejar que la sesión principal lo supla.
-- `@michengai/dsh-archive-manager` 1.4.1 — Archivo de sesiones. Archiva, restaura, marca como favoritas y elimina definitivamente sesiones, y diagnostica registros de sesión dañados, de modo que la limpieza rutinaria no obliga a perder registros que aún quieres.
-- `@michengai/dsh-code-review` 1.0.14 — Revisión de código. Un flujo de revisión estilo Codex ejecutado por un subagente nativo independiente, con alcance de revisión elegible (cambios, un rango de confirmaciones o todo el repositorio).
-- `@michengai/dsh-skills-manager` 1.5.3 — Gestor de habilidades. Carga en un solo lugar las habilidades del agente local y las mantiene gestionadas de forma segura, con el origen y el estado de activación a la vista.
-- `@tt-a1i/archify-dsh` 1.2.0 — Diagramas de arquitectura. Convierte la estructura de un sistema o un proceso de negocio en diagramas interactivos de arquitectura, flujo, secuencia, flujo de datos y estados.
-- `@wenaixi/dsh-superpower` 8.1.2 — Paquete de habilidades de ingeniería. Quince habilidades de ingeniería de superpowers, disponibles en chino e inglés.
-- `@yolk_vat-y/dsh-project-memory` 0.7.1 — Memoria del proyecto. Indexa documentos (PDF, Markdown) y símbolos de código para que las preguntas posteriores se respondan por recuperación en lugar de relectura.
-- `dsh-api-client` 0.2.0 — Depuración de API. Envía peticiones HTTP y muestra las respuestas dentro del editor, para trabajos de integración de interfaces.
-- `dsh-better-sidebar` 0.32.1 — Una barra lateral mejor. Fusiona árbol de archivos, editor, cambios, tareas y chat lateral en una sola columna, independiente por sesión; además expone a otros plugins un servicio de registro de pestañas laterales y visores de archivos.
-- `dsh-config-manager` 0.12.0 — Gestor de configuración. Copia de seguridad, restauración, exportación, importación, migración y sincronización de la configuración de DSH, para trasladar el entorno a otro equipo o tras reinstalar.
-- `dsh-context` 0.87.1 — Observación y gestión del contexto. Muestra el uso actual del contexto y comprime cuando se acerca al límite.
-- `dsh-design` 0.2.0 — Habilidades de sistema de diseño. Restringe las decisiones de diseño y usa `design_audit` para medir escala tipográfica, contraste, espaciado y deriva de la paleta en páginas renderizadas.
-- `dsh-doc-reader` 0.2.0 — Lector de documentos. Extrae el texto de PDF, Word y formatos similares para que el modelo lea el documento y no solo su nombre de archivo.
-- `dsh-excel-chat` 0.45.0 — Chat de hojas de cálculo. Opera hojas de Excel en lenguaje natural sin memorizar funciones ni coordenadas de celdas.
-- `dsh-find-plugins` 0.3.0 — Búsqueda de plugins. Busca plugins en cinco catálogos comunitarios y realiza búsquedas en vivo en GitHub y npm.
-- `dsh-github-skills` 0.2.1 — Habilidades de flujo de trabajo de GitHub. Adaptadas a partir de las habilidades de GitHub de OpenAI Codex.
-- `dsh-image-gen` 0.10.2 — Generación de imágenes. Se conecta a Gemini, OpenAI y proveedores similares para generar y editar imágenes.
-- `dsh-mcp-connector` 0.2.120 — Conector MCP. Conecta servicios MCP y ofrece búsqueda e invocación unificadas de herramientas entre ellos.
-- `dsh-nonead-prompt-recall` 0.8.8 — Historial de entrada. Pulsa ↑ en un compositor vacío para recuperar la instrucción anterior.
-- `dsh-nonead-universal-robots` 0.8.5 — Brazos robóticos UR. Controla brazos Universal Robots directamente en lenguaje natural, sin escribir scripts a mano.
-- `dsh-nonead-ursim` 0.3.13 — Simulación UR. Programa el movimiento del brazo en un simulador sin conexión, para validar una trayectoria antes de tocar hardware real.
-- `dsh-ppt-master` 6.1.0 — Generación de presentaciones. Produce diapositivas a partir del contenido facilitado.
-- `dsh-remotion` 0.13.1 — Producción de vídeo. Renderiza vídeo desde un proyecto React dentro de DSH.
-- `dsh-rewind-plugin` 0.19.2 — Rebobinado de la conversación. Retrocede la conversación en la misma ventana y restaura con ella los archivos del espacio de trabajo.
-- `dsh-superagent` 0.1.0 — Prototipo de superagente. Vigila GitHub y Feishu, convierte las solicitudes autorizadas en tareas que se ejecutan en sesiones separadas y un panel web reúne lo que necesita a una persona (prototipo de investigación de DeepSeek, no un producto oficial).
-- `dsh-univer-office` 0.4.0 — Documentos de Office. Integración de DSH y Univer para hojas de cálculo, documentos y presentaciones.
-
-## 2.2.4 — 2026-10-31
-
-Actualización de versión sin cambios funcionales:
-
-- Versión: producto 2.2.3 → **2.2.4** (ambos espacios de trabajo de escritorio sincronizados).
+- Ejecución prolongada: la evidencia del ciclo de vida validaba `monotonicMs` con un límite de 24 horas, por lo que un escritorio abierto más de un día dejaba de escribir todos los eventos (incluida la salida del host); ahora usa el límite de actividad del host y mantiene el límite sólo para la duración de un arranque.
+- Lanzador: la detección del punto de entrada se normaliza con `realpath` y una alternativa sin distinción de mayúsculas en Windows, así que `dsh-plugin-desktop-beta` ya no termina en silencio desde un bin global de npm/pnpm.
+- Liberación de recursos: una salida no confirmada del host ya no omite la liberación de los enlaces nativos ni del listener RPC, y un fallo de arranque conserva su causa original.
+- Seguridad: el enmascarado de registros y diagnósticos cubre credenciales base64 y JWT; la lectura de archivos privados abre el inodo validado (TOCTOU) y la compuerta de anidamiento del directorio de datos ya no se evade con un hijo `..cache`.
+- Seguridad de datos: el bloqueo de operaciones de datos verifica el inodo del registro y trata un registro desaparecido como el error `busy` existente; el restablecimiento de fábrica recrea el directorio de datos vacío antes de borrar preferencias externas.
+- Comprobación de actualizaciones: las respuestas distintas de 200 liberan su body en lugar de dejar la conexión al recolector.
+- Ajustes: el diálogo de confirmación LAN recibe foco inicial, manejo de Escape, ciclo de Tab y restauración del foco.
+- Mercado: el máximo de página del provider se alinea con el esquema publicado (200), de modo que una fuente válida con `defaultLimit: 150` deja de ser inutilizable.
+- Compuertas: nueva verificación de pins de versión (commit, repositorio y los 39 hashes de archivos upstream contra los bytes reales), paridad de versión en ocho idiomas y consistencia de avisos de terceros (`verify:notices:check` en check/CI y en las cinco entradas de empaquetado); se regeneran los avisos (DSH `0.2.1-rc.2` → `0.2.2-alpha.2`, mercado 1.73.1) y se acepta la licencia Blue Oak.
+- Versión: el producto pasa de 2.2.3 a **2.2.6** en ambos espacios de trabajo.
 
 ## 2.2.3 — 2026-10-29
 
@@ -281,6 +129,7 @@ El shell de escritorio queda localizado en ocho idiomas (chino simplificado, ing
 - Límite: el asistente de recuperación y el selector de Perfil viven en el espacio de trabajo compartido `dsh-plugin-desktop-beta` y siguen solo en chino e inglés.
 - Versión: el producto pasa de 2.2.2 a **2.2.3** en los dos espacios de trabajo de escritorio.
 - Documentación: el README y el CHANGELOG también se publican en japonés, español, francés, alemán, ruso y portugués de Brasil; la puerta bilingüe ahora acepta registros multilingües (al menos dos documentos por registro).
+
 
 ## 2.2.2 — 2026-10-28
 

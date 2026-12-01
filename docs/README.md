@@ -2,7 +2,7 @@
 
 [English documentation](README.en.md)
 
-这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.3.5**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
+这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.2.6**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
 
 ## 按目标阅读
 
@@ -39,7 +39,7 @@
 ## 文档命名与双语约定
 
 - 本目录的成对文档是 `X.md`（中文）与 `X.en.md`（英文），两侧内容等价，改动必须成对进行。
-- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 114 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
+- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 126 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
 - 仓库根的 `README.md` 是中文、`README.en.md` 是英文；子包的口径相反（`README.md` 英文、`README.zh.md` 中文），引用时按目录判断。
 
 ## README 文件怎么分工
@@ -53,7 +53,7 @@
 
 `dsh-plugin-desktop-beta/README.md` 与 `dsh-plugin-desktop-beta/README.zh.md` 是 npm 包随包发布的包级参考，比根 README 更技术化；`nonead-dsh-desktop/README.md`（英文）与 `nonead-dsh-desktop/README.zh.md`（中文）介绍 Nonead DSH Desktop 工作区；`dsh-plugin-desktop-beta/docs/` 是稳定 API 合同，不是营销页；`.agents/notes/implemented/` 是日期化的维护者决策记录，适合追溯取舍，不替代用户文档。
 
-`deepseek-harness/` 是可选的本地上游源码目录（普通目录，不随仓库分发）：运行时已 vendored，活动通道为 `beta`，当前 pin 为 DSH `0.2.3-alpha.3`（`841f76d3c51966375ebed9b25512ebce4ac02079`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.3-alpha.3/`；另一个通道 `stable` 当前记录同一条运行时线（`0.2.3-alpha.3`，`841f76d3`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该目录，只有 `corepack yarn upstream:*`（重新构建运行时）需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
+`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`，当前 pin 为 DSH `0.2.2-rc.5`（`9c2670d3bce5275e0d1610272958121af87787bb`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.2-rc.5/`；另一个通道 `stable` 记录为 DSH `0.2.0-rc.2`（`639ed015`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
 
 ## 状态约定
 

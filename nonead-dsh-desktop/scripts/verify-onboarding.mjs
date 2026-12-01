@@ -58,25 +58,9 @@ try {
   await context.route(origin + '/', route => route.fulfill({ contentType: 'text/html', body: document }))
   await context.exposeFunction('__boot', async () => ({ injections: await host.collectInjections(), streamBaseUrl: origin }))
   await context.exposeFunction('__bootFailed', message => { errors.push(message) })
-  // A representative slice of the bundled catalogue: the last wizard page groups these by category
-  // and the install view names each plugin and thanks its author.
-  const bundled = [
-    { name: 'dsh-context', version: '0.83.0', category: 'core', author: 'bowenliang123',
-      description: '把上下文占用、压缩与回收集中在一个面板里，长对话也能看清来龙去脉。',
-      descriptionEn: 'Context usage, compression and reclamation in one panel, so long conversations stay legible.' },
-    { name: 'dsh-better-sidebar', version: '0.30.1', category: 'workspace', author: '社区贡献者',
-      description: '文件树、编辑器、改动与任务收进一列侧边栏，工作区动线更短。',
-      descriptionEn: 'File tree, editor, changes and tasks in one sidebar column, so the workspace is a shorter trip.' },
-    { name: '@michengai/dsh-agency-agents', version: '1.2.27', category: 'agent', author: 'MichengAI',
-      description: '内置 331 位可召唤的领域专家，按分工挑选，不必每次从零描述。',
-      descriptionEn: '331 summonable domain experts, picked by remit instead of described from scratch.' },
-    { name: 'dsh-nonead-ursim', version: '0.3.14', category: 'robot', author: '拓德科技',
-      description: 'UR 机械臂的离线仿真，没有真机也能先把轨迹跑一遍。',
-      descriptionEn: 'Offline UR arm simulation, so trajectories can be rehearsed without hardware.' },
-  ]
   await context.exposeFunction('__readSetup', () => {
     if (rejectRead) { rejectRead = false; throw new Error('Fixture: setup state unavailable') }
-    return { required, accountPending, edition: 'next', profile: 'desktop', computerUse: false, bundledPlugins: bundled,
+    return { required, accountPending, edition: 'next', profile: 'desktop', computerUse: false,
       input: { ...selection, appVersion: '2.0.14-next', platform: 'darwin', profileName: 'desktop' } }
   })
   await context.exposeFunction('__finishSetup', (profile, value) => {
@@ -93,10 +77,6 @@ try {
     globalThis.dshDesktopBoot = { ready: () => globalThis.__boot(), failed: message => globalThis.__bootFailed(message) }
     globalThis.dshDesktopSetup = { read: () => globalThis.__readSetup(), finish: (profile, value) => globalThis.__finishSetup(profile, value), dismissAccount: profile => globalThis.__dismissAccount(profile) }
   })
-  // The packaged app's preload exposes `desktopNext`; the wizard reads the bundled catalogue from it.
-  await context.addInitScript(list => {
-    globalThis.desktopNext = { state: async () => ({ bundledPlugins: list }) }
-  }, bundled)
   page = await context.newPage(); page.setDefaultTimeout(20_000)
   page.on('pageerror', error => errors.push(error.stack ?? error.message))
   const surface = page.locator('[data-desktop-onboarding="desktop-extension"]')
@@ -196,8 +176,8 @@ try {
   // window lands on the layer instead of the wizard's footer, so let the frame settle first.
   await page.waitForTimeout(1_500)
   await page.screenshot({ path: join(screenshots, 'onboarding-official-computer-use.png') })
-  // The wizard has six pages (welcome, market, remote control, Computer Use, recovery, bundled
-  // plugins), so advance until the final page offers to finish instead of assuming one more step.
+  // The wizard has five pages (welcome, market, remote control, Computer Use, recovery), so
+  // advance until the final page offers to finish instead of assuming one more step.
   // The footer animates while the page transitions, so drive it through the DOM: an actionability
   // check can time out on a button that is mid-transition even though it is clickable.
   for (let step = 0; step < 8; step += 1) {
@@ -213,15 +193,11 @@ try {
     if (state.finish) break
     await page.waitForTimeout(400)
   }
-  // The last page must summarise the catalogue by category instead of listing every plugin.
-  const categories = await surface.locator('.next-onboarding-category').evaluateAll(items => items.map(item => (item.textContent ?? '').trim()))
-  assert.ok(categories.length >= 3, `bundled plugins are summarised by category (got ${String(categories.length)})`)
-  assert.equal(await surface.locator('.next-onboarding-plugins').count(), 0, 'the full plugin list stays off the page')
   await page.evaluate(async () => {
     await Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
       .map(animation => animation.finished.catch(() => {})))
   })
-  await page.screenshot({ path: join(screenshots, 'onboarding-official-bundled-plugins.png') })
+  await page.screenshot({ path: join(screenshots, 'onboarding-official-recovery.png') })
   rejectSave = true
   await finish()
   await surface.getByRole('alert').filter({ hasText: 'could not save Profile' }).waitFor()
