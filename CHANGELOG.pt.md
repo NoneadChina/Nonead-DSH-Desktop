@@ -29,6 +29,11 @@ Versão de acompanhamento do kernel que leva os shells de desktop e os component
 - **Instalador** O diretório `plugin/` e o seu mecanismo de pré-instalação (o manifesto lido pelo assistente, o progresso da instalação e os `extraResources` das três plataformas) foram removidos; o instalador já não transporta cópias de plugins — instale-os pelo mercado.
 - **Manutenção** Os scripts `plugins:update`, `build-plugin-manifest`, `check-plugin-updates` e `plugin-pins` foram removidos, o `check:layout` já não valida um manifesto de plugins e os ficheiros `plugin/*.tgz` versionados saem do repositório.
 
+- **Assistente** O assistente de configuração volta a usar um portal para o body e carrega a marca `data-desktop-onboarding-surface`, permanecendo visível enquanto `#root` está oculto; uma primeira instalação não mostra mais apenas uma janela escura vazia.
+- **Primeiro quadro** A janela principal pinta o fundo `#0f1115` assim que é criada e mostra a página de inicialização da marca (NONEAD DEEPSEEK HARNESS + barra de progresso) durante o carregamento, nunca ficando em branco.
+- **Reporte** O script de inicialização registra primeiro `error` / `unhandledrejection` e reporta ao processo principal pelo bridge de desktop antes de montar o app, abrindo o assistente de recuperação em vez de falhar em silêncio.
+- **Diagnóstico** Prazo de inicialização de 120 s, amostras `boot-trace` por segundo e todo o console de inicialização vão para o log; um `#root` oculto sem assistente visível registra `onboarding-surface-hidden` e se autorrecupera uma vez.
+
 ## 2.3.4 — 2026-11-26
 
 Uma versão de acompanhamento do kernel que leva as shells de desktop e os componentes empacotados ao novo runtime:

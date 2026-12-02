@@ -29,6 +29,11 @@ A kernel-follow release that moves the desktop shells and bundled components ont
 - **Installer** The `plugin/` directory and its preinstall path (the manifest the wizard read, install progress reporting, three-platform `extraResources`) are gone, so installers carry no plugin copies; install plugins from the market instead.
 - **Maintenance** The `plugins:update`, `build-plugin-manifest`, `check-plugin-updates` and `plugin-pins` scripts are removed, `check:layout` no longer validates a plugin manifest, and the tracked `plugin/*.tgz` files leave the repository.
 
+- **Onboarding** The setup wizard portals to the document body again and carries the `data-desktop-onboarding-surface` marker, so it stays visible while `#root` is hidden and a first install no longer shows only a dark empty window.
+- **First frame** The main window paints its `#0f1115` backdrop as soon as it is created and shows the branded boot page (NONEAD DEEPSEEK HARNESS + progress bar) while loading, so it is never blank.
+- **Reporting** The bootstrap script registers `error` / `unhandledrejection` first and reports to the main process through the desktop bridge before the app mounts, opening the recovery assistant instead of failing silently.
+- **Diagnostics** A 120-second boot deadline, per-second `boot-trace` samples and all bootstrap console output now go to the log; a hidden `#root` with no visible wizard records `onboarding-surface-hidden` and self-heals once.
+
 ## 2.3.4 — 2026-11-26
 
 A kernel-follow release that moves the desktop shells and bundled components onto the new runtime:

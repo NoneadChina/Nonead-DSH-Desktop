@@ -29,6 +29,11 @@ Une version de suivi du noyau qui aligne les shells de bureau et les composants 
 - **Programme d'installation** Le dossier `plugin/` et son mécanisme de préinstallation (le manifeste lu par l'assistant, la progression de l'installation, les `extraResources` des trois plateformes) sont supprimés : l'installateur n'embarque plus de copies de plugins, à installer depuis le marché.
 - **Maintenance** Les scripts `plugins:update`, `build-plugin-manifest`, `check-plugin-updates` et `plugin-pins` sont retirés, `check:layout` ne valide plus de manifeste de plugins et les fichiers `plugin/*.tgz` suivis quittent le dépôt.
 
+- **Assistant** L'assistant de configuration repasse par un portail vers le body et porte le marqueur `data-desktop-onboarding-surface` ; il reste visible pendant que `#root` est masqué et une première installation n'affiche plus une fenêtre sombre vide.
+- **Première image** La fenêtre principale peint son fond `#0f1115` dès sa création et affiche la page de démarrage de marque (NONEAD DEEPSEEK HARNESS + barre de progression) pendant le chargement : plus jamais d’écran blanc.
+- **Signalement** Le script d'amorçage enregistre d'abord `error` / `unhandledrejection` et le signale au processus principal via le pont de bureau avant le montage de l'application, en ouvrant l'assistant de récupération au lieu d'échouer en silence.
+- **Diagnostic** Délai de démarrage de 120 s, échantillons `boot-trace` chaque seconde et toute la console d’amorçage vont au journal ; un `#root` masqué sans assistant visible note `onboarding-surface-hidden` et s’auto-répare une fois.
+
 ## 2.3.4 — 2026-11-26
 
 Une version de suivi du noyau qui aligne les shells de bureau et les composants embarqués sur le nouveau runtime :

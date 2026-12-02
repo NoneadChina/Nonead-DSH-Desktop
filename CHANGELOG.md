@@ -29,6 +29,11 @@
 - **安装包** 移除随包插件目录 `plugin/` 与它的预装机制（向导读取的插件清单、安装进度回传、三平台 `extraResources` 映射），安装包不再携带任何插件副本；插件统一从插件市场安装。
 - **维护** 移除 `plugins:update`、`build-plugin-manifest`、`check-plugin-updates`、`plugin-pins` 四个仓库脚本，`check:layout` 不再校验插件清单，`plugin/*.tgz` 的历史文件随之从仓库删除。
 
+- **向导** 设置向导重新 portal 到 body 并带上 `data-desktop-onboarding-surface` 标记，`#root` 隐藏期间向导仍然可见，首次安装不再只剩深色空屏。
+- **首帧** 主窗口创建即绘制 `#0f1115` 深色底，加载期显示品牌启动页（NONEAD DEEPSEEK HARNESS + 进度条），任何时候都不再是白屏。
+- **上报** 引导脚本最早注册 `error` / `unhandledrejection`，应用挂载前经桌面桥接上报主进程并打开恢复助手，引导崩溃不再静默。
+- **诊断** 启动期限 120 秒、每秒 `boot-trace` 采样、引导期 console 全部入日志；窗口隐藏 `#root` 且没有可见向导时记录 `onboarding-surface-hidden` 并自愈一次。
+
 ## 2.3.4 — 2026-11-26
 
 一次内核跟进发布，桌面外壳与随包组件同步到新内核：

@@ -29,6 +29,11 @@ Eine Kernel-Folgeversion, die die Desktop-Shells und mitgelieferten Komponenten 
 - **Installer** Das Verzeichnis `plugin/` und seine Vorinstallation (das vom Assistenten gelesene Manifest, Fortschrittsmeldungen, `extraResources` aller drei Plattformen) sind entfernt — der Installer enthält keine Plugin-Kopien mehr, Plugins kommen aus dem Markt.
 - **Wartung** Die Skripte `plugins:update`, `build-plugin-manifest`, `check-plugin-updates` und `plugin-pins` sind entfernt, `check:layout` prüft kein Plugin-Manifest mehr, und die versionierten `plugin/*.tgz` verlassen das Repository.
 
+- **Assistent** Der Einrichtungsassistent wird wieder per Portal an den Body gehängt und trägt die Markierung `data-desktop-onboarding-surface`; er bleibt sichtbar, während `#root` verborgen ist, und eine Erstinstallation zeigt kein leeres dunkles Fenster mehr.
+- **Erstes Bild** Das Hauptfenster zeichnet sofort nach dem Erstellen den Hintergrund `#0f1115` und zeigt während des Ladens die Marken-Startseite (NONEAD DEEPSEEK HARNESS + Fortschrittsbalken) – nie mehr ein weißes Fenster.
+- **Meldung** Das Bootstrap-Skript registriert zuerst `error` / `unhandledrejection` und meldet über die Desktop-Brücke an den Hauptprozess, bevor die App mountet; der Wiederherstellungsassistent öffnet sich statt eines stillen Fehlschlags.
+- **Diagnose** Startfrist von 120 s, `boot-trace`-Samples pro Sekunde und die gesamte Bootstrap-Konsole landen im Log; ein verborgenes `#root` ohne sichtbaren Assistenten protokolliert `onboarding-surface-hidden` und heilt sich einmal selbst.
+
 ## 2.3.4 — 2026-11-26
 
 Eine Kernel-Folgeversion, die Desktop-Shells und mitgelieferte Komponenten auf den neuen Runtime-Stand bringt:
