@@ -37,7 +37,7 @@ The runtime moved to dsh `0.2.3-alpha.3` (`841f76d3`), and the bundled runtime, 
 - **Dependencies** the cordis family moved to `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` and schemastery to `3.20.0-alpha.2`; pnpm to `11.28.5`, electron-builder and app-builder-lib to `26.17.0` and `@earendil-works/pi-ai` to `1.3.0`, each with its patch rebased.
 - **Desktop** all 24 desktop patches were rewritten against the alpha.3 published artifacts, carrying the native directory picker, plugin manager, settings pages and conversation header changes onto the new bundles.
 - **Bridge** the Agents Anywhere bridge was re-staged for the alpha.3 peer range; its upstream source is unchanged.
-- **Bundled plugins** 27 plugins were re-checked against npm (13 upgraded); `@deepseek-ai/dsh-tool-subagent` follows the runtime to `0.2.3-alpha.3`.
+- **Bundled plugins** 26 plugins were re-checked against npm (13 upgraded); the release commit drops `@changfenhuang/dsh-genui` and moves `dsh-remotion` to `0.13.7`; `@deepseek-ai/dsh-tool-subagent` follows the runtime to `0.2.3-alpha.3`.
 - **Plugin market** dshmarket moved to `1.85.1` with the desktop patch rebased.
 - **Installer** still one file per architecture and eight languages; the manifest is long-path aware, and a legacy uninstaller returning 2 now continues with an in-place non-atomic replacement.
 - **Recovery** A first launch that cannot prepare its data directory or Profile no longer skips the wizard silently: the first-run wizard stays armed, and a native error appears when Recovery Assistant cannot open.

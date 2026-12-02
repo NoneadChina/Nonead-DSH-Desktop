@@ -283,6 +283,9 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 
 | Version | Date | Points clés |
 | --- | --- | --- |
+| `2.3.5` | 2026-11-30 | Runtime porté à DSH `0.2.3-alpha.3` (`841f76d3` ; 420 paquets re-vendored, 25 nouveaux paquets, retrait de tool-executor-native/ptc/tool-office), avec auto-rétablissement de la fenêtre principale blanche et diagnostics de démarrage ; 26 greffons intégrés (`dsh-genui` retiré, `dsh-remotion` 0.13.7) ; `dshmarket` 1.85.1 ; installateur et désinstallateur monofichier pour les deux architectures en 8 langues |
+| `2.3.3` | 2026-11-25 | Runtime porté à DSH `0.2.3-alpha.2` (`4b399c39`), la famille cordis passe à `4.2.0-alpha.1` et la poignée de main des identifiants du processus parent adopte le nouveau protocole ; 27 greffons intégrés (12 mis à jour) ; `dshmarket` 1.83.3 |
+| `2.3.1` | 2026-11-24 | Runtime porté à DSH `0.2.3-alpha.1` (`d98f5d685` ; 398 paquets re-vendored, 24 patchs rebasés), l''authentification de bureau passe à un identifiant aléatoire du processus parent + IPC `desktop-auth` ; 27 greffons intégrés (18 mis à jour) ; un installateur monofichier par architecture |
 | `2.2.14` | 2026-11-19 | Runtime porté à DSH `0.2.2-rc.5` (375 paquets re-vendored, 24 patchs rebasés) ; le pont Agents Anywhere est réempaqueté pour les peers de rc.5 ; 27 plugins embarqués (`dsh-context` 0.86.0) ; `dshmarket` 1.73.21 |
 | `2.2.12` | 2026-11-14 | Runtime porté à DSH `0.2.2-rc.3` (375 paquets re-vendored, 24 correctifs rebasés) ; le pont Agents Anywhere passe en 2.2.0 avec des peers rc.3 ; les 27 plugins embarqués comparés à npm latest (13 mis à jour) ; `dshmarket` 1.73.19 |
 | `2.2.10` | 2026-11-12 | Runtime porté à DSH `0.2.2-rc.2` (374 paquets re-vendored, 24 correctifs rebasés), avec adaptation du paquet agent-team promu et des dépendances peer ; le pont Agents Anywhere continue de charger via une exemption de profil ; 27 plugins inclus |

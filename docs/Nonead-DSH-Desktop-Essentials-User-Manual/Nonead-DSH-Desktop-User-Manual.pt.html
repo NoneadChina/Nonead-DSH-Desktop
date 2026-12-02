@@ -33,10 +33,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">Da instalação ao uso diário: como usar, onde encontrar e o que fazer quando algo dá errado.</p>
         <div class="cover-meta">
-          Versão aplicável 2.2.12 (runtime DSH 0.2.2-rc.3)<br>
+          Versão aplicável 2.3.5 (runtime DSH 0.2.3-alpha.3)<br>
           Compatível com Windows x64 · macOS Universal · Linux x64<br>
-          NONEAD · novembro de 2026<br>
-          27 plugins pré-instalados · prontos para usar (ver seção nove)
+          NONEAD · dezembro de 2026<br>
+          26 plugins pré-instalados · prontos para usar (ver seção nove)
         </div>
       </div>
       <div class="cover-foot">
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Baixar</a>
-          <span class="badge badge-ver">2.2.12 · DSH 0.2.2-rc.3</span>
+          <span class="badge badge-ver">2.3.5 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,9 +72,9 @@
       <h1>Manual do usuário do Nonead DSH Desktop</h1>
       <p class="lede lead">Este é um manual de operação para usuários comuns. Ele não exige que você saiba programar nem que instale antes Node.js, pnpm ou qualquer ferramenta de desenvolvimento — o pacote de instalação já traz todo o ambiente de execução; depois de instalar, é só usar.</p>
       <div class="meta">
-        <div><strong>Versão aplicável</strong>: 2.2.12 (runtime DSH 0.2.2-rc.3) · novembro de 2026</div>
+        <div><strong>Versão aplicável</strong>: 2.3.5 (runtime DSH 0.2.3-alpha.3) · dezembro de 2026</div>
         <div><strong>Para quem</strong>: quem está tendo o primeiro contato com o produto; leia na ordem dos capítulos ou vá direto à seção de que precisa</div>
-        <div><strong>O destaque desta edição</strong>: os 27 plugins prontos para uso (seção nove, um a um nas seis categorias), além do assistente, do menu da bandeja e da página de configurações atualizados (seções três, seis e sete)</div>
+        <div><strong>O destaque desta edição</strong>: os 26 plugins prontos para uso (seção nove, um a um nas seis categorias), além do assistente, do menu da bandeja e da página de configurações atualizados (seções três, seis e sete)</div>
       </div>
     </section>
 
@@ -84,13 +84,13 @@
       <ul>
         <li><strong>Um · O que é isto</strong> — três camadas; no dia a dia você só toca na de cima.</li>
         <li><strong>Dois · Instalação</strong> — qual pacote pegar em cada plataforma e como instalar.</li>
-        <li><strong>Três · Primeira abertura</strong> — o assistente de seis passos e o fato de «fechar não é sair».</li>
+        <li><strong>Três · Primeira abertura</strong> — o assistente de oito passos e o fato de «fechar não é sair».</li>
         <li><strong>Quatro · Visão geral da tela principal</strong> — o que cada uma das quatro áreas controla.</li>
         <li><strong>Cinco · Primeira conversa</strong> — como dizer o pedido com clareza.</li>
         <li><strong>Seis · Menu da bandeja</strong> — as entradas de nível de sistema ficam todas aqui.</li>
         <li><strong>Sete · Página de configurações</strong> — o que dá para mudar em cada zona.</li>
         <li><strong>Oito · Profile</strong> — como alternar entre conjuntos de configuração e como voltar atrás quando a inicialização falha.</li>
-        <li><strong>Nove · Plugins pré-instalados</strong> — 27 plugins em seis categorias, um a um, além de como gerenciar e como instalar de novo.</li>
+        <li><strong>Nove · Plugins pré-instalados</strong> — 26 plugins em seis categorias, um a um, além de como gerenciar e como instalar de novo.</li>
         <li><strong>Dez · Modo de segurança e modo de recuperação</strong> — como salvar o dia quando um plugin quebra o aplicativo.</li>
         <li><strong>Onze · Atualização</strong> — cinco fases e quatro operações reutilizáveis.</li>
         <li><strong>Doze · Quando algo dá errado</strong> — tabela de sintomas comuns e exportação de diagnóstico.</li>
@@ -131,56 +131,87 @@
         <strong>Qual a diferença para a versão web?</strong> A versão web só permite conversar. A desktop entrega o computador inteiro a ele: ler seus arquivos, rodar comandos, instalar plugins, conectar seu diretório de trabalho — tudo na sua máquina, sem dados saindo dela.
       </div>
 
-      <p><strong>Esta versão (edição Essentials) tem outra diferença em relação à versão genérica do repositório:</strong> não é um aplicativo vazio, «com a casca pronta esperando você instalar plugins», mas traz no instalador 27 plugins já escolhidos e que funcionam bem juntos. Na primeira abertura depois de instalar, essas capacidades já estão esperando na página de plugins — sem precisar procurar um por um no npm.</p>
+      <p><strong>Esta versão (edição Essentials) tem outra diferença em relação à versão genérica do repositório:</strong> não é um aplicativo vazio, «com a casca pronta esperando você instalar plugins», mas traz no instalador 26 plugins já escolhidos e que funcionam bem juntos. Na primeira abertura depois de instalar, essas capacidades já estão esperando na página de plugins — sem precisar procurar um por um no npm.</p>
     </section>
 
-    <section class="flow-block">
-      <h2>Dois, instalação</h2>
-      <p>Na página de download do produto, pegue o pacote da sua plataforma e execute-o com dois cliques. O pacote já embute Electron, Node.js, pnpm e o runtime DSH em versão fixa, <strong>nenhum ambiente precisa ser instalado à parte</strong>. Esta versão traz Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14 e o runtime DSH <code>0.2.2-rc.3</code>.</p>
+        <section class="flow-block">
+      <h2>2. Instalação</h2>
+      <p>Na página de download do produto, baixe o pacote da sua plataforma e execute-o com dois cliques. O instalador já traz Electron, Node.js, pnpm e a versão fixa do runtime DSH — <strong>nenhum ambiente precisa ser instalado à parte</strong>. Esta versão traz Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 e o runtime DSH <code>0.2.3-alpha.3</code>.</p>
 
       <table>
         <thead>
-          <tr><th class="w-22">Plataforma</th><th class="w-30">Baixe</th><th>Como instalar</th></tr>
+          <tr><th class="w-22">Plataforma</th><th class="w-30">Download</th><th>Como instalar</th></tr>
         </thead>
         <tbody>
-          <tr><td>Windows x64</td><td>Instalador .exe</td><td>Execute com dois cliques e conclua seguindo as etapas indicadas</td></tr>
-          <tr><td>macOS (Universal: Intel / Apple silicon)</td><td>Imagem de disco .dmg (binário universal)</td><td>Abra e arraste o ícone para «Aplicativos»</td></tr>
-          <tr><td>Linux x64</td><td>.AppImage / .deb / .rpm</td><td>No AppImage, primeiro <code>chmod +x</code> e depois execute; .deb / .rpm pelo gerenciador de pacotes do sistema</td></tr>
+          <tr><td>Windows x64</td><td>Instalador <code>.exe</code> de arquivo único (NSIS)</td><td>Dois cliques; escolha «para todos os usuários» ou «apenas para o usuário atual»; a interface do instalador tem 8 idiomas</td></tr>
+          <tr><td>macOS (Intel e Apple silicon, universal)</td><td><code>.dmg</code> (binário universal)</td><td>Abra e arraste o ícone para Aplicativos</td></tr>
+          <tr><td>Linux x64</td><td>Estável: <code>.AppImage</code>; Beta: <code>.deb</code> / <code>.rpm</code></td><td>AppImage: <code>chmod +x</code> e execute; deb/rpm: gerenciador de pacotes</td></tr>
         </tbody>
-        <caption>Tabela 1 Instalação nas três plataformas. No Linux, se o FUSE estiver ausente, execute com <code>--appimage-extract-and-run</code>.</caption>
+        <caption>Tabela 1　Instalação nas três plataformas. O instalador do Windows é um NSIS de arquivo único por arquitetura; builds ARM64 são experimentais.</caption>
       </table>
 
-      <p><strong>Atualizar por cima da versão antiga não exige fechá-la à mão.</strong> O instalador pede que a versão em execução saia, e se ela não sair em tempo, encerra-a à força antes de substituir os arquivos; se realmente não conseguir fechar, a instalação para com um erro claro, em vez de terminar e o aplicativo não abrir. Ainda assim, salve o que estiver fazendo antes de atualizar. A desinstalação também confirma e fecha os programas em execução antes, para não esbarrar em arquivo em uso no meio do processo.</p>
+      <p><strong>Na atualização não é preciso fechar a versão antiga manualmente.</strong> O instalador pede primeiro que a cópia em execução saia, encerra à força se ela não responder e só então substitui os arquivos; se não conseguir, para com uma mensagem clara em vez de deixar um aplicativo que não inicia. Ainda assim, salve o que estiver fazendo. A desinstalação também reconhece uma cópia em execução e a encerra, para que nenhum arquivo fique preso pela metade.</p>
 
-      <p class="small">Nota: a página de download oferece hoje Windows x64, macOS Universal e Linux x64. A compilação arm64 para Linux é feita no canal de teste e ainda não entrou no link estável; em dispositivos ARM, se aparecer problema com módulo nativo, use a versão x64 da plataforma correspondente ou a compilação do canal de teste.</p>
+      <p class="small">Observação: a página de download oferece por enquanto Windows x64, macOS universal e Linux x64, além de um build experimental para Windows ARM64. Se módulos nativos derem problema em máquinas ARM, use o build x64 dessa plataforma ou o canal Beta.</p>
     </section>
 
-    <section class="flow-block">
-      <h2>Três, a primeira abertura</h2>
-      <p>No primeiro início, o aplicativo prepara automaticamente um conjunto de configuração padrão (um Profile chamado <code>desktop</code>) e inicia o serviço de interface na máquina local. Você verá primeiro um assistente, com seis passos; dá para «pular a configuração» a qualquer momento e completar depois na página de configurações:</p>
+        <section class="flow-block">
+      <h2>3. Primeira abertura</h2>
+      <p class="lead">Ao abrir o aplicativo com dois cliques, o DSH Desktop mostra primeiro um assistente de configuração: escolher a aparência da janela, um mercado de plugins, a conexão com o celular e as notificações do desktop para o Profile atual — e em seguida instalar os plugins incluídos nesse Profile. Isso costuma levar alguns minutos; só depois abre a janela principal.</p>
 
-      <table>
-        <thead>
-          <tr><th class="w-20">Passo</th><th class="w-46">O que ele pergunta aqui</th><th>Sugestão</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1 Boas-vindas</td><td>Explica o que o assistente vai configurar</td><td>Clique em «Começar a configurar»</td></tr>
-          <tr><td>2 Mercado de plugins</td><td>Desligado / <code>dsh-community-market</code> (Beta) / <code>dsh-market</code>; só é possível ativar um por vez</td><td>Pode deixar desligado e usar assim mesmo; se quiser um mercado, escolha um — dá para mudar depois</td></tr>
-          <tr><td>3 Controle remoto</td><td>Se o Agents-Anywhere (Beta) pode acessar este computador pelo celular ou pelo navegador</td><td>Na dúvida, deixe desligado; se ligar, conclua o emparelhamento em «Conexão com o celular» na barra lateral</td></tr>
-          <tr><td>4 Computer Use</td><td>Se a IA pode operar a área de trabalho (clicar, digitar, ver a tela)</td><td>Se não precisar, desligue; mesmo ligado, cada ação ainda pede autorização</td></tr>
-          <tr><td>5 Modo de recuperação</td><td>Explica como entrar no assistente de recuperação quando o aplicativo não abre</td><td>Dê uma olhada e guarde: há «Assistente de recuperação…» na bandeja</td></tr>
-          <tr><td>6 Plugins integrados</td><td>Apresenta os plugins que acompanham este instalador, em seis categorias, e começa a instalá-los um a um</td><td>Clique em «Concluir e começar» e espere terminar</td></tr>
-        </tbody>
-        <caption>Tabela 2 Os seis passos do assistente de primeira execução.</caption>
-      </table>
+      <p>O assistente tem oito passos e sempre mostra «Voltar / Avançar» na parte de baixo; a qualquer momento dá para escolher «Pular a configuração» e deixar tudo no padrão.</p>
 
-      <p>A última página mostra primeiro uma <strong>visão geral por categoria</strong>: memória e contexto, interface e workspace, agentes e skills, documentos e mídia, código e engenharia, conexão e automação — cada categoria diz «o que ela pode fazer por você» e quantos plugins tem. Só depois de clicar em «Concluir e começar» o assistente instala um a um e, na vez de cada plugin, mostra o nome, a versão, a categoria, a descrição completa e um agradecimento a quem o criou. <strong>Durante a instalação você não precisa fazer nada; basta esperar o progresso terminar</strong> — são 27 pacotes, então a primeira abertura demora um pouco mais que o normal.</p>
+      <h3>3.1　Boas-vindas</h3>
+      <p>A primeira tela tem só um título e uma frase: «Boas-vindas ao DSH Desktop» — «Configure a janela, a conexão com o celular e as notificações do desktop para o Profile atual.»</p>
+      <p>«Pular a configuração» pede uma confirmação e avisa que tudo pode ser ajustado depois em «Configurações → Configurações do desktop». Importante: <strong>pular não é cancelar</strong>; as escolhas do assistente são salvas e a janela principal abre — mas os plugins incluídos não instalam sozinhos. Quem quiser esses plugins depois deve rodar o assistente de novo (Configurações → Configurações do desktop → Ferramentas do desktop → Assistente de configuração).</p>
 
-      <div class="callout">
-        <strong>O que acontece se eu pular a configuração?</strong> Clicar em «Pular a configuração» leva direto à tela principal, e esses plugins pré-instalados <strong>não</strong> são instalados automaticamente. Para recuperá-los: Configurações → Ferramentas do desktop → «Assistente de configuração», rode de novo e clique em concluir na última página.
-      </div>
+      <h3>3.2　Escolher o modo de janela</h3>
+      <p>Um entre três:</p>
+      <ul>
+        <li><strong>Compatível</strong>: o layout do cliente oficial com uma barra de controle do desktop extra no topo; é a escolha mais segura.</li>
+        <li><strong>Estendido</strong>: barra superior e painel lateral próprios fora da área de conteúdo oficial, com fundo de vidro opcional.</li>
+        <li><strong>Avançado</strong>: um layout exclusivo do desktop, que reorganiza o painel lateral, a área de conteúdo e o comportamento da janela.</li>
+      </ul>
+      <p>Estendido e Avançado hoje só funcionam no macOS e no Windows; no Linux os dois ficam desativados e mostram «Este modo no momento só é suportado no macOS e no Windows». Pode ser trocado depois em «Configurações → Configurações do desktop → Modo de janela».</p>
 
-      <p>Ao concluir o assistente você entra na tela principal. <strong>Fechar a janela não é sair do aplicativo</strong>: por padrão, fechar apenas recolhe a janela para a bandeja, e o serviço em segundo plano e as tarefas em andamento continuam rodando; para sair de verdade, use «Sair» no menu da bandeja.</p>
+      <h3>3.3　Escolher o material da janela</h3>
+      <p>No macOS você escolhe «Fundo sólido» ou «Fundo de vidro»; no Windows e no Linux este passo mostra só «Fundo sólido». O material só afeta a aparência, não os recursos. O valor escolhido no assistente vale logo depois de salvar; mudar depois em «Configurações → Configurações do desktop» exige reiniciar a interface.</p>
+
+      <h3>3.4　Escolher o mercado de plugins</h3>
+      <p>Um entre três, e só um por vez:</p>
+      <ul>
+        <li><strong>Desativar o mercado</strong>: sem mercado; a página de plugins mantém apenas os plugins incluídos já instalados.</li>
+        <li><strong>dsh-community-market</strong>: o mercado aberto deste repositório; descobre, instala e verifica plugins por origem, com fontes de dados próprias.</li>
+        <li><strong>dsh-market</strong>: um mercado baseado nos dados do <code>awesome-dsh-plugin</code>.</li>
+      </ul>
+      <p>A escolha fica registrada: rodar o assistente de novo não pergunta outra vez. O mercado pode ser trocado depois em «Configurações → Configurações do desktop → Mercado de plugins». Ele não interfere na instalação dos plugins incluídos.</p>
+
+      <h3>3.5　Conexão com o celular (Agents-Anywhere)</h3>
+      <p>Este passo decide se o celular, ou o navegador na mesma máquina, pode acessar o DSH deste computador. Ativado, aparece no painel lateral o item «Conexão com o celular» e dá para ler um código ou copiar um endereço; desativado, a versão desktop continua funcionando normalmente. O interruptor pode ser mudado depois em «Configurações → Configurações do desktop → Agents-Anywhere». O acesso pela rede local usa HTTPS e exige confiar no certificado deste computador; o assistente mostra um aviso de segurança antes.</p>
+
+      <h3>3.6　Notificações do desktop</h3>
+      <p>Além do interruptor principal, há seis eventos: esta execução terminou, esta execução falhou, tarefa em segundo plano terminou, tarefa em segundo plano falhou, automação terminou, automação falhou. As notificações avisam apenas «terminou / falhou» e <strong>nunca mostram o conteúdo da conversa</strong>; quem não quer ser interrompido ativa só o aviso de falha.</p>
+
+      <h3>3.7　Acesso pelo navegador</h3>
+      <p>Esta página só aparece no modo Compatível (os outros modos perguntam antes se você quer trocar). Escolha o alcance da rede:</p>
+      <ul>
+        <li><strong>Só este computador</strong>: escuta em <code>127.0.0.1</code>; um navegador local pode acessar.</li>
+        <li><strong>Rede local</strong>: outros aparelhos na mesma rede também podem acessar; cada um precisa instalar e confiar no certificado deste computador, e o assistente avisa: «O acesso pela rede local fica aberto a todos os aparelhos da mesma rede».</li>
+      </ul>
+      <p>Dá para deixar como está e ajustar depois em «Configurações → Configurações do desktop → Navegador e rede local».</p>
+
+      <h3>3.8　Concluir e instalar os plugins incluídos</h3>
+      <p>Avance até a última página, que mostra «Configuração concluída — as configurações do desktop do Profile atual foram salvas»; o botão «Começar a usar» abre a janela principal. Depois de salvar o assistente e antes de iniciar o Host, o instalador insere um a um os plugins incluídos nesse Profile, com o progresso na tela de abertura; não interrompa no meio. Terminada a instalação, os plugins já estão ativos, sem nada extra para instalar.</p>
+      <p>Se esta tela demorar muito, primeiro veja se o progresso ainda está andando; se travar, use «Configurações → Configurações do desktop → Exportar diagnóstico» ou escolha, no menu da bandeja, «Reiniciar no modo de recuperação».</p>
+
+      <h3>3.9　Preencher a chave de API do modelo</h3>
+      <p>O DSH não depende de um único fornecedor de modelo. Na janela principal, entre em «Configurações → Modelos» e preencha uma chave de API (a oficial da DeepSeek ou qualquer endpoint compatível com o protocolo da OpenAI); a partir daí dá para conversar. Sem chave, dá para conhecer a interface e instalar plugins, mas não enviar solicitações.</p>
+
+      <h3>3.10　A página de plugins</h3>
+      <p>A página «Plugins» tem quatro visões: Descobrir, Instaláveis, Instalados e Origens. Os plugins incluídos aparecem todos em «Instalados»; cada um pode ser desativado, desinstalado e ter a origem verificada. A escolha do mercado, a instalação de plugins e o controle remoto ficam nesta página; as configurações do desktop mantêm apenas um aviso apontando para ela.</p>
+
+      <h3>3.11　Opções de reinício</h3>
+      <p>Em «Configurações → Configurações do desktop → Versão e atualizações» há o menu «Reiniciar»: reiniciar o aplicativo direto ou, se precisar, entrar no modo de recuperação. Trocar o material da janela, trocar a versão do Host e escapar de uma tela branca passam por aqui; o menu da bandeja tem os mesmos itens.</p>
     </section>
 
     <section class="flow-block">
@@ -324,7 +355,7 @@
       <p><strong>Três regras práticas:</strong></p>
       <ul>
         <li>Se um Profile quebrou, troque para outro e continue trabalhando — não precisa consertá-lo antes.</li>
-        <li>Um Profile novo tem só os componentes oficiais de base; <strong>os 27 plugins pré-instalados entram apenas no Profile em que o assistente foi concluído</strong>. Se trocou de Profile e quer continuar usando, confira a lista real na página de plugins e instale o que faltar.</li>
+        <li>Um Profile novo tem só os componentes oficiais de base; <strong>os 26 plugins pré-instalados entram apenas no Profile em que o assistente foi concluído</strong>. Se trocou de Profile e quer continuar usando, confira a lista real na página de plugins e instale o que faltar.</li>
         <li>Excluir um Profile o move para o diretório de backup de recuperação (não apaga na hora), e as sessões e configurações compartilhadas são preservadas; mas, para aquele Profile, ele deixa de estar disponível — confirme antes de agir.</li>
       </ul>
     </section>
@@ -332,10 +363,10 @@
     
 <section class="flow-block">
       <h2>Nove, plugins pré-instalados</h2>
-      <p>Esta seção é o destaque desta edição do manual. O instalador da 2.2.12 <strong>traz 27 plugins</strong>, distribuídos em seis categorias, instalados automaticamente no Profile atual quando o assistente é concluído pela primeira vez. A seguir vem «o que está instalado e como isso acontece», depois cada categoria item por item e, por fim, como gerenciar e como instalar de novo.</p>
+      <p>Esta seção é o destaque desta edição do manual. O instalador da 2.3.5 <strong>traz 26 plugins</strong>, distribuídos em seis categorias, instalados automaticamente no Profile atual quando o assistente é concluído pela primeira vez. A seguir vem «o que está instalado e como isso acontece», depois cada categoria item por item e, por fim, como gerenciar e como instalar de novo.</p>
 
       <h3>9.1 O que vem pré-instalado de fábrica</h3>
-      <p>O instalador distribui junto os pacotes compactados dos 27 plugins (o diretório <code>plugins/</code>) e os instala um a um no Profile ao final do primeiro assistente. Não são «download opcional»: <strong>estão lá assim que a instalação termina</strong> — abra a página de plugins e você vê todos os 27 em «Plugins instalados», ativados por padrão.</p>
+      <p>O instalador distribui junto os pacotes compactados dos 26 plugins (o diretório <code>plugins/</code>) e os instala um a um no Profile ao final do primeiro assistente. Não são «download opcional»: <strong>estão lá assim que a instalação termina</strong> — abra a página de plugins e você vê todos os 26 em «Plugins instalados», ativados por padrão.</p>
 
       <table>
         <thead>
@@ -343,7 +374,7 @@
         </thead>
         <tbody>
           <tr><td>Memória e contexto</td><td>4</td><td>Faz a conversa lembrar o caminho percorrido, para não repetir informação importante a cada vez</td><td>Memória automática, Memória persistente do projeto, Compactação de contexto, Insights de contexto…</td></tr>
-<tr><td>Interface e workspace</td><td>7</td><td>Painéis, quadros e ferramentas de mercado para arrumar o workspace do seu jeito</td><td>UI generativa, Quadro de tarefas, Arquivo de sessões, Barra lateral aprimorada…</td></tr>
+<tr><td>Interface e workspace</td><td>6</td><td>Painéis, quadros e ferramentas de mercado para arrumar o workspace do seu jeito</td><td>Quadro de tarefas, Arquivo de sessões, Barra lateral aprimorada…</td></tr>
 <tr><td>Agentes e skills</td><td>7</td><td>Mais agentes, equipes de especialistas e skills para convocar a qualquer momento</td><td>Delegação para subagente, Biblioteca de especialistas, Gerenciamento de skills, Diagramas de arquitetura…</td></tr>
 <tr><td>Documentos e mídia</td><td>3</td><td>Lê e escreve diretamente documentos Office, planilhas, imagens e vídeo</td><td>Conversa com Excel, Documento para Markdown, Bancada de vídeo…</td></tr>
 <tr><td>Código e engenharia</td><td>2</td><td>Revisão de código e visualização do repositório, para enxergar melhor o trabalho de engenharia</td><td>Grafo do Git, Revisão de código…</td></tr>
@@ -355,7 +386,7 @@
       <div class="callout">
         <strong>Por que «pré-instalado» e não «integrado»?</strong> A rigor, são plugins comuns <strong>distribuídos com o instalador e instalados no seu Profile pelo primeiro assistente</strong>, iguais aos que você mesmo instala na página de plugins — por isso dá para desativar, desinstalar e atualizar. Diferente de componentes realmente integrados e não removíveis, como <code>dsh-base</code> e <code>dsh-web-app</code> (esses aparecem em «Configurações → Plugins integrados»).
       </div>
-<p class="small">O mercado de plugins oferecido na etapa 2 do assistente (<code>dsh-market</code>, ou seja, <code>dshmarket</code> 1.73.20, ou o <code>dsh-community-market</code> integrado) é uma opção separada e não faz parte destes plugins incluídos.</p>
+<p class="small">O mercado de plugins oferecido na etapa 4 do assistente (<code>dsh-market</code>, ou seja, <code>dshmarket</code> 1.85.1, ou o <code>dsh-community-market</code> integrado) é uma opção separada e não faz parte destes plugins incluídos.</p>
 
       <h3>9.2 Como a pré-instalação acontece</h3>
 
@@ -364,14 +395,14 @@
           <g font-family="Noto Sans SC, Source Han Sans SC, Segoe UI, sans-serif" font-size="11.5">
             <rect x="30" y="24" width="170" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
             <text x="115" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">plugins/ no instalador</text>
-            <text x="115" y="59" text-anchor="middle" fill="#456" font-size="10.5">27 .tgz + manifest.json</text>
+            <text x="115" y="59" text-anchor="middle" fill="#456" font-size="10.5">26 .tgz + manifest.json</text>
 
             <rect x="230" y="24" width="170" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
-            <text x="315" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">Página 6 do assistente</text>
-            <text x="315" y="59" text-anchor="middle" fill="#456" font-size="10.5">visão geral em 7 categorias</text>
+            <text x="315" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">Depois da última página</text>
+            <text x="315" y="59" text-anchor="middle" fill="#456" font-size="10.5">instalados um a um</text>
 
             <rect x="430" y="24" width="160" height="44" rx="6" fill="#fff7e6" stroke="#e9c46a" stroke-width="1.4"/>
-            <text x="510" y="43" text-anchor="middle" fill="#8a6d1f" font-weight="700">«Concluir e começar»?</text>
+            <text x="510" y="43" text-anchor="middle" fill="#8a6d1f" font-weight="700">«Começar a usar»?</text>
             <text x="510" y="59" text-anchor="middle" fill="#8a6d1f" font-size="10.5">salva as escolhas</text>
 
             <rect x="430" y="104" width="160" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
@@ -415,79 +446,75 @@
       </ul>
 
       <h3>9.3 Lista detalhada por categoria</h3>
-      <p>A seguir, os 27 plugins nas seis categorias. O <code>v</code> depois do nome é a versão que acompanha o pacote; a frase «Indicado para» é uma sugestão de escolha, não uma limitação de função.</p>
+      <p>A seguir, os 26 plugins nas seis categorias. O <code>v</code> depois do nome é a versão que acompanha o pacote; a frase «Indicado para» é uma sugestão de escolha, não uma limitação de função.</p>
 
       <div class="plug-group">
 <h3>Memória e contexto (4)</h3>(4)</h3>
         <p class="group-note">Faz a conversa lembrar o caminho percorrido, para não repetir informação importante a cada vez.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">1</span><strong>Memória automática</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.3.17· a9i5k4</span></div>
+          <div class="plug-head"><span class="plug-idx">1</span><strong>Memória automática</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.4.6· a9i5k4</span></div>
           <p class="plug-desc">Memória associativa ativa. Antes de começar a trabalhar, recupera automaticamente o histórico relacionado e as decisões já tomadas e injeta no contexto; traz três camadas de sedimentação automática, em que os logs viram notas, registros e quadro branco.</p>
           <p class="plug-use"><strong>Indicado para:</strong> um projeto que dura muitos dias e precisa continuar em outra sessão.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Memória persistente do projeto</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.0· 00080000</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Memória persistente do projeto</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.3· 00080000</span></div>
           <p class="plug-desc">Indexa documentos como PDF e Markdown e símbolos de código na base local do workspace, com a origem <code>path:line</code> na recuperação; também guarda tarefas, os arquivos já lidos e as lições aprendidas com os erros.</p>
           <p class="plug-use"><strong>Indicado para:</strong> muitos documentos e um código grande, sem querer reler tudo toda vez.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">3</span><strong>Compactação de contexto</strong><code>billion-context</code><span class="plug-ver">v0.1.213· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">3</span><strong>Compactação de contexto</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
           <p class="plug-desc">Dobra conversas longas em resumos e termina o trabalho com uma janela de contexto menor e menos tokens; segundo o autor, sustenta uma única sessão de vários meses e bilhões de tokens acumulados.</p>
           <p class="plug-use"><strong>Indicado para:</strong> uma sessão que dura muito e um contexto sempre encostando no limite.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">4</span><strong>Insights de contexto</strong><code>dsh-context</code><span class="plug-ver">v0.84.1· bowenliang123</span></div>
+          <div class="plug-head"><span class="plug-idx">4</span><strong>Insights de contexto</strong><code>dsh-context</code><span class="plug-ver">v0.90.0· bowenliang123</span></div>
           <p class="plug-desc">Um painel mostra do que o contexto é feito e como ele cresce, e permite compactar quando necessário; oferece o comando <code>/context</code> e um painel na barra lateral.</p>
           <p class="plug-use"><strong>Indicado para:</strong> entender «quem está ocupando o contexto afinal».</p>
         </article>
       </div>
 
       <div class="plug-group">
-<h3>Interface e workspace (7)</h3>(9)</h3>
+<h3>Interface e workspace (6)</h3>
         <p class="group-note">Painéis, quadros e ferramentas de mercado para arrumar o workspace do seu jeito.</p>
 
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">5</span><strong>UI generativa</strong><code>@changfenhuang/dsh-genui</code><span class="plug-ver">v0.16.0· changfenhuang</span></div>
-          <p class="plug-desc">O modelo pode renderizar, nas respostas, layout, gráficos, formulários, quizzes, mermaid e cenas 3D com a cerca <code>dsh-ui</code>, e os cliques no painel voltam para o modelo.</p>
-          <p class="plug-use"><strong>Indicado para:</strong> transformar uma explicação em painel clicável ou tabela comparativa.</p>
-        </article>
+        
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">6</span><strong>Quadro de tarefas</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.18· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">5</span><strong>Quadro de tarefas</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.22· linxin666</span></div>
           <p class="plug-desc">Os cartões são hospedados pelo Host e abrem sessões DSH de verdade para executar; suporta agendamento cron e supressão de suspensão entre plataformas.</p>
           <p class="plug-use"><strong>Indicado para:</strong> revisões, inspeções e pipelines agendados rodando sem supervisão.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">7</span><strong>Arquivo de sessões</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.3.5· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">6</span><strong>Arquivo de sessões</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.1· MichengAI</span></div>
           <p class="plug-desc">Arquiva, restaura, favorita e exclui sessões em definitivo; também diagnostica logs de sessão corrompidos.</p>
           <p class="plug-use"><strong>Indicado para:</strong> limpar o histórico ou recuperar uma conversa arquivada por engano.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">8</span><strong>Barra lateral aprimorada</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.32.1· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">7</span><strong>Barra lateral aprimorada</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· colaborador da comunidade</span></div>
           <p class="plug-desc">Reúne árvore de arquivos, editor, alterações, tarefas e conversa lateral numa mesma coluna, independente por sessão; ainda expõe a outros plugins um serviço de abas laterais e de visualizador de arquivos.</p>
           <p class="plug-use"><strong>Indicado para:</strong> conversar e editar arquivos ao mesmo tempo, sem ficar trocando de janela.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">9</span><strong>Continuação automática</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.19.0· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">8</span><strong>Continuação automática</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.21.1· colaborador da comunidade</span></div>
           <p class="plug-desc">Quando um pedido é interrompido por motivo alheio à vontade — erro de rede e afins —, reenvia sozinho um aviso de continuação localizado; também permite repetir em ciclo depois do sucesso.</p>
           <p class="plug-use"><strong>Indicado para:</strong> tarefas longas sem ninguém por perto.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">10</span><strong>Painel de custos e cotas</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.64· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">9</span><strong>Painel de custos e cotas</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.100· colaborador da comunidade</span></div>
           <p class="plug-desc">Soma tokens e custo da sessão, do dia e do histórico, com catálogo de preços de mais de 170 modelos e correspondência automática; consulta a cota de 16 planos Coding Plan e o saldo de provedores personalizados, e avisa antes da troca de preço por horário.</p>
           <p class="plug-use"><strong>Indicado para:</strong> conferir gastos e cotas de assinatura.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">11</span><strong>Descoberta de plugins</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
+          <div class="plug-head"><span class="plug-idx">10</span><strong>Descoberta de plugins</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
           <p class="plug-desc">Agrega cinco catálogos da comunidade e pesquisa GitHub e npm em tempo real, ordenando por relevância, confiabilidade, atualidade e popularidade — não só por estrelas.</p>
           <p class="plug-use"><strong>Indicado para:</strong> descobrir se já existe um plugin pronto para determinada capacidade.</p>
         </article>
@@ -499,43 +526,43 @@
         <p class="group-note">Mais agentes, equipes de especialistas e skills para convocar a qualquer momento.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">12</span><strong>Delegação para subagente</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.2-rc.3· DeepSeek Harness Team</span></div>
+          <div class="plug-head"><span class="plug-idx">11</span><strong>Delegação para subagente</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.3-alpha.3· DeepSeek Harness Team</span></div>
           <p class="plug-desc">Dá ao modelo uma ferramenta nomeada para entregar tarefas independentes a um backend de subagente escolhido; cada chamada devolve o id do filho, e o runtime cuida da notificação de conclusão e da limpeza.</p>
           <p class="plug-use"><strong>Indicado para:</strong> dividir trabalho sem dependência entre si e rodar em paralelo.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">13</span><strong>Biblioteca de especialistas</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.2.32· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">12</span><strong>Biblioteca de especialistas</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.1· MichengAI</span></div>
           <p class="plug-desc">Traz 331 agentes especializados prontos para convocar e 5 equipes de especialistas, que dividem as tarefas por competência, além de permitir formas de colaboração personalizadas.</p>
           <p class="plug-use"><strong>Indicado para:</strong> quando você precisa de um olhar especializado e o chama pelo nome, em vez de deixar a sessão principal analisar por cima.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">14</span><strong>Gerenciamento de skills</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.4.6· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">13</span><strong>Gerenciamento de skills</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.6· MichengAI</span></div>
           <p class="plug-desc">Carrega e administra com segurança as skills de agente da máquina, com instalação pelo GitHub, prévia de atualização e reversão por backup.</p>
           <p class="plug-use"><strong>Indicado para:</strong> juntar num só lugar skills espalhadas por vários cantos.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">15</span><strong>Diagramas de arquitetura</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.1.0· tt-a1i</span></div>
+          <div class="plug-head"><span class="plug-idx">14</span><strong>Diagramas de arquitetura</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
           <p class="plug-desc">Integra o Archify ao DSH na forma de um pacote só de skills, para o modelo gerar diagramas de arquitetura, de fluxo, de sequência, de fluxo de dados e de estado a partir de uma descrição.</p>
           <p class="plug-use"><strong>Indicado para:</strong> organizar a estrutura do sistema ou apresentar uma solução técnica.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">16</span><strong>Pacote de skills de engenharia</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.0.0· wenaixi</span></div>
+          <div class="plug-head"><span class="plug-idx">15</span><strong>Pacote de skills de engenharia</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.3· wenaixi</span></div>
           <p class="plug-desc">Porta as 15 skills de disciplina de engenharia do obra/superpowers, com descrição em chinês e inglês alternável e cada uma ligável separadamente.</p>
           <p class="plug-use"><strong>Indicado para:</strong> dar ao desenvolvimento diário um conjunto sistemático de restrições de método.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">17</span><strong>Skills de fluxo de trabalho GitHub</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">16</span><strong>Skills de fluxo de trabalho GitHub</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· colaborador da comunidade</span></div>
           <p class="plug-desc">Toma a semântica de fluxo de trabalho GitHub do OpenAI Codex como base e a adapta ao multi-provedor, ao mecanismo de aprovação e ao carregamento de skills sob demanda do DSH.</p>
           <p class="plug-use"><strong>Indicado para:</strong> fazer o agente tratar issues, PRs e Actions com mais método.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">18</span><strong>Fluxo de geração de PPT</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">17</span><strong>Fluxo de geração de PPT</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· colaborador da comunidade</span></div>
           <p class="plug-desc">Gera PPTX editável a partir do conteúdo, e também exporta instantâneos SVG, preenche modelos nativos e aprimora PPTX existentes.</p>
           <p class="plug-use"><strong>Indicado para:</strong> transformar um roteiro ou artigo em apresentação rapidamente.</p>
         </article>
@@ -547,19 +574,19 @@
         <p class="group-note">Lê e escreve diretamente documentos Office, planilhas, imagens e vídeo.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">19</span><strong>Conversa com Excel</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.43.0· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">18</span><strong>Conversa com Excel</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· colaborador da comunidade</span></div>
           <p class="plug-desc">Lê, edita, limpa planilhas e gera relatórios em linguagem natural, reconferindo fórmulas e corrigindo erros silenciosos a cada edição; o núcleo não depende de Excel instalado na máquina (gráficos e exportação em PDF usam o Excel do Windows).</p>
           <p class="plug-use"><strong>Indicado para:</strong> alterar planilhas em lote e limpar dados sujos.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">20</span><strong>Documento para Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">19</span><strong>Documento para Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· colaborador da comunidade</span></div>
           <p class="plug-desc">Chama o MarkItDown da Microsoft para converter PDF, Word, Excel, PPT, HTML, CSV, EPUB ou uma URL em texto legível pelo modelo.</p>
           <p class="plug-use"><strong>Indicado para:</strong> converter antes de ler qualquer arquivo que não seja texto.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">21</span><strong>Bancada de vídeo</strong><code>dsh-remotion</code><span class="plug-ver">v0.10.6· stardustlc</span></div>
+          <div class="plug-head"><span class="plug-idx">20</span><strong>Bancada de vídeo</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.7· stardustlc</span></div>
           <p class="plug-desc">Transforma projetos React em vídeo, com as skills oficiais do Remotion, busca de projetos, modelos, ordenação de material, prévia no Studio e exportação em MP4.</p>
           <p class="plug-use"><strong>Indicado para:</strong> gerar vídeo animado com código.</p>
         </article>
@@ -571,13 +598,13 @@
         <p class="group-note">Revisão de código e visualização do repositório, para enxergar melhor o trabalho de engenharia.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">22</span><strong>Grafo do Git</strong><code>@linxin666/dsh-client-ui-git-graph</code><span class="plug-ver">v0.4.14· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">21</span><strong>Grafo do Git</strong><code>@linxin666/dsh-client-ui-git-graph</code><span class="plug-ver">v0.4.14· linxin666</span></div>
           <p class="plug-desc">Troca de branch em sessões vazias e mostra o grafo de commits e o isolamento por worktree; as operações Git rodam no processo hospedeiro com proteções de segurança.</p>
           <p class="plug-use"><strong>Indicado para:</strong> desenvolvimento paralelo com vários agentes, ou para não voltar ao terminal para digitar git.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">23</span><strong>Revisão de código</strong><code>@michengai/dsh-code-review</code><span class="plug-ver">v1.0.11· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">22</span><strong>Revisão de código</strong><code>@michengai/dsh-code-review</code><span class="plug-ver">v1.0.17· MichengAI</span></div>
           <p class="plug-desc">Dispara uma revisão na sessão atual: um subagente independente examina Git, código-fonte, chamadores e testes e traz o relatório de volta à sessão principal; dá para revisar por escopo ou por requisito, e o relatório sai em chinês e inglês.</p>
           <p class="plug-use"><strong>Indicado para:</strong> passar por uma revisão automática antes do merge.</p>
         </article>
@@ -588,25 +615,25 @@
         <p class="group-note">Conecta MCP, configuração e ferramentas de histórico, encadeando o fluxo.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">24</span><strong>Gerenciamento de configuração</strong><code>dsh-config-manager</code><span class="plug-ver">v0.8.2· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">23</span><strong>Gerenciamento de configuração</strong><code>dsh-config-manager</code><span class="plug-ver">v0.13.0· colaborador da comunidade</span></div>
           <p class="plug-desc">Faz backup, restauração, exportação, importação, migração e sincronização da configuração do DSH com um clique, cobrindo ajustes, plugins, MCP, skills e workspaces, além de backup agendado.</p>
           <p class="plug-use"><strong>Indicado para:</strong> levar todo o ambiente para outra máquina.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">25</span><strong>Conector MCP</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.106· colaborador da comunidade</span></div>
+          <div class="plug-head"><span class="plug-idx">24</span><strong>Conector MCP</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.124· colaborador da comunidade</span></div>
           <p class="plug-desc">Traz um mercado de dados com centenas de conectores, gerencia autorizações de forma unificada, pesquisa ferramentas entre conexões e diagnostica problemas de conexão, com OAuth, API Key e HTTP/stdio.</p>
           <p class="plug-use"><strong>Indicado para:</strong> conectar dados corporativos, financeiros, jurídicos, de patentes e de pesquisa.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">26</span><strong>Histórico de entrada</strong><code>dsh-nonead-prompt-recall</code><span class="plug-ver">v0.8.7· NONEAD</span></div>
+          <div class="plug-head"><span class="plug-idx">25</span><strong>Histórico de entrada</strong><code>dsh-nonead-prompt-recall</code><span class="plug-ver">v0.8.13· NONEAD</span></div>
           <p class="plug-desc">Com a caixa de entrada vazia, <kbd>↑</kbd> traz o comando anterior; <kbd>↑</kbd> de novo vai mais para trás e <kbd>↓</kbd> volta. O histórico é salvo por workspace e sobrevive ao reinício; ao lado do seletor de modelo há um botão de reescrita que otimiza o rascunho preservando as referências <code>@</code>.</p>
           <p class="plug-use"><strong>Indicado para:</strong> repetir sempre o mesmo conjunto de comandos.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">27</span><strong>Rebobinar conversa</strong><code>dsh-nonead-prompt-rewind</code><span class="plug-ver">v0.5.4· NONEAD</span></div>
+          <div class="plug-head"><span class="plug-idx">26</span><strong>Rebobinar conversa</strong><code>dsh-nonead-prompt-rewind</code><span class="plug-ver">v0.6.8· NONEAD</span></div>
           <p class="plug-desc">Volta no lugar para qualquer mensagem anterior do usuário com um clique, e o texto da mensagem escolhida volta preenchido na caixa de entrada; também restaura os arquivos alterados por ferramentas de escrita, sem depender do git.</p>
           <p class="plug-use"><strong>Indicado para:</strong> recomeçar limpo quando o caminho tomou a direção errada.</p>
         </article>
@@ -616,7 +643,7 @@
       <ul>
         <li><strong>Desative antes de desinstalar</strong>: desativar só impede o carregamento no próximo início; os arquivos instalados e a configuração continuam lá, e dá para reativar quando quiser. Desinstalar passa por <code>dsh plugin remove</code> e apaga o pacote; a interface pergunta «o que ele fornece desaparece quando é desinstalado».</li>
         <li><strong>Desinstalar um plugin pré-instalado libera pouco espaço</strong>: o <code>.tgz</code> original do instalador continua em <code>plugins/</code> no diretório do programa; o que se apaga é a cópia instalada no Profile. Para realmente enxugar, é preciso outro instalador sem esses pacotes, não desinstalar um por um.</li>
-        <li><strong>Instalar de novo</strong>: Configurações → Ferramentas do desktop → «Assistente de configuração», rode até a página 6 e clique em «Concluir e começar»; ele repõe no Profile os pacotes que faltam. Também dá para instalar à mão pelos caminhos da 9.5.</li>
+        <li><strong>Instalar de novo</strong>: Configurações → Ferramentas do desktop → «Assistente de configuração», rode até a última página e clique em «Começar a usar»; ele repõe no Profile os pacotes que faltam. Também dá para instalar à mão pelos caminhos da 9.5.</li>
         <li><strong>Componentes protegidos não podem ser tocados</strong>: os componentes de que o próprio gerenciador de plugins precisa (Host, serviço web, acesso a arquivos etc.) vêm marcados com «necessário ao gerenciamento de plugins, não pode ser desativado ou desinstalado»; componentes de base integrados como <code>dsh-base</code> e <code>dsh-web-app</code> nem entram na lista gerenciável e só mostram o estado em «Configurações → Plugins integrados».</li>
       </ul>
 
@@ -627,7 +654,7 @@
         </thead>
         <tbody>
           <tr><td>Página de plugins</td><td>Plugins oficiais e de terceiros</td><td>Na barra lateral, «Plugins» → «Adicionar plugin» → «Instalar plugin de terceiros»; informe o nome do pacote npm, o endereço do repositório Git ou um diretório local</td></tr>
-          <tr><td>Mercado de plugins</td><td>Plugins de terceiros da comunidade</td><td>Primeiro ative um mercado na página de plugins (ou no passo 2 do assistente) e reinicie; depois busque e instale dentro do mercado</td></tr>
+          <tr><td>Mercado de plugins</td><td>Plugins de terceiros da comunidade</td><td>Primeiro ative um mercado na página de plugins (ou no passo 4 do assistente) e reinicie; depois busque e instale dentro do mercado</td></tr>
           <tr><td>Terminal DSH</td><td>Nome de pacote conhecido, operações em lote</td><td>Bandeja → «Abrir o terminal DSH» e execute <code>dsh plugin add &lt;pacote&gt;</code></td></tr>
         </tbody>
         <caption>Tabela 7 Os três caminhos de instalação.</caption>
@@ -788,7 +815,7 @@
         <tbody>
           <tr><td>Dois cliques no ícone e nada / tela branca</td><td>Saia pela bandeja e abra de novo; veja se já existe uma instância rodando</td><td>Entre no assistente de recuperação pela bandeja e veja em que passo a inicialização parou</td></tr>
           <tr><td>Inicialização travada ou reiniciando em ciclo</td><td>Assistente de recuperação → «Trocar de Profile» e use um que funcione</td><td>Assistente de recuperação → «Gerenciamento de plugins» → desative o último que você instalou</td></tr>
-          <tr><td>Primeiro assistente muito lento para instalar plugins / parado</td><td>São 27 pacotes, um a um: espere o progresso terminar; a falha de um pacote não impede a inicialização</td><td>Veja o registro bundled plugin not installed em «Configurações → Logs»</td></tr>
+          <tr><td>Primeiro assistente muito lento para instalar plugins / parado</td><td>São 26 pacotes, um a um: espere o progresso terminar; a falha de um pacote não impede a inicialização</td><td>Veja o registro bundled plugin not installed em «Configurações → Logs»</td></tr>
           <tr><td>Depois de instalar um plugin a interface dá erro / painel 4xx</td><td>Desative esse plugin na página de plugins e reinicie</td><td>Desinstale-o e use um plugin alternativo</td></tr>
           <tr><td>Plugin instalado, mas não faz efeito</td><td>Confirme na página de plugins que ele está ativado e saia do aplicativo por completo, abrindo de novo</td><td>Veja o erro de carregamento em «Configurações → Logs»</td></tr>
           <tr><td>Fechei a janela e não acho o aplicativo</td><td>Olhe o ícone da bandeja; por padrão o aplicativo não sai</td><td>Bandeja → «Abrir o Nonead DSH Desktop»</td></tr>
@@ -814,7 +841,7 @@
         <tbody>
           <tr><td>Dados do aplicativo (Profiles, configurações, sessões, plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>O programa em si</td><td>No Windows, por padrão no diretório do usuário atual (alterável na instalação; neste computador, por exemplo, <code>D:\Software\Nonead DSH Desktop</code>); no macOS, «Aplicativos»; no Linux, onde estiver o AppImage ou o caminho do gerenciador de pacotes</td></tr>
-          <tr><td>Pacotes originais dos plugins pré-instalados</td><td>O <code>plugins/</code> no diretório de recursos do programa (27 <code>.tgz</code> e <code>manifest.json</code>)</td></tr>
+          <tr><td>Pacotes originais dos plugins pré-instalados</td><td>O <code>plugins/</code> no diretório de recursos do programa (26 <code>.tgz</code> e <code>manifest.json</code>)</td></tr>
           <tr><td>Logs do desktop</td><td>Ativados em Configurações → Ferramentas do desktop; saem junto com o pacote de diagnóstico</td></tr>
           <tr><td>Arquivos de sessão</td><td>O armazenamento de sessões dentro do diretório de dados; em «Diagnóstico» do assistente de recuperação dá para abrir o diretório do Profile</td></tr>
           <tr><td>Seus arquivos de projeto</td><td>O diretório de trabalho que você indicou para cada sessão, <strong>fora</strong> dos dados do aplicativo; desinstalar não os apaga</td></tr>
@@ -826,19 +853,17 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: instalação, build e ambiente de desenvolvimento.</li>
         <li><code>docs/</code>: arquitetura, processo de publicação e guia de desenvolvimento de plugins.</li>
-        <li>No mesmo diretório, <code>Nonead-DSH-Desktop-User-Manual.en.md</code> e as versões HTML em oito idiomas: o conteúdo corresponde, o que facilita comparar.</li>
-        <li><code>CHANGELOG.md</code>: as mudanças de cada versão; a entrada 2.2.12 traz uma «lista de plugins integrados (27)» igual à deste manual.</li>
+                <li><code>CHANGELOG.md</code>: as mudanças de cada versão; a lista oficial dos 26 plugins incluídos é o <code>plugin/manifest.json</code> dentro do pacote.</li>
       </ul>
     </section>
 
     <section class="flow-block">
       <h2>Agradecimentos</h2>
       <p>Este produto é construído sobre o upstream DeepSeek Harness e a comunidade de código aberto: Electron, Node.js, pnpm, Python, além do sistema de plugins Cordis e do ecossistema de bundles oficiais. Agradecemos aos mantenedores do upstream e a todos os contribuidores.</p>
-      <p>Os 27 plugins distribuídos com o pacote vêm dos seguintes autores e equipes (em ordem alfabética; um mesmo autor pode contribuir com vários):</p>
+      <p>Os 26 plugins distribuídos com o pacote vêm dos seguintes autores e equipes (em ordem alfabética; um mesmo autor pode contribuir com vários):</p>
       <div class="acknowledgement">
         <ul>
 <li><strong>a9i5k4</strong>: Memória automática</li>
-<li><strong>changfenhuang</strong>: UI generativa</li>
 <li><strong>DeepSeek Harness Team</strong>: Delegação para subagente</li>
 <li><strong>Eray114514</strong>: Descoberta de plugins</li>
 <li><strong>linxin666</strong>: Quadro de tarefas, Grafo do Git</li>

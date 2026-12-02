@@ -37,7 +37,7 @@ Der Kern steigt auf dsh `0.2.3-alpha.3` (`841f76d3`) – zusammen mit der mitgel
 - **Abhängigkeiten** die cordis-Familie auf `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2`, schemastery auf `3.20.0-alpha.2`; pnpm auf `11.28.5`, electron-builder und app-builder-lib auf `26.17.0`, `@earendil-works/pi-ai` auf `1.3.0`, jeweils mit neu aufgelegten Patches.
 - **Desktop** alle 24 Desktop-Patches wurden gegen die veröffentlichten alpha.3-Artefakte neu geschrieben und tragen die native Ordnerauswahl, den Plugin-Manager, die Einstellungsseiten und die Gesprächskopfzeile in die neuen Bundles.
 - **Brücke** die Agents-Anywhere-Brücke wurde für den alpha.3-Peer-Bereich neu gebaut; die Upstream-Quelle bleibt unverändert.
-- **Mitgelieferte Plugins** 27 Plugins gegen npm geprüft (13 aktualisiert); `@deepseek-ai/dsh-tool-subagent` folgt dem Kern auf `0.2.3-alpha.3`.
+- **Mitgelieferte Plugins** 26 Plugins gegen npm geprüft (13 aktualisiert); der Release-Commit entfernt `@changfenhuang/dsh-genui` und hebt `dsh-remotion` auf `0.13.7`; `@deepseek-ai/dsh-tool-subagent` folgt dem Kern auf `0.2.3-alpha.3`.
 - **Plugin-Markt** dshmarket auf `1.85.1` mit neu aufgelegtem Desktop-Patch.
 - **Installer** weiterhin eine Datei pro Architektur und acht Sprachen; das Manifest ist langpfadfähig, und ein altes Deinstallationsprogramm mit Rückgabewert 2 setzt die nicht-atomare Ersetzung an Ort und Stelle fort.
 - **Wiederherstellung** Ein erster Start, der sein Datenverzeichnis oder Profil nicht vorbereiten kann, überspringt den Assistenten nicht mehr still: Der Erststart-Assistent bleibt aktiv, und wenn der Wiederherstellungsassistent nicht geöffnet werden kann, erscheint ein nativer Fehler.

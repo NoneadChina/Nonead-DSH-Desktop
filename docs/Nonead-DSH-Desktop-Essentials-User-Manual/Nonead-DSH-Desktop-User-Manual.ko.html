@@ -33,10 +33,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">설치부터 일상 사용까지 — 사용법, 찾아갈 곳, 문제가 생겼을 때의 대처를 한 권에 정리했습니다.</p>
         <div class="cover-meta">
-          적용 버전 2.2.12 (DSH 런타임 0.2.2-rc.3)<br>
+          적용 버전 2.3.5 (DSH 런타임 0.2.3-alpha.3)<br>
           지원 Windows x64 · macOS Universal · Linux x64<br>
-          Suzhou Nonead Robot Technology Co., Ltd. 제작 · 2026년 11월<br>
-          플러그인 27개 기본 제공 · 바로 사용 가능(제9장 참조)
+          Suzhou Nonead Robot Technology Co., Ltd. 제작 · 2026년 12월<br>
+          플러그인 26개 기본 제공 · 바로 사용 가능(제9장 참조)
         </div>
       </div>
       <div class="cover-foot">
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">공식 웹사이트</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">다운로드</a>
-          <span class="badge badge-ver">2.2.12 · DSH 0.2.2-rc.3</span>
+          <span class="badge badge-ver">2.3.5 · DSH 0.2.3-alpha.3</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,9 +72,9 @@
       <h1>Nonead DSH Desktop 사용자 매뉴얼</h1>
       <p class="lede lead">이 문서는 일반 사용자를 위한 조작 설명서입니다. 코드를 쓸 줄 몰라도 되고, Node.js나 pnpm 같은 개발 도구를 미리 설치할 필요도 없습니다. 설치 패키지에 실행 환경이 모두 들어 있어서 설치하면 바로 쓸 수 있습니다.</p>
       <div class="meta">
-        <div><strong>적용 버전</strong>: 2.2.12 (DSH 런타임 0.2.2-rc.3) · 2026년 11월</div>
+        <div><strong>적용 버전</strong>: 2.3.5 (DSH 런타임 0.2.3-alpha.3) · 2026년 12월</div>
         <div><strong>대상 독자</strong>: 이 제품을 처음 접하는 사용자. 장 순서대로 읽어도 되고, 필요한 절로 바로 건너뛰어도 됩니다.</div>
-        <div><strong>이번 판의 중점</strong>: 설치하면 바로 쓰는 플러그인 27개(9절, 여섯 분류로 하나씩 소개), 그리고 새로워진 마법사·트레이·설정 페이지(3·6·7절)</div>
+        <div><strong>이번 판의 중점</strong>: 설치하면 바로 쓰는 플러그인 26개(9절, 여섯 분류로 하나씩 소개), 그리고 새로워진 마법사·트레이·설정 페이지(3·6·7절)</div>
       </div>
     </section>
 
@@ -84,13 +84,13 @@
       <ul>
         <li><strong>1 · 무엇인가</strong> — 세 계층 구조, 일상에서는 맨 위 계층만 다룹니다.</li>
         <li><strong>2 · 설치</strong> — 세 플랫폼에서 어떤 패키지를 받아 어떻게 설치하는지.</li>
-        <li><strong>3 · 처음 실행</strong> — 여섯 단계 마법사, 그리고 「창을 닫는 것은 종료가 아닙니다」.</li>
+        <li><strong>3 · 처음 실행</strong> — 여덟 단계 마법사, 그리고 「창을 닫는 것은 종료가 아닙니다」.</li>
         <li><strong>4 · 메인 화면 한눈에</strong> — 네 영역이 각각 무엇을 맡는지.</li>
         <li><strong>5 · 첫 대화</strong> — 요구 사항을 명확하게 전달하는 방법.</li>
         <li><strong>6 · 트레이 메뉴</strong> — 시스템 수준의 진입점이 모두 여기에 있습니다.</li>
         <li><strong>7 · 설정 페이지</strong> — 구역별로 무엇을 바꿀 수 있는지.</li>
         <li><strong>8 · Profile</strong> — 여러 설정을 전환하는 방법과 실패 시 되돌리기.</li>
-        <li><strong>9 · 사전 설치된 플러그인</strong> — 플러그인 27개를 여섯 분류로 하나씩 소개하고, 관리와 재설치 방법까지.</li>
+        <li><strong>9 · 사전 설치된 플러그인</strong> — 플러그인 26개를 여섯 분류로 하나씩 소개하고, 관리와 재설치 방법까지.</li>
         <li><strong>10 · 안전 모드와 복구 모드</strong> — 플러그인 때문에 시작이 안 될 때 살리는 방법.</li>
         <li><strong>11 · 업데이트</strong> — 다섯 단계와 재사용 가능한 네 가지 조작.</li>
         <li><strong>12 · 문제가 생겼을 때</strong> — 흔한 증상 대조표와 진단 내보내기.</li>
@@ -131,56 +131,87 @@
         <strong>웹 버전과 무엇이 다른가요?</strong> 웹 버전은 대화만 할 수 있습니다. 데스크톱 버전은 컴퓨터 전체를 맡깁니다. 여러분의 파일을 읽고, 명령을 돌리고, 플러그인을 설치하고, 작업 디렉터리에 연결합니다. 이 모든 일이 여러분의 PC 안에서 끝나고, 데이터는 밖으로 나가지 않습니다.
       </div>
 
-      <p><strong>이 버전(Essentials 판)과 소프트웨어 저장소의 범용 판에는 차이가 하나 더 있습니다:</strong> 껍데기만 얹어 두고 플러그인은 직접 설치하라고 비워 둔 앱이 아니라, 이미 골라 두고 서로 맞물리도록 구성한 플러그인 27개를 설치 패키지에 함께 담았습니다. 설치 후 처음 열면 이런 기능들이 플러그인 페이지에서 이미 기다리고 있고, npm에서 하나씩 찾을 필요가 없습니다.</p>
+      <p><strong>이 버전(Essentials 판)과 소프트웨어 저장소의 범용 판에는 차이가 하나 더 있습니다:</strong> 껍데기만 얹어 두고 플러그인은 직접 설치하라고 비워 둔 앱이 아니라, 이미 골라 두고 서로 맞물리도록 구성한 플러그인 26개를 설치 패키지에 함께 담았습니다. 설치 후 처음 열면 이런 기능들이 플러그인 페이지에서 이미 기다리고 있고, npm에서 하나씩 찾을 필요가 없습니다.</p>
     </section>
 
-    <section class="flow-block">
+        <section class="flow-block">
       <h2>2. 설치</h2>
-      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.21.0, pnpm 11.8.0, Python 3.12.14, 그리고 DSH 런타임 <code>0.2.2-rc.3</code>입니다.</p>
+      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, 그리고 DSH 런타임 <code>0.2.3-alpha.3</code>입니다.</p>
 
       <table>
         <thead>
-          <tr><th class="w-22">플랫폼</th><th class="w-30">받는 파일</th><th>설치 방법</th></tr>
+          <tr><th class="w-22">플랫폼</th><th class="w-30">내려받기</th><th>설치 방법</th></tr>
         </thead>
         <tbody>
-          <tr><td>Windows x64</td><td>.exe 설치 프로그램</td><td>두 번 눌러 실행하고 안내에 따라 다음으로 진행</td></tr>
-          <tr><td>macOS (Intel / Apple 칩 공용)</td><td>.dmg 디스크 이미지(유니버설 바이너리)</td><td>열어서 아이콘을 「응용 프로그램」으로 끌어다 놓기</td></tr>
-          <tr><td>Linux x64</td><td>.AppImage / .deb / .rpm</td><td>AppImage는 먼저 <code>chmod +x</code> 후 실행하고, deb / rpm은 시스템 패키지 관리자로 설치</td></tr>
+          <tr><td>Windows x64</td><td>단일 파일 <code>.exe</code> 설치 프로그램(NSIS)</td><td>두 번 누르고 「모든 사용자」 또는 「현재 사용자만」 선택; 설치 화면은 8개 언어</td></tr>
+          <tr><td>macOS(Intel·Apple silicon, 유니버설)</td><td><code>.dmg</code></td><td>열어서 아이콘을 「응용 프로그램」으로 끌어다 놓기</td></tr>
+          <tr><td>Linux x64</td><td>안정판: <code>.AppImage</code>; 베타: <code>.deb</code> / <code>.rpm</code></td><td>AppImage: <code>chmod +x</code> 후 실행; deb/rpm: 패키지 관리자</td></tr>
         </tbody>
-        <caption>표 1　세 플랫폼의 설치 방법. Linux에서 FUSE가 없다는 안내가 나오면 <code>--appimage-extract-and-run</code>으로 실행할 수 있습니다.</caption>
+        <caption>표 1　세 플랫폼의 설치. Windows 설치 프로그램은 아키텍처별 단일 파일 NSIS이며 ARM64 빌드는 실험적입니다.</caption>
       </table>
 
-      <p><strong>업그레이드 설치에 이전 버전을 직접 끌 필요가 없습니다.</strong> 설치 프로그램이 먼저 실행 중인 이전 버전에 종료를 요청하고, 응답이 없으면 강제로 끝낸 뒤 파일을 덮어씁니다. 정말로 종료할 수 없으면 설치가 분명하게 오류를 내고 멈추며, 설치만 끝나고 앱이 열리지 않는 일은 없습니다. 그래도 업그레이드 전에 하던 작업을 저장해 두는 편이 좋습니다. 제거할 때도 실행 중인 프로그램을 먼저 확인해 닫으므로, 제거 도중 파일이 잠기는 일이 없습니다.</p>
+      <p><strong>업데이트할 때 예전 버전을 직접 닫을 필요는 없습니다.</strong> 설치 프로그램이 먼저 실행 중인 사본에 종료를 요청하고, 응답이 없으면 강제로 종료한 뒤 파일을 덮어씁니다. 그래도 안 되면 시작조차 되지 않는 앱을 남기는 대신 분명한 오류 메시지와 함께 멈춥니다. 그래도 작업 중인 내용은 미리 저장하세요. 제거 프로그램도 실행 중인 사본을 인식해 종료하므로 파일이 반쯤 잠긴 채 남지 않습니다.</p>
 
-      <p class="small">참고: 다운로드 페이지에서는 현재 Windows x64, macOS 유니버설 패키지, Linux x64 세 가지를 제공합니다. Linux arm64 산출물은 테스트 채널에서 빌드되며 아직 안정판 다운로드 링크에 들어가지 않았습니다. ARM 기기에서 네이티브 모듈 문제가 생기면 해당 플랫폼의 x64 버전이나 테스트 채널 산출물을 쓰세요.</p>
+      <p class="small">참고: 다운로드 페이지에서는 현재 Windows x64, macOS 유니버설, Linux x64와 실험적 Windows ARM64 빌드를 제공합니다. ARM 기기에서 네이티브 모듈 문제가 생기면 해당 플랫폼의 x64 빌드나 베타 채널을 쓰세요.</p>
     </section>
 
-    <section class="flow-block">
+        <section class="flow-block">
       <h2>3. 처음 실행</h2>
-      <p>처음 시작하면 기본 설정 한 벌(<code>desktop</code>이라는 Profile)을 자동으로 준비하고, 이 PC에서 인터페이스 서비스를 띄웁니다. 먼저 마법사가 나오는데 모두 여섯 단계이고, 언제든 「설정 건너뛰기」를 눌렀다가 나중에 설정 페이지에서 채울 수 있습니다:</p>
+      <p class="lead">처음 두 번 누르면 DSH Desktop이 먼저 설정 마법사를 안내합니다. 현재 Profile에 쓸 창 모양, 플러그인 마켓, 휴대폰 연결, 데스크톱 알림을 고르고, 이어서 함께 들어 있는 플러그인을 그 Profile에 설치합니다. 보통 몇 분 걸리며, 그 뒤에야 메인 화면이 열립니다.</p>
 
-      <table>
-        <thead>
-          <tr><th class="w-20">단계</th><th class="w-46">무엇을 묻는가</th><th>권장</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1 환영</td><td>마법사가 무엇을 설정하는지 안내</td><td>「설정 시작」 누르기</td></tr>
-          <tr><td>2 플러그인 마켓</td><td>사용 안 함 / <code>dsh-community-market</code>(Beta) / <code>dsh-market</code>, 한 번에 하나만 활성화</td><td>꺼 두어도 사용 가능. 마켓이 필요하면 하나를 고르고 나중에 바꿀 수 있음</td></tr>
-          <tr><td>3 원격 제어</td><td>Agents-Anywhere(Beta)로 휴대폰이나 브라우저에서 이 PC에 접속할지</td><td>모르면 일단 끄기. 켜면 사이드바 「휴대폰 연결」에서 페어링해야 함</td></tr>
-          <tr><td>4 Computer Use</td><td>AI가 데스크톱을 조작(클릭, 입력, 화면 보기)하도록 허용할지</td><td>필요 없으면 끄기. 켜도 매번 승인해야 함</td></tr>
-          <tr><td>5 복구 모드</td><td>시작이 안 될 때 복구 도우미로 들어가는 방법 소개</td><td>한 번 읽어 보기. 트레이에 「복구 도우미…」가 있다는 것만 기억</td></tr>
-          <tr><td>6 내장 플러그인</td><td>이 설치 패키지에 포함된 플러그인을 여섯 대분류로 설명하고 하나씩 설치 시작</td><td>「완료하고 시작」을 누르고 설치가 끝날 때까지 대기</td></tr>
-        </tbody>
-        <caption>표 2　처음 시작할 때 나오는 마법사의 여섯 단계.</caption>
-      </table>
+      <p>마법사는 여덟 단계이고 아래에는 항상 「이전 / 다음」이 있습니다. 언제든 「설정 건너뛰기」를 눌러 기본값으로 두고 나중에 바꿀 수 있습니다.</p>
 
-      <p>마지막 페이지에서는 먼저 <strong>대분류 개요</strong>를 보여 줍니다: 기억과 컨텍스트, 인터페이스와 작업 공간, 에이전트와 스킬, 문서와 미디어, 코드와 엔지니어링, 연결과 자동화. 각 분류마다 「이 분류가 무엇을 도와주는지」와 플러그인 개수를 적어 둡니다. 「완료하고 시작」을 누르면 그때부터 하나씩 설치하며, 각 플러그인 차례가 되면 이름, 버전, 소속 대분류, 전체 설명, 그리고 「○○님 덕분에 이 플러그인이 있습니다」라는 감사 문구를 보여 줍니다. <strong>설치 중에는 조작할 필요가 없고 진행률이 끝날 때까지 기다리면 됩니다</strong> — 패키지 27개를 하나씩 설치하므로 첫 실행은 평소보다 조금 더 걸립니다.</p>
+      <h3>3.1　환영 화면</h3>
+      <p>첫 화면에는 제목과 한 문장뿐입니다. 「DSH Desktop에 오신 것을 환영합니다」 — 「현재 Profile의 창 모양, 휴대폰 연결, 데스크톱 알림을 설정하세요.」</p>
+      <p>「설정 건너뛰기」는 한 번 확인하고 나중에 설정 → 데스크톱 설정에서 바꿀 수 있다고 알려 줍니다. 중요한 점: <strong>건너뛰기는 취소가 아닙니다</strong>. 마법사 선택은 저장되고 메인 화면이 열리지만, 함께 들어 있는 플러그인은 자동으로 설치되지 않습니다. 나중에 필요하면 마법사를 다시 실행하세요(설정 → 데스크톱 설정 → 데스크톱 도구 → 설정 마법사).</p>
 
-      <div class="callout">
-        <strong>설정을 건너뛰면 어떻게 되나요?</strong> 「설정 건너뛰기」를 누르면 바로 메인 화면으로 들어가고, 이 사전 설치 플러그인들은 <strong>자동으로 설치되지 않습니다</strong>. 되살리려면 설정 → 데스크톱 도구 → 「설정 마법사」를 다시 돌려 마지막 페이지에서 완료를 누르면 됩니다.
-      </div>
+      <h3>3.2　창 모드 고르기</h3>
+      <p>세 가지 중 하나:</p>
+      <ul>
+        <li><strong>호환</strong>: 공식 클라이언트 배치에 맨 위 데스크톱 제어 바를 더한 형태. 가장 안전한 선택.</li>
+        <li><strong>확장</strong>: 공식 콘텐츠 영역 밖에 자체 상단 바와 사이드 패널을 두고, 유리 배경을 쓸 수 있습니다.</li>
+        <li><strong>고급</strong>: 데스크톱 전용 배치로 사이드 패널, 콘텐츠 영역, 창 동작을 다시 배치합니다.</li>
+      </ul>
+      <p>확장과 고급은 현재 macOS와 Windows에서만 지원됩니다. Linux에서는 둘 다 비활성화되고 「이 모드는 현재 macOS와 Windows만 지원합니다」라고 표시됩니다. 나중에 설정 → 데스크톱 설정 → 창 모드에서 바꿀 수 있습니다.</p>
 
-      <p>마법사가 끝나면 메인 화면으로 들어갑니다. <strong>창을 닫는 것은 앱을 종료하는 것이 아닙니다</strong>. 기본 설정에서는 창만 트레이로 들어가고 백그라운드 서비스와 실행 중인 작업은 계속 돌아갑니다. 정말로 끝내려면 트레이 메뉴의 「종료」를 쓰세요.</p>
+      <h3>3.3　창 재질 고르기</h3>
+      <p>macOS에서는 「단색 배경」 또는 「유리 배경」을 고르고, Windows와 Linux에서는 이 단계에 「단색 배경」만 있습니다. 재질은 겉모습에만 영향을 주고 기능은 바꾸지 않습니다. 마법사에서 고른 값은 저장하자마자 적용되고, 나중에 바꾸려면 인터페이스를 다시 시작해야 합니다.</p>
+
+      <h3>3.4　플러그인 마켓 고르기</h3>
+      <p>세 가지 중 하나만 고를 수 있습니다:</p>
+      <ul>
+        <li><strong>마켓 끄기</strong>: 마켓이 없고, 플러그인 페이지에는 이미 설치된 함께 들어 있는 플러그인만 남습니다.</li>
+        <li><strong>dsh-community-market</strong>: 이 저장소의 개방형 마켓. 출처별로 플러그인을 찾고 설치·검증하며, 자체 데이터 소스를 쓸 수 있습니다.</li>
+        <li><strong>dsh-market</strong>: <code>awesome-dsh-plugin</code> 데이터를 바탕으로 한 마켓.</li>
+      </ul>
+      <p>선택은 기억되어 마법사를 다시 실행해도 묻지 않습니다. 나중에 설정 → 데스크톱 설정 → 플러그인 마켓에서 바꿀 수 있습니다. 함께 들어 있는 플러그인 설치에는 영향을 주지 않습니다.</p>
+
+      <h3>3.5　휴대폰 연결(Agents-Anywhere)</h3>
+      <p>이 단계는 휴대폰이나 같은 PC의 브라우저가 이 컴퓨터의 DSH에 접속할 수 있는지 정합니다. 켜면 사이드바에 「휴대폰 연결」 항목이 생기고 코드를 읽거나 주소를 복사할 수 있습니다. 꺼도 데스크톱 판은 그대로 동작합니다. 나중에 설정 → 데스크톱 설정 → Agents-Anywhere에서 바꿀 수 있습니다. LAN 접속은 HTTPS를 쓰며 이 컴퓨터의 인증서를 신뢰해야 하고, 마법사가 미리 보안 경고를 보여 줍니다.</p>
+
+      <h3>3.6　데스크톱 알림</h3>
+      <p>전체 스위치와 함께 여섯 가지 이벤트가 있습니다: 이번 실행 완료, 이번 실행 실패, 백그라운드 작업 완료, 백그라운드 작업 실패, 자동화 완료, 자동화 실패. 알림은 「완료 / 실패」만 알리고 <strong>대화 내용은 절대 보여 주지 않습니다</strong>. 방해받고 싶지 않다면 실패 알림만 켜 두면 됩니다.</p>
+
+      <h3>3.7　브라우저 접속</h3>
+      <p>이 화면은 호환 모드에서만 나옵니다(다른 모드는 먼저 전환할지 묻습니다). 접속 범위를 고르세요:</p>
+      <ul>
+        <li><strong>이 컴퓨터만</strong>: <code>127.0.0.1</code>에서 대기하며 로컬 브라우저가 접속할 수 있습니다.</li>
+        <li><strong>LAN</strong>: 같은 네트워크의 다른 기기도 접속할 수 있습니다. 각 기기는 이 컴퓨터의 인증서를 설치하고 신뢰해야 하며, 마법사는 「LAN 접속은 같은 네트워크의 모든 기기에 열립니다」라고 경고합니다.</li>
+      </ul>
+      <p>그대로 두고 나중에 설정 → 데스크톱 설정 → 브라우저와 LAN에서 조정해도 됩니다.</p>
+
+      <h3>3.8　마치고 함께 들어 있는 플러그인 설치</h3>
+      <p>「다음」을 눌러 마지막 페이지로 가면 「설정 완료 — 현재 Profile의 데스크톱 설정을 저장했습니다」가 나오고, 「사용 시작하기」를 누르면 메인 화면이 열립니다. 마법사가 저장된 뒤 Host가 시작되기 전에 설치 프로그램이 함께 들어 있는 플러그인을 이 Profile에 하나씩 넣고, 시작 화면에 진행률이 표시됩니다. 중간에 끊지 마세요. 설치가 끝나면 따로 설치할 것 없이 바로 활성 상태입니다.</p>
+      <p>이 화면이 오래 멈춰 있으면 먼저 진행률이 아직 움직이는지 확인하고, 정말 멈췄으면 설정 → 데스크톱 설정 → 「진단 내보내기」를 쓰거나 트레이 메뉴에서 「복구 모드로 다시 시작」을 고르세요.</p>
+
+      <h3>3.9　모델 API 키 입력</h3>
+      <p>DSH는 특정 모델 제공자에 묶여 있지 않습니다. 메인 화면에서 설정 → 모델로 가서 API 키를 넣으면(DeepSeek 공식 키 또는 OpenAI 호환 프로토콜을 쓰는 엔드포인트) 바로 대화할 수 있습니다. 키가 없으면 화면을 둘러보고 플러그인을 설치할 수는 있지만 요청은 보낼 수 없습니다.</p>
+
+      <h3>3.10　플러그인 페이지</h3>
+      <p>「플러그인」 페이지에는 네 가지 보기가 있습니다: 둘러보기, 설치 가능, 설치됨, 출처. 함께 들어 있는 플러그인은 모두 「설치됨」에 있고, 각각 비활성화·제거·출처 확인을 할 수 있습니다. 마켓 선택, 플러그인 설치, 원격 제어가 이 페이지에 있고, 데스크톱 설정에는 이 페이지로 가라는 안내만 남습니다.</p>
+
+      <h3>3.11　다시 시작 옵션</h3>
+      <p>설정 → 데스크톱 설정 → 버전 및 업데이트에 「다시 시작」 메뉴가 있습니다. 앱을 바로 다시 시작하거나 필요하면 복구 모드로 들어갑니다. 창 재질 바꾸기, Host 버전 바꾸기, 흰 화면에서 빠져나오기가 모두 여기를 거치며, 트레이 메뉴에도 같은 항목이 있습니다.</p>
     </section>
 
     <section class="flow-block">
@@ -324,7 +355,7 @@
       <p><strong>실용적인 세 가지 규칙:</strong></p>
       <ul>
         <li>한 Profile이 망가져도 다른 Profile로 바꿔 작업을 이어 갈 수 있습니다. 먼저 고칠 필요가 없습니다.</li>
-        <li>새로 만든 Profile에는 공식 기본 구성만 있고, <strong>사전 설치된 플러그인 27개는 마법사를 완료한 그 벌에만 설치됩니다</strong>. Profile을 바꿔 계속 쓰려면 플러그인 페이지에서 실제 목록을 확인하고 빠진 것을 채우세요.</li>
+        <li>새로 만든 Profile에는 공식 기본 구성만 있고, <strong>사전 설치된 플러그인 26개는 마법사를 완료한 그 벌에만 설치됩니다</strong>. Profile을 바꿔 계속 쓰려면 플러그인 페이지에서 실제 목록을 확인하고 빠진 것을 채우세요.</li>
         <li>Profile을 삭제하면 복구 백업 디렉터리로 옮겨집니다(즉시 지워지지는 않음). 공유 세션과 설정은 유지되지만, 해당 Profile 기준으로는 더 이상 쓸 수 없으니 실행 전에 확인하세요.</li>
       </ul>
     </section>
@@ -332,10 +363,10 @@
     
 <section class="flow-block">
       <h2>9. 사전 설치된 플러그인</h2>
-      <p>이 절은 이번 판 매뉴얼의 핵심입니다. 2.2.12 설치 패키지에는 <strong>플러그인 27개가 함께 들어</strong> 있고, 여섯 대분류에 나뉘어 첫 마법사를 마칠 때 현재 Profile에 자동으로 설치됩니다. 아래에서는 먼저 「무엇이, 어떻게 설치되는지」를 설명하고, 이어서 분류별로 하나씩 소개한 뒤, 관리와 재설치 방법을 다룹니다.</p>
+      <p>이 절은 이번 판 매뉴얼의 핵심입니다. 2.3.5 설치 패키지에는 <strong>플러그인 26개가 함께 들어</strong> 있고, 여섯 대분류에 나뉘어 첫 마법사를 마칠 때 현재 Profile에 자동으로 설치됩니다. 아래에서는 먼저 「무엇이, 어떻게 설치되는지」를 설명하고, 이어서 분류별로 하나씩 소개한 뒤, 관리와 재설치 방법을 다룹니다.</p>
 
       <h3>9.1 출하 시 무엇이 사전 설치되는가</h3>
-      <p>설치 패키지가 플러그인 27개의 압축 파일을 함께 배포하며(<code>plugins/</code> 디렉터리), 첫 마법사가 끝날 때 하나씩 Profile에 설치합니다. 「선택 다운로드」가 아니라 <strong>설치하면 바로 있는</strong> 것입니다. 플러그인 페이지를 열면 「설치된 플러그인」에서 27개 전부를 볼 수 있고, 기본적으로 활성화 상태입니다.</p>
+      <p>설치 패키지가 플러그인 26개의 압축 파일을 함께 배포하며(<code>plugins/</code> 디렉터리), 첫 마법사가 끝날 때 하나씩 Profile에 설치합니다. 「선택 다운로드」가 아니라 <strong>설치하면 바로 있는</strong> 것입니다. 플러그인 페이지를 열면 「설치된 플러그인」에서 26개 전부를 볼 수 있고, 기본적으로 활성화 상태입니다.</p>
 
       <table>
         <thead>
@@ -343,7 +374,7 @@
         </thead>
         <tbody>
           <tr><td>기억과 컨텍스트</td><td>4</td><td>대화가 지나온 길을 기억하게 해, 중요한 정보를 매번 다시 설명하지 않아도 됨</td><td>자동 메모리, 프로젝트 영구 기억, 컨텍스트 압축, 컨텍스트 인사이트…</td></tr>
-<tr><td>인터페이스와 작업 공간</td><td>7</td><td>패널, 보드, 마켓 도구로 작업 공간을 원하는 모양으로 구성</td><td>생성형 UI, 작업 보드, 세션 아카이브, 강화 사이드바…</td></tr>
+<tr><td>인터페이스와 작업 공간</td><td>6</td><td>패널, 보드, 마켓 도구로 작업 공간을 원하는 모양으로 구성</td><td>작업 보드, 세션 아카이브, 강화 사이드바…</td></tr>
 <tr><td>에이전트와 스킬</td><td>7</td><td>소환할 수 있는 에이전트, 전문가 팀, 스킬이 늘어나 언제든 부릴 수 있음</td><td>서브 에이전트 위임, 전문가 라이브러리, 스킬 관리, 아키텍처 다이어그램…</td></tr>
 <tr><td>문서와 미디어</td><td>3</td><td>Office 문서, 스프레드시트, 이미지, 영상을 직접 읽고 씀</td><td>Excel 대화, 문서를 Markdown으로, 영상 작업대…</td></tr>
 <tr><td>코드와 엔지니어링</td><td>2</td><td>코드 리뷰와 저장소 시각화로 엔지니어링 현장을 더 또렷하게 봄</td><td>Git 그래프, 코드 리뷰…</td></tr>
@@ -355,7 +386,7 @@
       <div class="callout">
         <strong>왜 「내장」이 아니라 「사전 설치」인가요?</strong> 엄밀히 말해 이들은 <strong>설치 패키지와 함께 배포되고 첫 마법사가 여러분의 Profile에 설치하는</strong> 일반 플러그인이며, 플러그인 페이지에서 직접 설치하는 것과 같은 종류입니다. 그래서 비활성화·제거·업데이트가 모두 가능합니다. <code>dsh-base</code>, <code>dsh-web-app</code>처럼 진짜 내장되어 제거할 수 없는 기본 구성과는 다릅니다(후자는 「설정 → 내장 플러그인」에서 봅니다).
       </div>
-<p class="small">마법사 2단계에서 고르는 플러그인 마켓(<code>dsh-market</code>, 즉 <code>dshmarket</code> 1.73.20 또는 내장 <code>dsh-community-market</code>)은 별도 선택 사항이며 이 동봉 플러그인에 포함되지 않습니다.</p>
+<p class="small">마법사 4단계에서 고르는 플러그인 마켓(<code>dsh-market</code>, 즉 <code>dshmarket</code> 1.85.1 또는 내장 <code>dsh-community-market</code>)은 별도 선택 사항이며 이 동봉 플러그인에 포함되지 않습니다.</p>
 
       <h3>9.2 사전 설치가 일어나는 방식</h3>
 
@@ -364,14 +395,14 @@
           <g font-family="Noto Sans SC, Source Han Sans SC, Segoe UI, sans-serif" font-size="11.5">
             <rect x="30" y="24" width="170" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
             <text x="115" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">설치 패키지 내 plugins/</text>
-            <text x="115" y="59" text-anchor="middle" fill="#456" font-size="10.5">27개 .tgz + manifest.json</text>
+            <text x="115" y="59" text-anchor="middle" fill="#456" font-size="10.5">26개 .tgz + manifest.json</text>
 
             <rect x="230" y="24" width="170" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
-            <text x="315" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">첫 마법사 6페이지</text>
-            <text x="315" y="59" text-anchor="middle" fill="#456" font-size="10.5">여섯 대분류로 개요 표시</text>
+            <text x="315" y="43" text-anchor="middle" fill="#1f7a70" font-weight="700">마지막 페이지 이후</text>
+            <text x="315" y="59" text-anchor="middle" fill="#456" font-size="10.5">하나씩 설치</text>
 
             <rect x="430" y="24" width="160" height="44" rx="6" fill="#fff7e6" stroke="#e9c46a" stroke-width="1.4"/>
-            <text x="510" y="43" text-anchor="middle" fill="#8a6d1f" font-weight="700">「완료하고 시작」을 눌렀나?</text>
+            <text x="510" y="43" text-anchor="middle" fill="#8a6d1f" font-weight="700">「사용 시작하기」을 눌렀나?</text>
             <text x="510" y="59" text-anchor="middle" fill="#8a6d1f" font-size="10.5">마법사 선택 저장</text>
 
             <rect x="430" y="104" width="160" height="44" rx="6" fill="#eef7f5" stroke="#2a9d8f" stroke-width="1.3"/>
@@ -415,79 +446,75 @@
       </ul>
 
       <h3>9.3 분류별 상세 목록</h3>
-      <p>아래는 여섯 대분류로 나눈 플러그인 27개 전부입니다. 이름 뒤의 <code>v</code>는 함께 배포된 버전이고, 「적합한 용도」 한 줄은 선택을 돕기 위한 제안이며 기능 제한이 아닙니다.</p>
+      <p>아래는 여섯 대분류로 나눈 플러그인 26개 전부입니다. 이름 뒤의 <code>v</code>는 함께 배포된 버전이고, 「적합한 용도」 한 줄은 선택을 돕기 위한 제안이며 기능 제한이 아닙니다.</p>
 
       <div class="plug-group">
-<h3>기억과 컨텍스트 (4개)</h3>4개)</h3>
+<h3>기억과 컨텍스트 (4개)</h3>
         <p class="group-note">대화가 지나온 길을 기억하게 해, 중요한 정보를 매번 다시 설명하지 않아도 됩니다.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">1</span><strong>자동 메모리</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.3.17· a9i5k4</span></div>
+          <div class="plug-head"><span class="plug-idx">1</span><strong>자동 메모리</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.4.6· a9i5k4</span></div>
           <p class="plug-desc">능동 연상 메모리. 작업을 시작하기 전에 관련된 과거 작업과 이미 내린 결정을 자동으로 불러와 컨텍스트에 주입합니다. 3계층 자동 축적이 내장되어 있어 로그가 노트, 장부, 화이트보드로 바뀝니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 한 프로젝트를 여러 날에 걸쳐 하고, 세션을 바꿔도 이어서 해야 할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>프로젝트 영구 기억</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.0· 00080000</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>프로젝트 영구 기억</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.3· 00080000</span></div>
           <p class="plug-desc">PDF, Markdown 같은 문서와 코드 심볼을 작업 공간의 로컬 라이브러리에 인덱싱하고, 검색할 때 <code>path:line</code> 출처를 함께 보여 줍니다. 작업, 읽은 파일, 겪은 시행착오도 저장합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 문서가 많고 코드베이스가 커서 매번 통독하고 싶지 않을 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">3</span><strong>컨텍스트 압축</strong><code>billion-context</code><span class="plug-ver">v0.1.213· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">3</span><strong>컨텍스트 압축</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
           <p class="plug-desc">긴 세션을 요약으로 접어 더 작은 컨텍스트 창과 더 적은 토큰으로 끝까지 실행합니다. 공식 설명에 따르면 몇 달 길이의 단일 세션, 누적 수십억 토큰을 감당할 수 있습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 한 세션이 아주 오래 돌아가고 컨텍스트가 늘 한계에 닿을 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">4</span><strong>컨텍스트 인사이트</strong><code>dsh-context</code><span class="plug-ver">v0.84.1· bowenliang123</span></div>
+          <div class="plug-head"><span class="plug-idx">4</span><strong>컨텍스트 인사이트</strong><code>dsh-context</code><span class="plug-ver">v0.90.0· bowenliang123</span></div>
           <p class="plug-desc">대시보드로 컨텍스트가 무엇으로 구성되고 어떻게 늘어나는지 보고, 필요할 때 압축합니다. <code>/context</code> 명령과 사이드바 패널을 제공합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 「컨텍스트를 대체 누가 다 채우고 있는지」 알고 싶을 때.</p>
         </article>
       </div>
 
       <div class="plug-group">
-<h3>인터페이스와 작업 공간 (7개)</h3>9개)</h3>
+<h3>인터페이스와 작업 공간 (6개)</h3>
         <p class="group-note">패널, 보드, 마켓 도구로 작업 공간을 원하는 모양으로 구성합니다.</p>
 
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">5</span><strong>생성형 UI</strong><code>@changfenhuang/dsh-genui</code><span class="plug-ver">v0.16.0· changfenhuang</span></div>
-          <p class="plug-desc">모델이 답변 안에서 <code>dsh-ui</code> 펜스로 레이아웃, 차트, 폼, 퀴즈, mermaid, 3D 장면을 렌더링할 수 있고, 패널의 클릭 이벤트를 다시 모델에 돌려줄 수도 있습니다.</p>
-          <p class="plug-use"><strong>적합한 용도:</strong> 설명 한 토막을 클릭 가능한 패널이나 대조표로 바꿀 때.</p>
-        </article>
+        
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">6</span><strong>작업 보드</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.18· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">5</span><strong>작업 보드</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.22· linxin666</span></div>
           <p class="plug-desc">카드를 Host가 관리하고 실제 DSH 세션을 열어 실행하며, cron 예약과 플랫폼별 절전 방지를 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 리뷰, 점검, 예약 파이프라인을 무인으로 돌릴 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">7</span><strong>세션 아카이브</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.3.5· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">6</span><strong>세션 아카이브</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.1· MichengAI</span></div>
           <p class="plug-desc">세션을 보관, 복원, 즐겨찾기, 영구 삭제하고, 손상된 세션 로그를 진단합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 기록을 정리하거나 잘못 보관한 대화를 되찾을 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">8</span><strong>강화 사이드바</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.32.1· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">7</span><strong>강화 사이드바</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· 커뮤니티 기여자</span></div>
           <p class="plug-desc">파일 트리, 편집기, 변경 사항, 작업, 사이드 채팅을 한 열에 모으고 세션마다 따로 동작합니다. 다른 플러그인에 사이드바 탭과 파일 뷰어 등록 서비스도 제공합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 대화하면서 파일을 고치고, 창을 오가지 않아도 될 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">9</span><strong>자동 계속 실행</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.19.0· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">8</span><strong>자동 계속 실행</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.21.1· 커뮤니티 기여자</span></div>
           <p class="plug-desc">네트워크 오류 같은 사람이 아닌 원인으로 요청이 끊기면 현지화된 계속 안내를 자동으로 다시 보냅니다. 성공 후 반복 계속을 켤 수도 있습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 오래도록 무인으로 돌리는 작업.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">10</span><strong>비용 및 한도 보드</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.64· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">9</span><strong>비용 및 한도 보드</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.100· 커뮤니티 기여자</span></div>
           <p class="plug-desc">이 세션, 당일, 과거의 토큰과 비용을 집계하고, 170개 이상 모델 가격 카탈로그를 내장해 자동으로 맞춥니다. 16개 Coding Plan 구독 한도와 사용자 지정 Provider 잔액도 조회하며, 피크/오프피크 요금 전환 전에 알려 줍니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 지출과 구독 한도를 확인할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">11</span><strong>플러그인 탐색</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
+          <div class="plug-head"><span class="plug-idx">10</span><strong>플러그인 탐색</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
           <p class="plug-desc">다섯 개 커뮤니티 카탈로그를 모으고 GitHub와 npm을 실시간 검색해 관련도, 신뢰도, 최신성, 인기도 순으로 정렬합니다. star만 보지 않습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 어떤 기능에 쓸 만한 플러그인이 이미 있는지 먼저 판단할 때.</p>
         </article>
@@ -495,47 +522,47 @@
         </div>
 
       <div class="plug-group">
-<h3>에이전트와 스킬 (7개)</h3>9개)</h3>
+<h3>에이전트와 스킬 (7개)</h3>
         <p class="group-note">소환할 수 있는 에이전트, 전문가 팀, 스킬이 늘어나 언제든 부릴 수 있습니다.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">12</span><strong>서브 에이전트 위임</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.2-rc.3· DeepSeek Harness Team</span></div>
+          <div class="plug-head"><span class="plug-idx">11</span><strong>서브 에이전트 위임</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.3-alpha.3· DeepSeek Harness Team</span></div>
           <p class="plug-desc">모델에 이름 있는 도구를 주어 독립적인 작업을 지정한 서브 에이전트 백엔드에 맡깁니다. 호출할 때마다 서브 id를 돌려주고, 완료 알림과 정리는 런타임이 맡습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 서로 의존하지 않는 일을 나눠 병렬로 돌릴 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">13</span><strong>전문가 라이브러리</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.2.32· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">12</span><strong>전문가 라이브러리</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.1· MichengAI</span></div>
           <p class="plug-desc">소환 가능한 전문 에이전트 331명과 전문가 팀 5개를 내장하고, 능력별 분업으로 각종 작업을 처리하며 사용자 지정 협업 방식도 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 특정 전문 관점이 필요할 때 총괄 세션에 두루 분석을 맡기지 않고 바로 지목할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">14</span><strong>스킬 관리</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.4.6· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">13</span><strong>스킬 관리</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.6· MichengAI</span></div>
           <p class="plug-desc">이 PC의 에이전트 스킬을 한곳에서 로드하고 안전하게 관리하며, GitHub에서 설치, 업데이트 미리보기, 백업 되돌리기를 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 여기저기 흩어진 스킬을 한곳에 모아 관리할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">15</span><strong>아키텍처 다이어그램</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.1.0· tt-a1i</span></div>
+          <div class="plug-head"><span class="plug-idx">14</span><strong>아키텍처 다이어그램</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
           <p class="plug-desc">순수 스킬 패키지 형태로 Archify를 DSH에 연결해, 모델이 설명에 따라 아키텍처 다이어그램, 순서도, 시퀀스 다이어그램, 데이터 흐름도, 상태 다이어그램을 생성합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 시스템 구조를 정리하거나 기술안을 표현할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">16</span><strong>엔지니어링 스킬 팩</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.0.0· wenaixi</span></div>
+          <div class="plug-head"><span class="plug-idx">15</span><strong>엔지니어링 스킬 팩</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.3· wenaixi</span></div>
           <p class="plug-desc">obra/superpowers의 엔지니어링 규율 스킬 15개를 이식했고, 스킬 설명은 중영 이중 언어로 전환할 수 있으며 각각을 따로 켜고 끌 수 있습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 일상 개발에 체계적인 방법 제약을 더할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">17</span><strong>GitHub 워크플로 스킬</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">16</span><strong>GitHub 워크플로 스킬</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· 커뮤니티 기여자</span></div>
           <p class="plug-desc">OpenAI Codex의 GitHub 워크플로 의미 체계를 업스트림 기준선으로 삼아, DSH의 다중 provider, 승인 메커니즘, 스킬 온디맨드 로드에 맞게 적응했습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 에이전트가 issue, PR, Actions를 더 규범적으로 다루게 할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">18</span><strong>PPT 생성 워크플로</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">17</span><strong>PPT 생성 워크플로</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· 커뮤니티 기여자</span></div>
           <p class="plug-desc">내용에 따라 편집 가능한 PPTX를 만들고, SVG 스냅샷 출력, 네이티브 템플릿 채우기, PPTX 강화까지 합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 개요나 글을 빠르게 발표 자료로 바꿀 때.</p>
         </article>
@@ -543,23 +570,23 @@
         </div>
 
       <div class="plug-group">
-<h3>문서와 미디어 (3개)</h3>5개)</h3>
+<h3>문서와 미디어 (3개)</h3>
         <p class="group-note">Office 문서, 스프레드시트, 이미지, 영상을 직접 읽고 씁니다.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">19</span><strong>Excel 대화</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.43.0· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">18</span><strong>Excel 대화</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· 커뮤니티 기여자</span></div>
           <p class="plug-desc">자연어로 표를 읽고, 편집하고, 정리하고, 보고서를 만듭니다. 편집할 때마다 수식을 자동으로 재검토하고 조용한 오류를 고칩니다. 핵심 조작은 이 PC에 Excel이 설치되어 있지 않아도 되며(차트와 PDF 내보내기는 Windows Excel 사용).</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 표를 대량으로 고치거나 지저분한 데이터를 정리할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">20</span><strong>문서를 Markdown으로</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">19</span><strong>문서를 Markdown으로</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· 커뮤니티 기여자</span></div>
           <p class="plug-desc">Microsoft MarkItDown을 호출해 PDF, Word, Excel, PPT, HTML, CSV, EPUB 또는 웹 주소를 모델이 읽을 수 있는 본문으로 통일해 변환합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 텍스트가 아닌 파일을 읽기 전에 먼저 변환할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">21</span><strong>영상 작업대</strong><code>dsh-remotion</code><span class="plug-ver">v0.10.6· stardustlc</span></div>
+          <div class="plug-head"><span class="plug-idx">20</span><strong>영상 작업대</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.7· stardustlc</span></div>
           <p class="plug-desc">React 프로젝트를 영상으로 만듭니다. 공식 Remotion 스킬, 프로젝트 검색, 템플릿, 소재 정렬, Studio 미리보기, MP4 내보내기가 내장되어 있습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 코드로 애니메이션이 있는 영상을 만들 때.</p>
         </article>
@@ -567,46 +594,46 @@
         </div>
 
       <div class="plug-group">
-<h3>코드와 엔지니어링 (2개)</h3>2개)</h3>
+<h3>코드와 엔지니어링 (2개)</h3>
         <p class="group-note">코드 리뷰와 저장소 시각화로 엔지니어링 현장을 더 또렷하게 봅니다.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">22</span><strong>Git 그래프</strong><code>@linxin666/dsh-client-ui-git-graph</code><span class="plug-ver">v0.4.14· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">21</span><strong>Git 그래프</strong><code>@linxin666/dsh-client-ui-git-graph</code><span class="plug-ver">v0.4.14· linxin666</span></div>
           <p class="plug-desc">빈 세션에서 브랜치를 전환하고, 시각화된 커밋 그래프와 worktree 격리를 봅니다. Git 작업은 호스트 프로세스에서 안전 가드와 함께 실행됩니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 여러 에이전트가 병렬로 개발할 때, 또는 터미널로 돌아가 git을 치고 싶지 않을 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">23</span><strong>코드 리뷰</strong><code>@michengai/dsh-code-review</code><span class="plug-ver">v1.0.11· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">22</span><strong>코드 리뷰</strong><code>@michengai/dsh-code-review</code><span class="plug-ver">v1.0.17· MichengAI</span></div>
           <p class="plug-desc">현재 세션에서 리뷰를 시작하면 독립 서브 에이전트가 Git, 소스, 호출부, 테스트를 검사해 보고서를 총괄 세션으로 가져옵니다. 범위나 요구 사항을 지정해 리뷰할 수 있고, 보고서는 중국어와 영어를 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 병합 전에 기계 리뷰를 한 번 거칠 때.</p>
         </article>
       </div>
 
             <div class="plug-group">
-<h3>연결과 자동화 (4개)</h3>4개)</h3>
+<h3>연결과 자동화 (4개)</h3>
         <p class="group-note">MCP, 설정, 기록 도구를 붙여 흐름을 이어 줍니다.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">24</span><strong>설정 관리</strong><code>dsh-config-manager</code><span class="plug-ver">v0.8.2· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">23</span><strong>설정 관리</strong><code>dsh-config-manager</code><span class="plug-ver">v0.13.0· 커뮤니티 기여자</span></div>
           <p class="plug-desc">DSH 설정을 한 번에 백업, 복원, 내보내기, 가져오기, 마이그레이션, 동기화하며 설정, 플러그인, MCP, 스킬, 작업 공간을 모두 다룹니다. 예약 백업도 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 기기를 바꿀 때 환경 전체를 옮길 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">25</span><strong>MCP 커넥터</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.106· 커뮤니티 기여자</span></div>
+          <div class="plug-head"><span class="plug-idx">24</span><strong>MCP 커넥터</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.124· 커뮤니티 기여자</span></div>
           <p class="plug-desc">백여 개 커넥터의 데이터 마켓을 내장하고, 권한을 통합 관리하며 연결을 넘나들어 도구를 검색하고 연결 문제를 진단합니다. OAuth, API Key, HTTP/stdio를 지원합니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 기업, 금융, 법률, 특허, 연구 데이터를 연결할 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">26</span><strong>입력 기록</strong><code>dsh-nonead-prompt-recall</code><span class="plug-ver">v0.8.7· NONEAD</span></div>
+          <div class="plug-head"><span class="plug-idx">25</span><strong>입력 기록</strong><code>dsh-nonead-prompt-recall</code><span class="plug-ver">v0.8.13· NONEAD</span></div>
           <p class="plug-desc">빈 입력창에서 <kbd>↑</kbd>를 누르면 직전 지시가 소환되고, 다시 <kbd>↑</kbd>로 앞으로, <kbd>↓</kbd>로 뒤로 넘깁니다. 작업 공간별로 저장되어 재시작해도 남아 있습니다. 모델 선택기 옆에는 다시 쓰기 버튼도 있어 <code>@</code> 참조를 유지한 채 초안을 다듬을 수 있습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 같은 지시 묶음을 반복해서 쓸 때.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">27</span><strong>대화 되감기</strong><code>dsh-nonead-prompt-rewind</code><span class="plug-ver">v0.5.4· NONEAD</span></div>
+          <div class="plug-head"><span class="plug-idx">26</span><strong>대화 되감기</strong><code>dsh-nonead-prompt-rewind</code><span class="plug-ver">v0.6.8· NONEAD</span></div>
           <p class="plug-desc">더 이른 사용자 메시지 어디로든 한 번에 되돌리고, 대상 메시지를 입력창에 자동으로 채워 넣습니다. 쓰기 계열 도구가 고친 파일도 함께 되돌릴 수 있으며 git에 의존하지 않습니다.</p>
           <p class="plug-use"><strong>적합한 용도:</strong> 길을 잘못 들었을 때 깨끗하게 다시 시작할 때.</p>
         </article>
@@ -616,7 +643,7 @@
       <ul>
         <li><strong>먼저 비활성화, 그다음 제거</strong>: 비활성화는 다음 시작에 로드하지 않게 할 뿐이고 설치 파일과 설정은 그대로 남아 언제든 되살릴 수 있습니다. 제거는 <code>dsh plugin remove</code>로 패키지를 지우며, 인터페이스가 「제거하면 이 플러그인이 제공하는 기능이 사라집니다」라고 한 번 묻습니다.</li>
         <li><strong>사전 설치 플러그인을 제거해도 공간은 거의 줄지 않습니다</strong>: 설치 패키지 안의 원본 <code>.tgz</code>는 여전히 프로그램 디렉터리의 <code>plugins/</code> 아래에 있고, 지워지는 것은 Profile 안의 설치 사본입니다. 정말로 용량을 줄이려면 하나씩 제거하는 것이 아니라 이 패키지들이 없는 설치 패키지로 바꿔야 합니다.</li>
-        <li><strong>다시 설치</strong>: 설정 → 데스크톱 도구 → 「설정 마법사」에서 6페이지까지 다시 진행해 「완료하고 시작」을 누르면 Profile에 빠진 패키지를 채워 넣습니다. 9.5의 경로로 직접 설치해도 됩니다.</li>
+        <li><strong>다시 설치</strong>: 설정 → 데스크톱 도구 → 「설정 마법사」에서 마지막 페이지까지 다시 진행해 「사용 시작하기」을 누르면 Profile에 빠진 패키지를 채워 넣습니다. 9.5의 경로로 직접 설치해도 됩니다.</li>
         <li><strong>보호된 구성은 건드릴 수 없습니다</strong>: 플러그인 관리자 자체에 필요한 구성(Host, 웹 서비스, 파일 접근 등)에는 「플러그인 관리에 필요하므로 비활성화하거나 제거할 수 없습니다」라고 표시됩니다. <code>dsh-base</code>, <code>dsh-web-app</code> 같은 내장 기본 구성은 관리 목록에 아예 들어오지 않고, 「설정 → 내장 플러그인」에서만 상태를 볼 수 있습니다.</li>
       </ul>
 
@@ -627,7 +654,7 @@
         </thead>
         <tbody>
           <tr><td>플러그인 페이지</td><td>공식 플러그인과 서드파티 플러그인</td><td>왼쪽 「플러그인」 → 「플러그인 추가」 → 「서드파티 플러그인 설치」에서 npm 패키지 이름, Git 저장소 주소, 로컬 디렉터리를 입력</td></tr>
-          <tr><td>플러그인 마켓</td><td>커뮤니티 서드파티 플러그인</td><td>먼저 플러그인 페이지(또는 마법사 2단계)에서 마켓 하나를 활성화하고 재시작한 뒤, 마켓에서 검색해 설치</td></tr>
+          <tr><td>플러그인 마켓</td><td>커뮤니티 서드파티 플러그인</td><td>먼저 플러그인 페이지(또는 마법사 4단계)에서 마켓 하나를 활성화하고 재시작한 뒤, 마켓에서 검색해 설치</td></tr>
           <tr><td>DSH 터미널</td><td>패키지 이름을 아는 경우, 일괄 작업</td><td>트레이 → 「DSH 터미널 열기」에서 <code>dsh plugin add &lt;패키지 이름&gt;</code> 실행</td></tr>
         </tbody>
         <caption>표 7　세 가지 설치 경로.</caption>
@@ -788,7 +815,7 @@
         <tbody>
           <tr><td>아이콘을 두 번 눌러도 반응 없음 / 흰 화면</td><td>트레이에서 종료한 뒤 다시 열기. 이미 실행 중인 인스턴스가 있는지 확인</td><td>트레이에서 복구 도우미로 들어가 시작이 어디서 멈추는지 확인</td></tr>
           <tr><td>시작이 멈추거나 반복해서 재시작됨</td><td>복구 도우미 → 「Profile 전환」으로 쓸 수 있는 다른 벌 선택</td><td>복구 도우미 → 「플러그인 관리」 → 최근에 설치한 것 사용 안 함</td></tr>
-          <tr><td>첫 마법사에서 플러그인 설치가 아주 느림 / 멈춤</td><td>패키지 27개를 하나씩 설치하므로 진행률이 끝날 때까지 대기. 한 패키지 실패는 시작에 영향 없음</td><td>「설정 → 로그」에서 bundled plugin not installed 기록 확인</td></tr>
+          <tr><td>첫 마법사에서 플러그인 설치가 아주 느림 / 멈춤</td><td>패키지 26개를 하나씩 설치하므로 진행률이 끝날 때까지 대기. 한 패키지 실패는 시작에 영향 없음</td><td>「설정 → 로그」에서 bundled plugin not installed 기록 확인</td></tr>
           <tr><td>플러그인 설치 후 인터페이스 오류, 패널 4xx</td><td>플러그인 페이지에서 그 플러그인을 비활성화하고 재시작</td><td>그것을 제거하고 대체 플러그인으로 교체</td></tr>
           <tr><td>플러그인을 설치했는데 효과가 없음</td><td>플러그인 페이지에서 활성화되어 있는지 확인하고 완전히 종료한 뒤 다시 열기</td><td>「설정 → 로그」에서 로드 오류 확인</td></tr>
           <tr><td>창을 닫았더니 앱을 찾을 수 없음</td><td>트레이 아이콘 확인. 앱은 기본적으로 종료되지 않음</td><td>트레이 → 「Nonead DSH Desktop 열기」</td></tr>
@@ -814,7 +841,7 @@
         <tbody>
           <tr><td>앱 데이터(Profile, 설정, 세션, 플러그인)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>프로그램 본체</td><td>Windows는 기본적으로 현재 사용자 디렉터리에 설치(설치 시 변경 가능, 이 PC 예시는 <code>D:\Software\Nonead DSH Desktop</code>); macOS는 「응용 프로그램」; Linux는 AppImage가 있는 위치 또는 패키지 관리자 설치 경로</td></tr>
-          <tr><td>사전 설치 플러그인의 원본 패키지</td><td>프로그램 리소스 디렉터리 아래의 <code>plugins/</code>(<code>.tgz</code> 27개와 <code>manifest.json</code>)</td></tr>
+          <tr><td>사전 설치 플러그인의 원본 패키지</td><td>프로그램 리소스 디렉터리 아래의 <code>plugins/</code>(<code>.tgz</code> 26개와 <code>manifest.json</code>)</td></tr>
           <tr><td>데스크톱 로그</td><td>설정 → 데스크톱 도구에서 켤 수 있음. 진단 패키지와 함께 내보내짐</td></tr>
           <tr><td>세션 파일</td><td>데이터 디렉터리 아래의 세션 저장소. 복구 도우미 「진단」에서 Profile 디렉터리를 바로 열 수 있음</td></tr>
           <tr><td>여러분의 프로젝트 파일</td><td>세션마다 지정한 작업 디렉터리. 앱 데이터에 <strong>없고</strong>, 제거해도 지워지지 않음</td></tr>
@@ -826,19 +853,17 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: 설치, 빌드, 개발 환경.</li>
         <li><code>docs/</code>: 아키텍처 설명, 릴리스 절차, 플러그인 개발 가이드.</li>
-        <li>같은 디렉터리의 <code>Nonead-DSH-Desktop-User-Manual.en.md</code>와 여덟 언어 HTML 판: 내용이 대응되어 대조하기 좋습니다.</li>
-        <li><code>CHANGELOG.md</code>: 버전별 변경 사항. 2.2.12 항목 아래에 이 책과 같은 「내장 플러그인 목록(27개)」이 있습니다.</li>
+                <li><code>CHANGELOG.md</code>: 버전별 변경 사항. 함께 들어 있는 26개 플러그인의 공식 목록은 설치 패키지의 <code>plugin/manifest.json</code>입니다.</li>
       </ul>
     </section>
 
     <section class="flow-block">
       <h2>감사의 글</h2>
       <p>이 제품은 업스트림 DeepSeek Harness와 오픈 소스 커뮤니티 위에 서 있습니다: Electron, Node.js, pnpm, Python, 그리고 Cordis 플러그인 체계와 공식 bundle 생태계. 업스트림 유지 관리자와 모든 기여자에게 감사드립니다.</p>
-      <p>함께 배포되는 플러그인 27개는 다음 작성자와 팀이 만들었습니다(이름순, 같은 작성자가 여러 개를 기여한 경우도 있습니다):</p>
+      <p>함께 배포되는 플러그인 26개는 다음 작성자와 팀이 만들었습니다(이름순, 같은 작성자가 여러 개를 기여한 경우도 있습니다):</p>
       <div class="acknowledgement">
         <ul>
 <li><strong>a9i5k4</strong>: 자동 메모리</li>
-<li><strong>changfenhuang</strong>: 생성형 UI</li>
 <li><strong>DeepSeek Harness Team</strong>: 서브 에이전트 위임</li>
 <li><strong>Eray114514</strong>: 플러그인 탐색</li>
 <li><strong>linxin666</strong>: 작업 보드, Git 그래프</li>

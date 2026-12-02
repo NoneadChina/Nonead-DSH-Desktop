@@ -283,6 +283,9 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `2.3.5` | 2026-11-30 | 运行时升到 DSH `0.2.3-alpha.3`（`841f76d3`；420 包重新 vendored、25 个新包、移除 tool-executor-native/ptc/tool-office），补上主窗口白屏自愈与启动诊断；随包插件 26 个（移出 `dsh-genui`，`dsh-remotion` 0.13.7）；`dshmarket` 1.85.1；双架构单文件安装器与卸载器按 8 种语言出包 |
+| `2.3.3` | 2026-11-25 | 运行时升到 DSH `0.2.3-alpha.2`（`4b399c39`），cordis 家族升到 `4.2.0-alpha.1`，父进程凭据握手改用新协议；随包插件 27 个（12 个升级）；`dshmarket` 1.83.3 |
+| `2.3.1` | 2026-11-24 | 运行时升到 DSH `0.2.3-alpha.1`（`d98f5d685`；398 包重新 vendored、24 个补丁重定基），桌面认证改为父进程随机凭据 + `desktop-auth` IPC；随包插件 27 个（18 个升级）；按架构各出一份单文件安装器 |
 | `2.2.14` | 2026-11-19 | 运行时升到 DSH `0.2.2-rc.5`（375 包重新 vendored、24 个补丁重定基），Agents Anywhere 桥接按 rc.5 peer 重新打包；随包插件 27 个（`dsh-context` 0.86.0）；`dshmarket` 1.73.21 |
 | `2.2.12` | 2026-11-14 | 运行时升到 DSH `0.2.2-rc.3`（375 包重新 vendored、24 个补丁重定基），Agents Anywhere 桥接升到 2.2.0 并对齐 rc.3 peer；随包插件全部对过 npm latest（13 个更新）；`dshmarket` 1.73.19 |
 | `2.2.10` | 2026-11-12 | 运行时升到 DSH `0.2.2-rc.2`（374 包重新 vendored、24 个补丁重定基），适配 agent-team 转正与 peer 依赖变更；Agents Anywhere 桥接经 Profile 豁免继续可用；随包插件 27 个 |

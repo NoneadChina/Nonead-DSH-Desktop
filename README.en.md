@@ -283,6 +283,9 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `2.3.5` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (`841f76d3`; 420 packages re-vendored, 25 new packages, tool-executor-native/ptc/tool-office removed), with main-window blank-screen self-recovery and startup diagnostics; 26 bundled plugins (`dsh-genui` dropped, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; dual-architecture single-file installer and uninstaller in 8 languages |
+| `2.3.3` | 2026-11-25 | Runtime raised to DSH `0.2.3-alpha.2` (`4b399c39`), the cordis family moved to `4.2.0-alpha.1`, and the parent-credential handshake adopted the new protocol; 27 bundled plugins (12 upgraded); `dshmarket` 1.83.3 |
+| `2.3.1` | 2026-11-24 | Runtime raised to DSH `0.2.3-alpha.1` (`d98f5d685`; 398 packages re-vendored, 24 patches rebased), desktop auth moved to a random parent credential plus `desktop-auth` IPC; 27 bundled plugins (18 upgraded); one single-file installer per architecture |
 | `2.2.14` | 2026-11-19 | Runtime raised to DSH `0.2.2-rc.5` (375 packages re-vendored, 24 patches rebased); the Agents Anywhere bridge is re-staged for rc.5 peers; 27 bundled plugins (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
 | `2.2.12` | 2026-11-14 | Runtime raised to DSH `0.2.2-rc.3` (375 packages re-vendored, 24 patches rebased); the Agents Anywhere bridge moves to 2.2.0 with rc.3 peers; every bundled plugin checked against npm latest (13 updated); `dshmarket` 1.73.19 |
 | `2.2.10` | 2026-11-12 | Runtime raised to DSH `0.2.2-rc.2` (374 packages re-vendored, 24 patches rebased), adapting the promoted agent-team package and peer-dependency changes; the Agents Anywhere bridge keeps loading through a profile exemption; 27 bundled plugins |

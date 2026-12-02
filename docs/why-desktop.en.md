@@ -36,7 +36,7 @@ Harness itself does not care which monitor a window belongs on, whether an updat
 - **Environment**: `.env` is strictly layered, filling only variables the Host child process is missing, never replacing an existing environment, and never rewriting `process.env`.
 - **Concurrency safety**: reading, modifying, and writing profile configuration is serialized through a single writer, so saving several settings at once cannot leave a half-written file.
 - **Observability**: unhandled errors in the interface appear in the notice area instead of only in developer tools.
-- **Plugin market**: non-image media previews and installation by name are supported, and the wizard's "skip the market" choice is remembered too.
+- **Plugin market**: non-image media previews and installation by name are supported, and choosing "turn the market off" in the wizard is remembered too.
 
 ## Why we do not modify upstream
 

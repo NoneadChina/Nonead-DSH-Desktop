@@ -37,7 +37,7 @@ Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, l
 - **Dépendances** la famille cordis passe à `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2` et schemastery à `3.20.0-alpha.2` ; pnpm à `11.28.5`, electron-builder et app-builder-lib à `26.17.0`, `@earendil-works/pi-ai` à `1.3.0`, avec les correctifs correspondants réappliqués.
 - **Bureau** les 24 correctifs de bureau ont été réécrits sur les artefacts publiés d'alpha.3, reportant le sélecteur de dossier natif, le gestionnaire de greffons, les pages de réglages et l'en-tête de conversation sur les nouveaux paquets.
 - **Passerelle** la passerelle Agents Anywhere a été régénérée pour la plage de peers d'alpha.3 ; la source amont ne change pas.
-- **Greffons intégrés** les 27 greffons ont été revérifiés sur npm (13 mis à jour) ; `@deepseek-ai/dsh-tool-subagent` suit le noyau en `0.2.3-alpha.3`.
+- **Greffons intégrés** les 26 greffons ont été revérifiés sur npm (13 mis à jour) ; le commit de publication retire `@changfenhuang/dsh-genui` et passe `dsh-remotion` en `0.13.7` ; `@deepseek-ai/dsh-tool-subagent` suit le noyau en `0.2.3-alpha.3`.
 - **Place de marché** dshmarket passe à `1.85.1`, correctif de bureau réappliqué.
 - **Programme d'installation** toujours un fichier unique par architecture et huit langues ; le manifeste gère les chemins longs et, si l'ancien désinstalleur renvoie 2, le remplacement sur place non atomique se poursuit.
 - **Récupération** Un premier démarrage qui ne peut pas préparer son dossier de données ou son profil ne saute plus l’assistant en silence : l’assistant de première utilisation reste actif et une erreur native s’affiche si l’Assistant de récupération ne peut pas s’ouvrir.

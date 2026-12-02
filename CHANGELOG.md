@@ -37,7 +37,7 @@
 - **依赖** cordis 家族升到 `4.2.0-alpha.2` / `1.2.0-alpha.2` / `1.3.0-alpha.2`、schemastery `3.20.0-alpha.2`；pnpm 升到 `11.28.5`，electron-builder / app-builder-lib 升到 `26.17.0`，`@earendil-works/pi-ai` 升到 `1.3.0`，对应补丁同步重定基。
 - **桌面** 24 个桌面补丁按 alpha.3 发布产物重写，原生目录选择、插件管理器、设置页与会话头的改动逐条移植到新压缩产物。
 - **桥接** Agents Anywhere 桥接按 alpha.3 的 peer 范围重打，上游来源不变。
-- **内置插件** 27 个预装插件对齐 npm 最新版（13 个升级）；`@deepseek-ai/dsh-tool-subagent` 随内核升到 `0.2.3-alpha.3`。
+- **内置插件** 26 个预装插件对齐 npm 最新版（13 个升级）；发布提交移出 `@changfenhuang/dsh-genui`、`dsh-remotion` 升到 `0.13.7`；`@deepseek-ai/dsh-tool-subagent` 随内核升到 `0.2.3-alpha.3`。
 - **插件市场** dshmarket 升到 `1.85.1`，桌面侧补丁同步到新版。
 - **安装器** 双架构单文件与 8 语言保持不变；清单启用长路径感知，旧卸载器返回 2 时改为就地非原子替换继续。
 - **恢复** 首次启动无法准备数据目录或 Profile 时不再静默跳过向导：仍保留首次运行向导，恢复助手无法打开时给出原生错误提示。

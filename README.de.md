@@ -283,6 +283,9 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 
 | Version | Datum | Highlights |
 | --- | --- | --- |
+| `2.3.5` | 2026-11-30 | Runtime auf DSH `0.2.3-alpha.3` angehoben (`841f76d3`; 420 Pakete neu vendored, 25 neue Pakete, tool-executor-native/ptc/tool-office entfernt), mit Selbstheilung des leeren Hauptfensters und Startdiagnose; 26 mitgelieferte Plugins (`dsh-genui` entfernt, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; Einzeldatei-Installer und -Deinstaller für beide Architekturen in 8 Sprachen |
+| `2.3.3` | 2026-11-25 | Runtime auf DSH `0.2.3-alpha.2` angehoben (`4b399c39`), die cordis-Familie steigt auf `4.2.0-alpha.1`, und der Parent-Credential-Handshake nutzt das neue Protokoll; 27 mitgelieferte Plugins (12 aktualisiert); `dshmarket` 1.83.3 |
+| `2.3.1` | 2026-11-24 | Runtime auf DSH `0.2.3-alpha.1` angehoben (`d98f5d685`; 398 Pakete neu vendored, 24 Patches rebased), Desktop-Auth nutzt nun eine zufällige Parent-Credential plus `desktop-auth`-IPC; 27 mitgelieferte Plugins (18 aktualisiert); ein Einzeldatei-Installer pro Architektur |
 | `2.2.14` | 2026-11-19 | Runtime auf DSH `0.2.2-rc.5` angehoben (375 Pakete neu vendored, 24 Patches rebased); Agents-Anywhere-Bridge für rc.5-Peers neu gepackt; 27 mitgelieferte Plugins (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
 | `2.2.12` | 2026-11-14 | Laufzeit auf DSH `0.2.2-rc.3` angehoben (375 Pakete neu vendored, 24 Patches neu aufgesetzt); die Agents-Anywhere-Brücke geht auf 2.2.0 mit rc.3-Peers; alle 27 mitgelieferten Plugins gegen npm latest geprüft (13 aktualisiert); `dshmarket` 1.73.19 |
 | `2.2.10` | 2026-11-12 | Laufzeit auf DSH `0.2.2-rc.2` angehoben (374 Pakete neu vendored, 24 Patches neu aufgesetzt), Anpassung an das beförderte agent-team-Paket und Peer-Abhängigkeitsänderungen; die Agents-Anywhere-Brücke lädt weiter über eine Profil-Ausnahme; 27 mitgelieferte Plugins |
