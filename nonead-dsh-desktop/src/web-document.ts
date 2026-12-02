@@ -88,12 +88,56 @@ body:has(#root:empty), body:has([data-dsh-boot]) { background: #0f1115 !importan
 html:has(#root > *) #dsh-boot-splash, html:has([data-dsh-boot]) #dsh-boot-splash { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { #dsh-boot-splash .dsh-boot-splash-track span { animation: none; width: 46%; } }
 </style>`
-/** First paint while no client module has run; removed from view by the selectors above. */
-export const SPLASH_MARKUP = `<div id="dsh-boot-splash" aria-hidden="true"><div class="dsh-boot-splash-card">`
-  + '<div class="dsh-boot-splash-wordmark">NONEAD <span>DEEPSEEK HARNESS</span></div>'
-  + '<div class="dsh-boot-splash-status">正在启动…</div>'
-  + '<div class="dsh-boot-splash-track"><span></span></div>'
-  + '</div></div>'
+/** Comment sentinels around the pre-paint splash, so packaging checks can strip it. */
+export const SPLASH_SENTINEL_OPEN = '<!--nonead-dsh-desktop-splash-->'
+export const SPLASH_SENTINEL_CLOSE = '<!--/nonead-dsh-desktop-splash-->'
+
+/**
+ * First paint while no client module has run; removed from view by the selectors above.
+ *
+ * The Host can take many seconds to start, and the window paints this frame long before any
+ * script runs, so the copy follows the interface language instead of assuming Chinese.
+ * @param locale - Interface locale tag; Chinese locales get Chinese copy.
+ * @returns A self-contained splash element wrapped in strip sentinels.
+ */
+export function bootSplash(locale: string): string {
+  const hint = locale.toLowerCase().startsWith('zh') ? '正在启动…' : 'Starting…'
+  return SPLASH_SENTINEL_OPEN
+    + '<div id="dsh-boot-splash" aria-hidden="true"><div class="dsh-boot-splash-card">'
+    + '<div class="dsh-boot-splash-wordmark">NONEAD <span>DEEPSEEK HARNESS</span></div>'
+    + `<div class="dsh-boot-splash-status">${hint}</div>`
+    + '<div class="dsh-boot-splash-track"><span></span></div>'
+    + '</div></div>'
+    + SPLASH_SENTINEL_CLOSE
+}
+
+/**
+ * The document served when the application index cannot be read.
+ *
+ * A missing or unreadable `index.html` otherwise reaches the window as a bare 404, which Electron
+ * paints as the platform's white page. This dark document names the failure, so a damaged payload
+ * never looks like an empty application.
+ * @param locale - Interface locale tag; Chinese locales get Chinese copy.
+ * @returns A self-contained failure document.
+ */
+export function bootFailureDocument(locale: string): string {
+  const chinese = locale.toLowerCase().startsWith('zh')
+  const hint = chinese
+    ? '界面资源加载失败，应用无法启动。请完全退出应用，然后重新安装最新版本。'
+    : 'The interface could not be loaded, so the application cannot start. Quit the app completely, then reinstall the latest version.'
+  return '<!doctype html><html lang="' + (chinese ? 'zh-CN' : 'en') + '"><head>'
+    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>Nonead DSH Desktop</title>'
+    + '<style>html,body{margin:0;height:100%;background:#0f1115;color:#f9fafb;'
+    + 'font:500 13px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}'
+    + '#dsh-boot-failure{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}'
+    + '.dsh-boot-failure-mark{font-size:12px;font-weight:600;letter-spacing:.34em}'
+    + '.dsh-boot-failure-hint{margin-top:12px;max-width:520px;color:#adb2b8;font-size:12px}</style></head><body>'
+    + '<div id="dsh-boot-failure" role="alert"><div>'
+    + '<div class="dsh-boot-failure-mark">NONEAD DEEPSEEK HARNESS</div>'
+    + `<div class="dsh-boot-failure-hint">${hint}</div>`
+    + '</div></div></body></html>'
+}
 
 /** Mark live same-origin frames in the owned window; strip the marker from other targets and redirects. */
 export function appRequestHeaders(
@@ -120,8 +164,8 @@ const INDEX_MARKERS = LOADING_STYLE + BOOT_ERROR_SCRIPT + APP_BOOT_SCRIPT
  * silently lost both the loading surface and the boot carrier — the failure mode that looks like a
  * white window with no error anywhere. Fall back to the `<html>` open tag, then to the very front.
  */
-export function injectIndexMarkers(html: string): string {
-  return injectSplash(injectHeadMarkers(html))
+export function injectIndexMarkers(html: string, locale = 'zh-CN'): string {
+  return injectSplash(injectHeadMarkers(html), locale)
 }
 
 function injectHeadMarkers(html: string): string {
@@ -143,24 +187,26 @@ function injectHeadMarkers(html: string): string {
  * component, because the frame it covers is painted before any module evaluates. An index without
  * a body tag still receives it: the trailing fallback keeps the same guarantee.
  */
-function injectSplash(html: string): string {
+function injectSplash(html: string, locale = 'zh-CN'): string {
+  const splash = bootSplash(locale)
   const body = /<body(?:\s[^>]*)?>/iu.exec(html)
   if (body !== null) {
     const at = body.index + body[0].length
-    return html.slice(0, at) + SPLASH_MARKUP + html.slice(at)
+    return html.slice(0, at) + splash + html.slice(at)
   }
   const end = /<\/body>/iu.exec(html)
-  if (end !== null) return html.slice(0, end.index) + SPLASH_MARKUP + html.slice(end.index)
-  return html + SPLASH_MARKUP
+  if (end !== null) return html.slice(0, end.index) + splash + html.slice(end.index)
+  return html + splash
 }
 
 /**
  * Read an application-owned static asset; the index waits for asynchronous Host injections.
  * @param request - Local application request.
  * @param root - Packaged Web dist directory.
+ * @param locale - Interface locale tag used by the pre-script splash.
  * @returns Static response, or a missing/invalid path response.
  */
-export async function serveWebDocument(request: Request, root: string, waitForHost = true): Promise<Response> {
+export async function serveWebDocument(request: Request, root: string, waitForHost = true, locale = 'zh-CN'): Promise<Response> {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405 })
   const url = new URL(request.url)
   let pathname: string
@@ -170,11 +216,17 @@ export async function serveWebDocument(request: Request, root: string, waitForHo
   if (!target.startsWith(directory + sep)) return new Response(null, { status: 403 })
   let body: Buffer
   try { body = await readFile(target) } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return new Response(null, { status: 404 })
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      // A missing index is the one failure a 404 paints as a blank white window.
+      if (waitForHost && (pathname === '/' || pathname === '/index.html')) {
+        return new Response(bootFailureDocument(locale), { headers: { 'content-type': 'text/html; charset=utf-8' } })
+      }
+      return new Response(null, { status: 404 })
+    }
     throw error
   }
   const content = waitForHost && (pathname === '/' || pathname === '/index.html')
-    ? injectIndexMarkers(body.toString()) : new Uint8Array(body)
+    ? injectIndexMarkers(body.toString(), locale) : new Uint8Array(body)
   return new Response(request.method === 'HEAD' ? null : content, {
     headers: { 'content-type': MIME[extname(target)] ?? 'application/octet-stream' },
   })

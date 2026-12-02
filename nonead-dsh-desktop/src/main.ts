@@ -401,7 +401,9 @@ function createWindow(preload: string, primary = false): BrowserWindow {
     } : {}),
     // `webviewTag` only on the application document: every attachment is still refused unless
     // `DesktopBrowserGuests` issued the lease, and the guest itself never gets the tag.
-    webPreferences: { preload: join(root, 'lib', preload), contextIsolation: true, sandbox: true, nodeIntegration: false, webviewTag: primary },
+    // `backgroundThrottling: false` keeps the window painting while it is occluded, so a
+    // reload-triggered blank surface is caught by the same watchdog that sees a visible one.
+    webPreferences: { preload: join(root, 'lib', preload), contextIsolation: true, sandbox: true, nodeIntegration: false, webviewTag: primary, backgroundThrottling: false },
   })
   let intervalStart = Date.now()
   let count = 0
@@ -1386,6 +1388,11 @@ async function main(): Promise<void> {
     })
   app.once('will-quit', () => { desktopShortcuts?.dispose() })
   if (process.platform === 'darwin' && !app.isPackaged) app.dock?.setIcon(join(root, 'build', 'app-icon-mac.png'))
+  // Windows 10 composites the window a frame later than 11; on the reported machines the client
+  // area showed the platform's white before the document's first paint. The switch must be set
+  // before `ready`; Windows 11 keeps GPU compositing.
+  const windowsBuild = process.platform === 'win32' ? Number((process.getSystemVersion?.() ?? '').split('.')[2] ?? '0') : 0
+  if (windowsBuild > 0 && windowsBuild < 22_000) app.commandLine.appendSwitch('disable-gpu-compositing')
   // Recovery can open without a Host; Chromium's app locale may differ from the OS language.
   windowsLanguage = preferredDesktopLocale([...app.getPreferredSystemLanguages(), app.getLocale()])
   // Finder and Dock launches carry no login-shell exports, so the Host, its terminals and tool subprocesses
@@ -1401,13 +1408,13 @@ async function main(): Promise<void> {
   protocol.handle('dsh-app', async request => {
     const url = new URL(request.url)
     if (url.hostname === 'shell') {
-      const response = await serveWebDocument(request, join(root, 'lib/native-ui'), false)
+      const response = await serveWebDocument(request, join(root, 'lib/native-ui'), false, windowsLanguage)
       response.headers.set('content-security-policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'")
       return response
     }
     if (url.hostname !== 'app') return new Response(null, { status: 404 })
     if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.startsWith('/assets/')
-      || ['/favicon.svg', '/manifest.webmanifest'].includes(url.pathname)) return serveWebDocument(request, webRoot)
+      || ['/favicon.svg', '/manifest.webmanifest'].includes(url.pathname)) return serveWebDocument(request, webRoot, true, windowsLanguage)
     const auth = runtime.auth
     if (!runtime.backend.host || !auth) return new Response(null, { status: 503 })
     return forwardWebRequest(request, auth.url, auth.cookie, auth.token)
