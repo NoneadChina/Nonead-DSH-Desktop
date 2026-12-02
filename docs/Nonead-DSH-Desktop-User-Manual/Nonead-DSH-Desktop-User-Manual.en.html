@@ -167,7 +167,7 @@
           <tr><td>1 Welcome</td><td>What the wizard is going to configure</td><td>Click "Start setup"</td></tr>
           <tr><td>2 Plugin market</td><td>Off / dsh-market / dsh-community-market; only one can be on at a time</td><td>Leaving it off works fine — switch one on later</td></tr>
           <tr><td>3 Remote control</td><td>Whether to keep talking to your Agent from a phone, tablet or another computer via Agents Anywhere (Beta)</td><td>Leave it off if unsure; once on, pair it in the sidebar's "Remote control"</td></tr>
-          <tr><td>4 Computer Use</td><td>Whether the Agent may view the screen and drive the mouse and keyboard (reading screenshots needs a model with image input)</td><td>Leave it off if you do not plan to use it</td></tr>
+          <tr><td>4 Computer Use</td><td>Whether the AI may view the screen and drive mouse and keyboard (reading screenshots needs an image-capable model)</td><td>Leave it off if you will not use it; you can enable it later on the plugins page</td></tr>
           <tr><td>5 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
         <caption>Table 2　The five steps of the first-launch wizard.</caption>
@@ -186,7 +186,7 @@
           <tr><td>Sidebar</td><td>Left</td><td>Session list, new session, plugin and skill entry points, phone connection, settings; collapsible</td></tr>
           <tr><td>Conversation area</td><td>Centre</td><td>Messages between you and it, tool calls as they happen, file edits and command output</td></tr>
           <tr><td>Input box</td><td>Bottom</td><td>Type your request; attach files, switch models, choose the working directory; interrupt at any time after sending</td></tr>
-          <tr><td>Desktop control bar</td><td>Top of the window</td><td>Provided by the desktop shell: back / forward, reload, window controls; its shape differs by window mode</td></tr>
+          <tr><td>Desktop control bar</td><td>Top of the window</td><td>Provided by the desktop shell: back/forward, reload, window controls; the shape differs slightly per platform</td></tr>
         </tbody>
         <caption>Table 3　The four areas of the main interface.</caption>
       </table>
@@ -215,25 +215,24 @@
 
     <section class="flow-block">
       <h2>6. Tray menu</h2>
-      <p>Once the window is closed, the tray icon is the way into the app. Right-click the tray icon to see:</p>
+      <p>Once the window is closed, the tray icon is the app’s main entry point. Right-click it to see:</p>
       <table>
         <thead>
           <tr><th class="w-30">Menu item</th><th>What it does</th></tr>
         </thead>
         <tbody>
-          <tr><td>Open DSH Desktop</td><td>Brings the window back</td></tr>
-          <tr><td>New Profile…</td><td>Creates another independent configuration</td></tr>
-          <tr><td>Profile: &lt;name&gt;</td><td>The Profile in use; switch here</td></tr>
-          <tr><td>Mode: Enhanced / Compatible / Extended</td><td>Switches the window mode quickly (takes effect after a restart)</td></tr>
-          <tr><td>Check for updates…</td><td>Checks for a new version by hand</td></tr>
-          <tr><td>Install stable version…</td><td>Goes back from the test channel to the stable release</td></tr>
-          <tr><td>Enter safe mode…</td><td>Starts in a temporary environment to isolate plugin problems (see Section 10)</td></tr>
-          <tr><td>Leave safe mode and restart…</td><td>Safe mode only; returns to a normal start</td></tr>
-          <tr><td>Open DSH terminal</td><td>Opens the built-in terminal, where the <code>dsh</code> command is available</td></tr>
-          <tr><td>Export diagnostics…</td><td>Bundles logs and system information for a bug report</td></tr>
-          <tr><td>Reload interface</td><td>The same as refreshing a web page; the background service is not restarted</td></tr>
-          <tr><td>Restart into recovery mode</td><td>Opens the recovery assistant first, without loading the current Profile or its plugins</td></tr>
-          <tr><td>Quit</td><td>Quits the app for real; the background service ends with it</td></tr>
+          <tr><td>Open Nonead DSH Desktop</td><td>Bring the window back</td></tr>
+          <tr><td>Reload interface</td><td>Same as refreshing the page; the background service keeps running</td></tr>
+          <tr><td>Open DSH Terminal</td><td>Built-in terminal for <code>dsh</code> commands; macOS and Windows only</td></tr>
+          <tr><td>Export diagnostics…</td><td>Bundle logs and system information for bug reports</td></tr>
+          <tr><td>Enter Safe Mode…</td><td>Start in a temporary environment to isolate plugin problems (see §10)</td></tr>
+          <tr><td>Exit Safe Mode and Restart…</td><td>Only in Safe Mode; returns to normal startup</td></tr>
+          <tr><td>Profile: &lt;name&gt;</td><td>Submenu: switch Profile, New Profile, Manage Profiles</td></tr>
+          <tr><td>Settings…</td><td>Open the desktop settings page</td></tr>
+          <tr><td>Check for updates…</td><td>Appears only when an update exists; then becomes "Download update" and "Install and restart"</td></tr>
+          <tr><td>Open in Browser</td><td>Open the current interface in your system browser; appears once browser access is enabled</td></tr>
+          <tr><td>Recovery Assistant…</td><td>Open recovery without loading the current Profile or plugins</td></tr>
+          <tr><td>Quit</td><td>Actually quit the app and its background service</td></tr>
         </tbody>
         <caption>Table 4　The tray menu.</caption>
       </table>
@@ -241,22 +240,21 @@
 
     <section class="flow-block">
       <h2>7. Settings page</h2>
-      <p>The settings entry point is at the bottom of the sidebar (<code>Settings</code> → <code>Desktop settings</code>). The sections are:</p>
+      <p>The settings entry sits at the bottom of the sidebar (Settings → Desktop settings). A notice at the top says the plugin market and remote control options have moved to the plugins page, with a shortcut there. This page covers the app itself:</p>
       <table>
         <thead>
           <tr><th class="w-22">Section</th><th class="w-52">What you can change</th><th>Takes effect</th></tr>
         </thead>
         <tbody>
-          <tr><td>Profile</td><td>Choose the Profile to start with, create one, delete one (deleting removes its configuration and plugin files with it)</td><td>Restart</td></tr>
-          <tr><td>Window mode</td><td>Compatible / Extended / Enhanced, and the window material (solid / glass)</td><td>Automatic restart after saving</td></tr>
-          <tr><td>Plugin marketplace</td><td>Off / dsh-market / dsh-community-market; only one at a time</td><td>Restart; after an upgrade from an older version it stays off until you pick one explicitly</td></tr>
-          <tr><td>Browser and LAN</td><td>Allow opening in a browser (Compatible mode only), this computer only or the LAN, the local CA certificate fingerprint and its download</td><td>Immediately or after a restart</td></tr>
-          <tr><td>Agents-Anywhere (Beta)</td><td>The phone connection switch; once it is on, finish pairing in the sidebar's "Phone connection"</td><td>Immediately</td></tr>
-          <tr><td>Desktop notifications</td><td>Turn finished / failed, background task finished / failed, automation finished / failed</td><td>Immediately</td></tr>
-          <tr><td>Logs</td><td>The developer log switch and the log level; logs travel with the diagnostic package</td><td>Immediately</td></tr>
-          <tr><td>Version and updates</td><td>Current version, check for updates, restart, restart into recovery mode</td><td>Immediately</td></tr>
-          <tr><td>Developer options</td><td>Reload the interface, toggle developer tools</td><td>Immediately</td></tr>
-          <tr><td>Bottom actions</td><td>Export diagnostics, open the DSH terminal</td><td>—</td></tr>
+          <tr><td>Profile</td><td>Choose the Profile to start with, create and delete (deleting also removes its config and plugin files)</td><td>Restart</td></tr>
+          <tr><td>Window appearance</td><td>Window material (solid / glass) on macOS only; Windows and Linux do not offer this section</td><td>Auto-restart after saving</td></tr>
+          <tr><td>Browser and local network</td><td>Allow opening in a browser, loopback or LAN only, LAN CA fingerprint and certificate export</td><td>Immediate or restart</td></tr>
+          <tr><td>Desktop notifications</td><td>Master switch; per-event toggles (turn, background job, automation) live in the official web app settings</td><td>Immediate</td></tr>
+          <tr><td>Permissions</td><td>Review and grant system permissions such as screen recording and accessibility</td><td>Immediate</td></tr>
+          <tr><td>App updates</td><td>Current version, check for updates, download and install; installing restarts the app and interrupts running tasks</td><td>Immediate</td></tr>
+          <tr><td>Startup</td><td>Open at login</td><td>Immediate</td></tr>
+          <tr><td>Background operation</td><td>Keep running after the window is closed; reopen from the tray</td><td>Immediate</td></tr>
+          <tr><td>Desktop tools</td><td>Setup wizard, open the data / Profile / log directories, Developer Tools, log level, developer logging, open recovery assistant</td><td>Immediate</td></tr>
         </tbody>
         <caption>Table 5　The sections of the desktop settings page.</caption>
       </table>
@@ -268,7 +266,7 @@
 
     <section class="flow-block">
       <h2>8. Profiles: several configurations</h2>
-      <p>A Profile is an independent configuration set: sessions, plugins and settings each belong to one Profile and do not interfere with the others. The usual split is "work" and "personal", or "everyday" and "trying new plugins".</p>
+      <p>A Profile is an independent configuration environment: sessions, plugins and settings each belong to their own and do not interfere. Typical uses are one for work and one for personal, or one for daily work and one for trying new plugins.</p>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg">
@@ -339,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Plugins page</td><td>Official and third-party plugins</td><td>Sidebar "Plugins" → "Add plugin" → "Install a third-party plugin", then enter an npm package name, a Git repository address or a local directory</td></tr>
-          <tr><td>Plugin marketplace</td><td>Community third-party plugins</td><td>First pick a marketplace under Settings → "Plugin marketplace" and restart, then search and install inside it</td></tr>
+          <tr><td>Plugin market</td><td>Community third-party plugins</td><td>Pick a market on the plugins page, restart, then search and install from it</td></tr>
           <tr><td>DSH terminal</td><td>Third-party plugins whose package name you know; batch operations</td><td>Tray → "Open DSH terminal", then run <code>dsh plugin add &lt;package&gt;</code></td></tr>
         </tbody>
         <caption>Table 6　The three ways to install a plugin.</caption>
@@ -374,15 +372,15 @@
       <ol class="step-list">
         <li>Open the plugins page and check that it appears under "Installed plugins" and is enabled.</li>
         <li>Look in the sidebar for its entry point (a marketplace, a task board, an expert team page and so on).</li>
-        <li>If you are still unsure, open Settings → "Logs", raise the log level and restart once; a failed load usually leaves an explicit error.</li>
+        <li>If you are still unsure, open Settings → "Desktop tools", raise the log level and restart once; a failed load usually leaves an explicit error.</li>
       </ol>
 
       <h3>9.4 Disabling and uninstalling</h3>
       <ul>
-        <li><strong>Disable first, uninstall second.</strong> Disabling only stops a plugin from loading at the next start: its files and configuration stay put, so you can switch it back on whenever you like. Uninstalling removes the package through <code>dsh plugin remove</code>, and the interface asks "Uninstall '&lt;name&gt;'?" and warns that what it provides goes away once it is uninstalled. The recovery assistant calls the same action "Disable".</li>
-        <li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all.</li>
-        <li>A Profile upgraded from an older version keeps the plugin marketplace off until you explicitly pick one in settings. That is not a fault.</li>
-      </ul>
+<li><strong>Disable first, uninstall second.</strong> Disabling only stops it loading next time: installed files and configuration stay, and you can turn it back on whenever. Uninstalling goes through <code>dsh plugin remove</code> and deletes the package; the interface asks “The features it provides disappear when it is uninstalled”. In the recovery assistant, “disable” is called “Disabled” — same thing.</li>
+<li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all.</li>
+<li>Profiles upgraded from older versions keep the plugin market off by default until you pick one explicitly on the plugins page. That is not a fault.</li>
+</ul>
 
       <h3>9.5 When a plugin breaks the app</h3>
       <p>You do not need to reinstall the system or delete the data directory. Use the recovery assistant from Section 10: first disable the plugin you added most recently under "Plugin management" and start again; if that is not enough, use "Roll back" to return to the last checkpoint that would start.</p>
@@ -412,10 +410,10 @@
       <h3>10.2 The recovery assistant (recovery mode)</h3>
       <p><strong>When you end up here:</strong></p>
       <ul>
-        <li>You chose "Restart into recovery mode" from the tray, or Settings → Version and updates → "Restart into recovery mode".</li>
-        <li>Startup failed several times in a row and the app fell back to the recovery assistant on its own.</li>
-        <li>When the interface really will not come up, a separate "Recover DSH Desktop" dialog appears, so you can try recovery once more without restarting the background service.</li>
-      </ul>
+<li>You open it yourself from the tray ("Recovery Assistant…") or with "Open recovery assistant" under Settings → Desktop tools.</li>
+<li>Startup failed several times in a row and the app fell back to the recovery assistant on its own.</li>
+<li>When the interface really will not come up, a separate "Recover DSH Desktop" dialog appears, so you can try recovery once more without restarting the background service.</li>
+</ul>
       <p>The recovery assistant tells you three things: <strong>why you are here</strong> (a manual entry says "Entered recovery mode manually"), <strong>which Profile and which directory are in use</strong>, and <strong>where startup stopped</strong> (Electron initialisation → shell environment preparation → desktop runtime preparation → Profile selection → plugin configuration assembly → plugin services → desktop interface → startup result). Wherever it stopped is how far the problem reaches.</p>
 
       <table>
@@ -490,11 +488,11 @@
 
       <p>Five stages: <strong>check → download → install → restart → confirm the version</strong>. Four actions you will reuse:</p>
       <ul>
-        <li><strong>Check by hand</strong>: tray → "Check for updates…", or Settings → Version and updates → "Check for updates".</li>
-        <li><strong>Restart</strong>: Settings → Version and updates → "Restart"; you can also click the update notice in the title bar.</li>
-        <li><strong>Clear installation leftovers</strong>: a failed update is usually an old instance holding on to the files. Quit from the tray and run the installer again — there is no need to delete directories by hand.</li>
-        <li><strong>Go back</strong>: from the test channel to the stable release, use "Install stable version…" in the tray; to return only to the last state that would start, use "Roll back" in the recovery assistant.</li>
-      </ul>
+<li><strong>Check by hand</strong>: tray → "Check for updates…", or Settings → App updates → "Check for updates".</li>
+<li><strong>Restart</strong>: quit from the tray and open the app again; if the title bar shows an update prompt, you can also click it.</li>
+<li><strong>Clear installation leftovers</strong>: a failed update is usually an old instance holding on to the files. Quit from the tray and run the installer again — there is no need to delete directories by hand.</li>
+<li><strong>Go back</strong>: To return to the last state that could start, use “Rollback” in the Recovery Assistant; to switch to an older release, download that installer and install it over the current version.</li>
+</ul>
 
       <div class="callout">
         An update never touches your Profiles, plugins or session data — they live in the data directory, and the installer only replaces the program itself.
@@ -511,10 +509,10 @@
           <tr><td>Double-clicking the icon does nothing / a blank window</td><td>Quit from the tray and start again; check whether an instance is already running</td><td>Restart into recovery mode and see where startup stopped</td></tr>
           <tr><td>Startup hangs or keeps restarting</td><td>Recovery assistant → "Switch Profile", pick one that works</td><td>Recovery assistant → "Plugin management" → disable the one you added most recently</td></tr>
           <tr><td>The interface errors after a plugin was installed; a panel returns 4xx</td><td>Disable that plugin on the plugins page, then restart</td><td>Uninstall it and use another plugin instead</td></tr>
-          <tr><td>A plugin is installed but has no effect</td><td>Confirm on the plugins page that it is enabled, then quit completely and start again</td><td>Look for the load error under Settings → "Logs"</td></tr>
+          <tr><td>Plugin installed but no effect</td><td>Confirm on the plugins page that it is enabled, then quit completely and reopen</td><td>Raise the log level under "Settings → Desktop tools", restart, and read the load error in the diagnostics</td></tr>
           <tr><td>The window is closed and the app cannot be found</td><td>Look at the tray icon; the app does not quit by default</td><td>Tray → "Open DSH Desktop"</td></tr>
           <tr><td>A task stalls halfway</td><td>Check whether it was stopped by a safety guard or is waiting for confirmation; check the log level</td><td>Export diagnostics and report it with the time it happened</td></tr>
-          <tr><td>The browser will not open the interface</td><td>Check that the window mode is "Compatible mode"</td><td>Turn "Allow opening in a browser" back on in settings</td></tr>
+          <tr><td>Browser won't open</td><td>Confirm "Allow opening in a browser" is on in Settings</td><td>Check that local-network access is on and the device trusts the CA certificate</td></tr>
           <tr><td>LAN devices cannot connect</td><td>Check that LAN access is on and that the device has trusted the certificate</td><td>Check the firewall and whether the machine's IP address has changed</td></tr>
           <tr><td>The update will not install</td><td>Quit the app from the tray and run the installer again</td><td>Export diagnostics and attach the installer's error</td></tr>
           <tr><td>The settings page is greyed out and cannot be changed</td><td>Most likely you are in safe mode; look at the banner at the top</td><td>Leave safe mode and restart</td></tr>
@@ -535,7 +533,7 @@
         <tbody>
           <tr><td>Application data (Profiles, settings, sessions, plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>The program itself</td><td>Windows defaults to <code>D:\Software\Nonead DSH Desktop</code> (changeable at install time); on macOS it is Applications; on Linux it is wherever the AppImage lives</td></tr>
-          <tr><td>Desktop logs</td><td>Switched on under Settings → Logs; exported with the diagnostic package</td></tr>
+          <tr><td>Desktop logs</td><td>Settings → Desktop tools → "Log level" / "Developer logging"; exported with the diagnostics bundle</td></tr>
           <tr><td>Session files</td><td>The session store inside the data directory; "Diagnostics" in the recovery assistant opens the Profile directory directly</td></tr>
           <tr><td>Your project files</td><td>The working directories you choose for each session; they are <strong>not</strong> in the application data and are not deleted by an uninstall</td></tr>
         </tbody>

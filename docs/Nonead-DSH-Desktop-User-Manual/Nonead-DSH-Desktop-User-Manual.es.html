@@ -167,7 +167,7 @@
           <tr><td>1 Bienvenida</td><td>Qué va a configurar el asistente</td><td>Pulsa «Empezar»</td></tr>
           <tr><td>2 Mercado de complementos</td><td>Desactivado / dsh-market / dsh-community-market; solo uno a la vez</td><td>Dejarlo apagado funciona; actívalo luego</td></tr>
           <tr><td>3 Control remoto</td><td>Si quieres seguir hablando con tu Agent desde el móvil, una tablet u otro equipo con Agents Anywhere (Beta)</td><td>Si dudas, déjalo apagado; al activarlo, empareja en «Control remoto» de la barra lateral</td></tr>
-          <tr><td>4 Computer Use</td><td>Si el Agent puede ver la pantalla y manejar ratón y teclado (leer capturas requiere un modelo con entrada de imágenes)</td><td>Déjalo apagado si no lo vas a usar</td></tr>
+          <tr><td>4 Computer Use</td><td>Si la IA puede ver la pantalla y manejar ratón y teclado (leer capturas exige un modelo con entrada de imágenes)</td><td>Si no lo vas a usar, déjalo apagado; podrás activarlo en la página de plugins</td></tr>
           <tr><td>5 Recuperación</td><td>Cómo entrar en el asistente de recuperación cuando un Profile no arranca</td><td>Nada que hacer ahora; está en el menú de la bandeja</td></tr>
         </tbody>
         <caption>Tabla 2　Los cinco pasos del asistente de primer arranque.</caption>
@@ -186,7 +186,7 @@
           <tr><td>Barra lateral</td><td>Izquierda</td><td>Lista de sesiones, crear sesión, entradas de complementos y habilidades, conexión con el teléfono y acceso a Configuración; se puede plegar</td></tr>
           <tr><td>Zona de conversación</td><td>Centro</td><td>Los mensajes entre tú y el agente, la ejecución de herramientas, los cambios en archivos y la salida de comandos</td></tr>
           <tr><td>Cuadro de entrada</td><td>Abajo</td><td>Escribe lo que necesitas; adjunta archivos, cambia de modelo y elige el directorio de trabajo; puedes interrumpir en cualquier momento</td></tr>
-          <tr><td>Barra de control del escritorio</td><td>Parte superior de la ventana</td><td>La aporta el shell de escritorio: atrás/adelante, recargar y controles de ventana; su forma cambia según el modo de ventana</td></tr>
+          <tr><td>Barra de control del escritorio</td><td>Parte superior de la ventana</td><td>La aporta el shell de escritorio: atrás/adelante, recargar y control de ventana; la forma varía ligeramente según la plataforma</td></tr>
         </tbody>
         <caption>Tabla 3　Las cuatro zonas de la interfaz principal.</caption>
       </table>
@@ -215,25 +215,24 @@
 
     <section class="flow-block">
       <h2>6. El menú de la bandeja</h2>
-      <p>Con la ventana cerrada, el icono de la bandeja es la puerta principal a la aplicación. Al hacer clic derecho verás:</p>
+      <p>Con la ventana cerrada, el icono de la bandeja es la entrada principal de la aplicación. Haz clic derecho para ver:</p>
       <table>
         <thead>
           <tr><th class="w-30">Entrada</th><th>Qué hace</th></tr>
         </thead>
         <tbody>
-          <tr><td>Abrir Nonead DSH Desktop</td><td>Vuelve a traer la ventana al frente</td></tr>
-          <tr><td>Nuevo perfil…</td><td>Crea un conjunto de configuración independiente</td></tr>
-          <tr><td>Perfil: &lt;nombre&gt;</td><td>El Profile en uso; desde aquí se cambia</td></tr>
-          <tr><td>Modo: mejorado / compatible / extendido</td><td>Cambia el modo de ventana al vuelo (requiere reinicio)</td></tr>
-          <tr><td>Buscar actualizaciones…</td><td>Comprueba a mano si hay una versión nueva</td></tr>
-          <tr><td>Instalar la versión estable…</td><td>Vuelve del canal de pruebas a la versión estable</td></tr>
-          <tr><td>Entrar en modo seguro…</td><td>Arranca en un entorno temporal para aislar problemas de complementos (ver sección 10)</td></tr>
-          <tr><td>Salir del modo seguro y reiniciar…</td><td>Exclusivo del modo seguro: vuelve al arranque normal</td></tr>
-          <tr><td>Abrir la terminal de DSH</td><td>Abre la terminal integrada, donde se puede usar el comando <code>dsh</code></td></tr>
-          <tr><td>Exportar diagnósticos…</td><td>Empaqueta registros e información del sistema para reportar un problema</td></tr>
-          <tr><td>Recargar la interfaz</td><td>Equivale a refrescar la página; no reinicia el servicio en segundo plano</td></tr>
-          <tr><td>Reiniciar en modo de recuperación</td><td>Abre primero el Asistente de recuperación y no carga el Profile ni los complementos actuales</td></tr>
-          <tr><td>Salir</td><td>Cierra la aplicación de verdad y con ella el servicio en segundo plano</td></tr>
+          <tr><td>Abrir Nonead DSH Desktop</td><td>Volver a mostrar la ventana</td></tr>
+          <tr><td>Recargar la interfaz</td><td>Equivale a refrescar la página; el servicio en segundo plano sigue en marcha</td></tr>
+          <tr><td>Abrir terminal DSH</td><td>Abre el terminal integrado para comandos <code>dsh</code>; solo macOS y Windows</td></tr>
+          <tr><td>Exportar información de diagnóstico…</td><td>Empaqueta registros e información del sistema para reportar fallos</td></tr>
+          <tr><td>Entrar en modo seguro…</td><td>Arranca en un entorno temporal para aislar problemas de plugins (véase §10)</td></tr>
+          <tr><td>Salir del modo seguro y reiniciar…</td><td>Solo en modo seguro; vuelve al arranque normal</td></tr>
+          <tr><td>Profile: &lt;nombre&gt;</td><td>Submenú: cambiar de Profile, Nuevo Profile, Gestionar Profiles</td></tr>
+          <tr><td>Configuración…</td><td>Abre la página de configuración del escritorio</td></tr>
+          <tr><td>Buscar actualizaciones…</td><td>Solo aparece si hay actualización; pasa a «Descargar actualización» y «Instalar y reiniciar»</td></tr>
+          <tr><td>Abrir en el navegador</td><td>Abre la interfaz en el navegador del sistema; aparece al habilitar el acceso por navegador</td></tr>
+          <tr><td>Asistente de recuperación…</td><td>Abre la recuperación sin cargar el Profile ni los plugins actuales</td></tr>
+          <tr><td>Salir</td><td>Cierra la aplicación de verdad; el servicio en segundo plano también termina</td></tr>
         </tbody>
         <caption>Tabla 4　El menú de la bandeja.</caption>
       </table>
@@ -241,22 +240,21 @@
 
     <section class="flow-block">
       <h2>7. Configuración</h2>
-      <p>La entrada a la configuración está al final de la barra lateral (<code>Configuración</code> → <code>Configuración de escritorio</code>). Las secciones son estas:</p>
+      <p>La entrada está al pie de la barra lateral (Configuración → Configuración del escritorio). Arriba un aviso indica que las opciones de mercado de plugins y control remoto se han movido a la página de plugins, con acceso directo. Esta página se ocupa de la aplicación en sí:</p>
       <table>
         <thead>
           <tr><th class="w-22">Sección</th><th class="w-52">Qué se puede cambiar</th><th>Cuándo se aplica</th></tr>
         </thead>
         <tbody>
-          <tr><td>Perfil</td><td>Elegir el Profile del arranque, crear uno nuevo o borrarlo (al borrarlo se van también su configuración y los archivos de complementos)</td><td>Al reiniciar</td></tr>
-          <tr><td>Modo de ventana</td><td>Compatible / extendido / mejorado y el material de la ventana (fondo sólido / cristal)</td><td>Reinicia solo al guardar</td></tr>
-          <tr><td>Mercado de plugins</td><td>Desactivado / dsh-market / dsh-community-market; solo uno puede estar activo</td><td>Al reiniciar; tras actualizar desde una versión anterior queda desactivado hasta que elijas uno explícitamente</td></tr>
-          <tr><td>Navegador y red local</td><td>Permitir abrir en el navegador (solo en modo de compatibilidad), solo este equipo o la LAN, y la huella y descarga del certificado CA local</td><td>Inmediato o al reiniciar</td></tr>
-          <tr><td>Agents-Anywhere (Beta)</td><td>Interruptor de la conexión con el teléfono; al activarlo, el emparejamiento se completa en «Conexión con el teléfono» de la barra lateral</td><td>Inmediato</td></tr>
-          <tr><td>Notificaciones de escritorio</td><td>Fin o fallo del turno, de las tareas en segundo plano y de las tareas de automatización</td><td>Inmediato</td></tr>
-          <tr><td>Registro</td><td>Registro para desarrolladores y nivel de registro; los registros salen con el paquete de diagnóstico</td><td>Inmediato</td></tr>
-          <tr><td>Versión y actualizaciones</td><td>Versión actual, buscar actualizaciones, reiniciar y reiniciar en modo de recuperación</td><td>Inmediato</td></tr>
-          <tr><td>Opciones para desarrolladores</td><td>Recargar la interfaz y mostrar u ocultar las herramientas de desarrollo</td><td>Inmediato</td></tr>
-          <tr><td>Acciones del pie</td><td>Exportar diagnósticos y abrir la terminal de DSH</td><td>—</td></tr>
+          <tr><td>Profile</td><td>Elegir el Profile con el que arrancar, crear y eliminar (eliminar borra también su configuración y archivos de plugins)</td><td>Reinicio</td></tr>
+          <tr><td>Aspecto de ventana</td><td>Material de ventana (sólido / cristal) solo en macOS; Windows y Linux no ofrecen esta sección</td><td>Reinicio automático al guardar</td></tr>
+          <tr><td>Navegador y red local</td><td>Permitir abrir en el navegador, solo este equipo o LAN, huella del CA local y exportación del certificado</td><td>Inmediato o reinicio</td></tr>
+          <tr><td>Notificaciones de escritorio</td><td>Interruptor general; los interruptores por evento (ronda, tarea en segundo plano, automatización) están en la configuración de la app web oficial</td><td>Inmediato</td></tr>
+          <tr><td>Permisos</td><td>Revisar y conceder permisos del sistema como grabación de pantalla y accesibilidad</td><td>Inmediato</td></tr>
+          <tr><td>Actualizaciones de la app</td><td>Versión actual, buscar actualizaciones, descargar e instalar; instalar reinicia la app e interrumpe las tareas en curso</td><td>Inmediato</td></tr>
+          <tr><td>Inicio</td><td>Abrir al iniciar sesión</td><td>Inmediato</td></tr>
+          <tr><td>Segundo plano</td><td>Sigue en marcha al cerrar la ventana; se reabre desde la bandeja</td><td>Inmediato</td></tr>
+          <tr><td>Herramientas del escritorio</td><td>Asistente de configuración, abrir los directorios de datos / Profile / registros, herramientas de desarrollo, nivel de registro, registro de desarrollo, abrir el asistente de recuperación</td><td>Inmediato</td></tr>
         </tbody>
         <caption>Tabla 5　Las secciones de la página de Configuración de escritorio.</caption>
       </table>
@@ -268,7 +266,7 @@
 
     <section class="flow-block">
       <h2>8. Profile: varias configuraciones</h2>
-      <p>Un Profile es un entorno de configuración independiente: sesiones, complementos y ajustes propios, sin mezclarse con los demás. Lo típico es tener uno para «trabajo» y otro para «personal», o uno para el día a día y otro para probar complementos nuevos.</p>
+      <p>Un Profile es un entorno de configuración independiente: sesiones, plugins y ajustes pertenecen cada uno al suyo y no interfieren. Lo habitual es uno para el trabajo y otro personal, o uno para el día a día y otro para probar plugins nuevos.</p>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg">
@@ -339,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Página de Complementos</td><td>Complementos oficiales y de terceros</td><td>«Complementos» a la izquierda → «Agregar complemento» → «Instalar un complemento de terceros», e indica el nombre del paquete npm, la dirección del repositorio Git o un directorio local</td></tr>
-          <tr><td>Mercado de plugins</td><td>Complementos de la comunidad</td><td>Primero elige un mercado en Configuración → «Mercado de plugins» y reinicia; después busca e instala desde el mercado</td></tr>
+          <tr><td>Mercado de plugins</td><td>Plugins de terceros de la comunidad</td><td>Elige un mercado en la página de plugins, reinicia y busca e instala desde él</td></tr>
           <tr><td>Terminal de DSH</td><td>Complementos de terceros con nombre de paquete conocido y operaciones por lotes</td><td>Bandeja → «Abrir la terminal de DSH» y ejecuta <code>dsh plugin add &lt;nombre-del-paquete&gt;</code></td></tr>
         </tbody>
         <caption>Tabla 6　Las tres vías de instalación.</caption>
@@ -374,15 +372,15 @@
       <ol class="step-list">
         <li>Abre la página de Complementos y comprueba que aparece en «Instalado» y que está habilitado.</li>
         <li>Mira si en la barra lateral ha aparecido su entrada (el mercado, el tablero, los equipos de agentes y páginas similares).</li>
-        <li>Si sigues sin verlo claro, abre «Configuración → Registro», sube el nivel de registro y reinicia una vez: cuando la carga falla, casi siempre queda un error explícito.</li>
+        <li>Si sigues sin verlo claro, abre «Configuración → Herramientas del escritorio», sube el nivel de registro y reinicia una vez: cuando la carga falla, casi siempre queda un error explícito.</li>
       </ol>
 
       <h3>9.4 Desactivar y desinstalar</h3>
       <ul>
-        <li><strong>Primero desactiva, luego desinstala</strong>: desactivar solo hace que no se cargue en el siguiente arranque, y tanto los archivos como la configuración siguen ahí, listos para volver a activarlo. Desinstalar pasa por <code>dsh plugin remove</code> y borra el paquete; la interfaz te pregunta antes con un aviso de que lo que aportaba desaparece una vez desinstalado. En el Asistente de recuperación, «desactivar» se llama «deshabilitar»: es lo mismo.</li>
-        <li>Los componentes que necesita la propia gestión de complementos (el Host, el servicio web, el acceso a archivos, etc.) llevan la marca «Necesario para gestionar complementos; no se puede desactivar ni desinstalar», que evita dejar la app inservible. En cambio, componentes base como <code>dsh-base</code> y <code>dsh-web-app</code> no entran nunca en la lista gestionable.</li>
-        <li>En un Profile que viene de una versión anterior, el mercado de plugins sigue desactivado por defecto hasta que lo elijas explícitamente en Configuración. No es un fallo.</li>
-      </ul>
+<li><strong>Primero desactiva, luego desinstala</strong>: desactivar solo impide que se cargue al siguiente arranque; los archivos y la configuración siguen ahí y puedes reactivarlo cuando quieras. Desinstalar pasa por <code>dsh plugin remove</code> y borra el paquete; la interfaz avisa «lo que ofrece desaparece al desinstalarlo». En el asistente de recuperación, «desactivar» aparece como «Deshabilitado»: es lo mismo.</li>
+<li>Los componentes que necesita la propia gestión de complementos (el Host, el servicio web, el acceso a archivos, etc.) llevan la marca «Necesario para gestionar complementos; no se puede desactivar ni desinstalar», que evita dejar la app inservible. En cambio, componentes base como <code>dsh-base</code> y <code>dsh-web-app</code> no entran nunca en la lista gestionable.</li>
+<li>En los Profiles actualizados desde versiones antiguas, el mercado de plugins sigue apagado por defecto hasta que elijas uno explícitamente en la página de plugins. No es un fallo.</li>
+</ul>
 
       <h3>9.5 Qué hacer si un complemento rompe la aplicación</h3>
       <p>No hay que reinstalar el sistema ni borrar el directorio de datos. Se pasa por el Asistente de recuperación de la sección 10: primero deshabilita en «Gestión de complementos» el último que instalaste y arranca; si con eso no basta, «Revertir» te devuelve al último punto de control que arrancaba.</p>
@@ -412,10 +410,10 @@
       <h3>10.2 Asistente de recuperación (modo de recuperación)</h3>
       <p><strong>Cuándo se entra:</strong></p>
       <ul>
-        <li>Cuando lo pides tú desde la bandeja con «Reiniciar en modo de recuperación», o desde Configuración → Versión y actualizaciones → «Reiniciar en modo de recuperación».</li>
-        <li>Cuando el arranque falla varias veces seguidas y la aplicación se retira sola al Asistente de recuperación.</li>
-        <li>Cuando la interfaz no llega a levantarse, aparece un diálogo aparte, «Recuperar DSH Desktop», desde el que se puede reintentar la recuperación sin reiniciar el servicio en segundo plano.</li>
-      </ul>
+<li>Lo abres tú desde la bandeja («Asistente de recuperación…») o con «Abrir el asistente de recuperación» en Configuración → Herramientas del escritorio.</li>
+<li>Cuando el arranque falla varias veces seguidas y la aplicación se retira sola al Asistente de recuperación.</li>
+<li>Cuando la interfaz no llega a levantarse, aparece un diálogo aparte, «Recuperar DSH Desktop», desde el que se puede reintentar la recuperación sin reiniciar el servicio en segundo plano.</li>
+</ul>
       <p>El asistente te dice tres cosas: <strong>por qué has entrado</strong> (si entraste a mano, lo indica expresamente), <strong>qué Profile y qué directorio se están usando</strong> y <strong>en qué paso se detuvo el arranque</strong> (inicio de Electron → preparación del entorno del shell → preparación del entorno de escritorio → selección de Profile → combinación de la configuración de complementos → inicio del servicio de complementos → inicio de la interfaz de escritorio → confirmación del resultado del arranque). El paso en el que se queda acota el problema.</p>
 
       <table>
@@ -493,11 +491,11 @@
 
       <p>Cinco fases: <strong>comprobar → descargar → instalar → reiniciar → confirmar la versión</strong>. Y cuatro operaciones que conviene tener a mano:</p>
       <ul>
-        <li><strong>Comprobar a mano</strong>: bandeja → «Buscar actualizaciones…», o Configuración → Versión y actualizaciones → «Buscar actualizaciones».</li>
-        <li><strong>Reiniciar</strong>: Configuración → Versión y actualizaciones → «Reiniciar»; si la barra de título avisa de una actualización, también se puede pulsar ahí.</li>
-        <li><strong>Limpiar restos de instalación</strong>: cuando una actualización falla suele ser porque la instancia anterior tiene los archivos ocupados. Sal de la aplicación desde la bandeja y vuelve a ejecutar el instalador; no hace falta borrar directorios a mano.</li>
-        <li><strong>Volver atrás</strong>: para pasar del canal de pruebas a la versión estable, «Instalar la versión estable…» en la bandeja; para volver al último estado que arrancaba, «Revertir» en el Asistente de recuperación.</li>
-      </ul>
+<li><strong>Comprobar a mano</strong>: bandeja → «Buscar actualizaciones…», o Configuración → Actualizaciones de la app → «Buscar actualizaciones».</li>
+<li><strong>Reiniciar</strong>: sal de la bandeja y vuelve a abrir la app; si la barra de título muestra un aviso de actualización, también puedes pulsarlo.</li>
+<li><strong>Limpiar restos de instalación</strong>: cuando una actualización falla suele ser porque la instancia anterior tiene los archivos ocupados. Sal de la aplicación desde la bandeja y vuelve a ejecutar el instalador; no hace falta borrar directorios a mano.</li>
+<li><strong>Volver atrás</strong>: Para regresar al último estado que arrancaba, usa «Rollback» en el asistente de recuperación; para cambiar a una versión anterior, descarga su instalador e instálalo encima.</li>
+</ul>
 
       <div class="callout">
         Actualizar no toca tus Profile, complementos ni sesiones: todo eso vive en el directorio de datos y el instalador solo reemplaza el programa.
@@ -514,10 +512,10 @@
           <tr><td>Doble clic en el icono y no pasa nada / pantalla en blanco</td><td>Sal del todo desde la bandeja y vuelve a abrir; comprueba si ya había una instancia en marcha</td><td>Reinicia en modo de recuperación y mira en qué paso se detuvo</td></tr>
           <tr><td>El arranque se queda colgado o reinicia en bucle</td><td>Asistente de recuperación → «Cambiar de perfil» y usa otro que funcione</td><td>Asistente de recuperación → «Gestión de complementos» → deshabilita el último que instalaste</td></tr>
           <tr><td>Tras instalar un complemento la interfaz da error o el panel devuelve 4xx</td><td>Desactiva ese complemento en la página de Complementos y reinicia</td><td>Desinstálalo y busca una alternativa</td></tr>
-          <tr><td>El complemento está instalado pero no hace nada</td><td>Confirma en la página de Complementos que está habilitado y luego sal del todo y vuelve a abrir</td><td>Mira el error de carga en «Configuración → Registro»</td></tr>
+          <tr><td>Plugin instalado pero sin efecto</td><td>Confirma en la página de plugins que está activado, luego cierra del todo y vuelve a abrir</td><td>Sube el nivel de registro en «Configuración → Herramientas del escritorio», reinicia y lee el error de carga en el paquete de diagnóstico</td></tr>
           <tr><td>Cierro la ventana y no encuentro la aplicación</td><td>Mira el icono de la bandeja: por defecto la aplicación no se cierra</td><td>Bandeja → «Abrir Nonead DSH Desktop»</td></tr>
           <tr><td>Una tarea se queda a medias sin avanzar</td><td>Comprueba si se detuvo por seguridad o espera una confirmación; revisa el nivel de registro</td><td>Exporta los diagnósticos y cuéntalo indicando la hora</td></tr>
-          <tr><td>El navegador no abre la interfaz</td><td>Confirma que el modo de ventana es «Modo de compatibilidad»</td><td>Vuelve a activar «Permitir abrir en el navegador» en Configuración</td></tr>
+          <tr><td>El navegador no abre</td><td>Confirma que «Permitir abrir en el navegador» está activo en Configuración</td><td>Comprueba que el acceso por red local está activo y que el dispositivo confía en el certificado CA</td></tr>
           <tr><td>Un dispositivo de la LAN no se conecta</td><td>Confirma que el acceso a la LAN está activo y que el dispositivo confía en el certificado</td><td>Revisa el cortafuegos y si la IP del equipo ha cambiado</td></tr>
           <tr><td>La actualización no se instala</td><td>Sal del todo desde la bandeja y vuelve a ejecutar el instalador</td><td>Exporta los diagnósticos y adjunta una captura del error del instalador</td></tr>
           <tr><td>La página de Configuración sale en gris y no se puede editar</td><td>Lo más probable es que estés en el modo seguro: mira el aviso de la parte superior</td><td>Sal del modo seguro y reinicia</td></tr>
@@ -538,7 +536,7 @@
         <tbody>
           <tr><td>Datos de la aplicación (Profile, configuración, sesiones, complementos)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>El programa en sí</td><td>En Windows, por defecto <code>D:\Software\Nonead DSH Desktop</code> (se puede cambiar al instalar); en macOS, «Aplicaciones»; en Linux, donde esté el AppImage</td></tr>
-          <tr><td>Registro de escritorio</td><td>Se activa en Configuración → Registro; sale con el paquete de diagnóstico</td></tr>
+          <tr><td>Registros del escritorio</td><td>Configuración → Herramientas del escritorio → «Nivel de registro» / «Registro de desarrollo»; salen con el paquete de diagnóstico</td></tr>
           <tr><td>Archivos de sesión</td><td>El almacén de sesiones dentro del directorio de datos; en «Diagnóstico» del Asistente de recuperación se puede abrir directamente el directorio del Profile</td></tr>
           <tr><td>Los archivos de tus proyectos</td><td>El directorio de trabajo que asignas a cada sesión; <strong>no</strong> está en los datos de la aplicación y desinstalar no lo borra</td></tr>
         </tbody>

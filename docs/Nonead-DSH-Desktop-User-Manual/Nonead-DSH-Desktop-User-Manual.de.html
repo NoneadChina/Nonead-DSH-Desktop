@@ -167,7 +167,7 @@
           <tr><td>1 Willkommen</td><td>Was der Assistent einrichtet</td><td>„Setup starten“ klicken</td></tr>
           <tr><td>2 Plugin-Markt</td><td>Aus / dsh-market / dsh-community-market – immer nur einer</td><td>Aus lassen ist in Ordnung; später umschalten</td></tr>
           <tr><td>3 Fernsteuerung</td><td>Ob Sie über Agents Anywhere (Beta) von Handy, Tablet oder einem anderen Rechner weiterreden wollen</td><td>Im Zweifel aus; nach dem Einschalten im Seitenleisten-Eintrag „Fernsteuerung“ koppeln</td></tr>
-          <tr><td>4 Computer Use</td><td>Ob der Agent den Bildschirm sehen und Maus und Tastatur bedienen darf (Screenshots lesen erfordert ein Modell mit Bild-Eingabe)</td><td>Aus lassen, wenn Sie es nicht vorhaben</td></tr>
+          <tr><td>4 Computer Use</td><td>Ob die KI den Bildschirm sehen und Maus und Tastatur bedienen darf (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>Wenn nicht geplant, aus lassen; später auf der Plugin-Seite aktivierbar</td></tr>
           <tr><td>5 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
         <caption>Tabelle 2　Die fünf Schritte des Assistenten beim ersten Start.</caption>
@@ -186,7 +186,7 @@
           <tr><td>Seitenleiste</td><td>links</td><td>Sitzungsliste, neue Sitzung, Zugänge zu Plugins und Skills, Telefonverbindung, Einstellungen; einklappbar</td></tr>
           <tr><td>Dialogbereich</td><td>Mitte</td><td>Ihre Nachrichten und die Antworten, der Ablauf der Werkzeugaufrufe, Dateiänderungen und Befehlsausgaben</td></tr>
           <tr><td>Eingabefeld</td><td>unten</td><td>Anforderung eingeben; Dateien anhängen, Modell wechseln, Arbeitsverzeichnis wählen; nach dem Senden jederzeit abbrechbar</td></tr>
-          <tr><td>Desktop-Leiste</td><td>oben am Fenster</td><td>Kommt von der Desktop-Shell: zurück und vor, neu laden, Fenstersteuerung; je nach Fenstermodus unterschiedlich</td></tr>
+          <tr><td>Desktop-Steuerleiste</td><td>Oben im Fenster</td><td>Vom Desktop-Shell bereitgestellt: Zurück/Vorwärts, Neuladen, Fenstersteuerung; die Form unterscheidet sich je Plattform leicht</td></tr>
         </tbody>
         <caption>Tab. 3　Die vier Bereiche der Hauptoberfläche.</caption>
       </table>
@@ -215,25 +215,24 @@
 
     <section class="flow-block">
       <h2>6. Das Tray-Menü</h2>
-      <p>Ist das Fenster geschlossen, ist das Tray-Symbol der zentrale Zugang zur Anwendung. Ein Rechtsklick darauf zeigt:</p>
+      <p>Wenn das Fenster geschlossen ist, ist das Tray-Symbol der Haupteingang der Anwendung. Ein Rechtsklick zeigt:</p>
       <table>
         <thead>
           <tr><th class="w-30">Menüpunkt</th><th>Wirkung</th></tr>
         </thead>
         <tbody>
-          <tr><td>Nonead DSH Desktop öffnen</td><td>Holt das Fenster wieder nach vorn</td></tr>
-          <tr><td>Neues Profil…</td><td>Legt eine eigene, unabhängige Konfiguration an</td></tr>
-          <tr><td>Profil: &lt;Name&gt;</td><td>Das aktuell genutzte Profil; hier lässt sich wechseln</td></tr>
-          <tr><td>Modus: Verstärkt / Kompatibel / Erweitert</td><td>Schnellwechsel des Fenstermodus (wirkt nach einem Neustart)</td></tr>
-          <tr><td>Nach Updates suchen…</td><td>Prüft manuell, ob eine neue Version vorliegt</td></tr>
-          <tr><td>Stabile Version installieren…</td><td>Rückkehr vom Testkanal zur stabilen Version</td></tr>
-          <tr><td>Sicheren Modus starten…</td><td>Start in einer temporären Umgebung zur Fehlersuche bei Plugins (siehe Abschnitt zehn)</td></tr>
-          <tr><td>Sicheren Modus beenden und neu starten…</td><td>Nur im sicheren Modus: zurück zum normalen Start</td></tr>
-          <tr><td>DSH-Terminal öffnen</td><td>Öffnet das integrierte Terminal, in dem <code>dsh</code> zur Verfügung steht</td></tr>
-          <tr><td>Diagnoseinformationen exportieren…</td><td>Packt Protokolle und Systeminformationen für Fehlermeldungen zusammen</td></tr>
-          <tr><td>Benutzeroberfläche neu laden</td><td>Entspricht einem Neuladen im Browser, der Hintergrunddienst läuft weiter</td></tr>
-          <tr><td>Im Wiederherstellungsmodus neu starten</td><td>Öffnet zuerst den Wiederherstellungsassistenten, ohne das aktuelle Profil und dessen Plugins zu laden</td></tr>
-          <tr><td>Beenden</td><td>Beendet die Anwendung wirklich, der Hintergrunddienst endet mit</td></tr>
+          <tr><td>Nonead DSH Desktop öffnen</td><td>Fenster wieder hervorholen</td></tr>
+          <tr><td>Oberfläche neu laden</td><td>Entspricht dem Neuladen der Seite; der Hintergrunddienst läuft weiter</td></tr>
+          <tr><td>DSH-Terminal öffnen</td><td>Eingebautes Terminal für <code>dsh</code>-Befehle; nur macOS und Windows</td></tr>
+          <tr><td>Diagnoseinformationen exportieren…</td><td>Protokolle und Systeminformationen für Fehlerberichte bündeln</td></tr>
+          <tr><td>In den abgesicherten Modus starten…</td><td>In einer temporären Umgebung starten, um Plugin-Probleme einzugrenzen (siehe §10)</td></tr>
+          <tr><td>Abgesicherten Modus beenden und neu starten…</td><td>Nur im abgesicherten Modus; zurück zum normalen Start</td></tr>
+          <tr><td>Profil: &lt;Name&gt;</td><td>Untermenü: Profil wechseln, Neues Profil, Profile verwalten</td></tr>
+          <tr><td>Einstellungen…</td><td>Desktop-Einstellungsseite öffnen</td></tr>
+          <tr><td>Nach Updates suchen…</td><td>Erscheint nur, wenn ein Update vorliegt; wird dann zu „Update herunterladen“ und „Installieren und neu starten“</td></tr>
+          <tr><td>Im Browser öffnen</td><td>Aktuelle Oberfläche im Systembrowser öffnen; erscheint, sobald Browserzugriff aktiviert ist</td></tr>
+          <tr><td>Wiederherstellungsassistent…</td><td>Wiederherstellung öffnen, ohne das aktuelle Profil und Plugins zu laden</td></tr>
+          <tr><td>Beenden</td><td>Anwendung wirklich beenden; der Hintergrunddienst endet mit</td></tr>
         </tbody>
         <caption>Tab. 4　Das Tray-Menü.</caption>
       </table>
@@ -241,22 +240,21 @@
 
     <section class="flow-block">
       <h2>7. Die Einstellungsseite</h2>
-      <p>Der Zugang liegt unten in der Seitenleiste (<code>Einstellungen</code> → <code>Desktop-Einstellungen</code>). Die Bereiche im Einzelnen:</p>
+      <p>Der Einstieg liegt unten in der Seitenleiste (Einstellungen → Desktop-Einstellungen). Oben weist ein Hinweis darauf hin, dass Plugin-Markt und Fernsteuerung auf die Plugin-Seite umgezogen sind, mit direktem Sprung dorthin. Diese Seite betrifft die Anwendung selbst:</p>
       <table>
         <thead>
           <tr><th class="w-22">Bereich</th><th class="w-52">Änderbar</th><th>Wirkt</th></tr>
         </thead>
         <tbody>
-          <tr><td>Profile</td><td>Profil für den Start wählen, anlegen, löschen (Löschen entfernt auch die zugehörigen Konfigurations- und Plugin-Dateien)</td><td>nach Neustart</td></tr>
-          <tr><td>Fenstermodus</td><td>Kompatibel / Erweitert / Verstärkt sowie das Fenstermaterial (einfarbig / Glas)</td><td>Neustart nach dem Speichern</td></tr>
-          <tr><td>Plugin-Markt</td><td>Aus / dsh-market / dsh-community-market, immer nur einer aktiv</td><td>Neustart; nach einem Upgrade von einer älteren Version standardmäßig aus, einmal bewusst wählen</td></tr>
-          <tr><td>Browser und LAN</td><td>Öffnen im Browser erlauben (nur im Kompatiblen Modus), nur lokal oder im LAN, Fingerprint und Download des lokalen CA-Zertifikats</td><td>sofort oder nach Neustart</td></tr>
-          <tr><td>Agents-Anywhere (Beta)</td><td>Schalter für die Telefonverbindung; nach dem Einschalten in der Seitenleiste unter „Telefonverbindung“ koppeln</td><td>sofort</td></tr>
-          <tr><td>Desktop-Benachrichtigungen</td><td>Abschluss und Fehlschlag der aktuellen Aufgabe, von Hintergrundaufgaben und von Automatisierungen</td><td>sofort</td></tr>
-          <tr><td>Protokollierung</td><td>Entwicklerprotokollierung, Protokollebene; die Protokolle gehen in das Diagnosepaket ein</td><td>sofort</td></tr>
-          <tr><td>Version und Updates</td><td>Aktuelle Version, nach Updates prüfen, neu starten, im Wiederherstellungsmodus neu starten</td><td>sofort</td></tr>
-          <tr><td>Entwickleroptionen</td><td>Benutzeroberfläche neu laden, Entwicklerwerkzeuge umschalten</td><td>sofort</td></tr>
-          <tr><td>Aktionen unten</td><td>Diagnose exportieren, DSH-Terminal öffnen</td><td>—</td></tr>
+          <tr><td>Profil</td><td>Beim Start verwendetes Profil wählen, neu anlegen, löschen (Löschen entfernt auch Konfiguration und Plugin-Dateien)</td><td>Neustart</td></tr>
+          <tr><td>Fensterdarstellung</td><td>Fenstermaterial (einfarbig / Glas) nur unter macOS; Windows und Linux bieten diesen Abschnitt nicht</td><td>Automatischer Neustart nach dem Speichern</td></tr>
+          <tr><td>Browser und lokales Netzwerk</td><td>Öffnen im Browser erlauben, nur lokal oder im LAN, Fingerabdruck und Export des LAN-CA-Zertifikats</td><td>Sofort oder Neustart</td></tr>
+          <tr><td>Desktop-Benachrichtigungen</td><td>Hauptschalter; Schalter pro Ereignis (Durchlauf, Hintergrundauftrag, Automatisierung) liegen in den Einstellungen der offiziellen Web-App</td><td>Sofort</td></tr>
+          <tr><td>Berechtigungen</td><td>Systemberechtigungen wie Bildschirmaufnahme und Bedienungshilfen prüfen und erteilen</td><td>Sofort</td></tr>
+          <tr><td>App-Updates</td><td>Aktuelle Version, nach Updates suchen, herunterladen und installieren; die Installation startet die App neu und unterbricht laufende Aufgaben</td><td>Sofort</td></tr>
+          <tr><td>Start</td><td>Beim Anmelden automatisch starten</td><td>Sofort</td></tr>
+          <tr><td>Hintergrundbetrieb</td><td>Nach dem Schließen des Fensters weiterlaufen; über das Tray wieder öffnen</td><td>Sofort</td></tr>
+          <tr><td>Desktop-Werkzeuge</td><td>Einrichtungsassistent, Daten-/Profil-/Protokollverzeichnis öffnen, Entwicklertools, Protokollstufe, Entwicklerprotokoll, Wiederherstellungsassistent öffnen</td><td>Sofort</td></tr>
         </tbody>
         <caption>Tab. 5　Die Bereiche der Desktop-Einstellungsseite.</caption>
       </table>
@@ -268,7 +266,7 @@
 
     <section class="flow-block">
       <h2>8. Profile: mehrere Konfigurationen</h2>
-      <p>Ein Profil ist eine eigene Konfigurationsumgebung: Sitzungen, Plugins und Einstellungen gehören jeweils nur dazu und stören einander nicht. Typisch ist „Arbeit“ und „Privat“ je ein Profil, oder „Alltag“ und „neue Plugins ausprobieren“ je eines.</p>
+      <p>Ein Profil ist eine unabhängige Konfigurationsumgebung: Sitzungen, Plugins und Einstellungen gehören jeweils dazu und stören sich nicht. Typisch ist eines für die Arbeit und eines für Privates oder eines für den Alltag und eines zum Ausprobieren neuer Plugins.</p>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg">
@@ -340,7 +338,7 @@
         </thead>
         <tbody>
           <tr><td>Plugin-Seite</td><td>offizielle und Drittanbieter-Plugins</td><td>Links „Plugins“ → „Plugin hinzufügen“ → „Installieren Sie ein Drittanbieter-Plugin“, dann npm-Paketname, Git-Repository oder lokales Verzeichnis eintragen</td></tr>
-          <tr><td>Plugin-Markt</td><td>Community-Plugins</td><td>Zuerst unter Einstellungen → „Plugin-Markt“ einen Markt wählen und neu starten, dann im Markt suchen und installieren</td></tr>
+          <tr><td>Plugin-Markt</td><td>Community-Plugins von Drittanbietern</td><td>Zuerst auf der Plugin-Seite einen Markt wählen und neu starten, dann dort suchen und installieren</td></tr>
           <tr><td>DSH-Terminal</td><td>Plugins mit bekanntem Paketnamen, Stapeloperationen</td><td>Tray → „DSH-Terminal öffnen“, dann <code>dsh plugin add &lt;Paketname&gt;</code> ausführen</td></tr>
         </tbody>
         <caption>Tab. 6　Die drei Installationswege.</caption>
@@ -375,15 +373,15 @@
       <ol class="step-list">
         <li>Plugin-Seite öffnen und nachsehen, ob es unter „Installierte Plugins“ steht und aktiviert ist.</li>
         <li>In der Seitenleiste nachsehen, ob sein Zugang erschienen ist (Markt, Board, Expertenteams und Ähnliches).</li>
-        <li>Bleibt es unklar, „Einstellungen → Protokollierung“ öffnen, die Protokollebene erhöhen und einmal neu starten; ein Ladefehler steht dann meist ausdrücklich im Protokoll.</li>
+        <li>Bleibt es unklar, „Einstellungen → Desktop-Werkzeuge“ öffnen, die Protokollebene erhöhen und einmal neu starten; ein Ladefehler steht dann meist ausdrücklich im Protokoll.</li>
       </ol>
 
       <h3>9.4 Deaktivieren und deinstallieren</h3>
       <ul>
-        <li><strong>Erst deaktivieren, dann deinstallieren</strong>: Deaktivieren sorgt nur dafür, dass es beim nächsten Start nicht geladen wird; Installationsdateien und Konfiguration bleiben erhalten, und es lässt sich jederzeit wieder einschalten. Deinstallieren entfernt das Paket über <code>dsh plugin remove</code>; die Oberfläche fragt vorher „Was es bietet, verschwindet, sobald es deinstalliert wird.“ Im Wiederherstellungsassistenten heißt Deaktivieren schlicht „Deaktivieren“ – gemeint ist dasselbe.</li>
-        <li>Bausteine, die die Plugin-Verwaltung selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Für die Plugin-Verwaltung nötig; kann nicht deaktiviert oder deinstalliert werden“ – das verhindert, dass die App unbrauchbar wird. Basisbausteine wie <code>dsh-base</code> und <code>dsh-web-app</code> landen gar nicht erst in der verwaltbaren Liste.</li>
-        <li>Bei Profilen, die von einer älteren Version übernommen wurden, bleibt der Plugin-Markt standardmäßig aus, bis Sie ihn in den Einstellungen einmal bewusst wählen. Das ist kein Fehler.</li>
-      </ul>
+<li><strong>Erst deaktivieren, dann deinstallieren</strong>: Deaktivieren verhindert nur das Laden beim nächsten Start; Dateien und Konfiguration bleiben, jederzeit wieder einschaltbar. Deinstallieren läuft über <code>dsh plugin remove</code> und löscht das Paket; die Oberfläche fragt „Was es bereitstellt, verschwindet beim Deinstallieren“. Im Wiederherstellungsassistenten heißt „deaktivieren“ „Deaktiviert“ — dasselbe.</li>
+<li>Bausteine, die die Plugin-Verwaltung selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Für die Plugin-Verwaltung nötig; kann nicht deaktiviert oder deinstalliert werden“ – das verhindert, dass die App unbrauchbar wird. Basisbausteine wie <code>dsh-base</code> und <code>dsh-web-app</code> landen gar nicht erst in der verwaltbaren Liste.</li>
+<li>Bei Profilen aus älteren Versionen bleibt der Plugin-Markt standardmäßig aus, bis du auf der Plugin-Seite einen ausdrücklich wählst. Das ist kein Defekt.</li>
+</ul>
 
       <h3>9.5 Was tun, wenn ein Plugin die Anwendung lahmlegt</h3>
       <p>Weder das System neu installieren noch das Datenverzeichnis löschen. Nehmen Sie den Wiederherstellungsassistenten aus Abschnitt zehn: zuerst unter „Plugins verwalten“ das zuletzt installierte Plugin deaktivieren, dann starten; hilft auch das nicht, mit „Zurückrollen“ auf den letzten startfähigen Prüfpunkt zurückgehen.</p>
@@ -413,10 +411,10 @@
       <h3>10.2 Wiederherstellungsassistent (Wiederherstellungsmodus)</h3>
       <p><strong>Wann Sie hier landen:</strong></p>
       <ul>
-        <li>Sie wählen im Tray „Im Wiederherstellungsmodus neu starten“ oder unter Einstellungen → Version und Updates → „Im Wiederherstellungsmodus neu starten“.</li>
-        <li>Der Start scheitert wiederholt, und die Anwendung fällt von selbst in den Wiederherstellungsassistenten zurück.</li>
-        <li>Lässt sich die Oberfläche gar nicht starten, erscheint ein eigener Dialog „DSH Desktop wiederherstellen“, in dem sich die Wiederherstellung erneut versuchen lässt, ohne den Hintergrunddienst neu zu starten.</li>
-      </ul>
+<li>Du öffnest ihn selbst über das Tray („Wiederherstellungsassistent…“) oder über „Wiederherstellungsassistent öffnen“ unter Einstellungen → Desktop-Werkzeuge.</li>
+<li>Der Start scheitert wiederholt, und die Anwendung fällt von selbst in den Wiederherstellungsassistenten zurück.</li>
+<li>Lässt sich die Oberfläche gar nicht starten, erscheint ein eigener Dialog „DSH Desktop wiederherstellen“, in dem sich die Wiederherstellung erneut versuchen lässt, ohne den Hintergrunddienst neu zu starten.</li>
+</ul>
       <p>Der Assistent nennt drei Dinge: <strong>warum Sie hier sind</strong> (bei manuellem Eintritt steht dort „Wiederherstellungsmodus manuell geöffnet“), <strong>welches Profil und welches Verzeichnis gerade verwendet werden</strong> und <strong>an welcher Stelle der Start stehen geblieben ist</strong> (Electron-Initialisierung → Vorbereitung der Shell-Umgebung → Vorbereitung der Desktop-Laufzeit → Profilauswahl → Zusammenstellung der Plugin-Konfiguration → Start des Plugin-Hosts → Start der Desktop-Oberfläche → Bestätigung des Startergebnisses). Die Stufe, an der es hängt, grenzt den Fehlerbereich ein.</p>
 
       <table>
@@ -491,11 +489,11 @@
 
       <p>Fünf Phasen: <strong>prüfen → herunterladen → installieren → neu starten → Version bestätigen</strong>. Vier wiederverwendbare Aktionen:</p>
       <ul>
-        <li><strong>Manuell prüfen</strong>: Tray → „Nach Updates suchen…“, oder Einstellungen → Version und Updates → „Nach Updates prüfen…“.</li>
-        <li><strong>Neu starten</strong>: Einstellungen → Version und Updates → „Neu starten“; bei einem Update-Hinweis in der Titelleiste genügt auch ein Klick darauf.</li>
-        <li><strong>Installationsreste beseitigen</strong>: Ein fehlgeschlagenes Update liegt meist daran, dass eine alte Instanz die Dateien noch hält. Die Anwendung über das Tray beenden und den Installer erneut ausführen – Verzeichnisse müssen nicht von Hand gelöscht werden.</li>
-        <li><strong>Zurückgehen</strong>: Vom Testkanal zur stabilen Version über „Stabile Version installieren…“ im Tray; nur bis zum letzten startfähigen Zustand zurück über „Zurückrollen“ im Wiederherstellungsassistenten.</li>
-      </ul>
+<li><strong>Manuell prüfen</strong>: Tray → „Nach Updates suchen…“ oder Einstellungen → App-Updates → „Nach Updates suchen“.</li>
+<li><strong>Neustart</strong>: über das Tray beenden und die App neu öffnen; zeigt die Titelleiste einen Update-Hinweis, geht es auch direkt darüber.</li>
+<li><strong>Installationsreste beseitigen</strong>: Ein fehlgeschlagenes Update liegt meist daran, dass eine alte Instanz die Dateien noch hält. Die Anwendung über das Tray beenden und den Installer erneut ausführen – Verzeichnisse müssen nicht von Hand gelöscht werden.</li>
+<li><strong>Zurückgehen</strong>: Um zum letzten startfähigen Zustand zurückzukehren, „Rollback“ im Wiederherstellungsassistenten verwenden; für eine ältere Version einfach deren Installer herunterladen und darüber installieren.</li>
+</ul>
 
       <div class="callout">
         Ein Update rührt Ihre Profile, Plugins und Sitzungsdaten nicht an – sie liegen im Datenverzeichnis, das Installationsprogramm ersetzt nur das Programm selbst.
@@ -512,10 +510,10 @@
           <tr><td>Doppelklick ohne Reaktion / weißes Fenster</td><td>Über das Tray beenden und neu starten; prüfen, ob bereits eine Instanz läuft</td><td>Im Wiederherstellungsmodus neu starten und sehen, an welcher Stufe der Start hängt</td></tr>
           <tr><td>Start hängt oder wiederholt sich</td><td>Wiederherstellungsassistent → „Profil wechseln“ auf ein funktionierendes Profil</td><td>Wiederherstellungsassistent → „Plugins verwalten“ → das zuletzt installierte deaktivieren</td></tr>
           <tr><td>Nach einer Plugin-Installation Fehler in der Oberfläche, Panels mit 4xx</td><td>Das Plugin auf der Plugin-Seite deaktivieren und neu starten</td><td>Deinstallieren und ein Ersatz-Plugin suchen</td></tr>
-          <tr><td>Plugin installiert, aber ohne Wirkung</td><td>Auf der Plugin-Seite prüfen, ob es aktiviert ist, dann vollständig beenden und neu starten</td><td>Die Ladefehler unter „Einstellungen → Protokollierung“ ansehen</td></tr>
+          <tr><td>Plugin installiert, aber ohne Wirkung</td><td>Auf der Plugin-Seite prüfen, ob es aktiv ist, dann vollständig beenden und neu starten</td><td>Unter „Einstellungen → Desktop-Werkzeuge“ die Protokollstufe erhöhen, neu starten und den Ladefehler im Diagnosepaket lesen</td></tr>
           <tr><td>Fenster geschlossen, Anwendung nicht mehr zu finden</td><td>Ins Tray sehen – standardmäßig beendet sich die Anwendung nicht</td><td>Tray → „Nonead DSH Desktop öffnen“</td></tr>
           <tr><td>Aufgabe bleibt mitten im Lauf stehen</td><td>Prüfen, ob sie sicher gestoppt wurde oder auf eine Bestätigung wartet; Protokollebene prüfen</td><td>Diagnoseinformationen exportieren und mit Zeitpunkt melden</td></tr>
-          <tr><td>Browser öffnet nicht</td><td>Sicherstellen, dass der Fenstermodus „Kompatibler Modus“ ist</td><td>In den Einstellungen „Im Browser öffnen erlauben“ erneut einschalten</td></tr>
+          <tr><td>Browser öffnet nichts</td><td>Prüfen, ob „Im Browser öffnen erlauben“ in den Einstellungen aktiv ist</td><td>Prüfen, ob LAN-Zugriff an ist und das Gerät dem CA-Zertifikat vertraut</td></tr>
           <tr><td>Geräte im LAN kommen nicht hinein</td><td>Prüfen, ob LAN-Zugriff aktiv ist und das Gerät dem Zertifikat vertraut</td><td>Firewall und geänderte lokale IP prüfen</td></tr>
           <tr><td>Update lässt sich nicht installieren</td><td>Anwendung über das Tray beenden und den Installer erneut ausführen</td><td>Diagnoseinformationen exportieren, mit Screenshot der Installer-Meldung</td></tr>
           <tr><td>Einstellungsseite ist ausgegraut</td><td>Wahrscheinlich sicherer Modus – den Hinweis oben prüfen</td><td>Sicheren Modus beenden und neu starten</td></tr>
@@ -536,7 +534,7 @@
         <tbody>
           <tr><td>Anwendungsdaten (Profile, Einstellungen, Sitzungen, Plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>Das Programm selbst</td><td>Windows standardmäßig <code>D:\Software\Nonead DSH Desktop</code> (bei der Installation änderbar); macOS „Programme“; Linux das Verzeichnis des AppImage</td></tr>
-          <tr><td>Desktop-Protokolle</td><td>Unter Einstellungen → Protokollierung einschaltbar; gehen in das Diagnosepaket ein</td></tr>
+          <tr><td>Desktop-Protokolle</td><td>Einstellungen → Desktop-Werkzeuge → „Protokollstufe“ / „Entwicklerprotokoll“; gehen ins Diagnosepaket</td></tr>
           <tr><td>Sitzungsdateien</td><td>Im Sitzungsspeicher des Datenverzeichnisses; im Wiederherstellungsassistenten unter „Diagnose“ lässt sich das Profilverzeichnis direkt öffnen</td></tr>
           <tr><td>Ihre Projektdateien</td><td>Das Arbeitsverzeichnis, das Sie je Sitzung festlegen – <strong>nicht</strong> in den Anwendungsdaten, bleiben auch nach einer Deinstallation erhalten</td></tr>
         </tbody>

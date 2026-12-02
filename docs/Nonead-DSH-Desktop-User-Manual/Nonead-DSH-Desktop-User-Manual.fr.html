@@ -166,7 +166,7 @@
           <tr><td>1 Bienvenue</td><td>Ce que l'assistant va configurer</td><td>Cliquez sur « Commencer »</td></tr>
           <tr><td>2 Place de marché</td><td>Désactivée / dsh-market / dsh-community-market ; un seul à la fois</td><td>La laisser désactivée ne gêne pas ; activez-la plus tard</td></tr>
           <tr><td>3 Contrôle à distance</td><td>Voulez-vous continuer à dialoguer depuis un téléphone, une tablette ou un autre ordinateur via Agents Anywhere (Beta)</td><td>En cas de doute, laissez désactivé ; une fois activé, associez l'appareil dans « Contrôle à distance » de la barre latérale</td></tr>
-          <tr><td>4 Computer Use</td><td>Si l'Agent peut voir l'écran et piloter souris et clavier (lire une capture exige un modèle acceptant les images)</td><td>Laissez désactivé si vous ne comptez pas l'utiliser</td></tr>
+          <tr><td>4 Computer Use</td><td>Si l'IA peut voir l'écran et piloter souris et clavier (lire une capture exige un modèle acceptant les images)</td><td>Laissez désactivé si vous ne comptez pas l'utiliser ; activable plus tard sur la page des plugins</td></tr>
           <tr><td>5 Récupération</td><td>Comment ouvrir l'assistant de récupération quand un Profile ne démarre pas</td><td>Rien à faire maintenant ; accessible depuis le menu de la barre d'état</td></tr>
         </tbody>
         <caption>Tableau 2　Les cinq étapes de l'assistant au premier démarrage.</caption>
@@ -185,7 +185,7 @@
           <tr><td>Barre latérale</td><td>À gauche</td><td>Liste des sessions, nouvelle session, entrées Plugins et Compétences, connexion téléphone, accès aux réglages ; repliable</td></tr>
           <tr><td>Zone de conversation</td><td>Au centre</td><td>Vos échanges, le déroulé des appels d'outils, les modifications de fichiers et la sortie des commandes</td></tr>
           <tr><td>Champ de saisie</td><td>En bas</td><td>Saisie de la demande ; joindre des fichiers, changer de modèle, choisir le répertoire de travail ; envoi, puis interruption possible à tout moment</td></tr>
-          <tr><td>Barre de contrôle du bureau</td><td>En haut de la fenêtre</td><td>Fournie par la coque desktop : précédent / suivant, actualiser, contrôle de la fenêtre ; sa forme varie selon le mode de fenêtre</td></tr>
+          <tr><td>Barre de contrôle du bureau</td><td>Haut de la fenêtre</td><td>Fournie par le shell de bureau : précédent/suivant, rechargement, contrôle de fenêtre ; la forme varie légèrement selon la plateforme</td></tr>
         </tbody>
         <caption>Tableau 3 Les quatre zones de l'interface principale.</caption>
       </table>
@@ -214,25 +214,24 @@
 
     <section class="flow-block">
       <h2>6. Menu du plateau</h2>
-      <p>Une fois la fenêtre fermée, l'icône du plateau est le point d'entrée de l'application. Un clic droit dessus affiche :</p>
+      <p>Une fois la fenêtre fermée, l’icône du plateau est le point d’entrée principal de l’application. Un clic droit affiche :</p>
       <table>
         <thead>
           <tr><th class="w-30">Entrée</th><th>Effet</th></tr>
         </thead>
         <tbody>
-          <tr><td>Ouvrir DSH Desktop</td><td>Ramène la fenêtre au premier plan</td></tr>
-          <tr><td>Nouveau profil…</td><td>Crée un jeu de configuration indépendant</td></tr>
-          <tr><td>Profil : &lt;nom&gt;</td><td>Le profil en cours ; on peut en changer ici</td></tr>
-          <tr><td>Mode : Renforcé / Compatible / Étendu</td><td>Bascule rapide du mode de fenêtre (redémarrage nécessaire)</td></tr>
-          <tr><td>Vérifier les mises à jour…</td><td>Vérification manuelle d'une nouvelle version</td></tr>
-          <tr><td>Installer la version stable…</td><td>Revenir du canal de test à la version stable</td></tr>
-          <tr><td>Entrer en mode sans échec…</td><td>Démarre dans un environnement temporaire pour diagnostiquer un plugin (voir section 10)</td></tr>
-          <tr><td>Quitter le mode sans échec et redémarrer…</td><td>Réservé au mode sans échec, revient au démarrage normal</td></tr>
-          <tr><td>Ouvrir le terminal DSH</td><td>Ouvre le terminal intégré, où la commande <code>dsh</code> est disponible</td></tr>
-          <tr><td>Exporter les informations de diagnostic…</td><td>Compresse journaux et informations système, pour un signalement</td></tr>
-          <tr><td>Recharger l'interface</td><td>Équivaut à actualiser une page web, sans redémarrer le service d'arrière-plan</td></tr>
-          <tr><td>Redémarrer en mode de récupération</td><td>Ouvre d'abord l'assistant de récupération, sans charger le profil ni les plugins actuels</td></tr>
-          <tr><td>Quitter</td><td>Quitte réellement l'application, service d'arrière-plan compris</td></tr>
+          <tr><td>Ouvrir Nonead DSH Desktop</td><td>Ramener la fenêtre au premier plan</td></tr>
+          <tr><td>Recharger l'interface</td><td>Équivaut à rafraîchir la page ; le service en arrière-plan continue</td></tr>
+          <tr><td>Ouvrir le terminal DSH</td><td>Ouvre le terminal intégré pour les commandes <code>dsh</code> ; macOS et Windows uniquement</td></tr>
+          <tr><td>Exporter les informations de diagnostic…</td><td>Regroupe journaux et informations système pour les rapports de bug</td></tr>
+          <tr><td>Passer en mode sans échec…</td><td>Démarre dans un environnement temporaire pour isoler un problème de plugin (voir §10)</td></tr>
+          <tr><td>Quitter le mode sans échec et redémarrer…</td><td>Uniquement en mode sans échec ; retour au démarrage normal</td></tr>
+          <tr><td>Profile : &lt;nom&gt;</td><td>Sous-menu : changer de Profile, Nouveau Profile, Gérer les Profiles</td></tr>
+          <tr><td>Réglages…</td><td>Ouvre la page des réglages du bureau</td></tr>
+          <tr><td>Vérifier les mises à jour…</td><td>N'apparaît que si une mise à jour existe ; devient « Télécharger la mise à jour » puis « Installer et redémarrer »</td></tr>
+          <tr><td>Ouvrir dans le navigateur</td><td>Ouvre l'interface dans le navigateur système ; apparaît une fois l'accès navigateur activé</td></tr>
+          <tr><td>Assistant de récupération…</td><td>Ouvre la récupération sans charger le Profile ni les plugins actuels</td></tr>
+          <tr><td>Quitter</td><td>Quitte vraiment l'application ; le service en arrière-plan s'arrête aussi</td></tr>
         </tbody>
         <caption>Tableau 4 Le menu du plateau.</caption>
       </table>
@@ -240,22 +239,21 @@
 
     <section class="flow-block">
       <h2>7. La page des réglages</h2>
-      <p>L'accès aux réglages se trouve en bas de la barre latérale (<code>Paramètres</code> → <code>Réglages du bureau</code>). Les sections sont les suivantes :</p>
+      <p>L’entrée se trouve en bas de la barre latérale (Réglages → Réglages du bureau). Un avis en haut indique que le marché de plugins et le contrôle à distance ont été déplacés vers la page des plugins, avec un raccourci. Cette page ne concerne que l’application :</p>
       <table>
         <thead>
           <tr><th class="w-22">Section</th><th class="w-52">Ce que l'on change</th><th>Prise d'effet</th></tr>
         </thead>
         <tbody>
-          <tr><td>Profil</td><td>Choisir le profil utilisé au démarrage, en créer un, en supprimer (la suppression emporte sa configuration et ses fichiers de plugins)</td><td>Redémarrage</td></tr>
-          <tr><td>Mode de fenêtre</td><td>Compatible / Étendu / Renforcé, ainsi que le matériau de la fenêtre (uni / verre)</td><td>Redémarrage automatique après enregistrement</td></tr>
-          <tr><td>Marché des plugins</td><td>Désactivé / dsh-market / dsh-community-market : un seul peut être actif</td><td>Redémarrage ; désactivé par défaut après une mise à niveau, à choisir explicitement une fois</td></tr>
-          <tr><td>Navigateur et réseau local</td><td>Autoriser l'ouverture dans un navigateur (mode compatible uniquement), cet ordinateur seulement ou le réseau local, empreinte et téléchargement du certificat CA local</td><td>Immédiat ou redémarrage</td></tr>
-          <tr><td>Agents-Anywhere (Beta)</td><td>Interrupteur de connexion téléphone ; une fois activé, l'appairage se fait dans « Connexion téléphone » de la barre latérale</td><td>Immédiat</td></tr>
-          <tr><td>Notifications de bureau</td><td>Fin / échec de la conversation, des tâches d'arrière-plan, des tâches automatisées</td><td>Immédiat</td></tr>
-          <tr><td>Journal</td><td>Interrupteur du journal développeur, niveau de journalisation ; les journaux partent avec le paquet de diagnostic</td><td>Immédiat</td></tr>
-          <tr><td>Version et mises à jour</td><td>Version actuelle, vérification des mises à jour, redémarrage, redémarrage en mode de récupération</td><td>Immédiat</td></tr>
-          <tr><td>Options de développeur</td><td>Recharger l'interface, basculer les outils de développement</td><td>Immédiat</td></tr>
-          <tr><td>Actions en bas de page</td><td>Exporter les informations de diagnostic, ouvrir le terminal DSH</td><td>—</td></tr>
+          <tr><td>Profile</td><td>Choisir le Profile de démarrage, en créer et en supprimer (supprimer efface aussi sa configuration et ses fichiers de plugins)</td><td>Redémarrage</td></tr>
+          <tr><td>Apparence de la fenêtre</td><td>Matériau de fenêtre (uni / verre) sous macOS uniquement ; Windows et Linux n'ont pas cette section</td><td>Redémarrage automatique après enregistrement</td></tr>
+          <tr><td>Navigateur et réseau local</td><td>Autoriser l'ouverture dans un navigateur, accès local ou réseau local, empreinte du CA local et export du certificat</td><td>Immédiat ou redémarrage</td></tr>
+          <tr><td>Notifications du bureau</td><td>Interrupteur principal ; les interrupteurs par événement (tour, tâche d'arrière-plan, automatisation) se trouvent dans les réglages de l'application web officielle</td><td>Immédiat</td></tr>
+          <tr><td>Autorisations</td><td>Vérifier et accorder les autorisations système (capture d'écran, accessibilité…)</td><td>Immédiat</td></tr>
+          <tr><td>Mises à jour de l'application</td><td>Version actuelle, vérification, téléchargement et installation ; installer redémarre l'application et interrompt les tâches en cours</td><td>Immédiat</td></tr>
+          <tr><td>Démarrage</td><td>Lancer à l'ouverture de session</td><td>Immédiat</td></tr>
+          <tr><td>Fonctionnement en arrière-plan</td><td>Continuer après la fermeture de la fenêtre ; rouvrir depuis le plateau</td><td>Immédiat</td></tr>
+          <tr><td>Outils du bureau</td><td>Assistant de configuration, ouvrir les répertoires données / Profile / journaux, outils de développement, niveau de journalisation, journal de développement, ouvrir l'assistant de récupération</td><td>Immédiat</td></tr>
         </tbody>
         <caption>Tableau 5 Les sections de la page des réglages du bureau.</caption>
       </table>
@@ -267,7 +265,7 @@
 
     <section class="flow-block">
       <h2>8. Profils : plusieurs configurations</h2>
-      <p>Un profil est un environnement de configuration indépendant : sessions, plugins et réglages appartiennent chacun au leur, sans interférence. L'usage typique : un profil « travail » et un « personnel », ou un « quotidien » et un « essai de nouveaux plugins ».</p>
+      <p>Un Profile est un environnement de configuration indépendant : sessions, plugins et réglages appartiennent chacun au leur et ne s’interfèrent pas. L’usage typique est un pour le travail et un pour le personnel, ou un pour le quotidien et un pour tester de nouveaux plugins.</p>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg">
@@ -339,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Page des plugins</td><td>Plugins officiels et plugins tiers</td><td>Barre latérale « Plugins » → « Ajouter un plugin » → « Installer un plugin tiers », puis saisir un nom de package npm, une adresse de dépôt Git ou un répertoire local</td></tr>
-          <tr><td>Marché des plugins</td><td>Plugins tiers de la communauté</td><td>Choisir d'abord un marché dans Paramètres → « Marché des plugins » et redémarrer, puis chercher et installer dans le marché</td></tr>
+          <tr><td>Marché de plugins</td><td>Plugins tiers de la communauté</td><td>Choisissez d'abord un marché sur la page des plugins et redémarrez, puis cherchez et installez depuis ce marché</td></tr>
           <tr><td>Terminal DSH</td><td>Plugins tiers dont le nom du package est connu, opérations en lot</td><td>Plateau → « Ouvrir le terminal DSH », puis exécuter <code>dsh plugin add &lt;nom-du-package&gt;</code></td></tr>
         </tbody>
         <caption>Tableau 6 Les trois voies d'installation.</caption>
@@ -374,15 +372,15 @@
       <ol class="step-list">
         <li>Ouvrez la page des plugins et regardez s'il figure dans « Plugins installés » et s'il est activé.</li>
         <li>Regardez si son entrée est apparue dans la barre latérale (marché, tableau des tâches, équipes d'experts…).</li>
-        <li>En cas de doute, ouvrez Paramètres → Journal, augmentez le niveau de journalisation et redémarrez une fois : un échec de chargement laisse en général une erreur explicite.</li>
+        <li>En cas de doute, ouvrez Paramètres → Outils du bureau, augmentez le niveau de journalisation et redémarrez une fois : un échec de chargement laisse en général une erreur explicite.</li>
       </ol>
 
       <h3>9.4 Désactiver et désinstaller</h3>
       <ul>
-        <li><strong>Désactiver d'abord, désinstaller ensuite</strong> : la désactivation empêche seulement le chargement au prochain démarrage, les fichiers d'installation et la configuration restent, et l'on peut réactiver à tout moment ; la désinstallation passe par <code>dsh plugin remove</code> et supprime le package, l'interface demandant alors « Désinstaller "…" ? » — ce qu'il fournit disparaît une fois désinstallé. Dans l'assistant de récupération, la même action porte le libellé « Désactiver ».</li>
-        <li>Les composants dont la gestion des plugins a besoin (le Host, le service web, l'accès aux fichiers, etc.) portent la mention « Nécessaire à la gestion des plugins ; ne peut pas être désactivé ni désinstallé », ce qui évite de rendre l'application inutilisable. En revanche, des composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent jamais dans la liste gérable.</li>
-        <li>Un profil issu d'une mise à niveau garde le marché des plugins désactivé par défaut, jusqu'à ce que vous fassiez un choix explicite dans les réglages. Ce n'est pas une panne.</li>
-      </ul>
+<li><strong>Désactiver d’abord, désinstaller ensuite</strong> : désactiver empêche seulement le chargement au prochain démarrage ; fichiers et configuration restent, réactivables à tout moment. Désinstaller passe par <code>dsh plugin remove</code> et supprime le paquet ; l’interface demande « Ce qu’il fournit disparaît à la désinstallation ». Dans l’assistant de récupération, « désactiver » s’appelle « Désactivé » : c’est la même chose.</li>
+<li>Les composants dont la gestion des plugins a besoin (le Host, le service web, l'accès aux fichiers, etc.) portent la mention « Nécessaire à la gestion des plugins ; ne peut pas être désactivé ni désinstallé », ce qui évite de rendre l'application inutilisable. En revanche, des composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent jamais dans la liste gérable.</li>
+<li>Sur les Profiles issus d'une version antérieure, le marché de plugins reste désactivé par défaut tant que vous n'en choisissez pas un explicitement sur la page des plugins. Ce n'est pas une panne.</li>
+</ul>
 
       <h3>9.5 Que faire si un plugin casse l'application</h3>
       <p>Pas besoin de réinstaller le système ni de supprimer le répertoire de données. Passez par l'assistant de récupération de la section 10 : désactivez d'abord, dans « Gestion des plugins », celui que vous venez d'installer, puis démarrez ; en dernier recours, « Retour en arrière » ramène au dernier point de contrôle qui démarrait.</p>
@@ -412,10 +410,10 @@
       <h3>10.2 L'assistant de récupération (mode de récupération)</h3>
       <p><strong>Quand y arrive-t-on :</strong></p>
       <ul>
-        <li>Vous l'ouvrez volontairement depuis le plateau (« Redémarrer en mode de récupération ») ou depuis Paramètres → Version et mises à jour → « Redémarrer en mode de récupération ».</li>
-        <li>Les démarrages échouent à répétition et l'application s'y replie d'elle-même.</li>
-        <li>Quand l'interface refuse vraiment de démarrer, une boîte de dialogue « Récupérer DSH Desktop » s'ouvre séparément : on peut retenter la récupération sans redémarrer le service d'arrière-plan.</li>
-      </ul>
+<li>Vous l'ouvrez vous-même depuis le plateau (« Assistant de récupération… ») ou via « Ouvrir l'assistant de récupération » dans Réglages → Outils du bureau.</li>
+<li>Les démarrages échouent à répétition et l'application s'y replie d'elle-même.</li>
+<li>Quand l'interface refuse vraiment de démarrer, une boîte de dialogue « Récupérer DSH Desktop » s'ouvre séparément : on peut retenter la récupération sans redémarrer le service d'arrière-plan.</li>
+</ul>
       <p>L'assistant de récupération indique trois choses : <strong>pourquoi vous êtes là</strong> (en entrée manuelle, il écrit « Vous êtes entré manuellement en mode de récupération »), <strong>quel profil et quel répertoire sont utilisés</strong>, et <strong>à quelle étape le démarrage s'est arrêté</strong> (initialisation Electron → préparation de l'environnement Shell → préparation du runtime de bureau → choix du profil → composition de la configuration des plugins → démarrage du service des plugins → démarrage de l'interface de bureau → confirmation du démarrage). L'étape où ça bloque circonscrit le problème.</p>
 
       <table>
@@ -491,11 +489,11 @@
 
       <p>Cinq phases : <strong>vérifier → télécharger → installer → redémarrer → confirmer la version</strong>. Quatre opérations réutilisables :</p>
       <ul>
-        <li><strong>Vérification manuelle</strong> : plateau → « Vérifier les mises à jour… », ou Paramètres → Version et mises à jour → « Vérifier les mises à jour ».</li>
-        <li><strong>Redémarrage</strong> : Paramètres → Version et mises à jour → « Redémarrer » ; un clic sur l'annonce de mise à jour dans la barre de titre fonctionne aussi.</li>
-        <li><strong>Nettoyer les restes d'installation</strong> : un échec de mise à jour vient souvent d'une ancienne instance qui occupe les fichiers. Quittez l'application depuis le plateau et relancez l'installeur ; inutile de supprimer des répertoires à la main.</li>
-        <li><strong>Revenir en arrière</strong> : du canal de test vers la version stable, « Installer la version stable… » dans le plateau ; pour revenir au dernier état qui démarrait, « Retour en arrière » de l'assistant de récupération.</li>
-      </ul>
+<li><strong>Vérification manuelle</strong> : plateau → « Vérifier les mises à jour… », ou Réglages → Mises à jour de l'application → « Vérifier les mises à jour ».</li>
+<li><strong>Redémarrage</strong> : quittez depuis le plateau puis rouvrez l'application ; si la barre de titre affiche une annonce de mise à jour, cliquez-la directement.</li>
+<li><strong>Nettoyer les restes d'installation</strong> : un échec de mise à jour vient souvent d'une ancienne instance qui occupe les fichiers. Quittez l'application depuis le plateau et relancez l'installeur ; inutile de supprimer des répertoires à la main.</li>
+<li><strong>Revenir en arrière</strong>: Pour retrouver le dernier état démarrable, utilisez « Rollback » dans l’assistant de récupération ; pour revenir à une version antérieure, téléchargez son installateur et installez-le par-dessus la version actuelle.</li>
+</ul>
 
       <div class="callout">
         La mise à jour ne touche ni vos profils, ni vos plugins, ni vos sessions : tout cela vit dans le répertoire de données, et l'installeur ne remplace que le programme lui-même.
@@ -512,10 +510,10 @@
           <tr><td>Double-clic sans réaction / écran blanc</td><td>Quitter depuis le plateau puis relancer ; vérifier qu'aucune instance ne tourne déjà</td><td>Redémarrer en mode de récupération pour voir à quelle étape le démarrage s'arrête</td></tr>
           <tr><td>Démarrage bloqué ou redémarrages en boucle</td><td>Assistant de récupération → « Changer de profil » pour un profil qui fonctionne</td><td>Assistant de récupération → « Gestion des plugins » → désactiver le dernier installé</td></tr>
           <tr><td>Erreurs d'interface et panneaux en 4xx après un plugin</td><td>Désactiver ce plugin dans la page des plugins, puis redémarrer</td><td>Le désinstaller et prendre un plugin équivalent</td></tr>
-          <tr><td>Plugin installé mais sans effet</td><td>Vérifier dans la page des plugins qu'il est activé, puis quitter complètement et relancer</td><td>Regarder les erreurs de chargement dans « Paramètres → Journal »</td></tr>
+          <tr><td>Plugin installé mais sans effet</td><td>Vérifiez sur la page des plugins qu'il est activé, puis quittez complètement et rouvrez</td><td>Augmentez le niveau de journalisation dans « Réglages → Outils du bureau », redémarrez et lisez l'erreur de chargement dans le paquet de diagnostic</td></tr>
           <tr><td>Fenêtre fermée, application introuvable</td><td>Regarder l'icône du plateau : par défaut, l'application ne quitte pas</td><td>Plateau → « Ouvrir DSH Desktop »</td></tr>
           <tr><td>Tâche à l'arrêt en cours de route</td><td>Vérifier un arrêt de sécurité ou une attente de confirmation ; contrôler le niveau de journalisation</td><td>Exporter les informations de diagnostic et signaler avec l'heure précise</td></tr>
-          <tr><td>Le navigateur n'ouvre rien</td><td>Vérifier que le mode de fenêtre est « Mode compatible »</td><td>Réactiver « Autoriser l'ouverture dans un navigateur » dans les réglages</td></tr>
+          <tr><td>Le navigateur n'ouvre rien</td><td>Vérifiez que « Autoriser l'ouverture dans un navigateur » est actif dans les réglages</td><td>Vérifiez que l'accès au réseau local est actif et que l'appareil fait confiance au certificat CA</td></tr>
           <tr><td>Appareil du réseau local incapable de se connecter</td><td>Vérifier que l'accès réseau local est activé et que l'appareil fait confiance au certificat</td><td>Vérifier le pare-feu et un éventuel changement d'adresse IP</td></tr>
           <tr><td>La mise à jour ne s'installe pas</td><td>Quitter l'application depuis le plateau et relancer l'installeur</td><td>Exporter les informations de diagnostic avec une capture de l'erreur de l'installeur</td></tr>
           <tr><td>Page des réglages grisée, non modifiable</td><td>Très probablement le mode sans échec : regardez le bandeau en haut</td><td>Quitter le mode sans échec et redémarrer</td></tr>
@@ -536,7 +534,7 @@
         <tbody>
           <tr><td>Données de l'application (profils, réglages, sessions, plugins)</td><td>Windows : <code>%APPDATA%\Nonead DSH Desktop</code> ; macOS : <code>~/Library/Application Support/Nonead DSH Desktop</code> ; Linux : <code>~/.config/Nonead DSH Desktop</code></td></tr>
           <tr><td>Programme lui-même</td><td>Windows : par défaut <code>D:\Software\Nonead DSH Desktop</code> (modifiable à l'installation) ; macOS : « Applications » ; Linux : l'emplacement de l'AppImage</td></tr>
-          <tr><td>Journaux du bureau</td><td>S'activent dans Paramètres → Journal ; exportés avec le paquet de diagnostic</td></tr>
+          <tr><td>Journaux du bureau</td><td>Réglages → Outils du bureau → « Niveau de journalisation » / « Journal de développement » ; exportés avec le paquet de diagnostic</td></tr>
           <tr><td>Fichiers de session</td><td>Le stockage des sessions dans le répertoire de données ; l'onglet « Diagnostic » de l'assistant de récupération ouvre directement le répertoire du profil</td></tr>
           <tr><td>Vos fichiers de projet</td><td>Le répertoire de travail choisi pour chaque session, <strong>hors</strong> des données de l'application ; une désinstallation ne les supprime pas</td></tr>
         </tbody>
