@@ -14,8 +14,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.1-4B32C3" alt="DSH runtime 0.2.3-alpha.2">
-  <img src="https://img.shields.io/badge/node-%5E22.19%20%7C%20%3E%3D24-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.3-4B32C3" alt="DSH runtime 0.2.3-alpha.3">
+  <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
 <p align="center">
@@ -82,16 +82,16 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | 製品バージョン | `2.3.6`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.2.3-alpha.2`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.2/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `d98f5d68519215da48f3002da2cb9c9d2068d81d`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
-| Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` にパッチあり） |
-| Node / Yarn | Node `^22.19.0` または `>=24.0.0`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
-| プラグインマーケット | `dshmarket` `1.80.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
-| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
+| DSH ランタイム | `0.2.3-alpha.3`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.3/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
+| Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
+| Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
+| プラグインマーケット | `dshmarket` `1.85.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
+| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.2.0-rc.2`、`beta` は上流 `0.2.3-alpha.2` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.2` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.2.3-alpha.3`、`beta` は上流 `0.2.3-alpha.3` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.3` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -120,7 +120,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | ネイティブデスクトップシェル | 単一インスタンスロック、ネイティブなウィンドウとメニュー、システムトレイ、Dock アイコン。ウィンドウのマテリアルはプラットフォームの機能に応じて制限されます（macOS は `off`/`transparent` に対応し既定は `transparent`、Linux は両方を受け付けますが常に `off` に解決、Windows は `off` のみ） |
 | ローカル Host の管理 | シェルが自動的に Node モードで Host 子プロセスを spawn し、そのライフサイクルを管理します。まず正常終了を要求し、10 秒で終了しなければ `SIGTERM`、さらに 5 秒で終了しなければ `SIGKILL` を送ります。インストーラーの更新には正常終了が必要で、そうでなければインストールを拒否します |
 | 公式 Web UI | 既定では `127.0.0.1` にのみバインドし、ポートはシステムが割り当てます。シェルは Host generation ごとに 32 バイトのランダムな認証情報を生成し、`x-dsh-desktop-renderer` ヘッダーで配布します |
-| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ウィンドウモードとマテリアル、プラグインマーケット、通知、システムの既定ブラウザーで開くかどうか、Web アクセスの範囲）を表示し、完了またはスキップした後に Host を起動します |
+| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ようこそ、プラグインマーケット、リモートコントロール、Computer Use、リカバリーの 5 ステップ）を表示し、完了またはスキップした後に Host を起動します |
 | ブラウザーと LAN アクセス | 「ブラウザーで開く」はシステムのブラウザーを自動で起動するかどうかだけを制御し、公開範囲は変わりません。LAN アクセスは独立したスイッチで、有効にすると現在利用可能な LAN の URL を表示します |
 | 組み込みプラグインマーケット | DSH Community Market は「発見 / インストール可能 / インストール済み / ソース」の 4 つのビューを提供し、拡張可能なカタログソースと審査済みのアダプターに対応します |
 | ブランドスキン | `dsh-nonead-client-skin` はインストーラーに同梱され、Profile によってすべてのプロファイルに既定で読み込まれます。個別のインストールは不要です |
@@ -203,7 +203,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 
 ### 環境要件
 
-- Node.js `^22.19.0` または `>=24.0.0`
+- Node.js `^24.22.3` または `>=26.13.1`
 - ルートの Yarn `4.18.0`（Corepack 経由。pnpm や npm でルートの依存関係をインストールしないでください）
 - Git。上流のサブモジュールを初期化してランタイムを再ビルドする場合にのみ必要です
 
@@ -284,7 +284,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 - デスクトップアプリのパッケージング（Electron メインプロセス、ウィンドウ、トレイ、メニュー、マテリアル）
 - ローカル Host サービスの起動、停止、復旧、クラッシュ時のフォールバック
 - プロファイルとパッチ層、初回セットアップウィザード、ブラウザー / LAN アクセスの制御
-- プラグインマーケットとブランドスキンの同梱配布
+- ブランドスキンをインストーラーに同梱し、プラグインはプラグインマーケットからインストール
 - Windows / macOS / Linux のビルド、署名、リリースフロー、および自動アップデート
 
 コマンドラインから DeepSeek Harness を使いたいだけの場合や、そのコア開発に参加したい場合は、上流のリポジトリを直接ご覧ください。
@@ -297,7 +297,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
-| `2.3.6` | 2026-11-30 | ランタイムを DSH `0.2.3-alpha.3`（上流 `841f76d3c5`、420 パッケージ）へ更新し、24 個のデスクトップ補丁をリベースして双方向検証。`dshmarket` を 1.85.1 に更新して更新文脈を移行。AA ブリッジを alpha.3 の peer で `ra5308528` として再ビルド; 初回インストール（`.dsh` 無し）でアプリウィンドウが空のまま残る問題を修正：空の文書は一度再読み込みし、それでも空なら Recovery へ。プラットフォームログイン監視は `attempt` 欠落で `TypeError` にならない |
+| `2.3.6` | 2026-11-30 | ランタイムを DSH `0.2.3-alpha.3`（上流 `841f76d3c5`、420 パッケージ）へ更新し、24 個のデスクトップ補丁をリベースして双方向検証。`dshmarket` を 1.85.1 に更新して更新文脈を移行。AA ブリッジを alpha.3 の peer で `ra5308528` として再ビルド。初回インストール（`.dsh` 無し）でアプリウィンドウが空のまま残る問題を修正：空の文書は一度再読み込みし、それでも空なら Recovery へ。プラットフォームログイン監視は `attempt` 欠落で `TypeError` にならない。あわせてウィザードの「内蔵プラグイン」ページ、同梱プラグインのディレクトリと 4 つのマニフェストスクリプトを削除し、プラグインはプラグインマーケットから導入する形にした |
 | `2.3.4` | 2026-11-26 | ランタイムを DSH `0.2.3-alpha.2`（上流 `4b399c39a6`、398 パッケージ）へ更新し、24 個のデスクトップパッチを行単位で再ベース。Node.js の下限を 24.22.3 に引き上げ、同梱 `dshmarket` を 1.84.1 へ更新、AA ブリッジを alpha.2 の peers で再ビルド |
 | `2.3.2` | 2026-11-24 | ランタイムを DSH `0.2.3-alpha.1`（上流 `d98f5d6851`、398 パッケージ）へ更新し、24 個のデスクトップパッチを再ベース、シェルは IPC 資格情報の引き渡しへ移行。同梱 `dshmarket` を 1.80.1 へ更新し、AA ブリッジを新しい peers で再ビルド |
 | `2.2.11` | 2026-11-12 | ランタイムを DSH `0.2.2-rc.2`（上流 `ddac96760b`、374 パッケージ）へ更新し、24 個のデスクトップパッチを再適用、上流の空白圧縮を無効化。同梱マーケット `dshmarket` を 1.73.17 に更新。AA ブリッジに正確なバージョン例外を追加 |

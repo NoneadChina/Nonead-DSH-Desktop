@@ -14,8 +14,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.1-4B32C3" alt="DSH runtime 0.2.3-alpha.2">
-  <img src="https://img.shields.io/badge/node-%5E22.19%20%7C%20%3E%3D24-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.3-4B32C3" alt="DSH runtime 0.2.3-alpha.3">
+  <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
 <p align="center">
@@ -82,16 +82,16 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 | Versión del producto | `2.3.6` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
 | Espacio de trabajo del canal estable | `nonead-dsh-desktop` (los scripts de la raíz usan el sufijo `:stable`) |
 | Espacio de trabajo del canal Beta | `dsh-plugin-desktop-beta` (los scripts de la raíz usan el sufijo `:beta`) |
-| Runtime de DSH | `0.2.3-alpha.2`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
-| Runtime vendored | `vendor/dsh-runtime/0.2.3-alpha.2/` (se conservan varios directorios de versiones anteriores) |
-| Pin upstream | `d98f5d68519215da48f3002da2cb9c9d2068d81d` (`channels.beta` en `upstream.json`, replicado en `nonead-dsh-desktop/upstream-reference.json`) |
-| Electron / empaquetador | Electron `44.0.0` / electron-builder `26.15.7` (`app-builder-lib` con parche) |
-| Node / Yarn | Node `^22.19.0` o `>=24.0.0`; Yarn `4.18.0` mediante Corepack (`nodeLinker: node-modules`) |
-| Mercado de plugins | `dshmarket` `1.80.1`, más el `dsh-community-market` `0.1.0-dev.0` de este repositorio |
-| Puente de control remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (commit upstream `aa12e7a`) |
+| Runtime de DSH | `0.2.3-alpha.3`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
+| Runtime vendored | `vendor/dsh-runtime/0.2.3-alpha.3/` (se conservan varios directorios de versiones anteriores) |
+| Pin upstream | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` en `upstream.json`, replicado en `nonead-dsh-desktop/upstream-reference.json`) |
+| Electron / empaquetador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` con parche) |
+| Node / Yarn | Node `^24.22.3` o `>=26.13.1`; Yarn `4.18.0` mediante Corepack (`nodeLinker: node-modules`) |
+| Mercado de plugins | `dshmarket` `1.85.1`, más el `dsh-community-market` `0.1.0-dev.0` de este repositorio |
+| Puente de control remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528` (commit upstream `aa12e7a`) |
 | Skin de marca | `dsh-nonead-client-skin` (se distribuye en el instalador y se monta por perfil) |
 
-`upstream.json` registra dos líneas de runtime vendored: `stable` corresponde al upstream `0.2.0-rc.2` y `beta` al upstream `0.2.3-alpha.2`. Lo que realmente se incluye en un instalador es la línea que el espacio de trabajo fija con pin exacto; actualmente ambos espacios de escritorio fijan `0.2.3-alpha.2`. **Los nombres de canal describen líneas de runtime, no el canal de publicación que consulta un espacio de trabajo.**
+`upstream.json` registra dos líneas de runtime vendored: `stable` corresponde al upstream `0.2.3-alpha.3` y `beta` al upstream `0.2.3-alpha.3`. Lo que realmente se incluye en un instalador es la línea que el espacio de trabajo fija con pin exacto; actualmente ambos espacios de escritorio fijan `0.2.3-alpha.3`. **Los nombres de canal describen líneas de runtime, no el canal de publicación que consulta un espacio de trabajo.**
 
 <a id="download"></a>
 
@@ -120,7 +120,7 @@ Los pasos detallados de uso, los perfiles y los comandos de plugins están en la
 | Shell de escritorio nativo | Bloqueo de instancia única, ventanas y menús nativos, bandeja del sistema, icono del Dock; los materiales de ventana están sujetos a la capacidad de cada plataforma (macOS acepta `off`/`transparent` y usa `transparent` por defecto, Linux acepta ambos pero siempre resuelve a `off`, Windows solo `off`) |
 | Gestión del Host local | El shell lanza el proceso hijo del Host y gestiona su ciclo de vida: primero pide un cierre ordenado, `SIGTERM` a los 10 s y `SIGKILL` 5 s después; las actualizaciones del instalador exigen un cierre ordenado y se rechazan en caso contrario |
 | Interfaz web oficial | Se enlaza solo a `127.0.0.1`, con puerto efímero por defecto; el shell genera una credencial aleatoria de 32 bytes por cada generación del Host y la entrega mediante `x-dsh-desktop-renderer` |
-| Perfiles y configuración inicial | Los directorios de perfil están en `$DSH_HOME/profiles/<name>`; un perfil sin inicializar muestra primero el asistente de configuración de Desktop (modo y material de ventana, mercado de plugins, notificaciones, apertura con el navegador predeterminado, alcance del acceso web) y solo después arranca el Host |
+| Perfiles y configuración inicial | Los directorios de perfil están en `$DSH_HOME/profiles/<name>`; un perfil sin inicializar muestra primero el asistente de configuración de Desktop (bienvenida, mercado de plugins, control remoto, Computer Use y recuperación: cinco pasos) y solo después arranca el Host |
 | Acceso desde el navegador y la LAN | «Abrir en el navegador» solo decide si se lanza el navegador del sistema y no cambia la exposición; el acceso a la LAN es una opción independiente que además muestra la URL de LAN actual |
 | Mercado de plugins integrado | DSH Community Market ofrece las vistas de descubrimiento / instalables / instalados / fuentes, con fuentes de catálogo ampliables y adaptadores revisados |
 | Skin de marca | `dsh-nonead-client-skin` se distribuye con el instalador y el Perfil lo monta en todos los perfiles, sin instalación aparte |
@@ -203,7 +203,7 @@ La raíz es un espacio de trabajo de Yarn `4.18.0` (`nodeLinker: node-modules`) 
 
 ### Requisitos
 
-- Node.js `^22.19.0` o `>=24.0.0`
+- Node.js `^24.22.3` o `>=26.13.1`
 - Yarn `4.18.0` en la raíz mediante Corepack (no instales las dependencias de la raíz con pnpm ni con npm)
 - Git; solo es necesario para inicializar el submódulo upstream al recompilar el runtime
 
@@ -284,7 +284,7 @@ El upstream aporta las capacidades centrales del agente, el sistema de plugins, 
 - Empaquetado de la aplicación de escritorio (proceso principal de Electron, ventanas, bandeja, menús, materiales)
 - Arrancar, detener y recuperar el servicio Host local, incluidas las alternativas ante fallos
 - Perfiles y capas de parches, el asistente de primera ejecución, el control de acceso desde el navegador y la LAN
-- Distribuir el mercado de plugins y el skin de marca dentro del instalador
+- Distribuir el skin de marca dentro del instalador; los plugins se instalan desde el mercado
 - Compilaciones de Windows / macOS / Linux, firma y flujo de publicación, y actualización automática
 
 Si solo quieres usar DeepSeek Harness desde la línea de comandos, o trabajar en su núcleo, ve al repositorio upstream.
@@ -297,7 +297,7 @@ El historial completo está en el [registro de cambios](CHANGELOG.es.md) ([中�
 
 | Versión | Fecha | Aspectos destacados |
 | --- | --- | --- |
-| `2.3.6` | 2026-11-30 | Runtime elevado a DSH `0.2.3-alpha.3` (origen `841f76d3c5`, 420 paquetes) con los 24 parches rebasados y verificados en ambos sentidos; `dshmarket` sube a 1.85.1 con su contexto de actualización migrado; puente AA reconstruido para los peers de alpha.3 como `ra5308528`; Corrige la ventana vacía en la primera instalación (sin `.dsh`): el documento vacío se recarga una vez y luego pasa a Recuperación, y el vigilante de inicio de sesión ya no falla por un `attempt` ausente |
+| `2.3.6` | 2026-11-30 | Runtime elevado a DSH `0.2.3-alpha.3` (origen `841f76d3c5`, 420 paquetes) con los 24 parches rebasados y verificados en ambos sentidos; `dshmarket` sube a 1.85.1 con su contexto de actualización migrado; puente AA reconstruido para los peers de alpha.3 como `ra5308528`; corrige la ventana vacía en la primera instalación (sin `.dsh`): el documento vacío se recarga una vez y luego pasa a Recuperación, y el vigilante de inicio de sesión ya no falla por un `attempt` ausente, y se eliminan la página de plugins integrados del asistente, el directorio de plugins incluidos y cuatro scripts de manifiesto; los plugins ahora se instalan desde el mercado |
 | `2.3.4` | 2026-11-26 | Runtime actualizado a DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 paquetes) con los 24 parches de escritorio rebasados línea por línea; requisito de Node.js subido a 24.22.3; `dshmarket` incluido sube a 1.84.1; puente AA reconstruido para los peers de alpha.2 |
 | `2.3.2` | 2026-11-24 | Runtime actualizado a DSH `0.2.3-alpha.1` (upstream `d98f5d6851`, 398 paquetes), los 24 parches de escritorio rebasados y el shell pasa al traspaso de credenciales por IPC; `dshmarket` incluido sube a 1.80.1; puente AA reconstruido con los nuevos peers |
 | `2.2.11` | 2026-11-12 | Runtime actualizado a DSH `0.2.2-rc.2` (upstream `ddac96760b`, 374 paquetes), los 24 parches de escritorio rebasados y el minificador de espacios upstream desactivado; mercado incluido `dshmarket` a 1.73.17; el puente AA gana una excepción de versión exacta |

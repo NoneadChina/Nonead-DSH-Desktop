@@ -14,8 +14,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.1-4B32C3" alt="DSH runtime 0.2.3-alpha.2">
-  <img src="https://img.shields.io/badge/node-%5E22.19%20%7C%20%3E%3D24-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.3-4B32C3" alt="DSH runtime 0.2.3-alpha.3">
+  <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
 <p align="center">
@@ -82,16 +82,16 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | 产品版本 | `2.3.6`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.2.3-alpha.2`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.2/`（另有若干历史版本目录保留） |
-| 上游 pin | `d98f5d68519215da48f3002da2cb9c9d2068d81d`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
-| Electron / 打包器 | Electron `44.0.0` / electron-builder `26.15.7`（`app-builder-lib` 带补丁） |
-| Node / Yarn | Node `^22.19.0` 或 `>=24.0.0`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
-| 插件市场 | `dshmarket` `1.80.1`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
-| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上游提交 `aa12e7a`） |
+| DSH 运行时 | `0.2.3-alpha.3`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.3/`（另有若干历史版本目录保留） |
+| 上游 pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
+| Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
+| 插件市场 | `dshmarket` `1.85.1`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
+| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528`（上游提交 `aa12e7a`） |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.2.0-rc.2`，`beta` 对应上游 `0.2.3-alpha.2`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.2`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.2.3-alpha.3`，`beta` 对应上游 `0.2.3-alpha.3`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.3`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -120,7 +120,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | 原生桌面封装 | 单实例锁、原生窗口与菜单、系统托盘、Dock 图标；窗口材质按平台能力收敛（macOS 支持 `off`/`transparent`（默认 `transparent`），Linux 接受两者但一律解析为 `off`，Windows 只接受 `off`） |
 | 本地 Host 托管 | 壳自动以 Node 模式 spawn Host 子进程并托管其生命周期：先请求优雅退出，10 秒未退 `SIGTERM`，再 5 秒未退 `SIGKILL`；安装更新要求优雅退出成功，否则拒绝安装 |
 | 官方 Web UI | 默认只绑定 `127.0.0.1`、端口由系统分配；壳为每个 Host generation 生成 32 字节随机凭据，经 `x-dsh-desktop-renderer` 头下发 |
-| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（窗口模式与材质、插件市场、通知、是否用系统默认浏览器打开、Web 访问范围），完成或跳过后才启动 Host |
+| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（欢迎、插件市场、远程控制、Computer Use、恢复模式，共 5 步），完成或跳过后才启动 Host |
 | 浏览器与局域网访问 | 「用浏览器打开」只影响是否自动唤起系统浏览器，不改变暴露范围；局域网访问是独立开关，开启后显示当前可用的局域网 URL |
 | 内置插件市场 | DSH Community Market 提供发现 / 可安装 / 已安装 / 来源四个视图，支持可扩展的目录来源与受审 adapter |
 | 品牌皮肤 | `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载，不需要单独安装 |
@@ -203,7 +203,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 
 ### 环境要求
 
-- Node.js `^22.19.0` 或 `>=24.0.0`
+- Node.js `^24.22.3` 或 `>=26.13.1`
 - 根 Yarn `4.18.0`（经 Corepack，不要用 pnpm 或 npm 安装根依赖）
 - Git；只有需要重新构建运行时时才初始化上游子模块
 
@@ -284,7 +284,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 - 桌面应用封装（Electron 主进程、窗口、托盘、菜单、材质）
 - 本地 Host 服务的启动、停止、恢复与崩溃兜底
 - Profile 与补丁层、首次设置向导、浏览器/LAN 访问控制
-- 插件市场与品牌皮肤的随包分发
+- 品牌皮肤随安装包分发；插件统一从插件市场安装
 - Windows / macOS / Linux 的构建、签名与发布流程，以及自动更新
 
 若只想通过命令行使用 DeepSeek Harness 或参与其核心开发，请直接查看上游仓库。
@@ -297,7 +297,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `2.3.6` | 2026-11-30 | 运行时升级到 DSH `0.2.3-alpha.3`（上游 `841f76d3c5`，420 个包），24 个桌面定制补丁逐行重定基并双向校验；随包市场 `dshmarket` 升到 1.85.1 并迁移更新上下文；AA 桥按 alpha.3 的 peers 重建为 `ra5308528`; 修复首次安装（无 `.dsh`）时应用窗口可能停在空白页的问题：空白文档自动重载一次，仍空白则进入恢复模式；平台登录监视器不再因缺失 `attempt` 抛 `TypeError` |
+| `2.3.6` | 2026-11-30 | 运行时升级到 DSH `0.2.3-alpha.3`（上游 `841f76d3c5`，420 个包），24 个桌面定制补丁逐行重定基并双向校验；随包市场 `dshmarket` 升到 1.85.1 并迁移更新上下文；AA 桥按 alpha.3 的 peers 重建为 `ra5308528`；修复首次安装（无 `.dsh`）时应用窗口可能停在空白页的问题：空白文档自动重载一次，仍空白则进入恢复模式；平台登录监视器不再因缺失 `attempt` 抛 `TypeError`；并移除向导的「内置插件」安装页、随包插件目录与 4 个插件清单脚本，插件统一从插件市场安装 |
 | `2.3.4` | 2026-11-26 | 运行时升级到 DSH `0.2.3-alpha.2`（上游 `4b399c39a6`，398 个包），24 个桌面定制补丁在新内核上逐行重定基；Node.js 下限提高到 24.22.3；随包市场 `dshmarket` 升到 1.84.1；AA 桥按 alpha.2 的 peers 重建 |
 | `2.3.2` | 2026-11-24 | 运行时升级到 DSH `0.2.3-alpha.1`（上游 `d98f5d6851`，398 个包），24 个桌面定制补丁重定基、桌面外壳改用 IPC 凭据交接；随包市场 `dshmarket` 升到 1.80.1；AA 桥按新 peers 重建 |
 | `2.2.11` | 2026-11-12 | 运行时升级到 DSH `0.2.2-rc.2`（上游 `ddac96760b`，374 个包），24 个桌面定制补丁重定基并关闭上游空白压缩；随包市场 `dshmarket` 升到 1.73.17；AA 桥增加精确版本豁免 |
