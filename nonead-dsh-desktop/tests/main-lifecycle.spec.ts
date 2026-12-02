@@ -1029,7 +1029,7 @@ it.each(['cancelled', 'retired', 'failed'] as const)('handles %s main-window nav
     rejectLoad(error)
     // Flush the loadURL and navigation-handler promise chain.
     await new Promise(resolve => setImmediate(resolve))
-    if (kind === 'failed') expect(fixture.report).toHaveBeenCalledWith(error)
+    if (kind === 'failed') expect(fixture.report).toHaveBeenCalledWith(error, 'renderer-startup')
     else expect(fixture.report).not.toHaveBeenCalled()
     if (kind === 'retired') {
       main.webContents.emit('did-fail-load', {}, -2, 'retired navigation', 'dsh-app://app/', true)
@@ -1361,6 +1361,8 @@ it('reloads a document that rendered nothing once, then hands a second blank doc
     await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 5000 })
     // The message is localized from the Windows language, so match either wording.
     expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/没有渲染出任何内容|loaded without rendering/)
+    // The window loaded, so recovery must not blame the Host for it.
+    expect(fixture.report.mock.calls[0]![1]).toBe('renderer-startup')
     expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce()
   } finally {
     mainDocumentTiming.probeWaitMs = 12_000
@@ -1382,6 +1384,27 @@ it('reloads a load that never finishes and reports a second stall', async () => 
     expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'load-stalled', level: 'error', fields: expect.objectContaining({ attempt: 1, finished: false }) }))
     // The reload arms the same deadline; a second stall goes to recovery.
     await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
+  } finally {
+    mainDocumentTiming.stallMs = 20_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('treats a stalled load that has already rendered as settled without reloading', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-late-render-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    mainDocumentTiming.stallMs = 25
+    const window = fixture.windows[0]
+    // A slow paint or a load event that arrived after the client committed: the guard must read
+    // the document instead of assuming a load that has not finished is a broken window.
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, readyState: 'complete', rootFound: true, rootElements: 1, rootTextLength: 120 })
+    window.webContents.emit('did-start-loading')
+    await vi.waitFor(() => expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'load-settled-late', level: 'info' })), { timeout: 3000 })
+    expect(window.webContents.reloadIgnoringCache).not.toHaveBeenCalled()
+    expect(fixture.report).not.toHaveBeenCalled()
   } finally {
     mainDocumentTiming.stallMs = 20_000
     vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
@@ -1419,6 +1442,7 @@ it('reports a boot that never mounts when its deadline expires', async () => {
     window.webContents.emit('did-start-loading')
     await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 3000 })
     expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/启动期限|boot deadline/)
+    expect(fixture.report.mock.calls[0]![1]).toBe('renderer-startup')
     expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'desktop', event: 'boot-deadline', level: 'error',
       fields: expect.objectContaining({ rootChildren: 0, splashVisible: true }) }))
   } finally {

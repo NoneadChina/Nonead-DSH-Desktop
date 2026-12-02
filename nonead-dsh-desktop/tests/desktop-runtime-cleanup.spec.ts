@@ -106,3 +106,11 @@ it('still rejects close when the Host cannot stop and leaves its safe home intac
   expect(cleanupDisposableTree).not.toHaveBeenCalled()
   expect(existsSync(safeHome)).toBe(true)
 })
+
+it('remembers which startup stage failed so recovery can name it', async () => {
+  const { runtime } = await fixture()
+  expect(runtime.state().failureStage).toBe('host-boot')
+  runtime.report(new Error('renderer crashed'), 'renderer-startup')
+  expect(runtime.state().failure).toBe('renderer crashed')
+  expect(runtime.state().failureStage).toBe('renderer-startup')
+})
