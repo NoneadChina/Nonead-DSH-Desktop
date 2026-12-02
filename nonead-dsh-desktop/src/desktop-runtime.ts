@@ -7,7 +7,7 @@ import { DesktopBackendController } from './backend-controller.ts'
 import { DesktopHostFatalError, DesktopHostProcess, type DesktopPlatformLoginRequest } from './host-process.ts'
 import { DesktopPreferenceStore, parsePreferences } from './desktop-preferences.ts'
 import { DEFAULT_FEATURES, NextProfiles } from './profiles.ts'
-import { DEFAULT_PREFERENCES, DEFAULT_PROFILE, SAFE_MODE_PREFERENCES, type DesktopBrowserLinks, type DesktopPreferences, type DesktopState, type DesktopNotification } from './desktop-contract.ts'
+import { DEFAULT_PREFERENCES, DEFAULT_PROFILE, SAFE_MODE_PREFERENCES, type DesktopBrowserLinks, type DesktopFailureStage, type DesktopPreferences, type DesktopState, type DesktopNotification } from './desktop-contract.ts'
 import { DesktopDiagnostics } from './diagnostics.ts'
 import { withEnvFiles, type EnvLayer } from './env-file.ts'
 import { NextRecovery } from './recovery.ts'
@@ -58,6 +58,7 @@ export class NextDesktopRuntime {
   busy = false
   closing = false
   failure = ''
+  failureStage: DesktopFailureStage = 'host-boot'
   startup: Promise<void> = Promise.resolve()
   /** Main-process transport only; never copied into a DesktopState. */
   auth: { url: string; browserUrl?: string | undefined; cookie: string; token: string; injections: readonly unknown[] } | undefined
@@ -97,10 +98,11 @@ export class NextDesktopRuntime {
     this.diagnostics.developer = this.preferences.developerLogging
   }
 
-  report(error: unknown): void {
+  report(error: unknown, stage: DesktopFailureStage = 'host-boot'): void {
     if (this.closing) return
+    this.failureStage = stage
     this.failure = maskSecrets(error instanceof Error ? error.message : String(error))
-    this.diagnostics.record({ source: 'desktop', event: 'runtime.failed', level: 'error', error })
+    this.diagnostics.record({ source: 'desktop', event: 'runtime.failed', level: 'error', fields: { stage }, error })
     this.options.onFailure()
     this.options.onChange()
   }
@@ -108,6 +110,7 @@ export class NextDesktopRuntime {
   start(): Promise<void> {
     this.recoveryMode = false
     this.failure = ''
+    this.failureStage = 'host-boot'
     this.startup = this.backend.start(async () => {
       if (this.safeMode && !this.safeHome) {
         privateDirectory(this.recovery.directory)
@@ -218,7 +221,7 @@ export class NextDesktopRuntime {
     }
   }
 
-  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'features' | 'preferences' | 'phase' | 'busy' | 'failure' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs'> {
+  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'features' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs'> {
     let features = { ...DEFAULT_FEATURES }
     let profiles: string[] = []
     let checkpoint: DesktopState['checkpoint'] = null
@@ -227,7 +230,7 @@ export class NextDesktopRuntime {
     if (!this.safeMode) try { features = this.profiles.features(this.selected) } catch (error) { failure ||= maskSecrets(String(error)) }
     try { const saved = this.recovery.latest(this.selected); if (saved) checkpoint = { created: saved.created } } catch { /* Recovery remains usable without backups. */ }
     return { selected: this.selected, profiles, unavailableProfiles: profiles.filter(name => !this.profiles.selectable(name)), features, preferences: { ...this.preferences }, phase: this.recoveryMode ? 'recovery' : !this.auth && failure ? 'error' : this.backend.state.phase,
-      busy: this.busy, failure, safeMode: this.safeMode, home: this.options.home,
+      busy: this.busy, failure, failureStage: this.failureStage, safeMode: this.safeMode, home: this.options.home,
       browserUrl: this.auth && this.preferences.browserAccess && !this.safeMode ? new URL(this.auth.url).origin : null,
       lan: this.lan?.snapshot() ?? null, checkpoint, logs: this.diagnostics.snapshot() }
   }

@@ -1354,9 +1354,33 @@ it('reloads a document that rendered nothing once, then hands a second blank doc
     await vi.waitFor(() => expect(fixture.report).toHaveBeenCalledOnce(), { timeout: 5000 })
     // The message is localized from the Windows language, so match either wording.
     expect((fixture.report.mock.calls[0]![0] as Error).message).toMatch(/没有渲染出任何内容|loaded without rendering/)
+    // The failure belongs to the renderer, not to the plugin service.
+    expect(fixture.report.mock.calls[0]![1]).toBe('renderer-startup')
     expect(window.webContents.reloadIgnoringCache).toHaveBeenCalledOnce()
   } finally {
     mainDocumentTiming.probeWaitMs = 12_000
+    vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
+  }
+})
+
+it('keeps a stalled load whose client already rendered instead of entering recovery', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-stalled-rendered-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  const { mainDocumentTiming } = await import('../src/main.ts')
+  try {
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    // A forwarded route can keep `did-finish-load` pending while React has already painted the
+    // window. The stall deadline must not treat that painted document as a blank one: reloading it
+    // cleared the cache once and a second stall handed a working window to the recovery assistant.
+    window.webContents.executeJavaScript.mockResolvedValue({ mounted: true, readyState: 'complete', rootFound: true, rootElements: 1, rootTextLength: 5370, bodyElements: 6373 })
+    mainDocumentTiming.stallMs = 25
+    window.webContents.emit('did-start-loading')
+    await vi.waitFor(() => expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({ source: 'renderer', event: 'load-settled-late', level: 'info' })), { timeout: 3000 })
+    expect(window.webContents.reloadIgnoringCache).not.toHaveBeenCalled()
+    expect(fixture.report).not.toHaveBeenCalled()
+  } finally {
+    mainDocumentTiming.stallMs = 20_000
     vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true })
   }
 })

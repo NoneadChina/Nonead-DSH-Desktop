@@ -12,6 +12,10 @@ export type DesktopNotification =
   | { outcome: 'schedule-completed' | 'schedule-failed' }
 export type NotificationOutcome = DesktopNotification['outcome']
 export type DesktopSettingsPage = 'general' | 'permissions'
+/** Startup stages shared with the recovery assistant's labels. */
+export type DesktopFailureStage =
+  | 'electron-ready' | 'shell-environment' | 'runtime-bootstrap' | 'profile-selection'
+  | 'profile-composition' | 'host-boot' | 'renderer-startup' | 'health-commit'
 
 export interface DesktopPreferences {
   closeToTray: boolean
@@ -60,6 +64,8 @@ export interface DesktopState {
   phase: 'starting' | 'ready' | 'error' | 'recovery'
   busy: boolean
   failure: string
+  /** Startup phase that failed; the recovery page maps it to the "startup stopped at" label. */
+  failureStage?: DesktopFailureStage
   safeMode: boolean
   /** The selected Profile needs Desktop setup in the running official client. */
   onboarding?: boolean

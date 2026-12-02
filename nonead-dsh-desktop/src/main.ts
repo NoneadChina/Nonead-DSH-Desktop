@@ -530,10 +530,10 @@ function openMain(): void {
   browserGuests.bind(owner, (guest, name) => desktopShortcuts!.attachGuest(owner, guest, name))
   desktopShortcuts!.attach(owner)
   mainWindow.on('closed', () => { mainWindow = undefined; onboardingSurfaceActive = false })
-  mainWindow.webContents.on('render-process-gone', (_event, details) => { if (!quitting) runtime.report(new Error(`Renderer: ${details.reason}`)) })
-  mainWindow.webContents.on('preload-error', (_event, _path, error) => runtime.report(error))
+  mainWindow.webContents.on('render-process-gone', (_event, details) => { if (!quitting) runtime.report(new Error(`Renderer: ${details.reason}`), 'renderer-startup') })
+  mainWindow.webContents.on('preload-error', (_event, _path, error) => runtime.report(error, 'renderer-startup'))
   mainWindow.webContents.on('did-fail-load', (_event, code, message, _url, isMain) => {
-    if (isMain && code !== -3 && !quitting && mainWindow === owner && !owner.isDestroyed()) runtime.report(new Error(message))
+    if (isMain && code !== -3 && !quitting && mainWindow === owner && !owner.isDestroyed()) runtime.report(new Error(message), 'renderer-startup')
   })
   void loadMainDocument(owner).catch(error => runtime.report(error))
   watchMainDocument(owner)
@@ -681,9 +681,20 @@ function watchMainDocument(owner: BrowserWindow): void {
   const fail = async (event: 'load-stalled' | 'blank-document'): Promise<void> => {
     if (!alive()) return
     clearDeadline()
-    const attempt = ++attempts
     const details = await capture()
     if (!alive()) return
+    // A forwarded route can keep a response open long after React mounted (the Host owns those
+    // responses), so `did-finish-load` may never fire for a window the user is already using.
+    // Treat a stalled load that painted its client as settled instead of clearing the cache and,
+    // on the next attempt, replacing a working window with the recovery assistant.
+    if (event === 'load-stalled' && details.readable === true && details.readyState === 'complete'
+      && details.rootFound === true && Number(details.rootElements) > 0 && Number(details.rootTextLength) > 0) {
+      finished = true
+      diagnostics.record({ source: 'renderer', event: 'load-settled-late', level: 'info',
+        fields: { elapsedMs: Date.now() - startedAt, url: webContents.getURL(), ...details } })
+      return
+    }
+    const attempt = ++attempts
     diagnostics.record({ source: 'renderer', event, level: 'error',
       fields: { attempt, elapsedMs: Date.now() - startedAt, finished, url: webContents.getURL(), ...details } })
     if (attempt === 1) {
@@ -694,7 +705,7 @@ function watchMainDocument(owner: BrowserWindow): void {
       arm()
       return
     }
-    runtime.report(new Error(t('应用窗口已加载，但没有渲染出任何内容', 'The application window loaded without rendering any content')))
+    runtime.report(new Error(t('应用窗口已加载，但没有渲染出任何内容', 'The application window loaded without rendering any content')), 'renderer-startup')
   }
   /**
    * A client mounts asynchronously, so one glance right after `did-finish-load` cannot tell a slow
@@ -797,7 +808,7 @@ function watchBootDiagnostics(owner: BrowserWindow): void {
         if (probe === undefined || probe.rootChildren > 0) { stop(); return }
         diagnostics.record({ source: 'desktop', event: 'boot-deadline', level: 'error',
           fields: { elapsedMs: Date.now() - startedAt, readyState: probe.readyState, rootChildren: probe.rootChildren, splashVisible: probe.splashVisible } })
-        runtime.report(new Error(t('应用窗口在启动期限内没有显示任何内容', 'The application window did not display anything before the boot deadline')))
+        runtime.report(new Error(t('应用窗口在启动期限内没有显示任何内容', 'The application window did not display anything before the boot deadline')), 'renderer-startup')
         stop()
       })()
     }, mainDocumentTiming.bootDeadlineMs)
