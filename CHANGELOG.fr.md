@@ -42,6 +42,8 @@ Le noyau passe à dsh `0.2.3-alpha.3` (`841f76d3`), avec le runtime embarqué, l
 - **Programme d'installation** toujours un fichier unique par architecture et huit langues ; le manifeste gère les chemins longs et, si l'ancien désinstalleur renvoie 2, le remplacement sur place non atomique se poursuit.
 - **Récupération** Un premier démarrage qui ne peut pas préparer son dossier de données ou son profil ne saute plus l’assistant en silence : l’assistant de première utilisation reste actif et une erreur native s’affiche si l’Assistant de récupération ne peut pas s’ouvrir.
 
+- Correctif : si les ressources de l'interface manquent ou sont endommagées, une page d'échec sombre invitant à réinstaller s'affiche au lieu de la page blanche du système ; sous Windows 10 la composition GPU est désactivée et la fenêtre continue de dessiner même masquée, ce qui, avec la première image sombre, supprime l'écran blanc au démarrage ; le texte de démarrage suit la langue de l'interface.
+
 ## 2.3.3 — 2026-11-25
 
 Le moteur passe à dsh `0.2.3-alpha.2` (`4b399c39`) et les composants embarqués ainsi que les extensions préinstallées sont alignés sur les versions adoptables du moment.

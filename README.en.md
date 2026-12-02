@@ -39,6 +39,7 @@
 | [Relationship to upstream](#upstream) | Boundaries and division of work |
 | [Changelog](#changelog) | Version history |
 | [Known limitations](#limits) | Behaviour worth knowing in advance |
+| [Community group](#community) | QQ group and feedback |
 | [Links](#links) | Ecosystem projects |
 | [License](#license) | Licence and notices |
 
@@ -283,7 +284,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| `2.3.5` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (`841f76d3`; 420 packages re-vendored, 25 new packages, tool-executor-native/ptc/tool-office removed), with main-window blank-screen self-recovery and startup diagnostics; 26 bundled plugins (`dsh-genui` dropped, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; dual-architecture single-file installer and uninstaller in 8 languages |
+| `2.3.5` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (`841f76d3`; 420 packages re-vendored, 25 new packages, tool-executor-native/ptc/tool-office removed), with main-window blank-screen self-recovery and startup diagnostics; 26 bundled plugins (`dsh-genui` dropped, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; dual-architecture single-file installer and uninstaller in 8 languages; a missing interface document now shows a dark failure page, Windows 10 disables GPU compositing while the occluded window keeps painting, and the splash copy follows the interface language |
 | `2.3.3` | 2026-11-25 | Runtime raised to DSH `0.2.3-alpha.2` (`4b399c39`), the cordis family moved to `4.2.0-alpha.1`, and the parent-credential handshake adopted the new protocol; 27 bundled plugins (12 upgraded); `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime raised to DSH `0.2.3-alpha.1` (`d98f5d685`; 398 packages re-vendored, 24 patches rebased), desktop auth moved to a random parent credential plus `desktop-auth` IPC; 27 bundled plugins (18 upgraded); one single-file installer per architecture |
 | `2.2.14` | 2026-11-19 | Runtime raised to DSH `0.2.2-rc.5` (375 packages re-vendored, 24 patches rebased); the Agents Anywhere bridge is re-staged for rc.5 peers; 27 bundled plugins (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
@@ -308,6 +309,14 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 - **LAN access has no authentication** — it hands this machine's DSH to everyone on the same network segment.
 - **A wrong plugin `inject` service name fails silently** as a permanently pending plugin, showing up only as HTTP 4xx.
 - A local `yarn install` may rewrite the `dsh-nonead-client-skin` content fingerprint in `yarn.lock` (not reproducible across machines); **do not commit such local lockfile changes**.
+
+<a id="community"></a>
+
+## Community group
+
+<img src="docs/assets/qq-group.jpg" width="260" alt="QQ community group QR code">
+
+Scan the code to join our QQ group (902640851), talk with other users and developers, and report issues.
 
 <a id="links"></a>
 

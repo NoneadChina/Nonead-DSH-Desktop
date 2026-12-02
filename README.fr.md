@@ -39,6 +39,7 @@
 | [Relation avec l’amont](#upstream) | Frontières et répartition du travail |
 | [Journal des modifications](#changelog) | Historique des versions |
 | [Limites connues](#limits) | Comportements à connaître à l’avance |
+| [Groupe communautaire](#community) | Groupe QQ et retours |
 | [Liens](#links) | Projets de l’écosystème |
 | [Licence](#license) | Licence et mentions |
 
@@ -283,7 +284,7 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 
 | Version | Date | Points clés |
 | --- | --- | --- |
-| `2.3.5` | 2026-11-30 | Runtime porté à DSH `0.2.3-alpha.3` (`841f76d3` ; 420 paquets re-vendored, 25 nouveaux paquets, retrait de tool-executor-native/ptc/tool-office), avec auto-rétablissement de la fenêtre principale blanche et diagnostics de démarrage ; 26 greffons intégrés (`dsh-genui` retiré, `dsh-remotion` 0.13.7) ; `dshmarket` 1.85.1 ; installateur et désinstallateur monofichier pour les deux architectures en 8 langues |
+| `2.3.5` | 2026-11-30 | Runtime porté à DSH `0.2.3-alpha.3` (`841f76d3` ; 420 paquets re-vendored, 25 nouveaux paquets, retrait de tool-executor-native/ptc/tool-office), avec auto-rétablissement de la fenêtre principale blanche et diagnostics de démarrage ; 26 greffons intégrés (`dsh-genui` retiré, `dsh-remotion` 0.13.7) ; `dshmarket` 1.85.1 ; installateur et désinstallateur monofichier pour les deux architectures en 8 langues ; si les ressources de l'interface manquent, une page d'échec sombre s'affiche, Windows 10 désactive la composition GPU tandis que la fenêtre masquée continue de dessiner, et le texte de démarrage suit la langue de l'interface |
 | `2.3.3` | 2026-11-25 | Runtime porté à DSH `0.2.3-alpha.2` (`4b399c39`), la famille cordis passe à `4.2.0-alpha.1` et la poignée de main des identifiants du processus parent adopte le nouveau protocole ; 27 greffons intégrés (12 mis à jour) ; `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime porté à DSH `0.2.3-alpha.1` (`d98f5d685` ; 398 paquets re-vendored, 24 patchs rebasés), l''authentification de bureau passe à un identifiant aléatoire du processus parent + IPC `desktop-auth` ; 27 greffons intégrés (18 mis à jour) ; un installateur monofichier par architecture |
 | `2.2.14` | 2026-11-19 | Runtime porté à DSH `0.2.2-rc.5` (375 paquets re-vendored, 24 patchs rebasés) ; le pont Agents Anywhere est réempaqueté pour les peers de rc.5 ; 27 plugins embarqués (`dsh-context` 0.86.0) ; `dshmarket` 1.73.21 |
@@ -308,6 +309,14 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 - **L’accès au réseau local n’a aucune authentification** — il confie le DSH de cette machine à quiconque se trouve sur le même segment réseau.
 - **Un nom de service `inject` erroné échoue silencieusement** sous forme de plugin indéfiniment en attente, qui ne se manifeste que par un HTTP 4xx.
 - Un `yarn install` local peut réécrire l’empreinte de contenu de `dsh-nonead-client-skin` dans `yarn.lock` (non reproductible d’une machine à l’autre) ; **ne committez pas ces modifications locales du lockfile**.
+
+<a id="community"></a>
+
+## Groupe communautaire
+
+<img src="docs/assets/qq-group.jpg" width="260" alt="Code QR du groupe QQ">
+
+Scannez le code pour rejoindre notre groupe QQ (902640851), échanger avec les autres utilisateurs et développeurs et signaler des problèmes.
 
 <a id="links"></a>
 

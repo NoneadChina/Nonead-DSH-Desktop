@@ -39,6 +39,7 @@
 | [Relação com o upstream](#upstream) | Limites e divisão de trabalho |
 | [Registro de alterações](#changelog) | Histórico de versões |
 | [Limitações conhecidas](#limits) | Comportamentos que vale conhecer antes |
+| [Grupo da comunidade](#community) | Grupo de QQ e feedback |
 | [Links](#links) | Projetos do ecossistema |
 | [Licença](#license) | Licença e avisos |
 
@@ -283,7 +284,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
-| `2.3.5` | 2026-11-30 | Runtime elevado para DSH `0.2.3-alpha.3` (`841f76d3`; 420 pacotes re-vendored, 25 pacotes novos, remoção de tool-executor-native/ptc/tool-office), com autorrecuperação da janela principal em branco e diagnóstico de inicialização; 26 plugins incluídos (`dsh-genui` removido, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; instalador e desinstalador de arquivo único para ambas as arquiteturas em 8 idiomas |
+| `2.3.5` | 2026-11-30 | Runtime elevado para DSH `0.2.3-alpha.3` (`841f76d3`; 420 pacotes re-vendored, 25 pacotes novos, remoção de tool-executor-native/ptc/tool-office), com autorrecuperação da janela principal em branco e diagnóstico de inicialização; 26 plugins incluídos (`dsh-genui` removido, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; instalador e desinstalador de arquivo único para ambas as arquiteturas em 8 idiomas; sem recursos da interface a página escura de falha aparece, o Windows 10 desativa a composição por GPU enquanto a janela ocluída continua desenhando, e o texto da tela inicial segue o idioma da interface |
 | `2.3.3` | 2026-11-25 | Runtime elevado para DSH `0.2.3-alpha.2` (`4b399c39`), a família cordis sobe para `4.2.0-alpha.1` e o handshake de credenciais do processo pai adota o novo protocolo; 27 plugins incluídos (12 atualizados); `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime elevado para DSH `0.2.3-alpha.1` (`d98f5d685`; 398 pacotes re-vendored, 24 patches rebaseados), a autenticação de desktop passa a credencial aleatória do processo pai + IPC `desktop-auth`; 27 plugins incluídos (18 atualizados); um instalador de arquivo único por arquitetura |
 | `2.2.14` | 2026-11-19 | Runtime elevado para DSH `0.2.2-rc.5` (375 pacotes re-vendored, 24 patches rebaseados); a ponte Agents Anywhere é reempacotada para peers do rc.5; 27 plugins empacotados (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
@@ -308,6 +309,14 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 - **O acesso pela LAN não tem autenticação** — ele entrega o DSH desta máquina a todos no mesmo segmento de rede.
 - **Um nome de serviço `inject` errado em um plugin falha silenciosamente** como um plugin permanentemente pendente, aparecendo apenas como HTTP 4xx.
 - Um `yarn install` local pode reescrever a impressão digital de conteúdo do `dsh-nonead-client-skin` no `yarn.lock` (não reproduzível entre máquinas); **não faça commit dessas mudanças locais de lockfile**.
+
+<a id="community"></a>
+
+## Grupo da comunidade
+
+<img src="docs/assets/qq-group.jpg" width="260" alt="Código QR do grupo de QQ">
+
+Escaneie o código para entrar no nosso grupo de QQ (902640851), trocar experiências com outros usuários e desenvolvedores e relatar problemas.
 
 <a id="links"></a>
 

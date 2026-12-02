@@ -42,6 +42,8 @@ Der Kern steigt auf dsh `0.2.3-alpha.3` (`841f76d3`) – zusammen mit der mitgel
 - **Installer** weiterhin eine Datei pro Architektur und acht Sprachen; das Manifest ist langpfadfähig, und ein altes Deinstallationsprogramm mit Rückgabewert 2 setzt die nicht-atomare Ersetzung an Ort und Stelle fort.
 - **Wiederherstellung** Ein erster Start, der sein Datenverzeichnis oder Profil nicht vorbereiten kann, überspringt den Assistenten nicht mehr still: Der Erststart-Assistent bleibt aktiv, und wenn der Wiederherstellungsassistent nicht geöffnet werden kann, erscheint ein nativer Fehler.
 
+- Korrektur: Fehlen oder beschädigte Schnittstellenressourcen werden nun als dunkle Fehlerseite mit Neuinstallationshinweis statt als weiße Systemseite gezeigt; unter Windows 10 wird die GPU-Komposition deaktiviert und das Fenster zeichnet auch verdeckt weiter, was zusammen mit dem dunklen ersten Frame den weißen Startbildschirm beseitigt; der Startbildschirmtext folgt der Oberflächensprache.
+
 ## 2.3.3 — 2026-11-25
 
 Die Laufzeit wechselt auf dsh `0.2.3-alpha.2` (`4b399c39`); mitgelieferte Komponenten und vorinstallierte Plugins werden auf die aktuell übernehmbaren Versionen gebracht.

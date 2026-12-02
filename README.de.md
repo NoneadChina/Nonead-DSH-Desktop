@@ -39,6 +39,7 @@
 | [Verhältnis zum Upstream](#upstream) | Grenzen und Arbeitsteilung |
 | [Changelog](#changelog) | Versionshistorie |
 | [Bekannte Einschränkungen](#limits) | Verhalten, das Sie vorher kennen sollten |
+| [Community-Gruppe](#community) | QQ-Gruppe und Feedback |
 | [Links](#links) | Projekte im Ökosystem |
 | [License](#license) | Lizenz und Hinweise |
 
@@ -283,7 +284,7 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 
 | Version | Datum | Highlights |
 | --- | --- | --- |
-| `2.3.5` | 2026-11-30 | Runtime auf DSH `0.2.3-alpha.3` angehoben (`841f76d3`; 420 Pakete neu vendored, 25 neue Pakete, tool-executor-native/ptc/tool-office entfernt), mit Selbstheilung des leeren Hauptfensters und Startdiagnose; 26 mitgelieferte Plugins (`dsh-genui` entfernt, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; Einzeldatei-Installer und -Deinstaller für beide Architekturen in 8 Sprachen |
+| `2.3.5` | 2026-11-30 | Runtime auf DSH `0.2.3-alpha.3` angehoben (`841f76d3`; 420 Pakete neu vendored, 25 neue Pakete, tool-executor-native/ptc/tool-office entfernt), mit Selbstheilung des leeren Hauptfensters und Startdiagnose; 26 mitgelieferte Plugins (`dsh-genui` entfernt, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; Einzeldatei-Installer und -Deinstaller für beide Architekturen in 8 Sprachen; fehlende Schnittstellenressourcen zeigen eine dunkle Fehlerseite, Windows 10 deaktiviert die GPU-Komposition und das verdeckte Fenster zeichnet weiter, und der Startbildschirmtext folgt der Oberflächensprache |
 | `2.3.3` | 2026-11-25 | Runtime auf DSH `0.2.3-alpha.2` angehoben (`4b399c39`), die cordis-Familie steigt auf `4.2.0-alpha.1`, und der Parent-Credential-Handshake nutzt das neue Protokoll; 27 mitgelieferte Plugins (12 aktualisiert); `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime auf DSH `0.2.3-alpha.1` angehoben (`d98f5d685`; 398 Pakete neu vendored, 24 Patches rebased), Desktop-Auth nutzt nun eine zufällige Parent-Credential plus `desktop-auth`-IPC; 27 mitgelieferte Plugins (18 aktualisiert); ein Einzeldatei-Installer pro Architektur |
 | `2.2.14` | 2026-11-19 | Runtime auf DSH `0.2.2-rc.5` angehoben (375 Pakete neu vendored, 24 Patches rebased); Agents-Anywhere-Bridge für rc.5-Peers neu gepackt; 27 mitgelieferte Plugins (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
@@ -308,6 +309,14 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 - **Der LAN-Zugriff hat keine Authentifizierung** – er übergibt das DSH dieses Rechners an alle im selben Netzsegment.
 - **Ein falscher `inject`-Dienstname eines Plugins scheitert stillschweigend** als dauerhaft ausstehendes Plugin und zeigt sich nur als HTTP-4xx.
 - Ein lokales `yarn install` kann den Inhaltsfingerabdruck von `dsh-nonead-client-skin` in `yarn.lock` neu schreiben (nicht maschinenübergreifend reproduzierbar); **committen Sie solche lokal erzeugten Lockfile-Änderungen nicht**.
+
+<a id="community"></a>
+
+## Community-Gruppe
+
+<img src="docs/assets/qq-group.jpg" width="260" alt="QR-Code der QQ-Gruppe">
+
+Scannen Sie den Code, um unserer QQ-Gruppe (902640851) beizutreten, sich mit anderen Nutzern und Entwicklern auszutauschen und Probleme zu melden.
 
 <a id="links"></a>
 

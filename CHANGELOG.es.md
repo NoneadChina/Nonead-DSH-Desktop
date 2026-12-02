@@ -42,6 +42,8 @@ El núcleo pasa a dsh `0.2.3-alpha.3` (`841f76d3`), y con él el runtime incluid
 - **Instalador** sigue siendo un único archivo por arquitectura y ocho idiomas; el manifiesto admite rutas largas y, si un desinstalador anterior devuelve 2, continúa con una sustitución en el sitio no atómica.
 - **Recuperación** Un primer inicio que no puede preparar su directorio de datos o perfil ya no omite el asistente en silencio: el asistente de primer uso sigue activo y se muestra un error nativo si el Asistente de recuperación no puede abrirse.
 
+- Corrección: si faltan o están dañados los recursos de la interfaz, se muestra una página de fallo oscura que pide reinstalar en lugar de la página blanca del sistema; en Windows 10 se desactiva la composición por GPU y la ventana sigue pintando aunque quede oculta, lo que junto con el primer fotograma oscuro elimina el arranque en blanco; el texto de inicio sigue el idioma de la interfaz.
+
 ## 2.3.3 — 2026-11-25
 
 El runtime pasa a dsh `0.2.3-alpha.2` (`4b399c39`) y los componentes incluidos y los plugins preinstalados se actualizan a las versiones adoptables actuales.

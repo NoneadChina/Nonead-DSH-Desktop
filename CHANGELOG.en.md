@@ -43,6 +43,8 @@ The runtime moved to dsh `0.2.3-alpha.3` (`841f76d3`), and the bundled runtime, 
 - **Recovery** A first launch that cannot prepare its data directory or Profile no longer skips the wizard silently: the first-run wizard stays armed, and a native error appears when Recovery Assistant cannot open.
 - **Window** A main window that finishes loading without rendering a single element no longer waits silently: the shell reloads it once without cache, and a still-empty document opens Recovery Assistant with a `blank-document` diagnostic (including the attempt count) instead of leaving a white window (patch, 2026-11-30).
 
+- Fix: a missing or damaged interface document now shows a dark failure page that asks for a reinstall instead of the platform's white page; Windows 10 disables GPU compositing and the window keeps painting while occluded, which together with the dark first frame removes the blank startup screen; the splash copy follows the interface language.
+
 ## 2.3.3 — 2026-11-25
 
 The runtime moves to dsh `0.2.3-alpha.2` (`4b399c39`), with the bundled components and preinstalled plugins refreshed to the current adoptable versions.

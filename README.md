@@ -39,6 +39,7 @@
 | [与上游的关系](#upstream) | 边界与分工 |
 | [更新日志](#changelog) | 版本变更记录 |
 | [已知限制](#limits) | 需要提前知道的行为 |
+| [交流沟通群](#community) | QQ 群与反馈 |
 | [友情链接](#links) | 生态项目 |
 | [License](#license) | 许可与声明 |
 
@@ -283,7 +284,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `2.3.5` | 2026-11-30 | 运行时升到 DSH `0.2.3-alpha.3`（`841f76d3`；420 包重新 vendored、25 个新包、移除 tool-executor-native/ptc/tool-office），补上主窗口白屏自愈与启动诊断；随包插件 26 个（移出 `dsh-genui`，`dsh-remotion` 0.13.7）；`dshmarket` 1.85.1；双架构单文件安装器与卸载器按 8 种语言出包 |
+| `2.3.5` | 2026-11-30 | 运行时升到 DSH `0.2.3-alpha.3`（`841f76d3`；420 包重新 vendored、25 个新包、移除 tool-executor-native/ptc/tool-office），补上主窗口白屏自愈与启动诊断；随包插件 26 个（移出 `dsh-genui`，`dsh-remotion` 0.13.7）；`dshmarket` 1.85.1；双架构单文件安装器与卸载器按 8 种语言出包；界面资源缺失时改显示深色失败页、Windows 10 关闭 GPU 合成并保持遮挡时绘制、启动页文案跟随界面语言 |
 | `2.3.3` | 2026-11-25 | 运行时升到 DSH `0.2.3-alpha.2`（`4b399c39`），cordis 家族升到 `4.2.0-alpha.1`，父进程凭据握手改用新协议；随包插件 27 个（12 个升级）；`dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | 运行时升到 DSH `0.2.3-alpha.1`（`d98f5d685`；398 包重新 vendored、24 个补丁重定基），桌面认证改为父进程随机凭据 + `desktop-auth` IPC；随包插件 27 个（18 个升级）；按架构各出一份单文件安装器 |
 | `2.2.14` | 2026-11-19 | 运行时升到 DSH `0.2.2-rc.5`（375 包重新 vendored、24 个补丁重定基），Agents Anywhere 桥接按 rc.5 peer 重新打包；随包插件 27 个（`dsh-context` 0.86.0）；`dshmarket` 1.73.21 |
@@ -308,6 +309,14 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 - **局域网访问无鉴权**，等同于把本机 DSH 交给同网段所有人。
 - **插件 `inject` 服务名写错会静默 pending**，不产生警告，只表现为相关接口 4xx。
 - 本机 `yarn install` 可能改写 `yarn.lock` 中 `dsh-nonead-client-skin` 的内容指纹（跨机器不可复现），**不要提交这类本机产出的锁文件改动**。
+
+<a id="community"></a>
+
+## 交流沟通群
+
+<img src="docs/assets/qq-group.jpg" width="260" alt="QQ 交流群二维码">
+
+扫码加入 QQ 交流群（群号：902640851），与其他用户和开发者交流使用心得、反馈问题。
 
 <a id="links"></a>
 
