@@ -1,11 +1,11 @@
 # Multi-language document consistency record. Every language carries equal authority.
 # Update every file and record their Git blob hashes after editing any side.
-README.md: f97abb9866e407f56d0d5333436b4234ceda6df2
-README.zh.md: f97abb9866e407f56d0d5333436b4234ceda6df2
-README.en.md: e0a41f2548f957724124c0afa8bb376eedf482da
-README.ja.md: d47001476720df48c8bb8fd3eb3916d3a58f28c5
-README.es.md: 48059aa4ca18b5112683be04bd2bd4a26f3d24db
-README.fr.md: 07d5bce42cd1829d841a1d22622b224923c38ead
-README.de.md: d67da30d1ebff986aef06c1fc4cb6da756152f53
-README.ru.md: 68a2623338d910db901cc07b220ff67d0dec2fcb
-README.pt.md: 3aa0c9360ad78dbe8d6516465cbcd7da0941e1d2
+README.md: 8e9ce0258fa80c4d7f4a8906e996848e8be1a5a2
+README.zh.md: 8e9ce0258fa80c4d7f4a8906e996848e8be1a5a2
+README.en.md: 193ce9eb5374e4f65bd234644e3d394063ca5b3e
+README.ja.md: c97a9a0cc4cb96775dbc0e64292280032a14a7e3
+README.es.md: 65a4eec876fcecec5fc3437b95b41b56e67ce211
+README.fr.md: 9780e8d935310ddc109049a3247e12e51d9deadc
+README.de.md: b4e1d92487fe9dd2080ef3f097ddd295e4bf4374
+README.ru.md: a6220f9fe54ef5b18c11752512120772ca078136
+README.pt.md: 44c3eaa060d9206813b31b91c788a0c9b8c9f483
