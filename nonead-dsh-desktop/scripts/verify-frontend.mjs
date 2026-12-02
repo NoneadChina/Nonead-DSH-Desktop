@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
-import { APP_BOOT_SCRIPT, BOOT_ERROR_SCRIPT, SPLASH_MARKUP, serveWebDocument } from '../lib/web-document.js'
+import { APP_BOOT_SCRIPT, BOOT_ERROR_SCRIPT, SPLASH_SENTINEL_CLOSE, SPLASH_SENTINEL_OPEN, serveWebDocument } from '../lib/web-document.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
@@ -15,9 +15,11 @@ const local = await serveWebDocument(new Request('dsh-app://app/'), webRoot)
 const html = await local.text()
 assert.equal(local.status, 200)
 assert.ok(html.includes('<style id="nonead-dsh-desktop-loading-style">'), 'Next must style the document before the official boot page loads')
+assert.ok(html.includes(SPLASH_SENTINEL_OPEN) && html.includes(SPLASH_SENTINEL_CLOSE),
+  'The pre-paint splash must be a strip-marked block')
 assert.equal(html.replace(/<style id="nonead-dsh-desktop-loading-style">[\s\S]*?<\/style>/u, '')
   .replace(BOOT_ERROR_SCRIPT, '')
-  .replace(SPLASH_MARKUP, '')
+  .replace(/<!--nonead-dsh-desktop-splash-->[\s\S]*?<!--\/nonead-dsh-desktop-splash-->/u, '')
   .replace(APP_BOOT_SCRIPT, ''), official)
 assert.ok(html.includes('/assets/'), 'Official production frontend must carry built assets')
 

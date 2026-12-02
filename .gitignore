@@ -104,3 +104,6 @@ vendor/agents-anywhere/*.tgz
 # Local NSIS packaging scratch (tracked scripts were removed 2026-11-14).
 /.nsis-build/
 /.nsis-verify/
+
+# Scratch produced by local verification scripts.
+/tmp/

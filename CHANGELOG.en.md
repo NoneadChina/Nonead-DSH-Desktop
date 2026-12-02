@@ -33,6 +33,7 @@ A kernel-follow release that moves the desktop shells and bundled components ont
 - **First frame** The main window paints its `#0f1115` backdrop as soon as it is created and shows the branded boot page (NONEAD DEEPSEEK HARNESS + progress bar) while loading, so it is never blank.
 - **Reporting** The bootstrap script registers `error` / `unhandledrejection` first and reports to the main process through the desktop bridge before the app mounts, opening the recovery assistant instead of failing silently.
 - **Diagnostics** A 120-second boot deadline, per-second `boot-trace` samples and all bootstrap console output now go to the log; a hidden `#root` with no visible wizard records `onboarding-surface-hidden` and self-heals once.
+- Fixes: a missing or damaged interface now shows a dark failure page with a reinstall hint instead of the system's white page; Windows 10 disables GPU compositing and the window keeps painting while occluded, which together with the dark first frame removes the startup flash; the splash copy follows the interface language.
 
 ## 2.3.4 — 2026-11-26
 

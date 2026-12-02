@@ -1,7 +1,7 @@
 /** Electron-only tray, materials, and user-turn notifications. */
 import { unpackedPath } from './asar-archive-policy.ts'
 import { join } from 'node:path'
-import { Menu, nativeImage, nativeTheme, Notification, Tray, type BrowserWindow } from 'electron'
+import { Menu, nativeImage, Notification, Tray, type BrowserWindow } from 'electron'
 import { desktopMenu } from './desktop-menu.ts'
 import { notificationCopy, notificationEnabled } from './notifications.ts'
 import type { DesktopCommand, DesktopPreferences, DesktopState, DesktopNotification } from './desktop-contract.ts'
@@ -9,10 +9,16 @@ import { windowMaterial } from './window-material.ts'
 import { IPC } from './ipc.ts'
 import { updateLabel } from './update-state.ts'
 
+/**
+ * The transparent material paints nothing, so the page's background shows through; an opaque
+ * material gets the same always-dark fill as the first paint, whatever the system theme is.
+ */
+const NATIVE_DESKTOP_FILL = '#0f1115'
+
 export function applyWindowMaterial(window: BrowserWindow, preferences: DesktopPreferences): void {
   const material = windowMaterial(preferences)
   if (process.platform === 'darwin') window.setVibrancy(material === 'transparent' ? 'sidebar' : null)
-  window.setBackgroundColor(material === 'off' ? nativeTheme.shouldUseDarkColors ? '#1b1b1c' : '#f9fafb' : '#00000000')
+  window.setBackgroundColor(material === 'off' ? NATIVE_DESKTOP_FILL : '#00000000')
   window.webContents.send(IPC.material, material)
 }
 

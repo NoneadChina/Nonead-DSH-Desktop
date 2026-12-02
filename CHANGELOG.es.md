@@ -33,6 +33,7 @@ Una versión de seguimiento del núcleo que lleva los shells de escritorio y los
 - **Primer fotograma** La ventana principal pinta su fondo `#0f1115` en cuanto se crea y muestra la página de arranque de marca (NONEAD DEEPSEEK HARNESS + barra de progreso) durante la carga, de modo que nunca queda en blanco.
 - **Notificación** El script de arranque registra primero `error` / `unhandledrejection` y lo reporta al proceso principal por el puente de escritorio antes de montar la app, abriendo el asistente de recuperación en lugar de fallar en silencio.
 - **Diagnóstico** Un plazo de arranque de 120 s, muestras `boot-trace` cada segundo y toda la consola del arranque van al registro; un `#root` oculto sin asistente visible anota `onboarding-surface-hidden` y se autorrepara una vez.
+- Correcciones: si faltan o están dañados los recursos de la interfaz, se muestra una página de error oscura con la indicación de reinstalar en lugar de la página blanca del sistema; en Windows 10 se desactiva la composición por GPU y la ventana sigue dibujándose aunque esté oculta, lo que junto con el primer fotograma oscuro elimina el destello blanco del arranque; el texto de la pantalla de inicio sigue el idioma de la interfaz.
 
 ## 2.3.4 — 2026-11-26
 

@@ -33,6 +33,7 @@ Eine Kernel-Folgeversion, die die Desktop-Shells und mitgelieferten Komponenten 
 - **Erstes Bild** Das Hauptfenster zeichnet sofort nach dem Erstellen den Hintergrund `#0f1115` und zeigt während des Ladens die Marken-Startseite (NONEAD DEEPSEEK HARNESS + Fortschrittsbalken) – nie mehr ein weißes Fenster.
 - **Meldung** Das Bootstrap-Skript registriert zuerst `error` / `unhandledrejection` und meldet über die Desktop-Brücke an den Hauptprozess, bevor die App mountet; der Wiederherstellungsassistent öffnet sich statt eines stillen Fehlschlags.
 - **Diagnose** Startfrist von 120 s, `boot-trace`-Samples pro Sekunde und die gesamte Bootstrap-Konsole landen im Log; ein verborgenes `#root` ohne sichtbaren Assistenten protokolliert `onboarding-surface-hidden` und heilt sich einmal selbst.
+- Fehlerbehebungen: Fehlen oder beschädigt die Oberflächenressourcen, erscheint statt der weißen Systemseite eine dunkle Fehlerseite mit Neuinstallationshinweis; unter Windows 10 wird die GPU-Komposition abgeschaltet und das Fenster zeichnet auch verdeckt weiter, was zusammen mit dem dunklen ersten Frame den weißen Startblitz beseitigt; der Text des Startbildschirms folgt der Oberflächensprache.
 
 ## 2.3.4 — 2026-11-26
 

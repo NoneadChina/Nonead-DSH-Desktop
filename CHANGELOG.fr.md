@@ -33,6 +33,7 @@ Une version de suivi du noyau qui aligne les shells de bureau et les composants 
 - **Première image** La fenêtre principale peint son fond `#0f1115` dès sa création et affiche la page de démarrage de marque (NONEAD DEEPSEEK HARNESS + barre de progression) pendant le chargement : plus jamais d’écran blanc.
 - **Signalement** Le script d'amorçage enregistre d'abord `error` / `unhandledrejection` et le signale au processus principal via le pont de bureau avant le montage de l'application, en ouvrant l'assistant de récupération au lieu d'échouer en silence.
 - **Diagnostic** Délai de démarrage de 120 s, échantillons `boot-trace` chaque seconde et toute la console d’amorçage vont au journal ; un `#root` masqué sans assistant visible note `onboarding-surface-hidden` et s’auto-répare une fois.
+- Correctifs : si les ressources de l'interface manquent ou sont endommagées, une page d'échec sombre invitant à réinstaller s'affiche au lieu de la page blanche du système ; sous Windows 10, la composition GPU est désactivée et la fenêtre continue de se dessiner même masquée, ce qui, avec la première image sombre, supprime le flash blanc au démarrage ; le texte de l'écran de démarrage suit la langue de l'interface.
 
 ## 2.3.4 — 2026-11-26
 

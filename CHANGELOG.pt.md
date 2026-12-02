@@ -33,6 +33,7 @@ Versão de acompanhamento do kernel que leva os shells de desktop e os component
 - **Primeiro quadro** A janela principal pinta o fundo `#0f1115` assim que é criada e mostra a página de inicialização da marca (NONEAD DEEPSEEK HARNESS + barra de progresso) durante o carregamento, nunca ficando em branco.
 - **Reporte** O script de inicialização registra primeiro `error` / `unhandledrejection` e reporta ao processo principal pelo bridge de desktop antes de montar o app, abrindo o assistente de recuperação em vez de falhar em silêncio.
 - **Diagnóstico** Prazo de inicialização de 120 s, amostras `boot-trace` por segundo e todo o console de inicialização vão para o log; um `#root` oculto sem assistente visível registra `onboarding-surface-hidden` e se autorrecupera uma vez.
+- Correções: se os recursos da interface estiverem ausentes ou danificados, uma página de falha escura com a indicação de reinstalar é exibida em vez da página branca do sistema; no Windows 10 a composição por GPU é desativada e a janela continua a desenhar mesmo oculta, o que, junto com o primeiro quadro escuro, elimina o clarão branco na inicialização; o texto da tela de abertura segue o idioma da interface.
 
 ## 2.3.4 — 2026-11-26
 
