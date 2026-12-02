@@ -53,6 +53,7 @@
 | [Relation avec l’amont](#upstream) | Frontières et répartition du travail |
 | [Journal des modifications](#changelog) | Historique des versions |
 | [Limites connues](#limits) | Comportements à connaître à l’avance |
+| [Communauté](#community) | Groupe QQ et communauté |
 | [Liens](#links) | Projets de l’écosystème |
 | [Licence](#license) | Licence et mentions |
 
@@ -322,6 +323,14 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 - **L’accès au réseau local n’a aucune authentification** — il confie le DSH de cette machine à quiconque se trouve sur le même segment réseau.
 - **Un nom de service `inject` erroné échoue silencieusement** sous forme de plugin indéfiniment en attente, qui ne se manifeste que par un HTTP 4xx.
 - Un `yarn install` local peut réécrire l’empreinte de contenu de `dsh-nonead-client-skin` dans `yarn.lock` (non reproductible d’une machine à l’autre) ; **ne committez pas ces modifications locales du lockfile**.
+
+<a id="community"></a>
+
+## Communauté
+
+Groupe QQ : **902640851** — scannez le code ci-dessous pour rejoindre.
+
+![Code QR du groupe QQ de la communauté Nonead DeepSeek](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 

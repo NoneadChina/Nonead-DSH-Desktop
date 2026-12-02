@@ -53,6 +53,7 @@
 | [与上游的关系](#upstream) | 边界与分工 |
 | [更新日志](#changelog) | 版本变更记录 |
 | [已知限制](#limits) | 需要提前知道的行为 |
+| [交流沟通群](#community) | QQ 群与社区交流 |
 | [友情链接](#links) | 生态项目 |
 | [License](#license) | 许可与声明 |
 
@@ -322,6 +323,14 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 - **局域网访问无鉴权**，等同于把本机 DSH 交给同网段所有人。
 - **插件 `inject` 服务名写错会静默 pending**，不产生警告，只表现为相关接口 4xx。
 - 本机 `yarn install` 可能改写 `yarn.lock` 中 `dsh-nonead-client-skin` 的内容指纹（跨机器不可复现），**不要提交这类本机产出的锁文件改动**。
+
+<a id="community"></a>
+
+## 交流沟通群
+
+QQ 群：**902640851**，扫码加入：
+
+![Nonead DeepSeek 交流群二维码](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 

@@ -53,6 +53,7 @@
 | [Relação com o upstream](#upstream) | Limites e divisão de trabalho |
 | [Registro de alterações](#changelog) | Histórico de versões |
 | [Limitações conhecidas](#limits) | Comportamentos que vale conhecer antes |
+| [Comunidade](#community) | Grupo de QQ e comunidade |
 | [Links](#links) | Projetos do ecossistema |
 | [Licença](#license) | Licença e avisos |
 
@@ -322,6 +323,14 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 - **O acesso pela LAN não tem autenticação** — ele entrega o DSH desta máquina a todos no mesmo segmento de rede.
 - **Um nome de serviço `inject` errado em um plugin falha silenciosamente** como um plugin permanentemente pendente, aparecendo apenas como HTTP 4xx.
 - Um `yarn install` local pode reescrever a impressão digital de conteúdo do `dsh-nonead-client-skin` no `yarn.lock` (não reproduzível entre máquinas); **não faça commit dessas mudanças locais de lockfile**.
+
+<a id="community"></a>
+
+## Comunidade
+
+Grupo de QQ: **902640851** — escaneie o código para entrar.
+
+![Código QR do grupo de QQ da comunidade Nonead DeepSeek](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 

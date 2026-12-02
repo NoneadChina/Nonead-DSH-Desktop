@@ -53,6 +53,7 @@
 | [Relationship to upstream](#upstream) | Boundaries and division of work |
 | [Changelog](#changelog) | Version history |
 | [Known limitations](#limits) | Behaviour worth knowing in advance |
+| [Community](#community) | QQ group and community chat |
 | [Links](#links) | Ecosystem projects |
 | [License](#license) | Licence and notices |
 
@@ -322,6 +323,14 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 - **LAN access has no authentication** — it hands this machine's DSH to everyone on the same network segment.
 - **A wrong plugin `inject` service name fails silently** as a permanently pending plugin, showing up only as HTTP 4xx.
 - A local `yarn install` may rewrite the `dsh-nonead-client-skin` content fingerprint in `yarn.lock` (not reproducible across machines); **do not commit such local lockfile changes**.
+
+<a id="community"></a>
+
+## Community
+
+QQ group: **902640851** — scan the code below to join:
+
+![Nonead DeepSeek community QQ group QR code](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 

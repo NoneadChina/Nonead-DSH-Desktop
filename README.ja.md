@@ -53,6 +53,7 @@
 | [上流との関係](#upstream) | 境界と役割分担 |
 | [更新履歴](#changelog) | バージョンの変更履歴 |
 | [既知の制限](#limits) | 事前に知っておきたい動作 |
+| [コミュニティ](#community) | QQ グループとコミュニティ |
 | [リンク](#links) | エコシステムのプロジェクト |
 | [License](#license) | ライセンスと表明 |
 
@@ -322,6 +323,14 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 - **LAN アクセスには認証がありません** — 同じネットワークセグメントの全員に、このコンピューターの DSH を引き渡すことになります。
 - **プラグインの `inject` サービス名を間違えると静かに pending になります** — 警告は出ず、関連する API の 4xx としてのみ現れます。
 - ローカルでの `yarn install` により、`yarn.lock` にある `dsh-nonead-client-skin` の内容フィンガープリントが書き換わることがあります（マシン間で再現できません）。**このようなローカル生成の lockfile 変更はコミットしないでください**。
+
+<a id="community"></a>
+
+## コミュニティ
+
+QQ グループ：**902640851**。以下の QR コードをスキャンして参加できます。
+
+![Nonead DeepSeek コミュニティ QQ グループの QR コード](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 
