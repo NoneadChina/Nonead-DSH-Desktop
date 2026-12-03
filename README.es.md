@@ -202,6 +202,17 @@ La raíz es un espacio de trabajo de Yarn `4.18.0` (`nodeLinker: node-modules`) 
 
 ## Compilación desde el código fuente
 
+### Repositorios
+
+El mismo código se replica en cuatro repositorios; cualquiera sirve para clonar, abrir issues y consultar el historial de versiones.
+
+| Repositorio | URL |
+| --- | --- |
+| GitLab interno (principal) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Requisitos
 
 - Node.js `^24.22.3` o `>=26.13.1`

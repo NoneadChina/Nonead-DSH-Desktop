@@ -202,6 +202,17 @@ Windows ARM64 доступен только как **экспериментал�
 
 ## Сборка из исходного кода
 
+### Репозитории
+
+Один и тот же код зеркалируется в четырёх репозиториях; любой из них подходит для клонирования, issue и истории релизов.
+
+| Репозиторий | URL |
+| --- | --- |
+| Внутренний GitLab (основной) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Требования
 
 - Node.js `^24.22.3` или `>=26.13.1`

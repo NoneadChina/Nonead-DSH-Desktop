@@ -202,6 +202,17 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 
 ## 从源码开发
 
+### 代码托管
+
+同一份代码同步托管在四个仓库，任选其一即可克隆、提交 issue 与查看发布记录。
+
+| 仓库 | 地址 |
+| --- | --- |
+| 内部 GitLab（主库） | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### 环境要求
 
 - Node.js `^24.22.3` 或 `>=26.13.1`

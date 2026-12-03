@@ -202,6 +202,17 @@ Das Root-Verzeichnis ist ein Yarn-`4.18.0`-Workspace (`nodeLinker: node-modules`
 
 ## Aus dem Quellcode bauen
 
+### Repositories
+
+Derselbe Code wird in vier Repositories gespiegelt; jedes davon lässt sich klonen und für Issues sowie Release-Verlauf nutzen.
+
+| Repository | URL |
+| --- | --- |
+| Internes GitLab (primär) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Voraussetzungen
 
 - Node.js `^24.22.3` oder `>=26.13.1`

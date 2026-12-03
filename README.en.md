@@ -202,6 +202,17 @@ The root is a Yarn `4.18.0` workspace (`nodeLinker: node-modules`) with the foll
 
 ## Building from source
 
+### Repositories
+
+The same code is mirrored to four repositories; any of them works for cloning, issues and release history.
+
+| Repository | URL |
+| --- | --- |
+| Internal GitLab (primary) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Requirements
 
 - Node.js `^24.22.3` or `>=26.13.1`

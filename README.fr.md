@@ -202,6 +202,17 @@ La racine est un espace de travail Yarn `4.18.0` (`nodeLinker: node-modules`) do
 
 ## Construire depuis les sources
 
+### Dépôts
+
+Le même code est répliqué sur quatre dépôts ; n'importe lequel permet de cloner, d'ouvrir des issues et de consulter l'historique des versions.
+
+| Dépôt | URL |
+| --- | --- |
+| GitLab interne (principal) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Prérequis
 
 - Node.js `^24.22.3` ou `>=26.13.1`

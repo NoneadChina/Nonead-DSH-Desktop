@@ -202,6 +202,17 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 
 ## ソースからのビルド
 
+### リポジトリ
+
+同じコードを 4 つのリポジトリで同期しています。いずれからでもクローン、Issue、リリース履歴を利用できます。
+
+| リポジトリ | URL |
+| --- | --- |
+| 社内 GitLab（メイン） | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### 環境要件
 
 - Node.js `^24.22.3` または `>=26.13.1`
