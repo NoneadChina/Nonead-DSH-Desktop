@@ -5,6 +5,7 @@ import { cleanupDisposableTree } from '../../dsh-plugin-desktop-beta/src/disposa
 import { join } from 'node:path'
 import { DesktopBackendController } from './backend-controller.ts'
 import { DesktopHostFatalError, DesktopHostProcess, type DesktopPlatformLoginRequest } from './host-process.ts'
+import { awaitHostStart } from './host-start-watchdog.ts'
 import { DesktopPreferenceStore, parsePreferences } from './desktop-preferences.ts'
 import { DEFAULT_FEATURES, NextProfiles } from './profiles.ts'
 import { DEFAULT_PREFERENCES, DEFAULT_PROFILE, SAFE_MODE_PREFERENCES, type DesktopBrowserLinks, type DesktopFailureStage, type DesktopPreferences, type DesktopState, type DesktopNotification } from './desktop-contract.ts'
@@ -312,13 +313,19 @@ export class NextDesktopRuntime {
     this.hostProcess = host
     return {
       start: async (): Promise<void> => {
-        let timer: ReturnType<typeof setTimeout> | undefined
         const started = this.diagnostics.operation('desktop', 'host.start', { profile, safeMode: this.safeMode })
         try {
-          const ready = await Promise.race([host.start(), new Promise<never>((_resolve, reject) => {
-            timer = setTimeout(() => reject(new Error('Host startup exceeded 60 seconds')), 60_000)
-            timer.unref()
-          })]).finally(() => clearTimeout(timer))
+          // Elapsed time cannot decide this start: mounting the Profile is unbounded work and the
+          // same Profile has ranged from 2.4s to 44.7s on one machine. Silence decides instead, so
+          // a boot that is merely slow is allowed to finish and reaches `ready` below.
+          const ready = await awaitHostStart(host.start(), {
+            lastActivity: () => host.lastActivity(),
+            onSlow: elapsedMs => {
+              this.diagnostics.record({ source: 'desktop', event: 'host.start.slow', level: 'warn',
+                fields: { profile, safeMode: this.safeMode, elapsedMs, lastActivityAgeMs: Date.now() - host.lastActivity() } })
+              this.diagnostics.append(`Host start passed ${String(Math.round(elapsedMs / 1000))}s; waiting for progress instead of failing`, 'warn')
+            },
+          })
           const url = new URL(ready.url)
           if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1') throw new Error('Next Host must use loopback HTTP')
           if (!ready.injections) throw new Error('Next Host omitted Web boot injections')
