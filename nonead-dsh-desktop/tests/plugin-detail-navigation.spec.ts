@@ -41,6 +41,8 @@ function fixture() {
         return [hookState[index], (value: unknown) => { hookState[index] = value }]
       },
       useEffect() {}, useId: () => 'description', useRef: () => ({ current: null }),
+      /** 0.2.3-alpha.4 的官方页面用 useCallback/useMemo 缓存回调，测试里按直通实现即可。 */
+      useCallback: (callback: unknown) => callback, useMemo: (factory: () => unknown) => factory(),
     }
     if (id === 'react-dom') return {}
     if (id === '@deepseek-ai/dsh-client-ui-primitives' || id === '@deepseek-ai/dsh-client-ui-primitives/client') return new Proxy({}, { get: (_, name) => (props: Node['props']) => jsx(String(name), props) })
@@ -180,7 +182,8 @@ it('preserves ordinary official cards and their navigation when no overview entr
   expect(groups(list)).toEqual(['basic', 'extensions'])
   expect(cardCount(list)).toBe(3)
   const card = nodes(list).find(node => typeof node.type === 'function' && node.type.name === 'PackageCard' && node.props.pkg.name === 'official-team')!
-  card.props.onOpen()
+  /** 0.2.3-alpha.4 的 PackageCard 把 pkg 交给 onOpen(pkg)，不再是零参回调。 */
+  card.props.onOpen(card.props.pkg)
   expect(component(app.page(), 'PackageDetail')?.props.pkg.name).toBe('official-team')
 })
 
@@ -243,7 +246,7 @@ it('keeps an official optional bundle in the extensions group with its artwork, 
   inspector.enabled = true
   const activeHead = component(render(findCard()), 'CardHead')!
   expect(switchOf(component(activeHead.props.end, 'EnableSwitch')!).props.checked).toBe(true)
-  card.props.onOpen()
+  card.props.onOpen(card.props.pkg)
   const detail = render(component(app.page(), 'PackageDetail')!)
   expect(component(detail, 'RowsSection')?.props.rows).toEqual(inspector.rows)
   const top = component(detail, 'DetailTop')!

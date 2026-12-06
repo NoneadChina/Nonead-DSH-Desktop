@@ -13,6 +13,17 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) und in der Commit-Historie.
 
+## 2.3.8 — 2026-12-06
+
+Eine Kernel-Folgversion: Desktop-Shell und mitgelieferte Komponenten folgen dem neuen Kernel.
+
+- Laufzeit: DSH wird auf `0.2.3-alpha.4` aktualisiert, der Upstream-Pin wandert auf `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`; die mitgelieferte Laufzeit umfasst nun 436 Pakete (16 neu, 0 ausgemustert), und alle `@deepseek-ai/dsh*`-Abhängigkeiten beider Desktop-Workspaces, `upstream-reference.json` sowie die Root-resolutions folgen dem neuen Pin.
+- Build: die 25 Desktop-Anpassungspatches werden auf `@0.2.3-alpha.4` neu aufgesetzt und bestehen jeweils die Vorwärtsanwendung gegen die offiziellen Artefakte; `sync-vendored-runtime --write` hat alle 436 Pakete für die Kanäle stable und beta geprüft. Die Ausblend- und Übersichts-Slots der Plugin-Liste sowie die Schaltfläche „Mit Windows auswählen“ des Ordnerdialogs werden auf die Slots und die `labels`-Schnittstelle des neuen Kernels übertragen.
+- Toolchain: `@deepseek-ai/cordis` geht auf 4.2.0-alpha.3, `@deepseek-ai/schemastery` auf 3.20.0-alpha.3 und `@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` auf 1.2.0-alpha.3 – im Rahmen der vom Kern deklarierten Bereiche, zusammen mit `cosmokit` 1.10.0-alpha.3. Zugleich entfallen die doppelten alpha.2- und alpha.3-Kopien desselben Pakets in `node_modules` (zwei `Context`-Typen, weshalb die Typprüfung vor dem Packen fehlschlug). Die Tarballs der cordis-Familie liegen in `vendor/cordis/` und werden beim Download per Integrity geprüft.
+- Mitgelieferte Komponenten: `dshmarket` geht auf 1.86.1, der Desktop-Patch wandert in den neuen Manifest-Kontext (15 Hunks in 4 Dateien) und `market:check` ist grün; die AA-Brücke für Fernsteuerung vom Telefon wird für die alpha.4-Peers als `2.2.0-desktop.caa12e7a2c181.r19879698` neu gebaut.
+- Kernel-Schnittstelle: das mitgelieferte Set erhält `dsh-remote-config`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-auto-resume`, `dsh-tool-environment`, `dsh-fs-env`, `dsh-util-bwrap`, `dsh-util-file-operations`, `dsh-client-ui-react`, `dsh-client-ui-environment`, `dsh-client-ui-im-connector`, `dsh-im-connector`, `dsh-im-connector-lark`, `dsh-im-connector-qq`, `dsh-im-telegram-store`, insgesamt 16 Pakete.
+- Installer: die NSIS-Einzeltdatei-Installer für Windows x64 und arm64 werden mit der neuen Laufzeit neu gebaut; die Oberfläche in acht Sprachen, das Folgen der Windows-Anzeigesprache, das Schließen laufender Programme vor Installation und Deinstallation sowie die Wiederverwendung des vorhandenen Installationsordners bei Upgrades bleiben unverändert.
+
 ## 2.3.6 — 2026-11-30
 
 Eine Kernel-Folgeversion, die die Desktop-Shells und mitgelieferten Komponenten auf die neue Laufzeit hebt:

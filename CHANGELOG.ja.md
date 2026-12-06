@@ -13,6 +13,17 @@
 - エントリには「ユーザーが認識できる変更」と「メンテナーが知っておくべき境界の変更」だけを書き、単なるリファクタリングは独立した項目にしません。
 - それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）とコミットログを参照してください。
 
+## 2.3.8 — 2026-12-06
+
+カーネル追従リリースです。デスクトップシェルと同梱コンポーネントを新しいカーネルに合わせます。
+
+- ランタイム：DSH を `0.2.3-alpha.4` に更新し、上流 pin を `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` に変更しました。同梱ランタイムは 436 パッケージ（新規 16、廃止 0）となり、両デスクトップワークスペースの `@deepseek-ai/dsh*` 依存、`upstream-reference.json`、ルートの resolutions が新しい pin に追随します。
+- ビルド：25 個のデスクトップ向けカスタマイズパッチを `@0.2.3-alpha.4` に再適用し、いずれも公式成果物に対する前方適用チェックを通過しました。`sync-vendored-runtime --write` は stable と beta の両チャネルで 436 パッケージを検証しています。プラグイン一覧の非表示・概要スロットと、フォルダー選択の「Windows で選択」ボタンは、新カーネルのスロットと `labels` インターフェースに合わせて再適用しました。
+- ツールチェーン：`@deepseek-ai/cordis` を 4.2.0-alpha.3、`@deepseek-ai/schemastery` を 3.20.0-alpha.3、`@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` を 1.2.0-alpha.3 に上げ、`cosmokit` 1.10.0-alpha.3 と合わせてカーネルが宣言する範囲に揃えます。あわせて `node_modules` 内で同じパッケージの alpha.2 と alpha.3 が併存し `Context` 型が二重になっていた状態（梱包前の型チェックが失敗していました）を解消します。cordis 系の tarball は `vendor/cordis/` に置き、取得時に integrity を検証します。
+- 同梱コンポーネント：`dshmarket` を 1.86.1 に更新し、デスクトップパッチを新しいマニフェスト文脈へ移行（15 ハンク / 4 ファイル）して `market:check` を通しました。AA のスマートフォン遠隔操作ブリッジは alpha.4 の peer に合わせて `2.2.0-desktop.caa12e7a2c181.r19879698` として再構築しました。
+- カーネルインターフェース：同梱セットに `dsh-remote-config`、`dsh-session-store`、`dsh-session-data`、`dsh-session-data-persisted`、`dsh-session-auto-resume`、`dsh-tool-environment`、`dsh-fs-env`、`dsh-util-bwrap`、`dsh-util-file-operations`、`dsh-client-ui-react`、`dsh-client-ui-environment`、`dsh-client-ui-im-connector`、`dsh-im-connector`、`dsh-im-connector-lark`、`dsh-im-connector-qq`、`dsh-im-telegram-store` の計 16 パッケージが加わりました。
+- インストーラー：Windows x64 / arm64 の NSIS 単一ファイルインストーラーを新しいランタイムで再作成しました。8 言語 UI、Windows の表示言語への追従、インストール／アンインストール前の実行中プログラムの終了、アップグレード時の既存インストール先の継続利用は従来どおりです。
+
 ## 2.3.6 — 2026-11-30
 
 カーネル追従リリース。デスクトップシェルと同梱コンポーネントを新しいランタイムに合わせます。

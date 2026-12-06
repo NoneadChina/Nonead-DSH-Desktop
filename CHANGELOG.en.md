@@ -13,6 +13,17 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
+## 2.3.8 — 2026-12-06
+
+A kernel follow-up release; the desktop shell and bundled components move to the new kernel:
+
+- Runtime: DSH is upgraded to `0.2.3-alpha.4` with the upstream pin moved to `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`; the vendored runtime now carries 436 packages (16 added, 0 retired), and every `@deepseek-ai/dsh*` dependency of both desktop workspaces, `upstream-reference.json` and the root resolutions follow the new pin.
+- Build: the 25 desktop customization patches are rebased onto `@0.2.3-alpha.4`, each passing a forward-application check against the official artifacts; `sync-vendored-runtime --write` verified all 436 packages on both the stable and beta channels. The plugin list's hide and overview slots, and the directory picker's "Choose with Windows" button, are replayed against the new kernel's slots and `labels` API.
+- Toolchain: `@deepseek-ai/cordis` moves to 4.2.0-alpha.3, `@deepseek-ai/schemastery` to 3.20.0-alpha.3 and `@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` to 1.2.0-alpha.3, matching the ranges the kernel declares together with `cosmokit` 1.10.0-alpha.3. This also removes the duplicate alpha.2 and alpha.3 copies of the same package that produced two `Context` types in `node_modules` and failed the pre-packaging type check. The cordis family ships as tarballs in `vendor/cordis/`, each download integrity-checked.
+- Bundled components: `dshmarket` moves to 1.86.1 with the desktop patch migrated to the new manifest context (15 hunks across 4 files) and `market:check` passing; the AA phone remote-control bridge is rebuilt for alpha.4 peers as `2.2.0-desktop.caa12e7a2c181.r19879698`.
+- Kernel surface: the bundle set gains `dsh-remote-config`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-auto-resume`, `dsh-tool-environment`, `dsh-fs-env`, `dsh-util-bwrap`, `dsh-util-file-operations`, `dsh-client-ui-react`, `dsh-client-ui-environment`, `dsh-client-ui-im-connector`, `dsh-im-connector`, `dsh-im-connector-lark`, `dsh-im-connector-qq`, `dsh-im-telegram-store`, 16 packages in total.
+- Installer: the Windows x64 and arm64 NSIS single-file installers are rebuilt against the new runtime; the eight-language UI, following the Windows display language, closing running programs before install and uninstall, and reusing the existing install directory on upgrade all keep their previous behavior.
+
 ## 2.3.6 — 2026-11-30
 
 A kernel-follow release that moves the desktop shells and bundled components onto the new runtime:

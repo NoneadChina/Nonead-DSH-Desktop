@@ -13,6 +13,17 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）与提交记录。
 
+## 2.3.8 — 2026-12-06
+
+一次内核跟进发布，桌面外壳与随包组件同步到新内核：
+
+- 运行时：DSH 升级到 `0.2.3-alpha.4`，上游 pin 改为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，预置运行时收录 436 个包（新增 16 个、退役 0 个）；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖、`upstream-reference.json` 与根 resolutions 同步到该版本。
+- 构建：25 个桌面定制补丁重定基到 `@0.2.3-alpha.4`，逐条对官方产物通过正向应用校验；`sync-vendored-runtime --write` 对 stable 与 beta 两个通道各校验 436 个包通过。插件列表的隐藏与概览插槽、目录选择的「使用 Windows 选择文件夹」按钮都按新内核的插槽与 `labels` 接口重放。
+- 工具链：`@deepseek-ai/cordis` 升到 4.2.0-alpha.3、`@deepseek-ai/schemastery` 升到 3.20.0-alpha.3、`@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` 升到 1.2.0-alpha.3，与 `cosmokit` 1.10.0-alpha.3 一起对齐内核声明的区间；并消除 `node_modules` 里同一包 alpha.2 与 alpha.3 并存造成的两份 `Context` 类型（此前会让打包前的类型检查失败）。cordis 家族的 tarball 由 `vendor/cordis/` 提供，逐个校验 integrity。
+- 随包组件：`dshmarket` 升到 1.86.1，桌面补丁迁到新的清单上下文（15 个 hunk / 4 个文件），`market:check` 通过；AA 手机远控桥按 alpha.4 的 peer 重建为 `2.2.0-desktop.caa12e7a2c181.r19879698`。
+- 内核接口：随包集合新增 `dsh-remote-config`、`dsh-session-store`、`dsh-session-data`、`dsh-session-data-persisted`、`dsh-session-auto-resume`、`dsh-tool-environment`、`dsh-fs-env`、`dsh-util-bwrap`、`dsh-util-file-operations`、`dsh-client-ui-react`、`dsh-client-ui-environment`、`dsh-client-ui-im-connector`、`dsh-im-connector`、`dsh-im-connector-lark`、`dsh-im-connector-qq`、`dsh-im-telegram-store` 共 16 个包。
+- 安装包：Windows x64 与 arm64 的 NSIS 单文件安装包按新运行时重打，八语种界面、跟随 Windows 显示语言、安装与卸载前关闭运行中的程序、升级沿用原安装目录等行为保持不变。
+
 ## 2.3.6 — 2026-11-30
 
 一次内核跟进发布，桌面外壳与随包组件同步到新内核：

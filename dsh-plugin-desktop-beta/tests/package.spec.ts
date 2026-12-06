@@ -246,8 +246,8 @@ describe('published package surface', () => {
       '__DSH_DESKTOP_VALIDATE_DIRECTORY__',
       'const openDirectory=path=>{',
       'if(path!==null)openDirectory(path)',
-      'if(targetPath!==null)openDirectory(targetPath)',
-      'IconFolderOpenRegular,{size:16}',
+      'if(targetPath===null)return;openDirectory(targetPath)',
+      'IconFolderOpenRegular,{size:14}',
       'browser.nativePicker',
       'const parentInert=busy||folderDraft!==null||nativePicking||validatingDirectory;',
     ]) {
@@ -265,7 +265,8 @@ describe('published package surface', () => {
     )
     expect(exported.has('Button')).toBe(true)
     const referenced = new Set(
-      [...installedClient.matchAll(/_deepseek_ai_dsh_client_ui_primitives\.(\w+)/g)].map((match) => String(match[1])),
+      /** 0.2.3-alpha.4 把 primitives 的模块别名改成了带 `_client` 后缀的形式。 */
+      [...installedClient.matchAll(/_deepseek_ai_dsh_client_ui_primitives(?:_client)?\.(\w+)/g)].map((match) => String(match[1])),
     )
     expect(referenced.size).toBeGreaterThan(0)
     expect([...referenced].filter((name) => !exported.has(name))).toEqual([])

@@ -13,6 +13,17 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
+## 2.3.8 — 2026-12-06
+
+Une version de suivi du noyau : l'enveloppe de bureau et les composants embarqués passent au nouveau noyau.
+
+- Exécution : DSH passe à `0.2.3-alpha.4` et l'épinglage amont à `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` ; l'exécution embarquée réunit 436 paquets (16 ajoutés, 0 retiré), et toutes les dépendances `@deepseek-ai/dsh*` des deux espaces de travail de bureau, `upstream-reference.json` ainsi que les resolutions racine suivent ce nouvel épinglage.
+- Compilation : les 25 correctifs de personnalisation du bureau sont réappliqués sur `@0.2.3-alpha.4` et chacun passe la vérification d'application directe sur les artefacts officiels ; `sync-vendored-runtime --write` a validé les 436 paquets sur les canaux stable et beta. Les emplacements de masquage et de synthèse de la liste des extensions, ainsi que le bouton « Choisir avec Windows » du sélecteur de dossier, sont réappliqués sur les emplacements et l'interface `labels` du nouveau noyau.
+- Chaîne d’outils : `@deepseek-ai/cordis` passe à 4.2.0-alpha.3, `@deepseek-ai/schemastery` à 3.20.0-alpha.3 et `@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` à 1.2.0-alpha.3, en phase avec les plages déclarées par le noyau et `cosmokit` 1.10.0-alpha.3. Les copies alpha.2 et alpha.3 d’un même paquet qui coexistaient dans `node_modules` (deux types `Context`, échec de la vérification de types avant empaquetage) disparaissent. Les tarballs de la famille cordis proviennent de `vendor/cordis/` et chaque téléchargement est vérifié par integrity.
+- Composants embarqués : `dshmarket` passe à 1.86.1, le correctif de bureau migre vers le nouveau contexte de manifeste (15 hunks sur 4 fichiers) et `market:check` est au vert ; le pont AA de contrôle à distance depuis le téléphone est reconstruit pour les peers d'alpha.4 en `2.2.0-desktop.caa12e7a2c181.r19879698`.
+- Interface du noyau : l'ensemble embarqué accueille `dsh-remote-config`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-auto-resume`, `dsh-tool-environment`, `dsh-fs-env`, `dsh-util-bwrap`, `dsh-util-file-operations`, `dsh-client-ui-react`, `dsh-client-ui-environment`, `dsh-client-ui-im-connector`, `dsh-im-connector`, `dsh-im-connector-lark`, `dsh-im-connector-qq`, `dsh-im-telegram-store`, soit 16 paquets au total.
+- Programme d'installation : les programmes NSIS mono-fichier Windows x64 et arm64 sont reconstruits avec la nouvelle exécution ; l'interface en huit langues, le suivi de la langue d'affichage de Windows, la fermeture des programmes en cours avant installation et désinstallation, ainsi que la réutilisation du dossier existant lors d'une mise à niveau restent inchangés.
+
 ## 2.3.6 — 2026-11-30
 
 Une version de suivi du noyau qui aligne les shells de bureau et les composants embarqués sur le nouveau runtime :

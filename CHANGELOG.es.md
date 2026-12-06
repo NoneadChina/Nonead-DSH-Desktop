@@ -13,6 +13,17 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
+## 2.3.8 — 2026-12-06
+
+Una versión de seguimiento del núcleo: el shell de escritorio y los componentes incluidos pasan al nuevo núcleo.
+
+- Entorno de ejecución: DSH se actualiza a `0.2.3-alpha.4` y el pin de origen pasa a `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`; el entorno de ejecución incluido reúne 436 paquetes (16 nuevos, 0 retirados), y todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo de escritorio, `upstream-reference.json` y las resolutions de la raíz siguen el nuevo pin.
+- Compilación: los 25 parches de personalización de escritorio se reajustan a `@0.2.3-alpha.4` y cada uno supera la comprobación de aplicación hacia delante sobre los artefactos oficiales; `sync-vendored-runtime --write` verificó los 436 paquetes en los canales stable y beta. Las ranuras de ocultación y resumen de la lista de complementos y el botón «Elegir con Windows» del selector de carpetas se reaplican sobre las ranuras y la interfaz `labels` del nuevo núcleo.
+- Cadena de herramientas: `@deepseek-ai/cordis` pasa a 4.2.0-alpha.3, `@deepseek-ai/schemastery` a 3.20.0-alpha.3 y `@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` a 1.2.0-alpha.3, alineados con los rangos que declara el núcleo junto a `cosmokit` 1.10.0-alpha.3. También desaparecen las copias duplicadas alpha.2 y alpha.3 del mismo paquete en `node_modules`, que producían dos tipos `Context` y hacían fallar la comprobación de tipos previa al empaquetado. Los tarballs de la familia cordis se sirven desde `vendor/cordis/` y cada descarga se verifica con integrity.
+- Componentes incluidos: `dshmarket` pasa a 1.86.1 con el parche de escritorio migrado al nuevo contexto del manifiesto (15 hunks en 4 archivos) y `market:check` en verde; el puente AA de control remoto desde el móvil se reconstruye para los peers de alpha.4 como `2.2.0-desktop.caa12e7a2c181.r19879698`.
+- Interfaz del núcleo: el conjunto incluido incorpora `dsh-remote-config`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-auto-resume`, `dsh-tool-environment`, `dsh-fs-env`, `dsh-util-bwrap`, `dsh-util-file-operations`, `dsh-client-ui-react`, `dsh-client-ui-environment`, `dsh-client-ui-im-connector`, `dsh-im-connector`, `dsh-im-connector-lark`, `dsh-im-connector-qq`, `dsh-im-telegram-store`, 16 paquetes en total.
+- Instalador: los instaladores NSIS de archivo único para Windows x64 y arm64 se reconstruyen con el nuevo entorno; la interfaz en ocho idiomas, el seguimiento del idioma de Windows, el cierre de programas en ejecución antes de instalar y desinstalar, y la reutilización del directorio existente al actualizar mantienen su comportamiento anterior.
+
 ## 2.3.6 — 2026-11-30
 
 Una versión de seguimiento del núcleo que lleva los shells de escritorio y los componentes incluidos al nuevo runtime:

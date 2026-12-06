@@ -1,0 +1,77 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -9719,6 +9719,10 @@ function readBundlePatches(binName, context, initialProfile) {
+ * @throws When a present patch file or any overlay file is missing, unreadable, or not a patch list.
+ */
+ function readProfilePatches(binName, context, initialProfile) {
++	// Embedded launchers own their filtered bundle graph and final platform overlays.
++	// A pending patch document still has to reach them: the config editor composes
++	// its edit before persisting it, and judges the write against that composition.
++	if (context.readPatches !== void 0) return structuredClone(context.readPatches(initialProfile?.patches));
+ 	const patches = structuredClone([
+ 		...readBundlePatches(binName, context, initialProfile),
+ 		...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],
+@@ -10064,10 +10068,15 @@ function patchWarning(ctx) {
+ function manifestOf(ctx, name, parentURL) {
+ 	if (name.startsWith("cordis:")) return void 0;
+ 	const specifier = name.startsWith("#") ? resolvePluginResource(name, parentURL) : name;
++	const bare = barePackageName(specifier);
++	const resolveManifest = ctx.get("profileContext")?.resolvePackageManifest;
++	if (bare !== void 0 && resolveManifest !== void 0) {
++		const filename = resolveManifest(bare);
++		return filename === void 0 ? void 0 : readManifest(filename);
++	}
+ 	const packages = ctx.get("pluginPackages");
+ 	const pkg = packages?.packageOf(specifier, parentURL);
+ 	if (pkg !== void 0) return readManifest(pkg.manifestPath);
+-	const bare = barePackageName(specifier);
+ 	if (bare !== void 0 && packages === void 0) for (const path of createRequire(parentURL).resolve.paths(bare)) {
+ 		const filename = join(path, bare, "package.json");
+ 		if (existsSync(filename)) return readManifest(filename);
+@@ -11596,12 +11605,26 @@ function recomposeProfile(ctx, patches, binName, options = {}) {
+ async function reconcileProfilePatches(ctx, patches, binName, requiredIds = []) {
+ 	return (await recompose(ctx, patches, binName, { requiredIds }, false)).warnings;
+ }
++/**
++ * Recover the root Include entry when this module instance never mounted it.
++ *
++ * A host can resolve two copies of this package (one for the boot surface, one
++ * for a nested plugin such as HMR). The bootstrap WeakMap is then empty in the
++ * instance that reloads, while the loader tree still holds the single root
++ * Include the boot surface created, so look it up by that entry identity.
++ */
++function unmountedRootInclude(ctx) {
++	const loader = ctx.get("loader");
++	if (loader === void 0) return void 0;
++	for (const row of loader.entries()) if (row.options?.id === "include" && row.options?.name === "cordis:include") return row;
++	return void 0;
++}
+ async function recompose(ctx, patches, binName, options, withResolution) {
+ 	const { requiredIds = [], running = [] } = options;
+ 	let applying = false;
+ 	let stopped = [];
+ 	try {
+-		const entry = bootstrapIncludes.get(ctx);
++		const entry = bootstrapIncludes.get(ctx) ?? unmountedRootInclude(ctx);
+ 		if (entry === void 0) throw new Error(`${binName}: profile reload requires the root Include entry`);
+ 		const previousFailures = (await inactiveEntries(ctx, false)).map((failure) => ({
+ 			entry: failure.entry,
+diff --git a/lib/types/profile-context.d.ts b/lib/types/profile-context.d.ts
+--- a/lib/types/profile-context.d.ts
++++ b/lib/types/profile-context.d.ts
+@@ -8,6 +8,14 @@ export interface ProfilePnpmInvocation {
+ }
+ /** Current profile facts; scheduling and mutation belong to their callers. */
+ export interface ProfileContext {
++    /** Embedded launcher's authoritative package selection for compatibility preflight. */
++    readonly resolvePackageManifest?: (packageName: string) => string | undefined;
++    /**
++     * Embedded launcher composition, shared by management operations and HMR.
++     * @param profilePatches Pending profile patch document to compose instead of
++     * the one on disk; omitted by callers that have not staged an edit.
++     */
++    readonly readPatches?: (profilePatches?: readonly PatchOptions[]) => readonly PatchOptions[];
+     readonly name: string;
+     /** Packaged applications supply their bundled runtime instead of a PATH executable. */
+     readonly packageManager?: ProfilePnpmInvocation;

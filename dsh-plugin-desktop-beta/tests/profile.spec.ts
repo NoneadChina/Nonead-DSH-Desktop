@@ -1297,7 +1297,21 @@ virtualStoreDirMaxLength: 60
       name: '@deepseek-ai/dsh-client-ui-directory-picker-browse',
     }))
     expect(rows.map(row => row.name)).not.toContain('@deepseek-ai/dsh-host-directory-picker-native')
-    expect(rows.map(row => row.name)).not.toContain('@deepseek-ai/dsh-client-ui-directory-picker-native')
+    // Upstream 0.2.3-alpha.4 mounts both picking surfaces in every browser; the
+    // Desktop profile keeps only its own patched browse surface, so both
+    // upstream surface rows stay in the graph but disabled.
+    expect(rows.find(row => row.id === 'ui-directory-picker-browse')).toEqual(
+      expect.objectContaining({
+        name: '@deepseek-ai/dsh-client-ui-directory-picker-browse',
+        disabled: true,
+      }),
+    )
+    expect(rows.find(row => row.id === 'ui-directory-picker-native')).toEqual(
+      expect.objectContaining({
+        name: '@deepseek-ai/dsh-client-ui-directory-picker-native',
+        disabled: true,
+      }),
+    )
     expect(rows.find(row => row.id === 'subprocess')).toEqual({
       id: 'subprocess',
       name: '@deepseek-ai/dsh-subprocess-local',

@@ -11,7 +11,8 @@ const active = (ctx: Context): boolean => ctx.fiber?.state !== 4 && ctx.fiber?.s
 export async function recordOfficialPluginInventory(ctx: Context, record: RecordDiagnostic, entryId?: string): Promise<void> {
   if (!ctx.get('loader')) return
   try {
-    const inventory = await readPluginInventory(ctx)
+    const inventory = await readPluginInventory(ctx, (specifier, parentURL) =>
+      ctx.get('pluginPackages')?.metaOf(specifier, parentURL))
     if (!active(ctx)) return
     for (const entry of inventory.entries) {
       if (entryId !== undefined && entry.entryId !== entryId) continue

@@ -18,7 +18,8 @@ it('uses the official inventory projection for effective enablement and named li
   const { ctx, record } = environment()
   vi.mocked(readPluginInventory).mockResolvedValue({ entries: [{ entryId: 'plugin-a', moduleName: 'example', enabled: false, fiberPhase: 'active' }] } as never)
   await recordOfficialPluginInventory(ctx, record)
-  expect(readPluginInventory).toHaveBeenCalledExactlyOnceWith(ctx)
+  /** 0.2.3-alpha.4 起 readPluginInventory 需要第二个参数：把 specifier 映射到插件元数据的 metaOf。 */
+  expect(readPluginInventory).toHaveBeenCalledExactlyOnceWith(ctx, expect.any(Function))
   expect(record).toHaveBeenCalledWith(expect.objectContaining({ event: 'plugin.snapshot', fields: {
     api: 'readPluginInventory', pluginId: 'plugin-a', module: 'example', enabled: false, fiberPhase: 'active',
   } }))

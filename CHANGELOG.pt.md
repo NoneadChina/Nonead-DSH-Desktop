@@ -13,6 +13,17 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) e no log de commits.
 
+## 2.3.8 — 2026-12-06
+
+Uma versão de acompanhamento do núcleo: o shell de desktop e os componentes incluídos passam ao novo núcleo.
+
+- Tempo de execução: o DSH sobe para `0.2.3-alpha.4` e o pin upstream passa a `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`; o tempo de execução incluído passa a reunir 436 pacotes (16 novos, 0 retirados), e todas as dependências `@deepseek-ai/dsh*` dos dois workspaces de desktop, o `upstream-reference.json` e as resolutions da raiz seguem o novo pin.
+- Compilação: os 25 patches de personalização do desktop são rebaseados em `@0.2.3-alpha.4` e cada um passa na verificação de aplicação direta sobre os artefatos oficiais; `sync-vendored-runtime --write` verificou os 436 pacotes nos canais stable e beta. Os slots de ocultação e de visão geral da lista de plugins e o botão «Escolher com o Windows» do seletor de pastas são reaplicados sobre os slots e a interface `labels` do novo núcleo.
+- Toolchain: `@deepseek-ai/cordis` passa para 4.2.0-alpha.3, `@deepseek-ai/schemastery` para 3.20.0-alpha.3 e `@deepseek-ai/cordis-plugin-loader`/`-include`/`-group` para 1.2.0-alpha.3, alinhados aos intervalos declarados pelo kernel junto com `cosmokit` 1.10.0-alpha.3. Também somem as cópias duplicadas alpha.2 e alpha.3 do mesmo pacote em `node_modules`, que geravam dois tipos `Context` e faziam a verificação de tipos falhar antes do empacotamento. Os tarballs da família cordis vêm de `vendor/cordis/` e cada download é verificado por integrity.
+- Componentes incluídos: o `dshmarket` vai para 1.86.1 com o patch de desktop migrado para o novo contexto de manifesto (15 hunks em 4 arquivos) e o `market:check` aprovado; a ponte AA de controlo remoto a partir do telemóvel é reconstruída para os peers do alpha.4 como `2.2.0-desktop.caa12e7a2c181.r19879698`.
+- Interface do núcleo: o conjunto incluído ganha `dsh-remote-config`, `dsh-session-store`, `dsh-session-data`, `dsh-session-data-persisted`, `dsh-session-auto-resume`, `dsh-tool-environment`, `dsh-fs-env`, `dsh-util-bwrap`, `dsh-util-file-operations`, `dsh-client-ui-react`, `dsh-client-ui-environment`, `dsh-client-ui-im-connector`, `dsh-im-connector`, `dsh-im-connector-lark`, `dsh-im-connector-qq`, `dsh-im-telegram-store`, 16 pacotes no total.
+- Instalador: os instaladores NSIS de ficheiro único para Windows x64 e arm64 são reconstruídos com o novo tempo de execução; a interface em oito idiomas, o seguimento do idioma do Windows, o fecho dos programas em execução antes de instalar e desinstalar e a reutilização da pasta existente na atualização mantêm o comportamento anterior.
+
 ## 2.3.6 — 2026-11-30
 
 Versão de acompanhamento do kernel que leva os shells de desktop e os componentes incluídos ao novo runtime:

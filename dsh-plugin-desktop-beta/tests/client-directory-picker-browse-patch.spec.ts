@@ -22,7 +22,7 @@ describe('0.1.3 alpha.2 browse directory-picker client patch', () => {
       'validateDirectory?: (path: string) => Promise<boolean>;',
       '"browser.nativePicker":`使用 Windows 选择文件夹`',
       '"browser.nativePicker":`Choose with Windows`',
-      'icon:(0,react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconFolderOpenRegular,{size:16}),',
+      'icon:(0,react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconFolderOpenRegular,{size:14}),',
     ]) {
       expect(patch).toContain(marker)
     }
@@ -37,7 +37,7 @@ describe('0.1.3 alpha.2 browse directory-picker client patch', () => {
       '"aria-busy":nativePicking||void 0,',
       'disabled:parentInert,',
       'if(path!==null)openDirectory(path)',
-      'if(targetPath!==null)openDirectory(targetPath)',
+      'if(targetPath===null)return;openDirectory(targetPath)',
       'Promise.resolve().then(()=>validateDirectory(path)).then(allowed=>{',
       'if(allowed)onOpen(path)',
     ]) {
