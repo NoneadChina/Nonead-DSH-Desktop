@@ -13,6 +13,25 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) e no log de commits.
 
+## 2.3.7 — 2026-12-06
+
+O kernel passa para o dsh 0.2.3-alpha.4 (commit upstream da0d9842): o runtime fixado cresce de 420 para 434 pacotes, as 25 famílias de patches de desktop são reaplicadas sobre os artefatos novos, e o mercado de plugins e a ponte Agents Anywhere são reconstruídos junto.
+
+- **Kernel**: `@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4; os canais stable e beta agora fixam 434 pacotes cada, com armazenamento de sessões (`dsh-session-store`, `dsh-session-data`, `dsh-session-auto-resume`), conectores IM (`dsh-im-connector` e as variantes Lark e QQ), `dsh-fs-env` e mais dez. As duas carcaças e o painel do mercado passam para alpha.4, e as 888 resoluções mais 50 de patches são recalculadas.
+- **Personalizações de desktop**: as 25 famílias de patches (slots ocultos do gerenciador de plugins, a marca, o cálculo de tamanho da conversa, o sandbox do Windows e a proteção de subprocessos, o seletor nativo de pastas) são reaplicadas família por família sobre a saída minificada do alpha.4 — 24 automáticas, 1 portada à mão — todas verificadas com `git apply`, comparação byte a byte e `node --check`.
+- **Plugins e ponte**: `billion-context` 0.1.219; o mercado passa para `dshmarket` 1.86.1 com o patch de desktop reaplicado; a ponte Agents Anywhere é preparada de novo para o alpha.4.
+- **Documentação e gates**: arquitetura, FAQ, READMEs e o manual em nove idiomas trazem a versão e o commit do alpha.4; `check:layout` volta ao verde (incluindo `verify-layout`, `inspector-compat` e a verificação de 434 pacotes nos dois canais).
+- **Notas**: a cópia de `deepseek-harness` no repositório não é um submódulo git e mistura versões de pacotes, por isso não compila; o runtime vem dos artefatos oficiais `0.2.3-alpha.4` do npm (quatro pacotes do alpha.3 foram conferidos byte a byte contra o manifesto incluído). O Windows não tem ia32, então os instaladores seguem x64 e arm64.
+
+## 2.3.6 — 2026-12-06
+
+Os plugins pré-instalados foram reorganizados: a memória passa a «memória por destilação estratificada», entram a leitura em voz alta e o processamento de mídia, e saem a memória automática, a memória de projeto e o pacote fixado de subagentes.
+
+- **Plugins incluídos** Continuam 26 plugins pré-instalados, com outra composição: `@a9i5k4/dsh-auto-memory` (memória automática) dá lugar a `dsh-prime-memory` 0.31.1 (memória por destilação estratificada); entram `@memef1f1y/dsh-plugin-tts` 0.11.0 (leitura em voz alta, sete backends) e `dsh-ffmpeg` 0.7.23 (processamento de mídia); saem `@yolk_vat-y/dsh-project-memory` (memória de projeto) e a cópia fixada de `@deepseek-ai/dsh-tool-subagent`.
+- **Limites** A ferramenta `subagent` não desaparece: o patch do núcleo `@deepseek-ai/dsh-base` carrega esse pacote diretamente, então só o arquivo fixado duplicado saiu do instalador. O `dsh-prime-memory` incluído resolve `sqlite-vec`, `@node-rs/jieba` e `dsh-reference-session-collector` no registry no primeiro arranque; no Windows ARM64 não há `sqlite-vec` pré-compilado, então a busca vetorial cai automaticamente para FTS puro. `dsh-ffmpeg` depende de `@stardustlc/dsh-updates@0.2.10`, aninhado ao lado do 0.2.11 usado pelo `dsh-remotion`.
+- **Dependências** Dez plugins seguem o npm latest: `@michengai/dsh-agency-agents` 1.4.3, `@michengai/dsh-archive-manager` 1.5.3, `@michengai/dsh-skills-manager` 1.5.7, `@wenaixi/dsh-superpower` 8.1.6, `dsh-client-auto-continue` 0.22.0, `dsh-context` 0.91.0, `dsh-cost-meter` 1.9.104, `dsh-mcp-connector` 0.2.125, `dsh-remotion` 0.13.9 e `@linxin666/dsh-client-ui-task-board` 0.4.23; `dsh-ppt-master` continua fixado em `6.1.0` (o pacote npm com esse nome é outro produto).
+- **Documentação** Os capítulos de plugins do manual em nove idiomas foram refeitos para o novo conjunto: nomes, versões e usos seguem `plugin/manifest.json`, os seis títulos de categoria voltam a trazer os números reais e a cauda duplicada após cada título foi removida.
+
 ## 2.3.5 — 2026-11-30
 
 Corrige a janela principal em branco que algumas instalações exibiam após o arranque: a janela agora verifica tanto «o documento terminou de carregar?» quanto «algo foi renderizado?», em vez de supor que uma carga concluída basta.

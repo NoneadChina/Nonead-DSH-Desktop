@@ -13,6 +13,25 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）与提交记录。
 
+## 2.3.7 — 2026-12-06
+
+内核换到 dsh 0.2.3-alpha.4（上游 commit da0d9842）：运行时包从 420 个增到 434 个，25 个长期补丁家族全部按新构建产物重放，随包的插件市场与 Agents Anywhere 桥接一并重建。
+
+- **内核**：`@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4；stable 与 beta 两条通道各固定 434 个别名钉包，新增会话存储（`dsh-session-store`、`dsh-session-data`、`dsh-session-auto-resume`）、IM 连接器（`dsh-im-connector` 及 Lark/QQ 变体）、`dsh-fs-env` 等 14 个包；两壳与市场栏目的 DSH 依赖同批改到 alpha.4，888 条 resolutions 与 50 条补丁解析全部重算。
+- **桌面定制**：25 个补丁家族（插件管理的隐藏插槽、品牌字样、会话窗口尺寸估算、Windows 沙箱与子进程防护、原生目录选择器）逐个按 alpha.4 的压缩产物重放——24 个自动重放、1 个（目录选择器）人工移植，全部经 `git apply`、逐字节比对与 `node --check` 验证。
+- **插件与桥接**：`billion-context` 升到 0.1.219；插件市场换到 `dshmarket` 1.86.1 并重放桌面补丁；Agents Anywhere 桥接按 alpha.4 重新 staging。
+- **文档与门禁**：设计文档、FAQ、README 与九语手册里的运行时版本与 commit 同步到 alpha.4；`check:layout` 全绿（含 `verify-layout`、`inspector-compat`，两条通道的 434 包均校验通过）。
+- **说明**：仓库里的 `deepseek-harness` 副本不是 git 子模块，且核心包版本混装、无法构建，本次运行时改为取 npm 上的官方 `0.2.3-alpha.4` 产物（抽验 alpha.3 的四个包与仓库 vendor 清单 size + sha256 逐字节一致）；Windows 没有 ia32，安装包仍为 x64 与 arm64 两款。
+
+## 2.3.6 — 2026-12-06
+
+预装插件集重整：记忆换成「分层蒸馏记忆」，新增消息朗读与音视频处理，移出自动记忆、项目记忆与子 Agent 委派的钉包。
+
+- **内置插件** 预装数仍是 26 个，但组成变了：`@a9i5k4/dsh-auto-memory`（自动记忆）换成 `dsh-prime-memory` 0.31.1（分层蒸馏记忆）；新增 `@memef1f1y/dsh-plugin-tts` 0.11.0（消息朗读，7 种后端）与 `dsh-ffmpeg` 0.7.23（音视频处理）；移出 `@yolk_vat-y/dsh-project-memory`（项目记忆）与 `@deepseek-ai/dsh-tool-subagent` 的预装钉包。
+- **边界** `subagent` 工具不会因此消失：它由内核 `@deepseek-ai/dsh-base` 的补丁直接加载，移出的只是安装包内那份同版本钉包。内置的 `dsh-prime-memory` 首次启动会从 registry 解析 `sqlite-vec`、`@node-rs/jieba` 与 `dsh-reference-session-collector`；Windows ARM64 上 `sqlite-vec` 没有预编译包，向量检索自动降级为纯 FTS 全文检索。`dsh-ffmpeg` 依赖 `@stardustlc/dsh-updates@0.2.10`，与 `dsh-remotion` 用的 0.2.11 嵌套共存。
+- **依赖** 10 个插件跟到 npm 最新：`@michengai/dsh-agency-agents` 1.4.3、`@michengai/dsh-archive-manager` 1.5.3、`@michengai/dsh-skills-manager` 1.5.7、`@wenaixi/dsh-superpower` 8.1.6、`dsh-client-auto-continue` 0.22.0、`dsh-context` 0.91.0、`dsh-cost-meter` 1.9.104、`dsh-mcp-connector` 0.2.125、`dsh-remotion` 0.13.9、`@linxin666/dsh-client-ui-task-board` 0.4.23；`dsh-ppt-master` 继续锁 `6.1.0`（npm 上同名包是另一个产品）。
+- **文档** 九语手册的插件章节按新插件集重排：卡片名称、版本与适用跟 `plugin/manifest.json` 对齐，六类分组计数改回真值，并修掉每类标题后残留重复尾巴的排版缺陷。
+
 ## 2.3.5 — 2026-11-30
 
 修复安装后主窗口白屏：启动窗口现在同时盯住「加载是否完成」与「内容是否渲染」，不再把「加载完成」当作可用窗口。

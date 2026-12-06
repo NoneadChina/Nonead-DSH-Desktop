@@ -235,6 +235,7 @@ export class DesktopHostProcess {
   })
   private exitPromise: Promise<void> | undefined
   private stderr = ''
+  private activityAt = 0
   private failureReported = false
   private stopping = false
   private shutdownCompleted = false
@@ -305,14 +306,16 @@ export class DesktopHostProcess {
       stdio: [this.rendererCredential === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe', 'ipc'],
     })
     this.child = child
+    this.activityAt = Date.now()
     this.handOverCredential(child)
     this.diagnostic({ source: 'host.process', event: 'spawn', pid: child.pid })
     child.stderr?.setEncoding('utf8')
-    child.stderr?.on('data', (chunk: string) => { this.stderr = (this.stderr + chunk).slice(-MAX_HOST_DIAGNOSTIC_CHARS); this.onLog?.(chunk, 'stderr', child.pid) })
+    child.stderr?.on('data', (chunk: string) => { this.activityAt = Date.now(); this.stderr = (this.stderr + chunk).slice(-MAX_HOST_DIAGNOSTIC_CHARS); this.onLog?.(chunk, 'stderr', child.pid) })
     child.stdout?.setEncoding('utf8')
-    child.stdout?.on('data', (chunk: string) => { this.onLog?.(chunk, 'stdout', child.pid) })
+    child.stdout?.on('data', (chunk: string) => { this.activityAt = Date.now(); this.onLog?.(chunk, 'stdout', child.pid) })
     child.stdout?.pipe(process.stdout)
     child.on('message', (message: unknown) => {
+      this.activityAt = Date.now()
       if (!isDesktopHostEvent(message)) {
         this.fail(new Error('dsh desktop host sent an invalid IPC event'))
         child.kill('SIGTERM')
@@ -400,6 +403,9 @@ export class DesktopHostProcess {
     })
     return this.readyPromise
   }
+
+  /** When this Host last proved it was alive: spawn, IPC, stdout or stderr. */
+  lastActivity(): number { return this.activityAt }
 
   private diagnostic(input: LogInput): void { try { this.onDiagnostic?.(input) } catch { /* Observational only. */ } }
 

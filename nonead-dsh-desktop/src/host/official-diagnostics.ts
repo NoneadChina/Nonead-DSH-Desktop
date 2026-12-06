@@ -11,7 +11,10 @@ const active = (ctx: Context): boolean => ctx.fiber?.state !== 4 && ctx.fiber?.s
 export async function recordOfficialPluginInventory(ctx: Context, record: RecordDiagnostic, entryId?: string): Promise<void> {
   if (!ctx.get('loader')) return
   try {
-    const inventory = await readPluginInventory(ctx)
+    // alpha.4 makes the display-metadata resolver a required argument: the inventory no longer
+    // reaches for the profile's package table itself.
+    const packages = ctx.get('pluginPackages')
+    const inventory = await readPluginInventory(ctx, (specifier, parentURL) => packages?.metaOf(specifier, parentURL))
     if (!active(ctx)) return
     for (const entry of inventory.entries) {
       if (entryId !== undefined && entry.entryId !== entryId) continue

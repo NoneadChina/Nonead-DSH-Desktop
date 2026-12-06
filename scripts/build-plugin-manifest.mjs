@@ -43,12 +43,12 @@ function readTarMember(archive, target) {
  */
 const CATEGORY_BY_NAME = {
   // 记忆与上下文
-  '@a9i5k4/dsh-auto-memory': 'core',
+  'dsh-prime-memory': 'core',
   'billion-context': 'core',
   'dsh-context': 'core',
-  '@yolk_vat-y/dsh-project-memory': 'core',
   // 界面与工作区
   'dshmarket': 'workspace',
+  '@memef1f1y/dsh-plugin-tts': 'workspace',
   'dsh-better-sidebar': 'workspace',
   '@linxin666/dsh-client-ui-skill-explorer': 'workspace',
   '@linxin666/dsh-client-ui-task-board': 'workspace',
@@ -57,7 +57,6 @@ const CATEGORY_BY_NAME = {
   'dsh-find-plugins': 'workspace',
   '@michengai/dsh-archive-manager': 'workspace',
   // 智能体与技能
-  '@deepseek-ai/dsh-tool-subagent': 'agent',
   '@michengai/dsh-agency-agents': 'agent',
   'dsh-superagent': 'agent',
   '@michengai/dsh-skills-manager': 'agent',
@@ -73,6 +72,7 @@ const CATEGORY_BY_NAME = {
   'dsh-markitdown': 'docs',
   'dsh-image-gen': 'docs',
   'dsh-remotion': 'docs',
+  'dsh-ffmpeg': 'docs',
   // 代码与工程
   '@michengai/dsh-code-review': 'engineering',
   '@linxin666/dsh-client-ui-git-graph': 'engineering',
@@ -90,7 +90,6 @@ const CATEGORY_BY_NAME = {
 const AUTHOR_BY_NAME = {
   'dsh-superagent': 'DeepSeek Harness Team',
   'dsh-univer-office': 'DreamNum',
-  '@deepseek-ai/dsh-tool-subagent': 'DeepSeek Harness Team',
 }
 const NONEAD_AUTHOR = '拓德科技'
 const FALLBACK_AUTHOR = '社区贡献者'
@@ -126,9 +125,8 @@ function resolveAuthor(name, pkg) {
  * what the plugin does, plus the one or two things it is actually used for.
  */
 const DESCRIPTION_ZH = {
-  '@a9i5k4/dsh-auto-memory': '主动联想记忆：开工前自动唤回相关历史并注入上下文，无需手动提示。内置三层自动沉淀与技能固化，还提供交接账本、PLAN 白板与上下文水位感知，适合让长任务跨会话接着做。',
+  'dsh-prime-memory': '分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。',
   'billion-context': '上下文压缩插件：把长会话折叠成摘要，用更小的上下文窗口和更少的 token 跑完。官方称可支撑数月长的单次会话、累计数十亿 token，适合长时间连续作业。',
-  '@deepseek-ai/dsh-tool-subagent': '子 Agent 委派工具：给模型一个命名工具，把任务交给指定的子 Agent 后端执行。每次调用返回子 id，完成通知与清理由运行时负责，适合把独立工作拆出去跑。',
   'dsh-better-sidebar': '增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。',
   'dsh-client-auto-continue': '自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。',
   'dsh-config-manager': '配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。',
@@ -147,6 +145,7 @@ const DESCRIPTION_ZH = {
   'dsh-office-tools': 'Office 文件工具：用 8 个工具创建、读取和追加 Word、Excel、PowerPoint 文件，全部经官方文件服务读写。适合在会话里直接产出 docx、xlsx、pptx 交付物。',
   'dsh-ppt-master': 'PPT 生成工作流：按内容生成可编辑的 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。适合把大纲或文章快速变成演示文稿。',
   'dsh-remotion': '视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。',
+  'dsh-ffmpeg': '音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。',
   'dsh-superagent': '主动式智能体原型：监听一个 GitHub 仓库（可选飞书），按 Policy 评估请求，把被授权的请求转成工单并在独立会话中执行。Web 面板汇总待人工处理项；属 DeepSeek 研究原型，非官方产品。',
   'dsh-univer-office': 'Office 集成：把电子表格、文档、演示、画布与多维表接进 DSH，改动可在对话里预览、批准或丢弃。适合围绕 Excel、Word、PPT 做协作编辑与审阅。',
   'dshmarket': '可视化插件市场：在 DSH 里浏览、搜索社区插件并一键安装，不用命令行。适合快速试装主题与扩展，装错了也能在插件页里停用。',
@@ -160,7 +159,17 @@ const DESCRIPTION_ZH = {
   '@tt-a1i/archify-dsh': '架构图技能：以纯技能包的形式把 Archify 架构图能力接入 DSH，让模型能按描述生成架构图。适合梳理系统结构或表达技术方案。',
   '@weibaohui/skills-management': '技能市场：一个页面管理本机各类 coding agent 的技能，可一键收编进 DSH 用户库供 skill 工具调用。内置 6600+ 技能市场，并统计每个技能的注入开销。',
   '@wenaixi/dsh-superpower': '工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述中英双语可切换、每个都能单独开关。适合给日常开发加上成体系的方法约束。',
-  '@yolk_vat-y/dsh-project-memory': '项目持久记忆：把 PDF、Markdown 等文档与代码符号索引进工作区本地库，检索时带 path:line 出处。还会把任务、读过的文件与踩坑经验存下来，方便换会话后接着做。',
+}
+
+/**
+ * Curated English intros, used only where the package's own `description` is not English.
+ * The English onboarding reads `descriptionEn`; a package that ships a Chinese-only
+ * description would otherwise put Chinese text in the English installer.
+ */
+const DESCRIPTION_EN = {
+  'dsh-prime-memory': 'Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.',
+  '@memef1f1y/dsh-plugin-tts': 'Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.',
+  'dsh-ffmpeg': 'Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.',
 }
 
 const plugins = []
@@ -187,8 +196,10 @@ for (const entry of readdirSync(pluginDir).filter(name => ARCHIVE.test(name)).so
     continue
   }
 
-  // English description is the package's own text, verbatim (trimmed, never truncated).
-  const descriptionEn = typeof decoded.description === 'string' ? decoded.description.trim() : ''
+  // English description is the package's own text, verbatim (trimmed, never truncated), unless a
+  // curated English intro exists for the few packages whose own description is not English.
+  const descriptionEn = DESCRIPTION_EN[decoded.name]
+    ?? (typeof decoded.description === 'string' ? decoded.description.trim() : '')
   if (descriptionEn.length === 0) {
     skipped.push(`${entry}: package.json has no description`)
     continue

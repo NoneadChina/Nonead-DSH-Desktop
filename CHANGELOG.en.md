@@ -13,6 +13,25 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) and in the commit log.
 
+## 2.3.7 — 2026-12-06
+
+The kernel moves to dsh 0.2.3-alpha.4 (upstream commit da0d9842): the pinned runtime grows from 420 to 434 packages, all 25 long-lived desktop patch families are replayed onto the new build artifacts, and the bundled plugin market and Agents Anywhere bridge are rebuilt with it.
+
+- **Kernel**: `@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4; the stable and beta channels now pin 434 packages each, adding session storage (`dsh-session-store`, `dsh-session-data`, `dsh-session-auto-resume`), IM connectors (`dsh-im-connector` plus the Lark and QQ variants), `dsh-fs-env` and ten more. Both shells and the market panel move to alpha.4, and the 888 resolutions plus 50 patch resolutions are recomputed.
+- **Desktop customizations**: the 25 patch families (plugin-manager hidden slots, the brand wordmark, conversation sizing, Windows sandbox and subprocess guards, the native directory picker) are replayed family by family against alpha.4's minified output — 24 automatic, 1 hand-ported — each verified with `git apply`, byte comparison and `node --check`.
+- **Plugins and bridge**: `billion-context` 0.1.219; the market moves to `dshmarket` 1.86.1 with its desktop patch replayed; the Agents Anywhere bridge is re-staged against alpha.4.
+- **Docs and gates**: architecture, FAQ, READMEs and the nine-language manual carry the alpha.4 runtime version and commit; `check:layout` is green again (`verify-layout`, `inspector-compat` and both channels' 434-package verification included).
+- **Notes**: the in-repo `deepseek-harness` checkout is not a git submodule and mixes package versions, so it cannot build; the runtime is taken from the official npm `0.2.3-alpha.4` artifacts instead (four alpha.3 packages were spot-checked byte for byte against the vendored manifest). Windows has no ia32 target, so installers remain x64 and arm64.
+
+## 2.3.6 — 2026-12-06
+
+The bundled plugin set is reorganised: memory moves to "layered distillation memory", read-aloud and media processing are added, and auto memory, project memory and the pinned subagent package are dropped.
+
+- **Bundled plugins** Still 26 preinstalled plugins, but a different mix: `@a9i5k4/dsh-auto-memory` (auto memory) is replaced by `dsh-prime-memory` 0.31.1 (layered distillation memory); `@memef1f1y/dsh-plugin-tts` 0.11.0 (read aloud, seven backends) and `dsh-ffmpeg` 0.7.23 (media processing) are new; `@yolk_vat-y/dsh-project-memory` (project memory) and the pinned copy of `@deepseek-ai/dsh-tool-subagent` are removed.
+- **Boundaries** The `subagent` tool does not disappear with it: the kernel `@deepseek-ai/dsh-base` patch loads that package directly, so only the duplicate pinned archive left the installer. The bundled `dsh-prime-memory` resolves `sqlite-vec`, `@node-rs/jieba` and `dsh-reference-session-collector` from the registry on first launch; Windows ARM64 has no prebuilt `sqlite-vec`, so vector search degrades to plain FTS automatically. `dsh-ffmpeg` depends on `@stardustlc/dsh-updates@0.2.10`, which nests alongside the 0.2.11 that `dsh-remotion` uses.
+- **Dependencies** Ten plugins follow npm latest: `@michengai/dsh-agency-agents` 1.4.3, `@michengai/dsh-archive-manager` 1.5.3, `@michengai/dsh-skills-manager` 1.5.7, `@wenaixi/dsh-superpower` 8.1.6, `dsh-client-auto-continue` 0.22.0, `dsh-context` 0.91.0, `dsh-cost-meter` 1.9.104, `dsh-mcp-connector` 0.2.125, `dsh-remotion` 0.13.9 and `@linxin666/dsh-client-ui-task-board` 0.4.23; `dsh-ppt-master` stays pinned to `6.1.0` (the npm package of that name is a different product).
+- **Docs** The plugin chapters of the nine-language manual were rebuilt for the new set: card names, versions and use notes follow `plugin/manifest.json`, the six category headings carry the real counts again, and the stray duplicated tail after each heading is gone.
+
 ## 2.3.5 — 2026-11-30
 
 Fixes the white main window some installations showed after launch: the startup window now watches both "did the document finish loading" and "did anything render", instead of treating a finished load as a usable window.

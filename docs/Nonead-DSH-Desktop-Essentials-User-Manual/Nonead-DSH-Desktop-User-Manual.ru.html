@@ -33,7 +33,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">От установки до повседневной работы: как пользоваться, где искать нужное и что делать, если что-то не так.</p>
         <div class="cover-meta">
-          Для версии 2.3.5 (среда выполнения DSH 0.2.3-alpha.3)<br>
+          Для версии 2.3.7 (среда выполнения DSH 0.2.3-alpha.4)<br>
           Windows x64 · macOS Universal · Linux x64<br>
           Производится NONEAD (Tuode Technology) · декабрь 2026<br>
           26 плагинов предустановлены · готовы к работе (см. раздел 9)
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Сайт</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Скачать</a>
-          <span class="badge badge-ver">2.3.5 · DSH 0.2.3-alpha.3</span>
+          <span class="badge badge-ver">2.3.7 · DSH 0.2.3-alpha.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Руководство пользователя Nonead DSH Desktop</h1>
       <p class="lede lead">Это руководство для обычного пользователя. Оно не требует умения писать код и не предполагает, что у вас заранее установлены Node.js, pnpm или любые инструменты разработки: всё нужное уже есть в установщике — установили и работаете.</p>
       <div class="meta">
-        <div><strong>Версия</strong>: 2.3.5 (DSH runtime 0.2.3-alpha.3) · декабрь 2026</div>
+        <div><strong>Версия</strong>: 2.3.7 (DSH runtime 0.2.3-alpha.4) · декабрь 2026</div>
         <div><strong>Для кого</strong>: для тех, кто впервые знакомится с продуктом; читайте по порядку или сразу переходите к нужному разделу</div>
         <div><strong>Главное в этой версии</strong>: 26 плагинов «из коробки» (раздел 9, с разбивкой по шести категориям), а также обновлённые мастер, меню в трее и страница настроек (разделы 3, 6 и 7)</div>
       </div>
@@ -136,7 +136,7 @@
 
         <section class="flow-block">
       <h2>2. Установка</h2>
-      <p>Возьмите на странице загрузки пакет для своей платформы и запустите его двойным щелчком. В установщик уже встроены Electron, Node.js, pnpm и фиксированная версия DSH runtime — <strong>доустанавливать окружение не нужно</strong>. В этой версии: Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 и DSH runtime <code>0.2.3-alpha.3</code>.</p>
+      <p>Возьмите на странице загрузки пакет для своей платформы и запустите его двойным щелчком. В установщик уже встроены Electron, Node.js, pnpm и фиксированная версия DSH runtime — <strong>доустанавливать окружение не нужно</strong>. В этой версии: Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 и DSH runtime <code>0.2.3-alpha.4</code>.</p>
 
       <table>
         <thead>
@@ -362,7 +362,7 @@
 
     <section class="flow-block">
       <h2>9. Предустановленные плагины</h2>
-      <p>Этот раздел — главный в руководстве. Установщик 2.3.5 <strong>содержит 26 плагинов</strong>, распределённых по шести крупным категориям; при завершении первого мастера они автоматически устанавливаются в текущий профиль. Сначала разберём, «что именно установлено и как это происходит», затем опишем каждый плагин по категориям, а в конце — как ими управлять и как ставить заново.</p>
+      <p>Этот раздел — главный в руководстве. Установщик 2.3.7 <strong>содержит 26 плагинов</strong>, распределённых по шести крупным категориям; при завершении первого мастера они автоматически устанавливаются в текущий профиль. Сначала разберём, «что именно установлено и как это происходит», затем опишем каждый плагин по категориям, а в конце — как ими управлять и как ставить заново.</p>
 
       <h3>9.1 Что входит в комплект</h3>
       <p>Установщик распространяет архивы 26 плагинов вместе с приложением (каталог <code>plugins/</code>), и по завершении первого мастера они по одному устанавливаются в профиль. Это не «необязательная загрузка» — они <strong>уже стоят после установки</strong>: откройте страницу плагинов, и в «Установленные плагины» будут все 26, по умолчанию включённые.</p>
@@ -372,20 +372,20 @@
           <tr><th class="w-18">Категория</th><th class="w-14">Количество</th><th class="w-38">Какую задачу решает категория</th><th>Точки входа, которые видно сразу</th></tr>
         </thead>
         <tbody>
-          <tr><td>Память и контекст</td><td>4</td><td>диалог помнит, откуда пришёл, и важное не приходится повторять каждый раз</td><td>Автоматическая память, Долговременная память проекта, Сжатие контекста, Аналитика контекста…</td></tr>
-<tr><td>Интерфейс и рабочее пространство</td><td>6</td><td>панели, доски и инструменты магазина — рабочее пространство становится таким, как вам нужно</td><td>Доска задач, Архив сессий, Расширенная боковая панель…</td></tr>
-<tr><td>Агенты и навыки</td><td>7</td><td>больше вызываемых агентов, экспертных команд и навыков на любую задачу</td><td>Делегирование субагентам, Библиотека экспертов, Управление навыками, Архитектурные схемы…</td></tr>
-<tr><td>Документы и медиа</td><td>3</td><td>чтение и запись Office-документов, таблиц, изображений и видео напрямую</td><td>Диалог с Excel, Документы в Markdown, Видеостудия…</td></tr>
+          <tr><td>Память и контекст</td><td>3</td><td>диалог помнит, откуда пришёл, и важное не приходится повторять каждый раз</td><td>Многослойная дистиллятивная память, Сжатие контекста, Аналитика контекста…</td></tr>
+<tr><td>Интерфейс и рабочее пространство</td><td>7</td><td>панели, доски и инструменты магазина — рабочее пространство становится таким, как вам нужно</td><td>Доска задач, Архив сессий, Расширенная боковая панель, Чтение вслух…</td></tr>
+<tr><td>Агенты и навыки</td><td>6</td><td>больше вызываемых агентов, экспертных команд и навыков на любую задачу</td><td>Инженерный набор навыков, Библиотека экспертов, Управление навыками, Архитектурные схемы…</td></tr>
+<tr><td>Документы и медиа</td><td>4</td><td>чтение и запись Office-документов, таблиц, изображений и видео напрямую</td><td>Диалог с Excel, Документы в Markdown, Видеостудия, Обработка медиа…</td></tr>
 <tr><td>Код и инженерия</td><td>2</td><td>проверка кода и визуализация репозитория — инженерная картина становится яснее</td><td>Граф Git, Проверка кода…</td></tr>
 <tr><td>Подключения и автоматизация</td><td>4</td><td>подключение MCP, инструменты конфигурации и истории — процессы связываются в цепочку</td><td>Управление конфигурацией, Коннектор MCP, История ввода, Откат диалога…</td></tr>
         </tbody>
-        <caption>Табл. 6 Обзор шести категорий предустановленных плагинов. Категории и количество взяты из <code>plugin/manifest.json</code> в установщике.</caption>
+        <caption>Табл. 6 Обзор шести категорий предустановленных плагинов. Категории и количество взяты из <code>plugins/manifest.json</code> в установщике.</caption>
       </table>
 
       <div class="callout">
         <strong>Почему «предустановленные», а не «встроенные»?</strong> Строго говоря, это обычные плагины, <strong>распространяемые вместе с установщиком и устанавливаемые первым мастером в ваш профиль</strong>, — такие же, как те, что вы ставите сами на странице плагинов. Поэтому их можно отключить, удалить и обновить. Они отличаются от действительно встроенных и неудаляемых базовых компонентов вроде <code>dsh-base</code> и <code>dsh-web-app</code> (последние видны в «Настройки → Встроенные плагины»).
       </div>
-<p class="small">Магазин плагинов, предлагаемый на четвёртом шаге мастера (<code>dsh-market</code>, то есть <code>dshmarket</code> 1.85.1, или встроенный <code>dsh-community-market</code>), — это отдельная опция, и он не входит в эти поставляемые плагины.</p>
+<p class="small">Магазин плагинов, предлагаемый на четвёртом шаге мастера (<code>dsh-market</code>, то есть <code>dshmarket</code> 1.86.1, или встроенный <code>dsh-community-market</code>), — это отдельная опция, и он не входит в эти поставляемые плагины.</p>
 
       <h3>9.2 Как происходит предустановка</h3>
 
@@ -448,120 +448,114 @@
       <p>Ниже перечислены все 26 плагинов по шести крупным категориям. <code>v</code> после названия — версия из комплекта; строка «Подходит для» — рекомендация по выбору, а не ограничение возможностей.</p>
 
       <div class="plug-group">
-<h3>Память и контекст (4)</h3>(4)</h3>
+<h3>Память и контекст (3)</h3>
         <p class="group-note">Диалог помнит, откуда пришёл, и важное не приходится повторять каждый раз.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">1</span><strong>Автоматическая память</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.4.6· a9i5k4</span></div>
-          <p class="plug-desc">Активная ассоциативная память. Перед началом работы автоматически подтягивает связанную историю и принятые решения и вставляет их в контекст; встроены три уровня автоматического накопления — журналы превращаются в заметки, журнал передачи и доску проекта.</p>
-          <p class="plug-use"><strong>Подходит для:</strong> проекта, который делается много дней и продолжается в новых сессиях.</p>
+          <div class="plug-head"><span class="plug-idx">1</span><strong>Многослойная дистиллятивная память</strong><code>dsh-prime-memory</code><span class="plug-ver">v0.31.1· drscrewdriver</span></div>
+          <p class="plug-desc">Память с послойной дистилляцией. Сессия откладывается по уровням: сначала атомарные воспоминания, затем объединённые сцены, а в конце профиль и методика команды; нужное подтягивается в контекст перед каждым шагом модели. Всё хранится локально в SQLite с векторным поиском.</p>
+          <p class="plug-use"><strong>Подходит для:</strong>долгого проекта, который продолжают в новых сессиях и где детали должны всплывать сами.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Долговременная память проекта</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.3· 00080000</span></div>
-          <p class="plug-desc">Индексирует PDF, Markdown и другие документы, а также символы кода в локальную библиотеку рабочего пространства; при поиске указывает источник <code>path:line</code>, а ещё сохраняет задачи, прочитанные файлы и опыт решения проблем.</p>
-          <p class="plug-use"><strong>Подходит для:</strong> большого количества документов и крупной кодовой базы, которые не хочется перечитывать.</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">3</span><strong>Сжатие контекста</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Сжатие контекста</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
           <p class="plug-desc">Сворачивает длинные сессии в сводки, чтобы уложиться в меньшее окно контекста и меньшее число токенов; по заявлению авторов, выдерживает одну сессию длиной в несколько месяцев и суммарно миллиарды токенов.</p>
           <p class="plug-use"><strong>Подходит для:</strong> долгих сессий, где контекст постоянно упирается в предел.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">4</span><strong>Аналитика контекста</strong><code>dsh-context</code><span class="plug-ver">v0.90.0· bowenliang123</span></div>
+          <div class="plug-head"><span class="plug-idx">3</span><strong>Аналитика контекста</strong><code>dsh-context</code><span class="plug-ver">v0.91.0· bowenliang123</span></div>
           <p class="plug-desc">Панель показывает, из чего состоит контекст и как он растёт, и позволяет при необходимости сжать его; есть команда <code>/context</code> и панель в боковой панели.</p>
           <p class="plug-use"><strong>Подходит для:</strong> тех, кто хочет понять, «кто именно занял весь контекст».</p>
         </article>
       </div>
 
       <div class="plug-group">
-<h3>Интерфейс и рабочее пространство (6)</h3>
+<h3>Интерфейс и рабочее пространство (7)</h3>
         <p class="group-note">Панели, доски и инструменты магазина — рабочее пространство становится таким, как вам нужно.</p>
 
         
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">5</span><strong>Доска задач</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.22· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">4</span><strong>Доска задач</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.23· linxin666</span></div>
           <p class="plug-desc">Карточки обслуживаются Host и действительно выполняются в сессиях DSH; поддерживаются расписания cron и подавление сна на разных платформах.</p>
           <p class="plug-use"><strong>Подходит для:</strong> проверок, обходов и конвейеров по расписанию без участия человека.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">6</span><strong>Архив сессий</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">5</span><strong>Архив сессий</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.3· MichengAI</span></div>
           <p class="plug-desc">Архивирование, восстановление, добавление в избранное и окончательное удаление сессий; умеет диагностировать повреждённые журналы сессий.</p>
           <p class="plug-use"><strong>Подходит для:</strong> очистки истории или возврата случайно заархивированного диалога.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">7</span><strong>Расширенная боковая панель</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">6</span><strong>Расширенная боковая панель</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· сообщество</span></div>
           <p class="plug-desc">Собирает дерево файлов, редактор, изменения, задачи и боковой чат в одной колонке, отдельной для каждой сессии; также предоставляет другим плагинам сервис регистрации вкладок боковой панели и просмотрщиков файлов.</p>
           <p class="plug-use"><strong>Подходит для:</strong> правки файлов во время диалога без переключения окон.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">8</span><strong>Автопродолжение</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.21.1· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">7</span><strong>Автопродолжение</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.22.0· сообщество</span></div>
           <p class="plug-desc">Когда запрос прерван не по вине человека (например, сетевой ошибкой), автоматически отправляет локализованную подсказку «продолжить»; можно также включить циклическое продолжение после успеха.</p>
           <p class="plug-use"><strong>Подходит для:</strong> долгих задач без присмотра.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">9</span><strong>Панель расходов и лимитов</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.100· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">8</span><strong>Панель расходов и лимитов</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.104· сообщество</span></div>
           <p class="plug-desc">Считает токены и стоимость текущей сессии, дня и всей истории, содержит каталог цен на 170+ моделей с автоматическим сопоставлением; также показывает лимиты подписок 16 Coding Plan и баланс собственных провайдеров и предупреждает о смене тарифа «пик/не пик».</p>
           <p class="plug-use"><strong>Подходит для:</strong> сверки расходов и лимитов подписок.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">10</span><strong>Поиск плагинов</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
+          <div class="plug-head"><span class="plug-idx">9</span><strong>Поиск плагинов</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
           <p class="plug-desc">Объединяет пять каталогов сообщества и ищет в реальном времени на GitHub и npm, сортируя по релевантности, надёжности, свежести и популярности, а не только по числу звёзд.</p>
           <p class="plug-use"><strong>Подходит для:</strong> проверки, есть ли для нужной возможности готовый плагин.</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">10</span><strong>Чтение вслух</strong><code>@memef1f1y/dsh-plugin-tts</code><span class="plug-ver">v0.11.0· memef1f1y</span></div>
+          <p class="plug-desc">Читает ответы вслух через семь TTS-бэкендов (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS). Есть автоозвучивание, чтение только выделенного фрагмента, бесшовное деление длинного текста на части, запуск локального сервиса и поиск установленных моделей.</p>
+          <p class="plug-use"><strong>Подходит для:</strong> слушать, занимаясь другим делом, вместо того чтобы смотреть в экран.</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>Агенты и навыки (7)</h3>(9)</h3>
+<h3>Агенты и навыки (6)</h3>
         <p class="group-note">Больше вызываемых агентов, экспертных команд и навыков на любую задачу.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">11</span><strong>Делегирование субагентам</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.3-alpha.3· DeepSeek Harness Team</span></div>
-          <p class="plug-desc">Даёт модели именованный инструмент, который передаёт независимые задачи выбранному бэкенду субагента; каждый вызов возвращает id потомка, а уведомления о завершении и очистку берёт на себя среда выполнения.</p>
-          <p class="plug-use"><strong>Подходит для:</strong> распараллеливания независимых задач.</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">12</span><strong>Библиотека экспертов</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">11</span><strong>Библиотека экспертов</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.3· MichengAI</span></div>
           <p class="plug-desc">Включает 331 вызываемого профильного агента и 5 экспертных команд, которые берут задачи по своей специализации; поддерживаются и собственные схемы взаимодействия.</p>
           <p class="plug-use"><strong>Подходит для:</strong> случаев, когда нужен конкретный профессиональный взгляд, а не общий анализ основной сессии.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">13</span><strong>Управление навыками</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.6· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">12</span><strong>Управление навыками</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.7· MichengAI</span></div>
           <p class="plug-desc">Единая загрузка и безопасное управление навыками агентов на машине; поддерживает установку с GitHub, предварительный просмотр обновлений и откат из резервной копии.</p>
           <p class="plug-use"><strong>Подходит для:</strong> сбора разрозненных навыков в одном месте.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">14</span><strong>Архитектурные схемы</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
+          <div class="plug-head"><span class="plug-idx">13</span><strong>Архитектурные схемы</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
           <p class="plug-desc">Подключает Archify к DSH в виде чистого пакета навыков, чтобы модель по описанию строила схемы архитектуры, блок-схемы, диаграммы последовательности, потоков данных и состояний.</p>
           <p class="plug-use"><strong>Подходит для:</strong> разбора структуры системы или изложения технического решения.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">15</span><strong>Инженерный набор навыков</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.3· wenaixi</span></div>
+          <div class="plug-head"><span class="plug-idx">14</span><strong>Инженерный набор навыков</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.6· wenaixi</span></div>
           <p class="plug-desc">Переносит 15 навыков инженерной дисциплины из obra/superpowers; описания навыков переключаются между китайским и английским, каждый навык включается отдельно.</p>
           <p class="plug-use"><strong>Подходит для:</strong> системных методических ограничений в повседневной разработке.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">16</span><strong>Навыки работы с GitHub</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">15</span><strong>Навыки работы с GitHub</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· сообщество</span></div>
           <p class="plug-desc">За основу взята семантика GitHub-процессов OpenAI Codex, адаптированная под несколько провайдеров DSH, механизм подтверждений и загрузку навыков по требованию.</p>
           <p class="plug-use"><strong>Подходит для:</strong> более дисциплинированной работы агента с issue, PR и Actions.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">17</span><strong>Процесс генерации PPT</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">16</span><strong>Процесс генерации PPT</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· сообщество</span></div>
           <p class="plug-desc">Создаёт редактируемый PPTX по содержанию, умеет выдавать SVG-снимки, заполнять нативные шаблоны и улучшать готовый PPTX.</p>
           <p class="plug-use"><strong>Подходит для:</strong> быстрого превращения плана или статьи в презентацию.</p>
         </article>
@@ -569,31 +563,37 @@
         </div>
 
       <div class="plug-group">
-<h3>Документы и медиа (3)</h3>(5)</h3>
+<h3>Документы и медиа (4)</h3>
         <p class="group-note">Чтение и запись Office-документов, таблиц, изображений и видео напрямую.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">18</span><strong>Диалог с Excel</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">17</span><strong>Диалог с Excel</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· сообщество</span></div>
           <p class="plug-desc">Читает, редактирует и очищает таблицы и строит отчёты на естественном языке, после каждого изменения автоматически проверяет формулы и исправляет тихие ошибки; основные операции не требуют установленного Excel (диаграммы и экспорт в PDF идут через Windows Excel).</p>
           <p class="plug-use"><strong>Подходит для:</strong> массовой правки таблиц и очистки грязных данных.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">19</span><strong>Документы в Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">18</span><strong>Документы в Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· сообщество</span></div>
           <p class="plug-desc">Вызывает Microsoft MarkItDown и единообразно превращает PDF, Word, Excel, PPT, HTML, CSV, EPUB или веб-страницу в текст, читаемый моделью.</p>
           <p class="plug-use"><strong>Подходит для:</strong> преобразования перед чтением любого нетекстового файла.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">20</span><strong>Видеостудия</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.7· stardustlc</span></div>
+          <div class="plug-head"><span class="plug-idx">19</span><strong>Видеостудия</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.9· stardustlc</span></div>
           <p class="plug-desc">Превращает React-проект в видео: встроены официальные навыки Remotion, поиск по проекту, шаблоны, сортировка материалов, предпросмотр в Studio и экспорт в MP4.</p>
           <p class="plug-use"><strong>Подходит для:</strong> создания анимированного видео кодом.</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">20</span><strong>Обработка медиа</strong><code>dsh-ffmpeg</code><span class="plug-ver">v0.7.23· stardustlc</span></div>
+          <p class="plug-desc">Сначала проверяет локальный FFmpeg, затем режет, перекодирует, вшивает субтитры, извлекает кадры и экспортирует GIF.</p>
+          <p class="plug-use"><strong>Подходит для:</strong> обрабатывать материал партиями или подогнать видео под требования площадки.</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>Код и инженерия (2)</h3>(2)</h3>
+<h3>Код и инженерия (2)</h3>
         <p class="group-note">Проверка кода и визуализация репозитория — инженерная картина становится яснее.</p>
 
         <article class="plug">
@@ -610,7 +610,7 @@
       </div>
 
             <div class="plug-group">
-<h3>Подключения и автоматизация (4)</h3>(4)</h3>
+<h3>Подключения и автоматизация (4)</h3>
         <p class="group-note">Подключение MCP, инструменты конфигурации и истории — процессы связываются в цепочку.</p>
 
         <article class="plug">
@@ -620,7 +620,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">24</span><strong>Коннектор MCP</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.124· сообщество</span></div>
+          <div class="plug-head"><span class="plug-idx">24</span><strong>Коннектор MCP</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.125· сообщество</span></div>
           <p class="plug-desc">Встроенный каталог на сотни коннекторов: единое управление авторизацией, поиск инструментов по всем подключениям и диагностика проблем, поддержка OAuth, API Key и HTTP/stdio.</p>
           <p class="plug-use"><strong>Подходит для:</strong> подключения корпоративных, финансовых, юридических, патентных и исследовательских данных.</p>
         </article>
@@ -851,7 +851,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: установка, сборка, среда разработки.</li>
         <li><code>docs/</code>: описание архитектуры, процесс выпуска, руководство по разработке плагинов.</li>
-                <li><code>CHANGELOG.md</code>: изменения каждой версии; официальный список 26 предустановленных плагинов — <code>plugin/manifest.json</code> в установщике.</li>
+                <li><code>CHANGELOG.md</code>: изменения каждой версии; официальный список 26 предустановленных плагинов — <code>plugins/manifest.json</code> в установщике.</li>
       </ul>
     </section>
 
@@ -861,16 +861,15 @@
       <p>26 плагинов, распространяемых с приложением, созданы следующими авторами и командами (в порядке названий; один автор может быть автором нескольких плагинов):</p>
       <div class="acknowledgement">
         <ul>
-<li><strong>a9i5k4</strong>: Автоматическая память</li>
-<li><strong>DeepSeek Harness Team</strong>: Делегирование субагентам</li>
+<li><strong>drscrewdriver</strong>: Многослойная дистиллятивная память</li>
 <li><strong>Eray114514</strong>: Поиск плагинов</li>
 <li><strong>linxin666</strong>: Доска задач, Граф Git</li>
+<li><strong>memef1f1y</strong>: Чтение вслух</li>
 <li><strong>MichengAI</strong>: Архив сессий, Библиотека экспертов, Управление навыками, Проверка кода</li>
 <li><strong>ranxianglei</strong>: Сжатие контекста</li>
-<li><strong>stardustlc</strong>: Видеостудия</li>
+<li><strong>stardustlc</strong>: Видеостудия, Обработка медиа</li>
 <li><strong>tt-a1i</strong>: Архитектурные схемы</li>
 <li><strong>wenaixi</strong>: Инженерный набор навыков</li>
-<li><strong>00080000</strong>: Долговременная память проекта</li>
 <li><strong>bowenliang123</strong>: Аналитика контекста</li>
 <li><strong>NONEAD (Tuode Technology)</strong>: История ввода, Откат диалога</li>
 <li><strong>Участники сообщества</strong>: Расширенная боковая панель, Автопродолжение, Панель расходов и лимитов, Навыки работы с GitHub, Процесс генерации PPT, Диалог с Excel, Документы в Markdown, Управление конфигурацией, Коннектор MCP</li>

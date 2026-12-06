@@ -18,7 +18,11 @@ it('uses the official inventory projection for effective enablement and named li
   const { ctx, record } = environment()
   vi.mocked(readPluginInventory).mockResolvedValue({ entries: [{ entryId: 'plugin-a', moduleName: 'example', enabled: false, fiberPhase: 'active' }] } as never)
   await recordOfficialPluginInventory(ctx, record)
-  expect(readPluginInventory).toHaveBeenCalledExactlyOnceWith(ctx)
+  // alpha.4 requires the metadata resolver, so the desktop forwards the profile table.
+  expect(readPluginInventory).toHaveBeenCalledOnce()
+  const [inventoryContext, resolveMeta] = vi.mocked(readPluginInventory).mock.calls[0]!
+  expect(inventoryContext).toBe(ctx)
+  expect(typeof resolveMeta).toBe('function')
   expect(record).toHaveBeenCalledWith(expect.objectContaining({ event: 'plugin.snapshot', fields: {
     api: 'readPluginInventory', pluginId: 'plugin-a', module: 'example', enabled: false, fiberPhase: 'active',
   } }))

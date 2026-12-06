@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>2.3.5</code> · DSH ランタイム <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  製品バージョン <code>2.3.7</code> · DSH ランタイム <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -66,7 +66,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `2.3.5`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `2.3.7`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
 | DSH ランタイム | `0.2.3-alpha.3`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
@@ -74,7 +74,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | 上流の pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
-| プラグインマーケット | `dshmarket` `1.85.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
+| プラグインマーケット | `dshmarket` `1.86.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
 | スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
@@ -350,3 +350,4 @@ Copyright © 2026 **Nonead Corporation**。本プロジェクトは [MIT License
 > 本プロジェクトは完全に無料のオープンソースです。本ソフトウェアが有償で販売されているのを見かけても、取引をお断りください。
 
 > Nonead DSH Desktop は独立したコミュニティプロジェクトであり、DeepSeek との間に系列・提携・ライセンス・推薦の関係はありません。
+

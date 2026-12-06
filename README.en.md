@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Product <code>2.3.5</code> · DSH runtime <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  Product <code>2.3.7</code> · DSH runtime <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -66,7 +66,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `2.3.5` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `2.3.6` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.2.3-alpha.3`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
@@ -74,7 +74,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Upstream pin | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Plugin market | `dshmarket` `1.85.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
+| Plugin market | `dshmarket` `1.86.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
 | Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (upstream commit `aa12e7a`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
@@ -350,3 +350,4 @@ Copyright © 2026 **Nonead Corporation**. Released under the [MIT License](LICEN
 > This project is completely free and open source. If anyone sells you this software in any form, decline the transaction.
 
 > Nonead DSH Desktop is an independent community project and is not affiliated with, partnered with, licensed by, or endorsed by DeepSeek.
+

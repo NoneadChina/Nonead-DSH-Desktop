@@ -13,6 +13,25 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
 
+## 2.3.7 — 2026-12-06
+
+El núcleo pasa a dsh 0.2.3-alpha.4 (commit upstream da0d9842): el tiempo de ejecución fijado crece de 420 a 434 paquetes, las 25 familias de parches de escritorio se vuelven a aplicar sobre los artefactos nuevos y el mercado de plugins y el puente Agents Anywhere se reconstruyen con él.
+
+- **Núcleo**: `@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4; los canales stable y beta fijan ahora 434 paquetes cada uno, con almacenamiento de sesiones (`dsh-session-store`, `dsh-session-data`, `dsh-session-auto-resume`), conectores IM (`dsh-im-connector` y las variantes Lark y QQ), `dsh-fs-env` y diez más. Ambas carcasas y el panel de mercado pasan a alpha.4, y se recalculan las 888 resoluciones y las 50 de parches.
+- **Personalizaciones de escritorio**: las 25 familias de parches (ranuras ocultas del gestor de plugins, la marca, el cálculo de tamaño de conversación, el sandbox de Windows y la protección de subprocesos, el selector nativo de carpetas) se reaplican familia por familia sobre el resultado minificado de alpha.4: 24 automáticas y 1 portada a mano, todas verificadas con `git apply`, comparación byte a byte y `node --check`.
+- **Plugins y puente**: `billion-context` 0.1.219; el mercado pasa a `dshmarket` 1.86.1 con su parche de escritorio reaplicado; el puente Agents Anywhere se vuelve a preparar contra alpha.4.
+- **Documentación y puertas**: arquitectura, FAQ, READMEs y el manual en nueve idiomas llevan la versión y el commit de alpha.4; `check:layout` vuelve a estar en verde (incluye `verify-layout`, `inspector-compat` y la verificación de 434 paquetes en ambos canales).
+- **Notas**: la copia de `deepseek-harness` en el repositorio no es un submódulo git y mezcla versiones de paquetes, por lo que no compila; el tiempo de ejecución se toma de los artefactos oficiales `0.2.3-alpha.4` de npm (cuatro paquetes de alpha.3 se comprobaron byte a byte contra el manifiesto incluido). Windows no tiene ia32, así que los instaladores siguen siendo x64 y arm64.
+
+## 2.3.6 — 2026-12-06
+
+Se reorganiza el conjunto de plugins preinstalados: la memoria pasa a «memoria por destilación estratificada», se añaden lectura en voz alta y procesamiento de medios, y salen la memoria automática, la memoria de proyecto y el paquete fijado de subagentes.
+
+- **Plugins incluidos** Siguen siendo 26 plugins preinstalados, pero con otra mezcla: `@a9i5k4/dsh-auto-memory` (memoria automática) se sustituye por `dsh-prime-memory` 0.31.1 (memoria por destilación estratificada); entran `@memef1f1y/dsh-plugin-tts` 0.11.0 (lectura en voz alta, siete backends) y `dsh-ffmpeg` 0.7.23 (procesamiento de medios); salen `@yolk_vat-y/dsh-project-memory` (memoria de proyecto) y la copia fijada de `@deepseek-ai/dsh-tool-subagent`.
+- **Límites** La herramienta `subagent` no desaparece: el parche del núcleo `@deepseek-ai/dsh-base` carga ese paquete directamente, así que solo se retiró el archivo duplicado del instalador. El `dsh-prime-memory` incluido resuelve `sqlite-vec`, `@node-rs/jieba` y `dsh-reference-session-collector` desde el registry en el primer arranque; en Windows ARM64 no hay `sqlite-vec` precompilado, así que la búsqueda vectorial baja automáticamente a FTS puro. `dsh-ffmpeg` depende de `@stardustlc/dsh-updates@0.2.10`, que anida junto al 0.2.11 de `dsh-remotion`.
+- **Dependencias** Diez plugins siguen npm latest: `@michengai/dsh-agency-agents` 1.4.3, `@michengai/dsh-archive-manager` 1.5.3, `@michengai/dsh-skills-manager` 1.5.7, `@wenaixi/dsh-superpower` 8.1.6, `dsh-client-auto-continue` 0.22.0, `dsh-context` 0.91.0, `dsh-cost-meter` 1.9.104, `dsh-mcp-connector` 0.2.125, `dsh-remotion` 0.13.9 y `@linxin666/dsh-client-ui-task-board` 0.4.23; `dsh-ppt-master` sigue fijado en `6.1.0` (el paquete npm con ese nombre es otro producto).
+- **Documentación** Los capítulos de plugins del manual en nueve idiomas se rehicieron para el nuevo conjunto: nombres, versiones y usos siguen `plugin/manifest.json`, los seis títulos de categoría vuelven a llevar cifras reales y desaparece la cola duplicada que quedaba tras cada título.
+
 ## 2.3.5 — 2026-11-30
 
 Corrige la ventana principal en blanco que algunas instalaciones mostraban tras el arranque: la ventana ahora vigila tanto «¿terminó de cargar?» como «¿se dibujó algo?», en lugar de suponer que una carga completada implica una ventana utilizable.

@@ -1,0 +1,50 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -24,7 +24,13 @@
+ const COOKIE_PAYLOAD_VERSION = 1;
+ const STORED_SECRET_VERSION = 1;
+ const BASE64URL_PATTERN = /^[A-Za-z0-9_-]*$/;
+-const PROCESS_LAUNCH_TOKENS = /* @__PURE__ */ new WeakMap();
++/**
++ * Desktop-only: one launch-token registry for the whole process.
++ * The desktop plugin bundle carries its own copy of this module, so a module-local
++ * WeakMap would mint a token the Host never accepts. A process-global symbol keeps
++ * every loaded copy keyed on the same owner objects.
++ */
++const PROCESS_LAUNCH_TOKENS = globalThis[Symbol.for("dsh.host-authentication-token.launch-tokens")] ??= new WeakMap();
+ function isRecord(value) {
+ 	return typeof value === "object" && value !== null && !Array.isArray(value);
+ }
+@@ -521,4 +527,13 @@
+ 	});
+ }
+ //#endregion
+-export { Config, apply, inject, name };
++/**
++ * Desktop-only: the process launch token an application context authenticates with.
++ * The owner is resolved exactly like apply() resolves it, so the desktop shell shares
++ * the Host's own token instead of inventing one the authorization hook would refuse.
++ */
++function launchTokenFor(context) {
++	const owner = Context.root === void 0 ? context.root : context[Context.root] ?? context.root;
++	return processLaunchToken(owner);
++}
++export { BrowserAuth, Config, apply, inject, launchTokenFor, name };
+diff --git a/lib/types/index.d.ts b/lib/types/index.d.ts
+--- a/lib/types/index.d.ts
++++ b/lib/types/index.d.ts
+@@ -18,4 +18,12 @@
+  * @param config - validated browser and API cookie lifetime.
+  */
+ export declare function apply(ctx: Context, config: Config): Promise<void>;
++/**
++ * The process launch token an application context authenticates with.
++ * @param context - any context in the application tree the token plugin serves.
++ * @returns the token this process accepts at the browser-authorization query.
++ */
++export declare function launchTokenFor(context: Context): string;
++/** Browser-session authentication owner; exported for desktop URL minting. */
++export { BrowserAuth } from './browser-auth.ts';
+ //# sourceMappingURL=index.d.ts.map
+\ No newline at end of file

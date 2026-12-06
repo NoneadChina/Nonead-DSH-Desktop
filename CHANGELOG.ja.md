@@ -13,6 +13,25 @@
 - エントリには「ユーザーが認識できる変更」と「メンテナーが知っておくべき境界の変更」だけを書き、単なるリファクタリングは独立した項目にしません。
 - それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）とコミットログを参照してください。
 
+## 2.3.7 — 2026-12-06
+
+カーネルを dsh 0.2.3-alpha.4（上流コミット da0d9842）へ更新しました。ランタイムは 420 個から 434 個の固定パッケージになり、25 種類のデスクトップ用パッチはすべて新しいビルド成果物に合わせて当て直し、同梱のプラグインマーケットと Agents Anywhere ブリッジも再構築しました。
+
+- **カーネル**：`@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4。stable と beta の両チャネルが 434 パッケージを固定し、セッション保存（`dsh-session-store`／`dsh-session-data`／`dsh-session-auto-resume`）、IM コネクター（`dsh-im-connector` と Lark／QQ 版）、`dsh-fs-env` など 14 個を追加。両シェルとマーケットの依存も alpha.4 に揃え、888 件の resolution と 50 件のパッチ解決を再計算しました。
+- **デスクトップ向け変更**：25 種類のパッチ（プラグイン管理の非表示スロット、ブランド表記、会話サイズ計算、Windows サンドボックスと子プロセス保護、ネイティブのフォルダー選択）を alpha.4 の圧縮済み成果物に 1 つずつ当て直し、24 件は自動・1 件（フォルダー選択）は手作業で移植。すべて `git apply`、バイト比較、`node --check` で検証しました。
+- **プラグインとブリッジ**：`billion-context` を 0.1.219 に更新。マーケットは `dshmarket` 1.86.1 へ上げ、デスクトップ用パッチを当て直しました。Agents Anywhere ブリッジも alpha.4 で再ステージング。
+- **ドキュメントとゲート**：設計資料・FAQ・README・9 言語マニュアルのランタイム版とコミットを alpha.4 に更新。`check:layout` は再び緑（`verify-layout`、`inspector-compat`、両チャネルの 434 パッケージ検証を含む）。
+- **注意**：リポジトリ内の `deepseek-harness` は git サブモジュールではなく、パッケージ版が混在してビルドできません。今回は npm の公式 `0.2.3-alpha.4` 成果物を使用（alpha.3 の 4 パッケージを同梱マニフェストとバイト単位で照合済み）。Windows に ia32 はないため、インストーラーは x64 と arm64 の 2 種類です。
+
+## 2.3.6 — 2026-12-06
+
+同梱プラグインの構成を整理しました。記憶は「階層的蒸留記憶」に切り替わり、読み上げと音声・動画処理を追加し、自動記憶・プロジェクト記憶・サブエージェントの固定パッケージを外しました。
+
+- **同梱プラグイン** プリインストールは引き続き 26 個ですが構成が変わります。`@a9i5k4/dsh-auto-memory`（自動記憶）を `dsh-prime-memory` 0.31.1（階層的蒸留記憶）へ置き換え、`@memef1f1y/dsh-plugin-tts` 0.11.0（読み上げ、7 バックエンド）と `dsh-ffmpeg` 0.7.23（音声・動画処理）を追加、`@yolk_vat-y/dsh-project-memory`（プロジェクト記憶）と `@deepseek-ai/dsh-tool-subagent` の固定アーカイブを外しました。
+- **境界** `subagent` ツールは無くなりません。カーネル `@deepseek-ai/dsh-base` のパッチがこのパッケージを直接読み込むためで、インストーラーから消えたのは重複していた固定アーカイブだけです。同梱の `dsh-prime-memory` は初回起動時に `sqlite-vec`、`@node-rs/jieba`、`dsh-reference-session-collector` をレジストリから取得します。Windows ARM64 には `sqlite-vec` のプリコンパイル済みパッケージが無いため、ベクトル検索は自動で純粋な FTS へ降格します。`dsh-ffmpeg` は `@stardustlc/dsh-updates@0.2.10` に依存し、`dsh-remotion` の 0.2.11 と入れ子で共存します。
+- **依存関係** 10 個が npm 最新版に追随します。`@michengai/dsh-agency-agents` 1.4.3、`@michengai/dsh-archive-manager` 1.5.3、`@michengai/dsh-skills-manager` 1.5.7、`@wenaixi/dsh-superpower` 8.1.6、`dsh-client-auto-continue` 0.22.0、`dsh-context` 0.91.0、`dsh-cost-meter` 1.9.104、`dsh-mcp-connector` 0.2.125、`dsh-remotion` 0.13.9、`@linxin666/dsh-client-ui-task-board` 0.4.23。`dsh-ppt-master` は `6.1.0` 固定のままです（同名の npm パッケージは別製品）。
+- **ドキュメント** 9 言語の手引きのプラグイン章を新しい構成に合わせて作り直しました。カードの名称・バージョン・用途は `plugin/manifest.json` に揃え、6 分類の見出しの件数を実数へ戻し、各見出しの後ろに残っていた重複した末尾も削除しました。
+
 ## 2.3.5 — 2026-11-30
 
 インストール後にメインウィンドウが白くなる問題を修正しました。起動時のウィンドウは「読み込みが完了したか」だけでなく「何かが描画されたか」も監視し、読み込み完了をそのまま使用可能なウィンドウとはみなしません。

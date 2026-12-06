@@ -33,7 +33,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
-          Applies to 2.3.5 (DSH runtime 0.2.3-alpha.3)<br>
+          Applies to 2.3.7 (DSH runtime 0.2.3-alpha.4)<br>
           Supports Windows x64 · macOS Universal · Linux x64<br>
           Made by NONEAD · December 2026<br>
           26 plugins included · ready to use (see Section 9)
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">2.3.5 · DSH 0.2.3-alpha.3</span>
+          <span class="badge badge-ver">2.3.7 · DSH 0.2.3-alpha.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Nonead DSH Desktop User Manual</h1>
       <p class="lede lead">This is an operations manual for everyday users. It does not assume you can write code, and it does not require Node.js, pnpm, or any development tool installed beforehand — the installer bundles the whole runtime, so it works as soon as you install it.</p>
       <div class="meta">
-        <div><strong>Applies to</strong>: 2.3.5 (DSH runtime 0.2.3-alpha.3) · December 2026</div>
+        <div><strong>Applies to</strong>: 2.3.7 (DSH runtime 0.2.3-alpha.4) · December 2026</div>
         <div><strong>For</strong>: users meeting this product for the first time; read the sections in order, or jump straight to the one you need</div>
         <div><strong>What is new in this edition</strong>: the 26 plugins that work out of the box (Section 9, introduced one category at a time), plus the updated wizard, tray and settings page (Sections 3, 6 and 7)</div>
       </div>
@@ -136,7 +136,7 @@
 
         <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Download the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm and a pinned DSH runtime, so <strong>nothing else needs to be set up</strong>. This build bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 and DSH runtime <code>0.2.3-alpha.3</code>.</p>
+      <p>Download the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm and a pinned DSH runtime, so <strong>nothing else needs to be set up</strong>. This build bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 and DSH runtime <code>0.2.3-alpha.4</code>.</p>
 
       <table>
         <thead>
@@ -362,7 +362,7 @@
 
     <section class="flow-block">
       <h2>9. Bundled plugins</h2>
-      <p>This section is the centrepiece of this edition. The 2.3.5 installer <strong>ships 26 plugins</strong> across six broad categories, installed into the current Profile automatically when the wizard first completes. Below we first explain what is installed and how it gets there, then introduce them one category at a time, and finally how to manage them and how to install them again.</p>
+      <p>This section is the centrepiece of this edition. The 2.3.7 installer <strong>ships 26 plugins</strong> across six broad categories, installed into the current Profile automatically when the wizard first completes. Below we first explain what is installed and how it gets there, then introduce them one category at a time, and finally how to manage them and how to install them again.</p>
 
       <h3>9.1 What ships from the factory</h3>
       <p>The installer distributes all 26 plugin tarballs together (the <code>plugins/</code> directory), and the first wizard installs them into the Profile one by one when it finishes. They are not "optional downloads" but <strong>already there once installed</strong>: open the plugins page and all 26 appear under "Installed plugins", enabled by default.</p>
@@ -372,20 +372,20 @@
           <tr><th class="w-18">Category</th><th class="w-14">Count</th><th class="w-38">What this category solves</th><th>Entry points you will recognise</th></tr>
         </thead>
         <tbody>
-          <tr><td>Memory and context</td><td>4</td><td>Lets a conversation remember how it got here, so important information need not be repeated every time</td><td>Auto Memory, Project Memory, Context Compression, Context Insights…</td></tr>
-<tr><td>Interface and workspace</td><td>6</td><td>Panels, boards and marketplace tools that arrange the workspace the way you want it</td><td>Task Board, Session Archive, Enhanced Sidebar…</td></tr>
-<tr><td>Agents and skills</td><td>7</td><td>More summonable agents, expert teams and skills, ready whenever they are called</td><td>Subagent Delegation, Expert Library, Skill Manager, Architecture Diagrams…</td></tr>
-<tr><td>Documents and media</td><td>3</td><td>Reads and writes Office documents, spreadsheets, images and video directly</td><td>Excel Chat, Document to Markdown, Video Workbench…</td></tr>
+          <tr><td>Memory and context</td><td>3</td><td>Lets a conversation remember how it got here, so important information need not be repeated every time</td><td>Layered Distillation Memory, Context Compression, Context Insights…</td></tr>
+<tr><td>Interface and workspace</td><td>7</td><td>Panels, boards and marketplace tools that arrange the workspace the way you want it</td><td>Task Board, Session Archive, Enhanced Sidebar, Read Aloud…</td></tr>
+<tr><td>Agents and skills</td><td>6</td><td>More summonable agents, expert teams and skills, ready whenever they are called</td><td>Engineering Skills Pack, Expert Library, Skill Manager, Architecture Diagrams…</td></tr>
+<tr><td>Documents and media</td><td>4</td><td>Reads and writes Office documents, spreadsheets, images and video directly</td><td>Excel Chat, Document to Markdown, Video Workbench, Media Processing…</td></tr>
 <tr><td>Code and engineering</td><td>2</td><td>Code review and repository visualisation, for a clearer view of the engineering work</td><td>Git Graph, Code Review…</td></tr>
 <tr><td>Connectivity and automation</td><td>4</td><td>Hooks up MCP, configuration and history tools to string a workflow together</td><td>Configuration Manager, MCP Connector, Input History, Conversation Rewind…</td></tr>
         </tbody>
-        <caption>Table 6　An overview of the six bundled plugin categories. Categories and counts come from the <code>plugin/manifest.json</code> inside the installer.</caption>
+        <caption>Table 6　An overview of the six bundled plugin categories. Categories and counts come from the <code>plugins/manifest.json</code> inside the installer.</caption>
       </table>
 
       <div class="callout">
         <strong>Why "bundled" rather than "built in"?</strong> Strictly speaking they are ordinary plugins <strong>distributed with the installer and installed into your Profile by the first wizard</strong>, the same kind of thing as what you install yourself on the plugins page — which is why they can be disabled, uninstalled and updated. That differs from genuinely built-in, non-removable base components such as <code>dsh-base</code> and <code>dsh-web-app</code> (the latter are visible under "Settings → Built-in plugins").
       </div>
-<p class="small">The plugin marketplace offered in step 4 of the wizard (<code>dsh-market</code>, i.e. <code>dshmarket</code> 1.85.1, or the built-in <code>dsh-community-market</code>) is a separate option and is not one of these bundled plugins.</p>
+<p class="small">The plugin marketplace offered in step 4 of the wizard (<code>dsh-market</code>, i.e. <code>dshmarket</code> 1.86.1, or the built-in <code>dsh-community-market</code>) is a separate option and is not one of these bundled plugins.</p>
 
       <h3>9.2 How bundling happens</h3>
 
@@ -448,120 +448,114 @@
       <p>The following lists all 26 plugins across the six categories. The <code>v</code> after a name is the bundled version; the "Good for" line is a suggestion to help you choose, not a limitation of what the plugin does.</p>
 
       <div class="plug-group">
-<h3>Memory and context (4)</h3>(4)</h3>
+<h3>Memory and context (3)</h3>
         <p class="group-note">Lets a conversation remember how it got here, so important information need not be repeated every time.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">1</span><strong>Auto Memory</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.4.6· a9i5k4</span></div>
-          <p class="plug-desc">Proactive associative memory. Before work starts it recalls the relevant past work and settled decisions and injects them into the context; three built-in layers of automatic consolidation turn daily logs into notes, ledgers and a whiteboard.</p>
-          <p class="plug-use"><strong>Good for:</strong> a project that runs for many days and has to be picked up again in a new session.</p>
+          <div class="plug-head"><span class="plug-idx">1</span><strong>Layered Distillation Memory</strong><code>dsh-prime-memory</code><span class="plug-ver">v0.31.1· drscrewdriver</span></div>
+          <p class="plug-desc">Layered distillation memory. Each session is sedimented in layers: atomic memories first, then consolidated scenario blocks, and finally a persona plus team methodology; the relevant memories are recalled into the context before every model step. Everything is stored in a local SQLite database with vector search.</p>
+          <p class="plug-use"><strong>Good for:</strong>a project that runs for many days and is picked up again in new sessions, with the details resurfacing on their own.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Project Memory</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.3· 00080000</span></div>
-          <p class="plug-desc">Indexes PDFs, Markdown documents and code symbols into a local library in the workspace, cites <code>path:line</code> sources when retrieving, and also stores tasks, the files it has read and lessons learned from mistakes.</p>
-          <p class="plug-use"><strong>Good for:</strong> many documents and a large codebase you do not want to read through again and again.</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">3</span><strong>Context Compression</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Context Compression</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
           <p class="plug-desc">Folds a long session into summaries so it finishes in a smaller context window with fewer tokens; the vendor claims it can carry a single session running for months and billions of tokens in total.</p>
           <p class="plug-use"><strong>Good for:</strong> a session that runs for a long time and keeps hitting the context ceiling.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">4</span><strong>Context Insights</strong><code>dsh-context</code><span class="plug-ver">v0.90.0· bowenliang123</span></div>
+          <div class="plug-head"><span class="plug-idx">3</span><strong>Context Insights</strong><code>dsh-context</code><span class="plug-ver">v0.91.0· bowenliang123</span></div>
           <p class="plug-desc">A dashboard shows what the context is made of and how it grows, and compresses it when needed; provides the <code>/context</code> command and a sidebar panel.</p>
           <p class="plug-use"><strong>Good for:</strong> finding out "who exactly is filling up the context".</p>
         </article>
       </div>
 
       <div class="plug-group">
-<h3>Interface and workspace (7)</h3>(9)</h3>
+<h3>Interface and workspace (7)</h3>
         <p class="group-note">Panels, boards and marketplace tools that arrange the workspace the way you want it.</p>
 
         
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">5</span><strong>Task Board</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.22· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">4</span><strong>Task Board</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.23· linxin666</span></div>
           <p class="plug-desc">Cards are hosted by the Host and really open a DSH session to run, with cron scheduling and cross-platform sleep inhibition.</p>
           <p class="plug-use"><strong>Good for:</strong> reviews, inspections and scheduled pipelines that run unattended.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">6</span><strong>Session Archive</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">5</span><strong>Session Archive</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.3· MichengAI</span></div>
           <p class="plug-desc">Archives, restores, favourites and permanently deletes sessions, and can diagnose a damaged session log.</p>
           <p class="plug-use"><strong>Good for:</strong> clearing out history, or recovering a conversation archived by mistake.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">7</span><strong>Enhanced Sidebar</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">6</span><strong>Enhanced Sidebar</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· community contributor</span></div>
           <p class="plug-desc">Puts the file tree, editor, changes, tasks and side chat into a single column, independent per session; it also offers other plugins a registration service for sidebar tabs and file viewers.</p>
           <p class="plug-use"><strong>Good for:</strong> editing files while you chat, without switching windows.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">8</span><strong>Auto Continue</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.21.1· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">7</span><strong>Auto Continue</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.22.0· community contributor</span></div>
           <p class="plug-desc">When a request is cut off by a network error or another non-human cause, it automatically resends a localised continue prompt; you can also turn on looping continuation after a success.</p>
           <p class="plug-use"><strong>Good for:</strong> long unattended tasks.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">9</span><strong>Cost and Quota Dashboard</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.100· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">8</span><strong>Cost and Quota Dashboard</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.104· community contributor</span></div>
           <p class="plug-desc">Counts tokens and cost for this session, today and history, with a built-in catalogue of 170+ model prices matched automatically; it also reads the subscription quotas of 16 Coding Plans and the balance of custom providers, and warns before peak/off-peak pricing switches.</p>
           <p class="plug-use"><strong>Good for:</strong> checking spend and subscription quotas.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">10</span><strong>Plugin Finder</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
+          <div class="plug-head"><span class="plug-idx">9</span><strong>Plugin Finder</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
           <p class="plug-desc">Aggregates five community catalogues and searches GitHub and npm live, ranking by relevance, trustworthiness, freshness and popularity rather than by stars alone.</p>
           <p class="plug-use"><strong>Good for:</strong> first finding out whether a capability already has a plugin.</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">10</span><strong>Read Aloud</strong><code>@memef1f1y/dsh-plugin-tts</code><span class="plug-ver">v0.11.0· memef1f1y</span></div>
+          <p class="plug-desc">Reads replies out loud through seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS). Automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.</p>
+          <p class="plug-use"><strong>Good for:</strong> listening while doing something else instead of staring at the screen.</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>Agents and skills (7)</h3>(9)</h3>
+<h3>Agents and skills (6)</h3>
         <p class="group-note">More summonable agents, expert teams and skills, ready whenever they are called.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">11</span><strong>Subagent Delegation</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.3-alpha.3· DeepSeek Harness Team</span></div>
-          <p class="plug-desc">Gives the model a named tool that hands independent tasks to a chosen subagent backend; each call returns a child id, and the runtime handles the completion notice and cleanup.</p>
-          <p class="plug-use"><strong>Good for:</strong> splitting independent work and running it in parallel.</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">12</span><strong>Expert Library</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">11</span><strong>Expert Library</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.3· MichengAI</span></div>
           <p class="plug-desc">Ships 331 summonable specialist agents and 5 expert teams, each handling a kind of task by its discipline, and supports custom ways of collaborating.</p>
           <p class="plug-use"><strong>Good for:</strong> naming a specialist when you need that point of view, instead of letting the main session analyse in general terms.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">13</span><strong>Skill Manager</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.6· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">12</span><strong>Skill Manager</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.7· MichengAI</span></div>
           <p class="plug-desc">Loads and safely manages the local Agent skills in one place, supporting installation from GitHub, previewing updates and rolling back to a backup.</p>
           <p class="plug-use"><strong>Good for:</strong> gathering skills scattered in various places into one place to maintain.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">14</span><strong>Architecture Diagrams</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
+          <div class="plug-head"><span class="plug-idx">13</span><strong>Architecture Diagrams</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
           <p class="plug-desc">Brings Archify into DSH as a pure skill pack, so the model can generate architecture, flow, sequence, data-flow and state diagrams from a description.</p>
           <p class="plug-use"><strong>Good for:</strong> mapping a system's structure or expressing a technical plan.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">15</span><strong>Engineering Skills Pack</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.3· wenaixi</span></div>
+          <div class="plug-head"><span class="plug-idx">14</span><strong>Engineering Skills Pack</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.6· wenaixi</span></div>
           <p class="plug-desc">Ports the 15 engineering-discipline skills of obra/superpowers, with skill descriptions in Chinese and English that you can switch between, and each one can be turned on or off separately.</p>
           <p class="plug-use"><strong>Good for:</strong> adding a systematic set of method constraints to everyday development.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">16</span><strong>GitHub Workflow Skills</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">15</span><strong>GitHub Workflow Skills</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· community contributor</span></div>
           <p class="plug-desc">Takes OpenAI Codex's GitHub workflow semantics as the upstream baseline and adapts them to DSH's multiple providers, approval mechanism and on-demand skill loading.</p>
           <p class="plug-use"><strong>Good for:</strong> making the Agent handle issues, PRs and Actions more by the book.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">17</span><strong>PPT Generation Workflow</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">16</span><strong>PPT Generation Workflow</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· community contributor</span></div>
           <p class="plug-desc">Generates editable PPTX from content, and can also output SVG snapshots, fill native templates and enhance an existing PPTX.</p>
           <p class="plug-use"><strong>Good for:</strong> turning an outline or an article into a slide deck quickly.</p>
         </article>
@@ -569,31 +563,37 @@
         </div>
 
       <div class="plug-group">
-<h3>Documents and media (3)</h3>(5)</h3>
+<h3>Documents and media (4)</h3>
         <p class="group-note">Reads and writes Office documents, spreadsheets, images and video directly.</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">18</span><strong>Excel Chat</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">17</span><strong>Excel Chat</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· community contributor</span></div>
           <p class="plug-desc">Reads, edits and cleans spreadsheets and generates reports in natural language, re-checking formulas and fixing silent errors after every edit; the core operations do not need Excel installed locally (charts and PDF export go through Windows Excel).</p>
           <p class="plug-use"><strong>Good for:</strong> bulk edits to tables, and cleaning dirty data.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">19</span><strong>Document to Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">18</span><strong>Document to Markdown</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· community contributor</span></div>
           <p class="plug-desc">Calls Microsoft MarkItDown to turn PDF, Word, Excel, PPT, HTML, CSV, EPUB or a web address into body text a model can read.</p>
           <p class="plug-use"><strong>Good for:</strong> converting before reading any non-text file.</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">20</span><strong>Video Workbench</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.7· stardustlc</span></div>
+          <div class="plug-head"><span class="plug-idx">19</span><strong>Video Workbench</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.9· stardustlc</span></div>
           <p class="plug-desc">Turns a React project into video, with the official Remotion skills, project search, templates, asset ordering, Studio preview and MP4 export built in.</p>
           <p class="plug-use"><strong>Good for:</strong> generating animated video from code.</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">20</span><strong>Media Processing</strong><code>dsh-ffmpeg</code><span class="plug-ver">v0.7.23· stardustlc</span></div>
+          <p class="plug-desc">Probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs.</p>
+          <p class="plug-use"><strong>Good for:</strong> handling material in batches, or bringing a finished clip to a platform’s delivery spec.</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>Code and engineering (2)</h3>(2)</h3>
+<h3>Code and engineering (2)</h3>
         <p class="group-note">Code review and repository visualisation, for a clearer view of the engineering work.</p>
 
         <article class="plug">
@@ -610,7 +610,7 @@
       </div>
 
             <div class="plug-group">
-<h3>Connectivity and automation (4)</h3>(4)</h3>
+<h3>Connectivity and automation (4)</h3>
         <p class="group-note">Hooks up MCP, configuration and history tools to string a workflow together.</p>
 
         <article class="plug">
@@ -620,7 +620,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">24</span><strong>MCP Connector</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.124· community contributor</span></div>
+          <div class="plug-head"><span class="plug-idx">24</span><strong>MCP Connector</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.125· community contributor</span></div>
           <p class="plug-desc">A built-in data marketplace of hundreds of connectors, with unified management of authorisation, cross-connection tool search and connection troubleshooting; supports OAuth, API Key and HTTP/stdio.</p>
           <p class="plug-use"><strong>Good for:</strong> connecting enterprise, financial, legal, patent and research data.</p>
         </article>
@@ -851,7 +851,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: installation, building, the development environment.</li>
         <li><code>docs/</code>: architecture notes, the release process, the plugin development guide.</li>
-        <li><code>CHANGELOG.md</code>: what changed in each version; the <code>plugin/manifest.json</code> inside the installer is the authoritative list of the 26 bundled plugins.</li>
+        <li><code>CHANGELOG.md</code>: what changed in each version; the <code>plugins/manifest.json</code> inside the installer is the authoritative list of the 26 bundled plugins.</li>
       </ul>
     </section>
 
@@ -861,16 +861,15 @@
       <p>The 26 plugins distributed with the installer come from the following authors and teams (sorted by name; one author may have contributed several):</p>
       <div class="acknowledgement">
         <ul>
-<li><strong>a9i5k4</strong>: Auto Memory</li>
-<li><strong>DeepSeek Harness Team</strong>: Subagent Delegation</li>
+<li><strong>drscrewdriver</strong>: Layered Distillation Memory</li>
 <li><strong>Eray114514</strong>: Plugin Finder</li>
 <li><strong>linxin666</strong>: Task Board, Git Graph</li>
+<li><strong>memef1f1y</strong>: Read Aloud</li>
 <li><strong>MichengAI</strong>: Session Archive, Expert Library, Skill Manager, Code Review</li>
 <li><strong>ranxianglei</strong>: Context Compression</li>
-<li><strong>stardustlc</strong>: Video Workbench</li>
+<li><strong>stardustlc</strong>: Video Workbench, Media Processing</li>
 <li><strong>tt-a1i</strong>: Architecture Diagrams</li>
 <li><strong>wenaixi</strong>: Engineering Skills Pack</li>
-<li><strong>00080000</strong>: Project Memory</li>
 <li><strong>bowenliang123</strong>: Context Insights</li>
 <li><strong>NONEAD Technology</strong>: Input History, Conversation Rewind</li>
 <li><strong>Community contributors</strong>: Enhanced Sidebar, Auto Continue, Cost and Quota Dashboard, GitHub Workflow Skills, PPT Generation Workflow, Excel Chat, Document to Markdown, Configuration Manager, MCP Connector</li>

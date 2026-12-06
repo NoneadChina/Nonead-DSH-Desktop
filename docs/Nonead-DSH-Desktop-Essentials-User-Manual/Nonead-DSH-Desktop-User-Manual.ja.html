@@ -33,7 +33,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">インストールから日常の使い方まで、この一冊で「使い方」「探し方」「トラブル対処」を明確に説明する。</p>
         <div class="cover-meta">
-          適用バージョン 2.3.5（DSH ランタイム 0.2.3-alpha.3）<br>
+          適用バージョン 2.3.7（DSH ランタイム 0.2.3-alpha.4）<br>
           対応プラットフォーム Windows x64 · macOS Universal · Linux x64<br>
           拓徳科技（NONEAD）による製作 · 2026 年 12 月<br>
           プラグイン 26 個を同梱 · すぐに使える（第九節参照）
@@ -46,7 +46,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">公式サイト</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">ダウンロード</a>
-          <span class="badge badge-ver">2.3.5 · DSH 0.2.3-alpha.3</span>
+          <span class="badge badge-ver">2.3.7 · DSH 0.2.3-alpha.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +72,7 @@
       <h1>Nonead DSH Desktop ユーザーマニュアル</h1>
       <p class="lede lead">これは一般ユーザー向けの操作マニュアルである。コードを書く必要はなく、Node.js、pnpm などの開発ツールを事前にインストールする必要もない——実行に必要な環境はインストールパッケージにすべて同梱されており、インストールすればそのまま使える。</p>
       <div class="meta">
-        <div><strong>対象バージョン</strong>：2.3.5（DSH ランタイム 0.2.3-alpha.3） · 2026 年 12 月</div>
+        <div><strong>対象バージョン</strong>：2.3.7（DSH ランタイム 0.2.3-alpha.4） · 2026 年 12 月</div>
         <div><strong>対象読者</strong>：本製品に初めて触れるユーザー。章の順に読むか、必要な節へ直接ジャンプしてほしい</div>
         <div><strong>本版のポイント</strong>：インストール直後から使える 26 個のプラグイン（第九節、六つの分類ごとに紹介）、そして更新されたウィザード、トレイ、設定ページ（第三・六・七節）</div>
       </div>
@@ -136,7 +136,7 @@
 
         <section class="flow-block">
       <h2>二、インストール</h2>
-      <p>製品のダウンロードページから自分のプラットフォーム用のパッケージを取得し、ダブルクリックするだけです。Electron、Node.js、pnpm、固定版の DSH ランタイムはインストーラに同梱されているため、<strong>別途環境を用意する必要はありません</strong>。本ビルドの同梱版は Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14、DSH ランタイム <code>0.2.3-alpha.3</code> です。</p>
+      <p>製品のダウンロードページから自分のプラットフォーム用のパッケージを取得し、ダブルクリックするだけです。Electron、Node.js、pnpm、固定版の DSH ランタイムはインストーラに同梱されているため、<strong>別途環境を用意する必要はありません</strong>。本ビルドの同梱版は Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14、DSH ランタイム <code>0.2.3-alpha.4</code> です。</p>
 
       <table>
         <thead>
@@ -362,7 +362,7 @@
 
     <section class="flow-block">
       <h2>九、プリインストールプラグイン</h2>
-      <p>この節は本版マニュアルの中心である。2.3.5 のインストールパッケージには<strong>26 個のプラグインが同梱</strong>され、六つの大分類に分かれている。最初のウィザードを完了した時点で、現在のプロファイルへ自動的にインストールされる。以下ではまず「何が入り、どう入るのか」を説明し、続いて分類ごとに一つずつ紹介し、最後に管理と再インストールの方法を述べる。</p>
+      <p>この節は本版マニュアルの中心である。2.3.7 のインストールパッケージには<strong>26 個のプラグインが同梱</strong>され、六つの大分類に分かれている。最初のウィザードを完了した時点で、現在のプロファイルへ自動的にインストールされる。以下ではまず「何が入り、どう入るのか」を説明し、続いて分類ごとに一つずつ紹介し、最後に管理と再インストールの方法を述べる。</p>
 
       <h3>9.1 出荷時に何がプリインストールされているか</h3>
       <p>インストールパッケージは 26 個のプラグインの圧縮ファイルをまとめて配布し（<code>plugins/</code> ディレクトリ）、最初のウィザードの終了時に一つずつプロファイルへ入れる。これらは「任意ダウンロード」ではなく、<strong>インストールすればそこにある</strong>：プラグインページを開けば「インストール済みプラグイン」に 26 個すべてが並び、既定で有効になっている。</p>
@@ -372,20 +372,20 @@
           <tr><th class="w-18">分類</th><th class="w-14">数</th><th class="w-38">この分類が解決する問題</th><th>ひと目で分かる入口</th></tr>
         </thead>
         <tbody>
-          <tr><td>記憶とコンテキスト</td><td>4</td><td>会話が来た道を覚え、大切な情報を毎回言い直さずに済む</td><td>自動メモリ、プロジェクト永続メモリ、コンテキスト圧縮、コンテキストインサイト…</td></tr>
-<tr><td>UI とワークスペース</td><td>6</td><td>パネル、ボード、マーケットのツールで、ワークスペースを思いどおりに整える</td><td>タスクボード、セッションアーカイブ、拡張サイドバー…</td></tr>
-<tr><td>エージェントとスキル</td><td>7</td><td>呼び出せるエージェント、専門家チーム、スキルが増え、いつでも動員できる</td><td>サブ Agent 委譲、専門家ライブラリ、スキル管理、アーキテクチャ図…</td></tr>
-<tr><td>ドキュメントとメディア</td><td>3</td><td>Office ドキュメント、表、画像、動画を直接読み書きする</td><td>Excel 対話、ドキュメントの Markdown 変換、動画ワークベンチ…</td></tr>
+          <tr><td>記憶とコンテキスト</td><td>3</td><td>会話が来た道を覚え、大切な情報を毎回言い直さずに済む</td><td>階層的蒸留記憶、コンテキスト圧縮、コンテキストインサイト…</td></tr>
+<tr><td>UI とワークスペース</td><td>7</td><td>パネル、ボード、マーケットのツールで、ワークスペースを思いどおりに整える</td><td>タスクボード、セッションアーカイブ、拡張サイドバー、メッセージ読み上げ…</td></tr>
+<tr><td>エージェントとスキル</td><td>6</td><td>呼び出せるエージェント、専門家チーム、スキルが増え、いつでも動員できる</td><td>エンジニアリングスキルパック、専門家ライブラリ、スキル管理、アーキテクチャ図…</td></tr>
+<tr><td>ドキュメントとメディア</td><td>4</td><td>Office ドキュメント、表、画像、動画を直接読み書きする</td><td>Excel 対話、ドキュメントの Markdown 変換、動画ワークベンチ、音声・動画処理…</td></tr>
 <tr><td>コードとエンジニアリング</td><td>2</td><td>コードレビューとリポジトリの可視化で、開発の現場をよりはっきり見る</td><td>Git グラフ、コードレビュー…</td></tr>
 <tr><td>接続と自動化</td><td>4</td><td>MCP、設定、履歴のツールをつないで、流れを一本につなぐ</td><td>設定管理、MCP コネクター、入力履歴、会話の巻き戻し…</td></tr>
         </tbody>
-        <caption>表 6　七分類のプリインストールプラグイン概観。分類と数はインストールパッケージ内の <code>plugin/manifest.json</code> による。</caption>
+        <caption>表 6　七分類のプリインストールプラグイン概観。分類と数はインストールパッケージ内の <code>plugins/manifest.json</code> による。</caption>
       </table>
 
       <div class="callout">
         <strong>なぜ「組み込み」ではなく「プリインストール」なのか？</strong>厳密には、これらは<strong>インストールパッケージと一緒に配布され、最初のウィザードがあなたのプロファイルへ入れる</strong>通常のプラグインであり、プラグインページから自分で入れるものと同じ種類だ——だから無効化も、アンインストールも、更新もできる。<code>dsh-base</code>、<code>dsh-web-app</code> のように本当に組み込まれていて外せない基本コンポーネントとは異なる（後者は「設定 → 組み込みプラグイン」で確認する）。
       </div>
-<p class="small">ウィザードの 4 番目のステップで選ぶプラグインマーケット（<code>dsh-market</code>、つまり <code>dshmarket</code> 1.85.1、または内蔵の <code>dsh-community-market</code>）は別の選択肢であり、この同梱プラグインには含まれません。</p>
+<p class="small">ウィザードの 4 番目のステップで選ぶプラグインマーケット（<code>dsh-market</code>、つまり <code>dshmarket</code> 1.86.1、または内蔵の <code>dsh-community-market</code>）は別の選択肢であり、この同梱プラグインには含まれません。</p>
 
       <h3>9.2 プリインストールの仕組み</h3>
 
@@ -448,120 +448,114 @@
       <p>以下、六つの大分類ごとに 26 個すべてを挙げる。名前の後の <code>v</code> は同梱バージョン、「向いている用途」の一文は選ぶときの助言であり、機能の制限ではない。</p>
 
       <div class="plug-group">
-<h3>記憶とコンテキスト（4 個）</h3> 個）</h3>
+<h3>記憶とコンテキスト（3 個）</h3>
         <p class="group-note">会話が来た道を覚えているので、大切な情報を毎回言い直さなくてよい。</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">1</span><strong>自動メモリ</strong><code>@a9i5k4/dsh-auto-memory</code><span class="plug-ver">v3.4.6· a9i5k4</span></div>
-          <p class="plug-desc">能動的に記憶を連想する。作業を始める前に、関連する過去の作業と確定済みの決定を自動で呼び戻してコンテキストに注入する。三層の自動蓄積を備え、ログがノート、台帳、ホワイトボードへと変わっていく。</p>
-          <p class="plug-use"><strong>向いている用途：</strong>同じプロジェクトを何日も続け、セッションを変えても続きから作業したいとき。</p>
+          <div class="plug-head"><span class="plug-idx">1</span><strong>階層的蒸留記憶</strong><code>dsh-prime-memory</code><span class="plug-ver">v0.31.1· drscrewdriver</span></div>
+          <p class="plug-desc">階層的に蒸留する記憶。セッションは原子記憶、シーン統合、そしてプロファイルとチーム手法へと段階的に沈殿し、モデルの各ステップの前に必要な記憶が自動で呼び戻されてコンテキストに注入される。記憶はローカルの SQLite に保存され、ベクトル検索を備える。</p>
+          <p class="plug-use"><strong>向いている用途：</strong>長期間続くプロジェクトをセッションを変えて再開し、細部は自動で浮かび上がってほしいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>プロジェクト永続メモリ</strong><code>@yolk_vat-y/dsh-project-memory</code><span class="plug-ver">v0.7.3· 00080000</span></div>
-          <p class="plug-desc">PDF、Markdown などのドキュメントとコードのシンボルをワークスペースのローカルライブラリに索引化する。検索時には <code>path:line</code> の出典が付き、タスク、読んだファイル、踏んだ穴の経験も保存する。</p>
-          <p class="plug-use"><strong>向いている用途：</strong>ドキュメントが多く、コードベースも大きいので、何度も通読したくないとき。</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">3</span><strong>コンテキスト圧縮</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>コンテキスト圧縮</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
           <p class="plug-desc">長いセッションを要約へ折りたたみ、より小さなコンテキストウィンドウとより少ない token で走り切る。公式には、数か月に及ぶ単一セッション、累計数十億 token を支えられるとしている。</p>
           <p class="plug-use"><strong>向いている用途：</strong>1 回のセッションが非常に長く、コンテキストがいつも上限に達するとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">4</span><strong>コンテキストインサイト</strong><code>dsh-context</code><span class="plug-ver">v0.90.0· bowenliang123</span></div>
+          <div class="plug-head"><span class="plug-idx">3</span><strong>コンテキストインサイト</strong><code>dsh-context</code><span class="plug-ver">v0.91.0· bowenliang123</span></div>
           <p class="plug-desc">ダッシュボードでコンテキストが何から構成され、どう増えているかを見て、必要なら圧縮する。<code>/context</code> コマンドとサイドバーパネルを提供する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>「コンテキストをいったい誰が埋めているのか」を突き止めたいとき。</p>
         </article>
       </div>
 
       <div class="plug-group">
-<h3>UI とワークスペース（6 個）</h3>
+<h3>UI とワークスペース（7 個）</h3>
         <p class="group-note">パネル、ボード、マーケットのツールで、ワークスペースを思いどおりに整える。</p>
 
         
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">5</span><strong>タスクボード</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.22· linxin666</span></div>
+          <div class="plug-head"><span class="plug-idx">4</span><strong>タスクボード</strong><code>@linxin666/dsh-client-ui-task-board</code><span class="plug-ver">v0.4.23· linxin666</span></div>
           <p class="plug-desc">カードは Host が管理し、実際に DSH セッションを開いて実行する。cron による定時実行と、クロスプラットフォームのスリープ抑止に対応する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>レビュー、巡回、定時パイプラインを無人で走らせたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">6</span><strong>セッションアーカイブ</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">5</span><strong>セッションアーカイブ</strong><code>@michengai/dsh-archive-manager</code><span class="plug-ver">v1.5.3· MichengAI</span></div>
           <p class="plug-desc">セッションのアーカイブ、復元、お気に入り登録、完全削除ができ、壊れたセッションログの診断もできる。</p>
           <p class="plug-use"><strong>向いている用途：</strong>履歴を整理したいとき、または誤ってアーカイブした会話を探し戻したいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">7</span><strong>拡張サイドバー</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">6</span><strong>拡張サイドバー</strong><code>dsh-better-sidebar</code><span class="plug-ver">v0.33.0· コミュニティ貢献者</span></div>
           <p class="plug-desc">ファイルツリー、エディタ、変更点、タスク、サイドチャットを同じ列にまとめ、セッションごとに独立させる。サイドバータブとファイルビューアの登録サービスを他のプラグインへ公開もする。</p>
           <p class="plug-use"><strong>向いている用途：</strong>会話しながらファイルを直したいが、ウィンドウを何度も行き来したくないとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">8</span><strong>自動継続</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.21.1· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">7</span><strong>自動継続</strong><code>dsh-client-auto-continue</code><span class="plug-ver">v0.22.0· コミュニティ貢献者</span></div>
           <p class="plug-desc">ネットワークエラーなど人為的でない理由でリクエストが中断されたとき、ローカライズされた継続プロンプトを自動で送り直す。成功後に繰り返し継続させる設定もできる。</p>
           <p class="plug-use"><strong>向いている用途：</strong>長時間、無人で走らせるタスク。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">9</span><strong>コストと利用枠のボード</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.100· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">8</span><strong>コストと利用枠のボード</strong><code>dsh-cost-meter</code><span class="plug-ver">v1.9.104· コミュニティ貢献者</span></div>
           <p class="plug-desc">現在のセッション、当日、履歴の token とコストを集計する。170 以上のモデル価格カタログを内蔵し自動で照合する。16 社の Coding Plan の購読枠とカスタム Provider の残高も確認でき、ピーク／オフピーク価格の切り替え前には通知する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>支出と購読枠を突き合わせたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">10</span><strong>プラグイン発見</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
+          <div class="plug-head"><span class="plug-idx">9</span><strong>プラグイン発見</strong><code>dsh-find-plugins</code><span class="plug-ver">v0.3.0· Eray114514</span></div>
           <p class="plug-desc">5 つのコミュニティディレクトリを集約し、GitHub と npm をリアルタイムで検索する。star 数だけでなく、関連度、信頼度、新しさ、人気度で並べ替える。</p>
           <p class="plug-use"><strong>向いている用途：</strong>ある機能に既製のプラグインがあるか先に判断したいとき。</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">10</span><strong>メッセージ読み上げ</strong><code>@memef1f1y/dsh-plugin-tts</code><span class="plug-ver">v0.11.0· memef1f1y</span></div>
+          <p class="plug-desc">返信をそのまま読み上げる。TTS バックエンドは 7 種類（Edge、Google Cloud、RVC、Index-TTS2、Breeze TTS 2、CosyVoice、GPT-SoVITS）。自動読み上げ、選択範囲のみの読み上げ、長文の分割シームレス再生に対応し、ローカルサービスの起動と導入済みモデルのスキャンも行う。</p>
+          <p class="plug-use"><strong>向いている用途：</strong>画面を見続けずに、他の作業をしながら聞きたいとき。</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>エージェントとスキル（7 個）</h3> 個）</h3>
+<h3>エージェントとスキル（6 個）</h3>
         <p class="group-note">呼び出せるエージェント、専門家チーム、スキルが増え、いつでも動員できる。</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">11</span><strong>サブ Agent 委譲</strong><code>@deepseek-ai/dsh-tool-subagent</code><span class="plug-ver">v0.2.3-alpha.3· DeepSeek Harness Team</span></div>
-          <p class="plug-desc">モデルに名前付きツールを与え、独立したタスクを指定のサブ Agent バックエンドへ渡して実行させる。呼び出しごとに子 id を返し、完了通知と後片付けはランタイムが担う。</p>
-          <p class="plug-use"><strong>向いている用途：</strong>互いに依存しない作業を分けて並列に走らせたいとき。</p>
-        </article>
-
-        <article class="plug">
-          <div class="plug-head"><span class="plug-idx">12</span><strong>専門家ライブラリ</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.1· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">11</span><strong>専門家ライブラリ</strong><code>@michengai/dsh-agency-agents</code><span class="plug-ver">v1.4.3· MichengAI</span></div>
           <p class="plug-desc">呼び出せる 331 体の専門エージェントと 5 つの専門家チームを内蔵し、能力ごとの分担で各種タスクを処理する。協働の進め方をカスタマイズすることもできる。</p>
           <p class="plug-use"><strong>向いている用途：</strong>特定の専門的な視点が欲しいときに、メインセッションへ漠然と分析させるのではなく、その専門家を名指ししたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">13</span><strong>スキル管理</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.6· MichengAI</span></div>
+          <div class="plug-head"><span class="plug-idx">12</span><strong>スキル管理</strong><code>@michengai/dsh-skills-manager</code><span class="plug-ver">v1.5.7· MichengAI</span></div>
           <p class="plug-desc">本機の Agent スキルを一元的に読み込み、安全に管理する。GitHub からのインストール、更新のプレビュー、バックアップへの巻き戻しに対応する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>あちこちに散らばったスキルを一か所にまとめて維持したいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">14</span><strong>アーキテクチャ図</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
+          <div class="plug-head"><span class="plug-idx">13</span><strong>アーキテクチャ図</strong><code>@tt-a1i/archify-dsh</code><span class="plug-ver">v1.2.0· tt-a1i</span></div>
           <p class="plug-desc">純粋なスキルパッケージとして Archify を DSH に接続し、モデルが説明に従ってアーキテクチャ図、フローチャート、シーケンス図、データフロー図、状態遷移図を生成できるようにする。</p>
           <p class="plug-use"><strong>向いている用途：</strong>システム構成を整理したいとき、または技術案を伝えたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">15</span><strong>エンジニアリングスキルパック</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.3· wenaixi</span></div>
+          <div class="plug-head"><span class="plug-idx">14</span><strong>エンジニアリングスキルパック</strong><code>@wenaixi/dsh-superpower</code><span class="plug-ver">v8.1.6· wenaixi</span></div>
           <p class="plug-desc">obra/superpowers のエンジニアリング規律スキル 15 個を移植したもの。スキル説明は中国語と英語を切り替えられ、それぞれ個別にオン／オフできる。</p>
           <p class="plug-use"><strong>向いている用途：</strong>日常の開発に、体系立った進め方の制約を加えたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">16</span><strong>GitHub ワークフロースキル</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">15</span><strong>GitHub ワークフロースキル</strong><code>dsh-github-skills</code><span class="plug-ver">v0.2.1· コミュニティ貢献者</span></div>
           <p class="plug-desc">OpenAI Codex の GitHub ワークフローの意味論を上流の基準とし、DSH のマルチ provider、承認機構、スキルのオンデマンド読み込みに合わせて適応させている。</p>
           <p class="plug-use"><strong>向いている用途：</strong>Agent に issue、PR、Actions をより作法どおりに扱わせたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">17</span><strong>PPT 生成ワークフロー</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">16</span><strong>PPT 生成ワークフロー</strong><code>dsh-ppt-master</code><span class="plug-ver">v6.1.0· コミュニティ貢献者</span></div>
           <p class="plug-desc">内容に応じて編集可能な PPTX を生成する。SVG スナップショットの出力、ネイティブテンプレートへの流し込み、PPTX の拡張もできる。</p>
           <p class="plug-use"><strong>向いている用途：</strong>アウトラインや文章を手早くプレゼン資料にしたいとき。</p>
         </article>
@@ -569,31 +563,37 @@
         </div>
 
       <div class="plug-group">
-<h3>ドキュメントとメディア（3 個）</h3> 個）</h3>
+<h3>ドキュメントとメディア（4 個）</h3>
         <p class="group-note">Office ドキュメント、表、画像、動画を直接読み書きする。</p>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">18</span><strong>Excel 対話</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">17</span><strong>Excel 対話</strong><code>dsh-excel-chat</code><span class="plug-ver">v0.45.0· コミュニティ貢献者</span></div>
           <p class="plug-desc">自然言語で表を読み、編集し、クレンジングしてレポートを生成する。編集のたびに数式を自動で再確認し、静かなエラーを修復する。中核の操作は本機の Excel インストールに依存しない（グラフと PDF のエクスポートは Windows の Excel を使う）。</p>
           <p class="plug-use"><strong>向いている用途：</strong>表をまとめて直したいとき、汚いデータをクレンジングしたいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">19</span><strong>ドキュメントの Markdown 変換</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">18</span><strong>ドキュメントの Markdown 変換</strong><code>dsh-markitdown</code><span class="plug-ver">v0.2.2· コミュニティ貢献者</span></div>
           <p class="plug-desc">Microsoft の MarkItDown を呼び出し、PDF、Word、Excel、PPT、HTML、CSV、EPUB、URL をまとめてモデルが読める本文へ変換する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>テキスト以外のファイルを読む前に、まず変換したいとき。</p>
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">20</span><strong>動画ワークベンチ</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.7· stardustlc</span></div>
+          <div class="plug-head"><span class="plug-idx">19</span><strong>動画ワークベンチ</strong><code>dsh-remotion</code><span class="plug-ver">v0.13.9· stardustlc</span></div>
           <p class="plug-desc">React のプロジェクトを動画にする。公式 Remotion スキル、プロジェクト検索、テンプレート、素材の並べ替え、Studio プレビュー、MP4 エクスポートを内蔵する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>コードでアニメーション付きの動画を生成したいとき。</p>
+        </article>
+
+        <article class="plug">
+          <div class="plug-head"><span class="plug-idx">20</span><strong>音声・動画処理</strong><code>dsh-ffmpeg</code><span class="plug-ver">v0.7.23· stardustlc</span></div>
+          <p class="plug-desc">本機の FFmpeg が使えるかを先に確認し、カット、トランスコード、字幕焼き込み、フレーム抽出、GIF 書き出しを行う。</p>
+          <p class="plug-use"><strong>向いている用途：</strong>素材をまとめて処理したいとき、または配信先の規定に合わせて書き出したいとき。</p>
         </article>
 
         </div>
 
       <div class="plug-group">
-<h3>コードとエンジニアリング（2 個）</h3> 個）</h3>
+<h3>コードとエンジニアリング（2 個）</h3>
         <p class="group-note">コードレビューとリポジトリの可視化で、開発の現場をよりはっきり見る。</p>
 
         <article class="plug">
@@ -610,7 +610,7 @@
       </div>
 
             <div class="plug-group">
-<h3>接続と自動化（4 個）</h3> 個）</h3>
+<h3>接続と自動化（4 個）</h3>
         <p class="group-note">MCP、設定、履歴のツールをつないで、流れを一本につなぐ。</p>
 
         <article class="plug">
@@ -620,7 +620,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">24</span><strong>MCP コネクター</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.124· コミュニティ貢献者</span></div>
+          <div class="plug-head"><span class="plug-idx">24</span><strong>MCP コネクター</strong><code>dsh-mcp-connector</code><span class="plug-ver">v0.2.125· コミュニティ貢献者</span></div>
           <p class="plug-desc">100 以上のコネクターを揃えたデータマーケットを内蔵し、認可を一元管理し、接続をまたいでツールを検索し、接続の問題を切り分ける。OAuth、API Key、HTTP/stdio に対応する。</p>
           <p class="plug-use"><strong>向いている用途：</strong>企業、金融、法務、特許、研究のデータをつなぎたいとき。</p>
         </article>
@@ -851,7 +851,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>：インストール、ビルド、開発環境。</li>
         <li><code>docs/</code>：アーキテクチャの説明、リリース手順、プラグイン開発ガイド。</li>
-        <li><code>CHANGELOG.md</code>：各バージョンの変更点。同梱プラグインの正本はインストーラ内の <code>plugin/manifest.json</code> にあります。</li>
+        <li><code>CHANGELOG.md</code>：各バージョンの変更点。同梱プラグインの正本はインストーラ内の <code>plugins/manifest.json</code> にあります。</li>
       </ul>
     </section>
 
@@ -861,16 +861,15 @@
       <p>同梱される 26 個のプラグインは、以下の作者とチームによるものである（名称順。同じ作者が複数を担当する場合がある）：</p>
       <div class="acknowledgement">
         <ul>
-<li><strong>a9i5k4</strong>：自動メモリ</li>
-<li><strong>DeepSeek Harness Team</strong>：サブ Agent 委譲</li>
+<li><strong>drscrewdriver</strong>：階層的蒸留記憶</li>
 <li><strong>Eray114514</strong>：プラグイン発見</li>
 <li><strong>linxin666</strong>：タスクボード、Git グラフ</li>
+<li><strong>memef1f1y</strong>：メッセージ読み上げ</li>
 <li><strong>MichengAI</strong>：セッションアーカイブ、専門家ライブラリ、スキル管理、コードレビュー</li>
 <li><strong>ranxianglei</strong>：コンテキスト圧縮</li>
-<li><strong>stardustlc</strong>：動画ワークベンチ</li>
+<li><strong>stardustlc</strong>：動画ワークベンチ、音声・動画処理</li>
 <li><strong>tt-a1i</strong>：アーキテクチャ図</li>
 <li><strong>wenaixi</strong>：エンジニアリングスキルパック</li>
-<li><strong>00080000</strong>：プロジェクト永続メモリ</li>
 <li><strong>bowenliang123</strong>：コンテキストインサイト</li>
 <li><strong>拓徳科技（NONEAD）</strong>：入力履歴、会話の巻き戻し</li>
 <li><strong>コミュニティ貢献者</strong>：拡張サイドバー、自動継続、コストと利用枠のボード、GitHub ワークフロースキル、PPT 生成ワークフロー、Excel 対話、ドキュメントの Markdown 変換、設定管理、MCP コネクター</li>

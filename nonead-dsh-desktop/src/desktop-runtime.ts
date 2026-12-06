@@ -4,6 +4,7 @@ import { mkdtempSync } from 'node:fs'
 import { cleanupDisposableTree } from '../../dsh-plugin-desktop-beta/src/disposable-tree.ts'
 import { join } from 'node:path'
 import { DesktopBackendController } from './backend-controller.ts'
+import { awaitHostStart } from './host-start-watchdog.ts'
 import { DesktopHostFatalError, DesktopHostProcess, type DesktopPlatformLoginRequest } from './host-process.ts'
 import { DesktopPreferenceStore, parsePreferences } from './desktop-preferences.ts'
 import { DEFAULT_FEATURES, NextProfiles } from './profiles.ts'
@@ -325,13 +326,21 @@ export class NextDesktopRuntime {
     this.hostProcess = host
     return {
       start: async (): Promise<void> => {
-        let timer: ReturnType<typeof setTimeout> | undefined
         const started = this.diagnostics.operation('desktop', 'host.start', { profile, safeMode: this.safeMode })
         try {
-          const ready = await Promise.race([host.start(), new Promise<never>((_resolve, reject) => {
-            timer = setTimeout(() => reject(new Error('Host startup exceeded 60 seconds')), 60_000)
-            timer.unref()
-          })]).finally(() => clearTimeout(timer))
+          // Plugin resolution and mounting are unbounded work: a fixed wall clock
+          // killed Hosts that were still starting. Fail only after the Host stops
+          // reporting activity, and report a merely slow start without failing it.
+          const startedAt = Date.now()
+          const ready = await awaitHostStart(host.start(), {
+            startedAt,
+            lastActivity: () => host.lastActivity(),
+            onSlow: () => {
+              const now = Date.now()
+              this.diagnostics.record({ source: 'desktop', event: 'host.start.slow', level: 'warn',
+                fields: { elapsedMs: now - startedAt, lastActivityAgeMs: now - host.lastActivity() } })
+            },
+          })
           const url = new URL(ready.url)
           if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1') throw new Error('Next Host must use loopback HTTP')
           if (!ready.injections) throw new Error('Next Host omitted Web boot injections')

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>2.3.5</code> · Runtime DSH <code>0.2.3-alpha.3</code> · Electron 44 · Licence MIT
+  Version du produit <code>2.3.7</code> · Runtime DSH <code>0.2.3-alpha.3</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -66,7 +66,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `2.3.5` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `2.3.6` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
 | Runtime DSH | `0.2.3-alpha.3`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
@@ -74,7 +74,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 | Pin en amont | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` dans `upstream.json`, également consigné dans `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / outil de packaging | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` patché) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1` ; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Marché de plugins | `dshmarket` `1.85.1`, ainsi que `dsh-community-market` `0.1.0-dev.0` de ce dépôt |
+| Marché de plugins | `dshmarket` `1.86.1`, ainsi que `dsh-community-market` `0.1.0-dev.0` de ce dépôt |
 | Pont de contrôle à distance | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (commit en amont `aa12e7a`) |
 | Habillage de marque | `dsh-nonead-client-skin` (fourni avec l’installateur, monté par profil) |
 
@@ -350,3 +350,4 @@ Copyright © 2026 **Nonead Corporation**. Publié sous [licence MIT](LICENSE).
 > Ce projet est entièrement libre et open source. Si quelqu’un vous vend ce logiciel sous quelque forme que ce soit, refusez la transaction.
 
 > Nonead DSH Desktop est un projet communautaire indépendant, sans lien d’affiliation, de partenariat, de licence ou de caution avec DeepSeek.
+

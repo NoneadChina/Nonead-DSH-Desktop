@@ -98,8 +98,17 @@ export function desktopPreloadPath(moduleUrl: string = import.meta.url): string 
 
 const PRODUCT_VERSION = desktopProductVersion()
 
-/** Main-process deadline for one Renderer generation to settle its client Loader. */
-export const RENDERER_BOOT_TIMEOUT_MS = 120_000
+/**
+ * Main-process deadline for one Renderer generation to settle its client Loader.
+ *
+ * This must stay above the desktop Host's own start budget
+ * (`hostStartTiming.ceilingMs`, 300s in nonead-dsh-desktop): the Renderer cannot
+ * settle its Loader before the Host is ready, so a shorter gate here would fail
+ * a slow-but-alive Host as `renderer-startup` before the Host watchdog could
+ * report its real reason. A Renderer that truly stops reporting is still caught
+ * by this deadline once the Host has had its chance.
+ */
+export const RENDERER_BOOT_TIMEOUT_MS = 330_000
 
 /** HTTP statuses whose Response must be constructed without a body stream. */
 const NULL_BODY_STATUSES = new Set([204, 205, 304])

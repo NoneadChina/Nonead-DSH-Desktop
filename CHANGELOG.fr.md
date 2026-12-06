@@ -13,6 +13,25 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
 
+## 2.3.7 — 2026-12-06
+
+Le noyau passe à dsh 0.2.3-alpha.4 (commit amont da0d9842) : le runtime épinglé passe de 420 à 434 paquets, les 25 familles de correctifs de bureau sont réappliquées sur les nouveaux artefacts, et le marché de greffons ainsi que le pont Agents Anywhere sont reconstruits en même temps.
+
+- **Noyau** : `@deepseek-ai/dsh` 0.2.3-alpha.3 → 0.2.3-alpha.4 ; les canaux stable et beta épinglent désormais 434 paquets chacun, avec le stockage de sessions (`dsh-session-store`, `dsh-session-data`, `dsh-session-auto-resume`), les connecteurs IM (`dsh-im-connector` et ses variantes Lark et QQ), `dsh-fs-env` et dix autres. Les deux coques et le panneau du marché passent en alpha.4, et les 888 résolutions ainsi que les 50 correctifs sont recalculés.
+- **Personnalisations de bureau** : les 25 familles de correctifs (emplacements masqués du gestionnaire de greffons, la marque, le calcul de taille des conversations, le bac à sable Windows et la protection des sous-processus, le sélecteur de dossier natif) sont réappliquées famille par famille sur la sortie minifiée d'alpha.4 — 24 automatiquement, 1 portée à la main — chacune vérifiée par `git apply`, comparaison octet par octet et `node --check`.
+- **Greffons et pont** : `billion-context` 0.1.219 ; le marché passe à `dshmarket` 1.86.1 avec son correctif de bureau réappliqué ; le pont Agents Anywhere est réétagé pour alpha.4.
+- **Documentation et garde-fous** : architecture, FAQ, README et le manuel en neuf langues portent la version et le commit d'alpha.4 ; `check:layout` repasse au vert (y compris `verify-layout`, `inspector-compat` et la vérification des 434 paquets sur les deux canaux).
+- **Remarques** : la copie de `deepseek-harness` dans le dépôt n'est pas un sous-module git et mélange les versions de paquets, donc elle ne compile pas ; le runtime provient des artefacts officiels `0.2.3-alpha.4` de npm (quatre paquets alpha.3 ont été vérifiés octet par octet contre le manifeste embarqué). Windows n'a pas de cible ia32 : les installateurs restent x64 et arm64.
+
+## 2.3.6 — 2026-12-06
+
+Les greffons intégrés sont réorganisés : la mémoire devient « mémoire à distillation stratifiée », la lecture vocale et le traitement média arrivent, la mémoire automatique, la mémoire de projet et le paquet épinglé de sous-agents partent.
+
+- **Greffons intégrés** Toujours 26 greffons préinstallés, mais une autre composition : `@a9i5k4/dsh-auto-memory` (mémoire automatique) cède la place à `dsh-prime-memory` 0.31.1 (mémoire à distillation stratifiée) ; arrivent `@memef1f1y/dsh-plugin-tts` 0.11.0 (lecture vocale, sept moteurs) et `dsh-ffmpeg` 0.7.23 (traitement média) ; partent `@yolk_vat-y/dsh-project-memory` (mémoire de projet) et la copie épinglée de `@deepseek-ai/dsh-tool-subagent`.
+- **Limites** L’outil `subagent` ne disparaît pas : le correctif du noyau `@deepseek-ai/dsh-base` charge ce paquet directement, seule l’archive épinglée en double a quitté l’installateur. Le `dsh-prime-memory` intégré résout `sqlite-vec`, `@node-rs/jieba` et `dsh-reference-session-collector` depuis le registre au premier démarrage ; sous Windows ARM64, `sqlite-vec` n’a pas de binaire précompilé, la recherche vectorielle retombe donc automatiquement sur du FTS pur. `dsh-ffmpeg` dépend de `@stardustlc/dsh-updates@0.2.10`, imbriqué à côté du 0.2.11 utilisé par `dsh-remotion`.
+- **Dépendances** Dix greffons suivent npm latest : `@michengai/dsh-agency-agents` 1.4.3, `@michengai/dsh-archive-manager` 1.5.3, `@michengai/dsh-skills-manager` 1.5.7, `@wenaixi/dsh-superpower` 8.1.6, `dsh-client-auto-continue` 0.22.0, `dsh-context` 0.91.0, `dsh-cost-meter` 1.9.104, `dsh-mcp-connector` 0.2.125, `dsh-remotion` 0.13.9 et `@linxin666/dsh-client-ui-task-board` 0.4.23 ; `dsh-ppt-master` reste épinglé à `6.1.0` (le paquet npm de ce nom est un autre produit).
+- **Documentation** Les chapitres greffons du manuel en neuf langues ont été refaits pour le nouvel ensemble : noms, versions et usages suivent `plugin/manifest.json`, les six titres de catégorie portent à nouveau les vrais chiffres, et la queue dupliquée après chaque titre a disparu.
+
 ## 2.3.5 — 2026-11-30
 
 Corrige la fenêtre principale blanche observée après installation : la fenêtre de démarrage surveille désormais à la fois « le document a-t-il fini de charger ? » et « quelque chose a-t-il été rendu ? », au lieu de supposer qu'un chargement terminé suffit.
