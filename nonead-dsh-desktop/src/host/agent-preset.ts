@@ -3,6 +3,7 @@ import { registerHooks, type ModuleHooks } from 'node:module'
 import { realpathSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { unpackedCopy } from './archived-copy.ts'
 import { runtimeArchivePath } from './office-engine.ts'
 
 /** The package whose `skills/` directory the Creator preset mounts. */
@@ -17,7 +18,9 @@ export const AGENT_PRESET_PACKAGE = '@deepseek-ai/dsh-agent-preset'
  * stats with `bigint`; Electron's archive view answers for archived entries with plain-number
  * stats, so a root inside `app.asar` fails to list and the preset shows no skills. Packaging keeps
  * the whole package unpacked beside the archive, and this hook answers the manifest request with
- * that copy, so the preset derives a physical directory. Every other request, including the
+ * that copy, so the preset derives a physical directory. A closure may also carry a byte-identical
+ * copy of the package nested under another package; those resolve to their own unpacked mirror
+ * when packaging unpacked it. Every other request, including the
  * package's own entry, keeps resolving inside the archive. Hooks apply only to this thread.
  * @param runtimeDir - Prepared or archived runtime directory.
  * @returns Installed resolver for the Host lifetime, or undefined for a non-archived runtime.
@@ -36,6 +39,8 @@ export function installAgentPresetResolution(runtimeDir: string): ModuleHooks | 
       if (!resolved.url.startsWith('file:') || !/\/node_modules\/@deepseek-ai\/dsh-agent-preset\/package\.json$/u.test(new URL(resolved.url).pathname)) return resolved
       const canonical = pathToFileURL(realpathSync(fileURLToPath(resolved.url))).href
       if (canonical !== source) {
+        const mirrored = unpackedCopy(archive, fileURLToPath(canonical))
+        if (mirrored !== undefined) return { ...resolved, url: pathToFileURL(realpathSync(mirrored)).href }
         if (canonical.startsWith(pathToFileURL(archive + '/').href)) {
           throw new Error(`desktop agent preset resolved outside the runtime package directory: ${resolved.url}`)
         }

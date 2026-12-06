@@ -3,6 +3,7 @@ import { registerHooks, type ModuleHooks } from 'node:module'
 import { realpathSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { unpackedCopy } from './archived-copy.ts'
 import { runtimeArchivePath } from './office-engine.ts'
 
 /** Scope and name prefix of the driver's platform packages, one per OS and CPU. */
@@ -39,6 +40,8 @@ export function installCuaDriverResolution(runtimeDir: string): ModuleHooks | un
       if (!resolved.url.startsWith('file:') || !PLATFORM_PACKAGE_FILE.test(new URL(resolved.url).pathname)) return resolved
       const canonical = pathToFileURL(realpathSync(fileURLToPath(resolved.url))).href
       if (!canonical.startsWith(source)) {
+        const mirrored = unpackedCopy(archive, fileURLToPath(canonical))
+        if (mirrored !== undefined) return { ...resolved, url: pathToFileURL(realpathSync(mirrored)).href }
         if (canonical.startsWith(pathToFileURL(archive + '/').href)) {
           throw new Error(`desktop computer-use driver resolved outside the runtime package directory: ${resolved.url}`)
         }

@@ -3,6 +3,7 @@ import { registerHooks, type ModuleHooks } from 'node:module'
 import { realpathSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { unpackedCopy } from './archived-copy.ts'
 
 /**
  * Locate the archive containing a packaged runtime.
@@ -38,6 +39,8 @@ export function installOfficeEngineResolution(runtimeDir: string): ModuleHooks |
       if (!engineRequest && !engineTarget) return resolved
       const canonical = pathToFileURL(realpathSync(fileURLToPath(resolved.url))).href
       if (!canonical.startsWith(source)) {
+        const mirrored = unpackedCopy(archive, fileURLToPath(canonical))
+        if (mirrored !== undefined) return { ...resolved, url: pathToFileURL(realpathSync(mirrored)).href }
         if (canonical.startsWith(pathToFileURL(archive + '/').href)) {
           throw new Error(`desktop Office engine resolved outside the runtime package directory: ${resolved.url}`)
         }
