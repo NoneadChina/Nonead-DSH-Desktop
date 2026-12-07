@@ -226,7 +226,7 @@
           <tr><td>Caixa de entrada</td><td>Embaixo</td><td>Onde você escreve o pedido; pode anexar arquivos, trocar de modelo e escolher o diretório de trabalho; depois de enviar, dá para interromper a qualquer momento</td></tr>
           <tr><td>Barra de controle do desktop</td><td>No topo da janela</td><td>Fornecida pelo shell desktop: voltar/avançar, recarregar e controles da janela; a forma varia um pouco conforme a plataforma</td></tr>
         </tbody>
-        <caption>Tabela 3 As quatro áreas da tela principal.</caption>
+        <caption>Tabela 2 As quatro áreas da tela principal.</caption>
       </table>
 
       <div class="callout">
@@ -274,7 +274,7 @@
           <tr><td>Assistente de recuperação…</td><td>Entra no modo de recuperação sem carregar o Profile e os plugins atuais</td></tr>
           <tr><td>Sair</td><td>Sai do aplicativo de verdade; o serviço em segundo plano também termina</td></tr>
         </tbody>
-        <caption>Tabela 4 O menu da bandeja. Itens com «…» abrem uma janela ou caixa de diálogo.</caption>
+        <caption>Tabela 3 O menu da bandeja. Itens com «…» abrem uma janela ou caixa de diálogo.</caption>
       </table>
 
       <p class="small">A edição anterior deste manual falava em «modo: aprimorado / compatível / estendido»; isso foi removido: a partir da 2.2.9 o modo de janela é fixo e só resta «Aparência da janela (material)» nas configurações.</p>
@@ -299,7 +299,7 @@
           <tr><td>Versão e atualizações</td><td>Versão atual, verificar atualização, reiniciar</td><td>Imediato</td></tr>
           <tr><td>Plugins e mercado</td><td>Mudou para a página de plugins: a chave do mercado e a do controle remoto ficam lá</td><td>—</td></tr>
         </tbody>
-        <caption>Tabela 5 As zonas da página de configurações do desktop.</caption>
+        <caption>Tabela 4 As zonas da página de configurações do desktop.</caption>
       </table>
 
       <div class="callout">
@@ -380,7 +380,7 @@
 <tr><td>Código e engenharia</td><td>2</td><td>Revisão de código e visualização do repositório, para enxergar melhor o trabalho de engenharia</td><td>Grafo do Git, Revisão de código…</td></tr>
 <tr><td>Conexão e automação</td><td>4</td><td>Conecta MCP, configuração e ferramentas de histórico, encadeando o fluxo</td><td>Gerenciamento de configuração, Conector MCP, Histórico de entrada, Rebobinar conversa…</td></tr>
         </tbody>
-        <caption>Tabela 6 Visão geral das seis categorias de plugins pré-instalados. Categorias e quantidades vêm do <code>plugins/manifest.json</code> dentro do instalador.</caption>
+        <caption>Tabela 5 Visão geral das seis categorias de plugins pré-instalados. Categorias e quantidades vêm do <code>plugins/manifest.json</code> dentro do instalador.</caption>
       </table>
 
       <div class="callout">
@@ -388,7 +388,44 @@
       </div>
 <p class="small">O mercado de plugins oferecido na etapa 4 do assistente (<code>dsh-market</code>, ou seja, <code>dshmarket</code> 1.86.1, ou o <code>dsh-community-market</code> integrado) é uma opção separada e não faz parte destes plugins incluídos.</p>
 
-      <h3>9.2 Como a pré-instalação acontece</h3>
+      
+      <p>Para facilitar a busca, a tabela abaixo reúne os 26 plugins por categoria: os números correspondem um a um às fichas de 9.3 e a última coluna resume para quem serve. Para a descrição completa, veja 9.3.</p>
+
+      <table class="inv-table">
+        <thead>
+          <tr><th class="w-8">N.º</th><th class="w-16">Plugin</th><th class="w-30">Pacote</th><th class="w-9">Versão</th><th class="w-14">Categoria</th><th>Indicado para</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Memória por destilação estratificada</td><td><code>dsh-prime-memory</code></td><td>v0.31.1</td><td>Memória e contexto</td><td>um projeto longo, retomado em várias sessões, em que os detalhes devem reaparecer sozinhos.</td></tr>
+          <tr><td>2</td><td>Compactação de contexto</td><td><code>billion-context</code></td><td>v0.1.219</td><td>Memória e contexto</td><td>uma sessão que dura muito e um contexto sempre encostando no limite.</td></tr>
+          <tr><td>3</td><td>Insights de contexto</td><td><code>dsh-context</code></td><td>v0.91.0</td><td>Memória e contexto</td><td>entender «quem está ocupando o contexto afinal».</td></tr>
+          <tr><td>4</td><td>Quadro de tarefas</td><td><code>@linxin666/dsh-client-ui-task-board</code></td><td>v0.4.23</td><td>Interface e workspace</td><td>revisões, inspeções e pipelines agendados rodando sem supervisão.</td></tr>
+          <tr><td>5</td><td>Arquivo de sessões</td><td><code>@michengai/dsh-archive-manager</code></td><td>v1.5.3</td><td>Interface e workspace</td><td>limpar o histórico ou recuperar uma conversa arquivada por engano.</td></tr>
+          <tr><td>6</td><td>Barra lateral aprimorada</td><td><code>dsh-better-sidebar</code></td><td>v0.33.0</td><td>Interface e workspace</td><td>conversar e editar arquivos ao mesmo tempo, sem ficar trocando de janela.</td></tr>
+          <tr><td>7</td><td>Continuação automática</td><td><code>dsh-client-auto-continue</code></td><td>v0.22.0</td><td>Interface e workspace</td><td>tarefas longas sem ninguém por perto.</td></tr>
+          <tr><td>8</td><td>Painel de custos e cotas</td><td><code>dsh-cost-meter</code></td><td>v1.9.104</td><td>Interface e workspace</td><td>conferir gastos e cotas de assinatura.</td></tr>
+          <tr><td>9</td><td>Descoberta de plugins</td><td><code>dsh-find-plugins</code></td><td>v0.3.0</td><td>Interface e workspace</td><td>descobrir se já existe um plugin pronto para determinada capacidade.</td></tr>
+          <tr><td>10</td><td>Leitura em voz alta</td><td><code>@memef1f1y/dsh-plugin-tts</code></td><td>v0.11.0</td><td>Interface e workspace</td><td>ouvir em vez de ficar olhando a tela enquanto faz outra coisa.</td></tr>
+          <tr><td>11</td><td>Biblioteca de especialistas</td><td><code>@michengai/dsh-agency-agents</code></td><td>v1.4.3</td><td>Agentes e skills</td><td>quando você precisa de um olhar especializado e o chama pelo nome, em vez de deixar a sessão principal analisar por cima.</td></tr>
+          <tr><td>12</td><td>Gerenciamento de skills</td><td><code>@michengai/dsh-skills-manager</code></td><td>v1.5.7</td><td>Agentes e skills</td><td>juntar num só lugar skills espalhadas por vários cantos.</td></tr>
+          <tr><td>13</td><td>Diagramas de arquitetura</td><td><code>@tt-a1i/archify-dsh</code></td><td>v1.2.0</td><td>Agentes e skills</td><td>organizar a estrutura do sistema ou apresentar uma solução técnica.</td></tr>
+          <tr><td>14</td><td>Pacote de skills de engenharia</td><td><code>@wenaixi/dsh-superpower</code></td><td>v8.1.6</td><td>Agentes e skills</td><td>dar ao desenvolvimento diário um conjunto sistemático de restrições de método.</td></tr>
+          <tr><td>15</td><td>Skills de fluxo de trabalho GitHub</td><td><code>dsh-github-skills</code></td><td>v0.2.1</td><td>Agentes e skills</td><td>fazer o agente tratar issues, PRs e Actions com mais método.</td></tr>
+          <tr><td>16</td><td>Fluxo de geração de PPT</td><td><code>dsh-ppt-master</code></td><td>v6.1.0</td><td>Agentes e skills</td><td>transformar um roteiro ou artigo em apresentação rapidamente.</td></tr>
+          <tr><td>17</td><td>Conversa com Excel</td><td><code>dsh-excel-chat</code></td><td>v0.45.0</td><td>Documentos e mídia</td><td>alterar planilhas em lote e limpar dados sujos.</td></tr>
+          <tr><td>18</td><td>Documento para Markdown</td><td><code>dsh-markitdown</code></td><td>v0.2.2</td><td>Documentos e mídia</td><td>converter antes de ler qualquer arquivo que não seja texto.</td></tr>
+          <tr><td>19</td><td>Bancada de vídeo</td><td><code>dsh-remotion</code></td><td>v0.13.9</td><td>Documentos e mídia</td><td>gerar vídeo animado com código.</td></tr>
+          <tr><td>20</td><td>Processamento de mídia</td><td><code>dsh-ffmpeg</code></td><td>v0.7.23</td><td>Documentos e mídia</td><td>processar material em lote ou deixar o vídeo no padrão exigido por uma plataforma.</td></tr>
+          <tr><td>21</td><td>Grafo do Git</td><td><code>@linxin666/dsh-client-ui-git-graph</code></td><td>v0.4.14</td><td>Código e engenharia</td><td>desenvolvimento paralelo com vários agentes, ou para não voltar ao terminal para digitar git.</td></tr>
+          <tr><td>22</td><td>Revisão de código</td><td><code>@michengai/dsh-code-review</code></td><td>v1.0.17</td><td>Código e engenharia</td><td>passar por uma revisão automática antes do merge.</td></tr>
+          <tr><td>23</td><td>Gerenciamento de configuração</td><td><code>dsh-config-manager</code></td><td>v0.13.0</td><td>Conexão e automação</td><td>levar todo o ambiente para outra máquina.</td></tr>
+          <tr><td>24</td><td>Conector MCP</td><td><code>dsh-mcp-connector</code></td><td>v0.2.125</td><td>Conexão e automação</td><td>conectar dados corporativos, financeiros, jurídicos, de patentes e de pesquisa.</td></tr>
+          <tr><td>25</td><td>Histórico de entrada</td><td><code>dsh-nonead-prompt-recall</code></td><td>v0.8.13</td><td>Conexão e automação</td><td>repetir sempre o mesmo conjunto de comandos.</td></tr>
+          <tr><td>26</td><td>Rebobinar conversa</td><td><code>dsh-nonead-prompt-rewind</code></td><td>v0.6.8</td><td>Conexão e automação</td><td>recomeçar limpo quando o caminho tomou a direção errada.</td></tr>
+        </tbody>
+        <caption>Tabela 6　Os 26 plugins incluídos, agrupados por categoria. As versões vêm de <code>plugin/manifest.json</code> dentro do instalador; a descrição completa de cada um está em 9.3.</caption>
+      </table>
+<h3>9.2 Como a pré-instalação acontece</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
@@ -459,7 +496,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Compactação de contexto</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Compactação de contexto</strong><code>billion-context</code><span class="plug-ver">v0.1.219· ranxianglei</span></div>
           <p class="plug-desc">Dobra conversas longas em resumos e termina o trabalho com uma janela de contexto menor e menos tokens; segundo o autor, sustenta uma única sessão de vários meses e bilhões de tokens acumulados.</p>
           <p class="plug-use"><strong>Indicado para:</strong> uma sessão que dura muito e um contexto sempre encostando no limite.</p>
         </article>
@@ -678,6 +715,7 @@
           <tr><td><code>dsh plugin remove &lt;pacote&gt;</code></td><td>Desinstala</td></tr>
           <tr><td><code>dsh plugin update</code></td><td>Atualiza os plugins instalados</td></tr>
         </tbody>
+      <caption>Tabela 8　Três comandos de terminal.</caption>
       </table>
 
       <h3>9.6 Instalar exige reiniciar e confirmar</h3>
@@ -735,7 +773,7 @@
           <tr><td>Redefinição e dados</td><td>Ver e alterar o diretório de dados, voltar ao diretório padrão, restaurar as configurações de fábrica</td><td>Quando não há mais como salvar</td></tr>
           <tr><td>Diagnóstico</td><td>Ver e editar <code>settings.yaml</code>, patches do Profile e lista de plugins, abrir o diretório do Profile e exportar o pacote de diagnóstico</td><td>Para achar a causa raiz ou abrir um issue</td></tr>
         </tbody>
-        <caption>Tabela 8 As seis abas do assistente de recuperação.</caption>
+        <caption>Tabela 9 As seis abas do assistente de recuperação.</caption>
       </table>
 
       <p><strong>Como o rollback funciona:</strong> a cada início bem-sucedido o aplicativo guarda um «ponto de verificação de inicialização» — a configuração que funcionava naquele instante. O rollback devolve, de uma vez, o Profile, o <code>settings.yaml</code> e o estado de ativação dos plugins àquele momento. Os pontos aparecem como «recuperável», «ilegível» ou «ainda sem ponto de verificação»; «ilegível» significa que aquele ponto se corrompeu — use um mais antigo.</p>
@@ -825,7 +863,7 @@
           <tr><td>Atualização não instala</td><td>Saia do aplicativo pela bandeja e rode o instalador de novo</td><td>Exporte o diagnóstico e anexe a captura do erro do instalador</td></tr>
           <tr><td>Página de configurações acinzentada, não muda</td><td>Provavelmente você está no modo de segurança: veja a faixa no topo</td><td>Saia do modo de segurança e reinicie</td></tr>
         </tbody>
-        <caption>Tabela 9 Sintomas comuns e o que fazer.</caption>
+        <caption>Tabela 10 Sintomas comuns e o que fazer.</caption>
       </table>
 
       <h3>Exportar informações de diagnóstico</h3>
@@ -846,7 +884,7 @@
           <tr><td>Arquivos de sessão</td><td>O armazenamento de sessões dentro do diretório de dados; em «Diagnóstico» do assistente de recuperação dá para abrir o diretório do Profile</td></tr>
           <tr><td>Seus arquivos de projeto</td><td>O diretório de trabalho que você indicou para cada sessão, <strong>fora</strong> dos dados do aplicativo; desinstalar não os apaga</td></tr>
         </tbody>
-        <caption>Tabela 10 Locais dos dados. Em instalação independente ou com diretório de instalação alterado, vale o caminho real.</caption>
+        <caption>Tabela 11 Locais dos dados. Em instalação independente ou com diretório de instalação alterado, vale o caminho real.</caption>
       </table>
 
       <h3>Mais documentos</h3>

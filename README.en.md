@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Product <code>2.3.7</code> · DSH runtime <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  Product <code>2.3.7</code> · DSH runtime <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -66,19 +66,19 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `2.3.6` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `2.3.7` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.2.3-alpha.3`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.2.3-alpha.3/` (several historical version directories are kept) |
-| Upstream pin | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
+| DSH runtime | `0.2.3-alpha.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.2.3-alpha.4/` (several historical version directories are kept) |
+| Upstream pin | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.86.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
 | Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (upstream commit `aa12e7a`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines, `stable` and `beta`; both currently point at upstream `0.2.3-alpha.3` (`841f76d3c51966375ebed9b25512ebce4ac02079`). What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.2.3-alpha.3`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines, `stable` and `beta`; both currently point at upstream `0.2.3-alpha.4` (`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`). What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.2.3-alpha.4`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -284,6 +284,8 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `2.3.7` | 2026-12-06 | Runtime raised to DSH `0.2.3-alpha.4` (`da0d9842`; 434 packages re-vendored, 14 new packages, all 25 patch families replayed onto the new build); `billion-context` 0.1.219, `dshmarket` 1.86.1; the design docs, FAQ, README and the nine-language manual all moved to alpha.4 |
+| `2.3.6` | 2026-12-06 | Bundled plugin set reworked: auto-memory replaced by the layered distilled memory `dsh-prime-memory` 0.31.1, message read-aloud `dsh-plugin-tts` 0.11.0 and audio/video handling `dsh-ffmpeg` 0.7.23 added, project memory and the subagent delegation pin removed; 10 plugins followed npm latest; the manual plugin chapter was rebuilt around the new set |
 | `2.3.5` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (`841f76d3`; 420 packages re-vendored, 25 new packages, tool-executor-native/ptc/tool-office removed), with main-window blank-screen self-recovery and startup diagnostics; 26 bundled plugins (`dsh-genui` dropped, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; dual-architecture single-file installer and uninstaller in 8 languages; a missing interface document now shows a dark failure page, Windows 10 disables GPU compositing while the occluded window keeps painting, and the splash copy follows the interface language |
 | `2.3.3` | 2026-11-25 | Runtime raised to DSH `0.2.3-alpha.2` (`4b399c39`), the cordis family moved to `4.2.0-alpha.1`, and the parent-credential handshake adopted the new protocol; 27 bundled plugins (12 upgraded); `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime raised to DSH `0.2.3-alpha.1` (`d98f5d685`; 398 packages re-vendored, 24 patches rebased), desktop auth moved to a random parent credential plus `desktop-auth` IPC; 27 bundled plugins (18 upgraded); one single-file installer per architecture |

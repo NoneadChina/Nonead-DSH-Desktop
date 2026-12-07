@@ -226,7 +226,7 @@
           <tr><td>输入框</td><td>底部</td><td>输入需求；可附加文件、切换模型、选择工作目录；发送后随时可中断</td></tr>
           <tr><td>桌面控制栏</td><td>窗口顶部</td><td>由桌面壳提供：返回/前进、刷新、窗口控制；不同平台形态略有差异</td></tr>
         </tbody>
-        <caption>表 3　主界面的四个区域。</caption>
+        <caption>表 2　主界面的四个区域。</caption>
       </table>
 
       <div class="callout">
@@ -274,7 +274,7 @@
           <tr><td>恢复助手…</td><td>不加载当前 Profile 与插件，进入恢复模式</td></tr>
           <tr><td>退出</td><td>真正退出应用，后台服务一并结束</td></tr>
         </tbody>
-        <caption>表 4　托盘菜单。带「…」的项会打开一个窗口或对话框。</caption>
+        <caption>表 3　托盘菜单。带「…」的项会打开一个窗口或对话框。</caption>
       </table>
 
       <p class="small">上一版手册里提到的「模式：增强 / 兼容 / 扩展」已经取消：2.2.9 起窗口模式固定，只在设置里保留「窗口外观（材质）」这一项。</p>
@@ -299,7 +299,7 @@
           <tr><td>版本与更新</td><td>当前版本、检查更新、重启</td><td>立即</td></tr>
           <tr><td>插件与市场</td><td>已移到插件页面：市场开关、远程控制开关都在那里</td><td>—</td></tr>
         </tbody>
-        <caption>表 5　桌面设置页的分区。</caption>
+        <caption>表 4　桌面设置页的分区。</caption>
       </table>
 
       <div class="callout">
@@ -379,7 +379,7 @@
 <tr><td>代码与工程</td><td>2</td><td>代码审查与仓库可视化，把工程现场看得更清楚</td><td>Git 图谱、代码审查…</td></tr>
 <tr><td>连接与自动化</td><td>4</td><td>接上 MCP、配置与历史记录工具，把流程串起来</td><td>配置管理、MCP 连接器、输入历史、对话回退…</td></tr>
         </tbody>
-        <caption>表 6　六类预装插件概览。分类与数量取自安装包内的 <code>plugins/manifest.json</code>。</caption>
+        <caption>表 5　六类预装插件概览。分类与数量取自安装包内的 <code>plugins/manifest.json</code>。</caption>
       </table>
 
       <div class="callout">
@@ -387,7 +387,44 @@
       </div>
 <p class="small">向导第二步里的插件市场（<code>dsh-market</code>，即 <code>dshmarket</code> 1.86.1，或内置的 <code>dsh-community-market</code>）是另一个选项，不属于这些随包插件。</p>
 
-      <h3>9.2 预装是怎么发生的</h3>
+      
+      <p>为便于查找，这里把 26 个插件按分类汇总成一张总表：序号与 9.3 的卡片一一对应，最后一列是「适合谁用」的一句话。要读详细说明，翻到 9.3。</p>
+
+      <table class="inv-table">
+        <thead>
+          <tr><th class="w-8">序号</th><th class="w-16">插件</th><th class="w-30">包名</th><th class="w-9">版本</th><th class="w-14">分类</th><th>适合谁</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>分层蒸馏记忆</td><td><code>dsh-prime-memory</code></td><td>v0.31.1</td><td>记忆与上下文</td><td>项目要做很多天、换会话还要接着做，而且希望细节自己浮上来。</td></tr>
+          <tr><td>2</td><td>上下文压缩</td><td><code>billion-context</code></td><td>v0.1.219</td><td>记忆与上下文</td><td>一次会话要跑很久、上下文总是顶到上限。</td></tr>
+          <tr><td>3</td><td>上下文洞察</td><td><code>dsh-context</code></td><td>v0.91.0</td><td>记忆与上下文</td><td>想弄清「上下文到底被谁占满了」。</td></tr>
+          <tr><td>4</td><td>任务看板</td><td><code>@linxin666/dsh-client-ui-task-board</code></td><td>v0.4.23</td><td>界面与工作区</td><td>审查、巡检与定时流水线无人值守地跑。</td></tr>
+          <tr><td>5</td><td>会话归档</td><td><code>@michengai/dsh-archive-manager</code></td><td>v1.5.3</td><td>界面与工作区</td><td>清理历史记录，或找回误归档的对话。</td></tr>
+          <tr><td>6</td><td>增强侧边栏</td><td><code>dsh-better-sidebar</code></td><td>v0.33.0</td><td>界面与工作区</td><td>边聊边改文件，不想来回切窗口。</td></tr>
+          <tr><td>7</td><td>自动续跑</td><td><code>dsh-client-auto-continue</code></td><td>v0.22.0</td><td>界面与工作区</td><td>长时间无人值守的任务。</td></tr>
+          <tr><td>8</td><td>费用与额度看板</td><td><code>dsh-cost-meter</code></td><td>v1.9.104</td><td>界面与工作区</td><td>核对花销与订阅额度。</td></tr>
+          <tr><td>9</td><td>插件发现</td><td><code>dsh-find-plugins</code></td><td>v0.3.0</td><td>界面与工作区</td><td>先判断某个能力有没有现成插件。</td></tr>
+          <tr><td>10</td><td>消息朗读</td><td><code>@memef1f1y/dsh-plugin-tts</code></td><td>v0.11.0</td><td>界面与工作区</td><td>不想一直盯着屏幕，或者要边听边做别的事。</td></tr>
+          <tr><td>11</td><td>专家库</td><td><code>@michengai/dsh-agency-agents</code></td><td>v1.4.3</td><td>智能体与技能</td><td>需要某个专业视角时直接点名，而不是让主会话泛泛分析。</td></tr>
+          <tr><td>12</td><td>技能管理</td><td><code>@michengai/dsh-skills-manager</code></td><td>v1.5.7</td><td>智能体与技能</td><td>把散落在各处的技能收拢到一处维护。</td></tr>
+          <tr><td>13</td><td>架构图</td><td><code>@tt-a1i/archify-dsh</code></td><td>v1.2.0</td><td>智能体与技能</td><td>梳理系统结构或表达技术方案。</td></tr>
+          <tr><td>14</td><td>工程技能包</td><td><code>@wenaixi/dsh-superpower</code></td><td>v8.1.6</td><td>智能体与技能</td><td>给日常开发加上成体系的方法约束。</td></tr>
+          <tr><td>15</td><td>GitHub 工作流技能</td><td><code>dsh-github-skills</code></td><td>v0.2.1</td><td>智能体与技能</td><td>让 Agent 更规范地处理 issue、PR 与 Actions。</td></tr>
+          <tr><td>16</td><td>PPT 生成工作流</td><td><code>dsh-ppt-master</code></td><td>v6.1.0</td><td>智能体与技能</td><td>把大纲或文章快速变成演示文稿。</td></tr>
+          <tr><td>17</td><td>Excel 对话</td><td><code>dsh-excel-chat</code></td><td>v0.45.0</td><td>文档与媒体</td><td>批量改表、清洗脏数据。</td></tr>
+          <tr><td>18</td><td>文档转 Markdown</td><td><code>dsh-markitdown</code></td><td>v0.2.2</td><td>文档与媒体</td><td>在读取任何非文本文件之前先转换。</td></tr>
+          <tr><td>19</td><td>视频工作台</td><td><code>dsh-remotion</code></td><td>v0.13.9</td><td>文档与媒体</td><td>用代码生成带动画的视频。</td></tr>
+          <tr><td>20</td><td>音视频处理</td><td><code>dsh-ffmpeg</code></td><td>v0.7.23</td><td>文档与媒体</td><td>批量处理素材，或把成片压到平台要求的规格。</td></tr>
+          <tr><td>21</td><td>Git 图谱</td><td><code>@linxin666/dsh-client-ui-git-graph</code></td><td>v0.4.14</td><td>代码与工程</td><td>多 Agent 并行开发，或不想回终端敲 git。</td></tr>
+          <tr><td>22</td><td>代码审查</td><td><code>@michengai/dsh-code-review</code></td><td>v1.0.17</td><td>代码与工程</td><td>合并前先过一遍机器审查。</td></tr>
+          <tr><td>23</td><td>配置管理</td><td><code>dsh-config-manager</code></td><td>v0.13.0</td><td>连接与自动化</td><td>换机器时把整套环境搬过去。</td></tr>
+          <tr><td>24</td><td>MCP 连接器</td><td><code>dsh-mcp-connector</code></td><td>v0.2.125</td><td>连接与自动化</td><td>接入企业、金融、法律、专利与研究数据。</td></tr>
+          <tr><td>25</td><td>输入历史</td><td><code>dsh-nonead-prompt-recall</code></td><td>v0.8.13</td><td>连接与自动化</td><td>反复用同一批指令。</td></tr>
+          <tr><td>26</td><td>对话回退</td><td><code>dsh-nonead-prompt-rewind</code></td><td>v0.6.8</td><td>连接与自动化</td><td>走错路时干净地重来。</td></tr>
+        </tbody>
+        <caption>表 6　全部 26 个预装插件总表（按分类排列）。版本取自安装包内的 <code>plugin/manifest.json</code>；每个插件的详细介绍见 9.3。</caption>
+      </table>
+<h3>9.2 预装是怎么发生的</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
@@ -458,7 +495,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>上下文压缩</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>上下文压缩</strong><code>billion-context</code><span class="plug-ver">v0.1.219· ranxianglei</span></div>
           <p class="plug-desc">把长会话折叠成摘要，用更小的上下文窗口和更少的 token 跑完；官方称可支撑数月长的单次会话、累计数十亿 token。</p>
           <p class="plug-use"><strong>适合：</strong>一次会话要跑很久、上下文总是顶到上限。</p>
         </article>
@@ -675,6 +712,7 @@
           <tr><td><code>dsh plugin remove &lt;包名&gt;</code></td><td>卸载</td></tr>
           <tr><td><code>dsh plugin update</code></td><td>更新已装插件</td></tr>
         </tbody>
+      <caption>表 8　终端里的三条命令。</caption>
       </table>
 
       <h3>9.6 装完要重启，装完要确认</h3>
@@ -731,7 +769,7 @@
           <tr><td>重置与数据管理</td><td>查看/更改数据目录、恢复默认目录、恢复出厂设置</td><td>彻底救不回来时</td></tr>
           <tr><td>诊断</td><td>查看/编辑 <code>settings.yaml</code>、Profile 补丁、插件清单，打开 Profile 目录，导出诊断包</td><td>要查根因或提交问题</td></tr>
         </tbody>
-        <caption>表 8　恢复助手的六个标签。</caption>
+        <caption>表 9　恢复助手的六个标签。</caption>
       </table>
 
       <p><strong>回滚是怎么工作的：</strong>每次成功启动后，应用会存一个「启动检查点」——记下那一刻能跑起来的配置。回滚就是把 Profile、<code>settings.yaml</code> 和插件启用状态一起退回到那个时间点。检查点会显示「可恢复 / 无法读取 / 尚无检查点」三种状态；「无法读取」说明那个检查点本身坏了，换一个更早的。</p>
@@ -821,7 +859,7 @@
           <tr><td>更新装不上</td><td>托盘退出应用后重跑安装包</td><td>导出诊断信息，附安装器报错截图</td></tr>
           <tr><td>设置页灰掉不能改</td><td>大概率在安全模式，看顶部提示条</td><td>退出安全模式并重启</td></tr>
         </tbody>
-        <caption>表 9　常见现象对照表。</caption>
+        <caption>表 10　常见现象对照表。</caption>
       </table>
 
       <h3>导出诊断信息</h3>
@@ -842,7 +880,7 @@
           <tr><td>会话文件</td><td>数据目录下的会话存储；恢复助手「诊断」里可直接打开 Profile 目录</td></tr>
           <tr><td>你的项目文件</td><td>你为每个会话指定的工作目录，<strong>不在</strong>应用数据里，卸载也不会删</td></tr>
         </tbody>
-        <caption>表 10　数据位置。独立安装或改过安装目录时，以实际安装路径为准。</caption>
+        <caption>表 11　数据位置。独立安装或改过安装目录时，以实际安装路径为准。</caption>
       </table>
 
       <h3>更多文档</h3>

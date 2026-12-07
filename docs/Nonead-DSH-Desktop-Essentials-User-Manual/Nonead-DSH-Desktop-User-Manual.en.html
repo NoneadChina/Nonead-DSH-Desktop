@@ -226,7 +226,7 @@
           <tr><td>Input box</td><td>Bottom</td><td>Type your request; attach files, switch models, choose the working directory; interrupt at any time after sending</td></tr>
           <tr><td>Desktop control bar</td><td>Top of the window</td><td>Provided by the desktop shell: back / forward, reload, window controls; its shape differs slightly by platform</td></tr>
         </tbody>
-        <caption>Table 3　The four areas of the main interface.</caption>
+        <caption>Table 2　The four areas of the main interface.</caption>
       </table>
 
       <div class="callout">
@@ -274,7 +274,7 @@
           <tr><td>Recovery assistant…</td><td>Starts recovery mode without loading the current Profile or its plugins</td></tr>
           <tr><td>Quit</td><td>Quits the app for real; the background service ends with it</td></tr>
         </tbody>
-        <caption>Table 4　The tray menu. Items ending in "…" open a window or a dialog.</caption>
+        <caption>Table 3　The tray menu. Items ending in "…" open a window or a dialog.</caption>
       </table>
 
       <p class="small">The "Mode: Enhanced / Compatible / Extended" item mentioned in the previous edition of this manual has been dropped: since 2.2.9 the window mode is fixed, and only "Window appearance (material)" remains in settings.</p>
@@ -299,7 +299,7 @@
           <tr><td>Version and updates</td><td>Current version, check for updates, restart</td><td>Immediately</td></tr>
           <tr><td>Plugins and marketplace</td><td>Moved to the plugins page: the marketplace switch and the remote-control switch both live there</td><td>—</td></tr>
         </tbody>
-        <caption>Table 5　The sections of the desktop settings page.</caption>
+        <caption>Table 4　The sections of the desktop settings page.</caption>
       </table>
 
       <div class="callout">
@@ -379,7 +379,7 @@
 <tr><td>Code and engineering</td><td>2</td><td>Code review and repository visualisation, for a clearer view of the engineering work</td><td>Git Graph, Code Review…</td></tr>
 <tr><td>Connectivity and automation</td><td>4</td><td>Hooks up MCP, configuration and history tools to string a workflow together</td><td>Configuration Manager, MCP Connector, Input History, Conversation Rewind…</td></tr>
         </tbody>
-        <caption>Table 6　An overview of the six bundled plugin categories. Categories and counts come from the <code>plugins/manifest.json</code> inside the installer.</caption>
+        <caption>Table 5　An overview of the six bundled plugin categories. Categories and counts come from the <code>plugins/manifest.json</code> inside the installer.</caption>
       </table>
 
       <div class="callout">
@@ -387,7 +387,44 @@
       </div>
 <p class="small">The plugin marketplace offered in step 4 of the wizard (<code>dsh-market</code>, i.e. <code>dshmarket</code> 1.86.1, or the built-in <code>dsh-community-market</code>) is a separate option and is not one of these bundled plugins.</p>
 
-      <h3>9.2 How bundling happens</h3>
+      
+      <p>For quick lookup, the table below gathers all 26 plugins by category: the numbers match the cards in 9.3 one-to-one, and the last column is a one-line "who it is for". For the full description, go to 9.3.</p>
+
+      <table class="inv-table">
+        <thead>
+          <tr><th class="w-8">No.</th><th class="w-16">Plugin</th><th class="w-30">Package</th><th class="w-9">Version</th><th class="w-14">Category</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Layered Distillation Memory</td><td><code>dsh-prime-memory</code></td><td>v0.31.1</td><td>Memory and context</td><td>a project that runs for many days and is picked up again in new sessions, with the details resurfacing on their own.</td></tr>
+          <tr><td>2</td><td>Context Compression</td><td><code>billion-context</code></td><td>v0.1.219</td><td>Memory and context</td><td>a session that runs for a long time and keeps hitting the context ceiling.</td></tr>
+          <tr><td>3</td><td>Context Insights</td><td><code>dsh-context</code></td><td>v0.91.0</td><td>Memory and context</td><td>finding out "who exactly is filling up the context".</td></tr>
+          <tr><td>4</td><td>Task Board</td><td><code>@linxin666/dsh-client-ui-task-board</code></td><td>v0.4.23</td><td>Interface and workspace</td><td>reviews, inspections and scheduled pipelines that run unattended.</td></tr>
+          <tr><td>5</td><td>Session Archive</td><td><code>@michengai/dsh-archive-manager</code></td><td>v1.5.3</td><td>Interface and workspace</td><td>clearing out history, or recovering a conversation archived by mistake.</td></tr>
+          <tr><td>6</td><td>Enhanced Sidebar</td><td><code>dsh-better-sidebar</code></td><td>v0.33.0</td><td>Interface and workspace</td><td>editing files while you chat, without switching windows.</td></tr>
+          <tr><td>7</td><td>Auto Continue</td><td><code>dsh-client-auto-continue</code></td><td>v0.22.0</td><td>Interface and workspace</td><td>long unattended tasks.</td></tr>
+          <tr><td>8</td><td>Cost and Quota Dashboard</td><td><code>dsh-cost-meter</code></td><td>v1.9.104</td><td>Interface and workspace</td><td>checking spend and subscription quotas.</td></tr>
+          <tr><td>9</td><td>Plugin Finder</td><td><code>dsh-find-plugins</code></td><td>v0.3.0</td><td>Interface and workspace</td><td>first finding out whether a capability already has a plugin.</td></tr>
+          <tr><td>10</td><td>Read Aloud</td><td><code>@memef1f1y/dsh-plugin-tts</code></td><td>v0.11.0</td><td>Interface and workspace</td><td>listening while doing something else instead of staring at the screen.</td></tr>
+          <tr><td>11</td><td>Expert Library</td><td><code>@michengai/dsh-agency-agents</code></td><td>v1.4.3</td><td>Agents and skills</td><td>naming a specialist when you need that point of view, instead of letting the main session analyse in general terms.</td></tr>
+          <tr><td>12</td><td>Skill Manager</td><td><code>@michengai/dsh-skills-manager</code></td><td>v1.5.7</td><td>Agents and skills</td><td>gathering skills scattered in various places into one place to maintain.</td></tr>
+          <tr><td>13</td><td>Architecture Diagrams</td><td><code>@tt-a1i/archify-dsh</code></td><td>v1.2.0</td><td>Agents and skills</td><td>mapping a system's structure or expressing a technical plan.</td></tr>
+          <tr><td>14</td><td>Engineering Skills Pack</td><td><code>@wenaixi/dsh-superpower</code></td><td>v8.1.6</td><td>Agents and skills</td><td>adding a systematic set of method constraints to everyday development.</td></tr>
+          <tr><td>15</td><td>GitHub Workflow Skills</td><td><code>dsh-github-skills</code></td><td>v0.2.1</td><td>Agents and skills</td><td>making the Agent handle issues, PRs and Actions more by the book.</td></tr>
+          <tr><td>16</td><td>PPT Generation Workflow</td><td><code>dsh-ppt-master</code></td><td>v6.1.0</td><td>Agents and skills</td><td>turning an outline or an article into a slide deck quickly.</td></tr>
+          <tr><td>17</td><td>Excel Chat</td><td><code>dsh-excel-chat</code></td><td>v0.45.0</td><td>Documents and media</td><td>bulk edits to tables, and cleaning dirty data.</td></tr>
+          <tr><td>18</td><td>Document to Markdown</td><td><code>dsh-markitdown</code></td><td>v0.2.2</td><td>Documents and media</td><td>converting before reading any non-text file.</td></tr>
+          <tr><td>19</td><td>Video Workbench</td><td><code>dsh-remotion</code></td><td>v0.13.9</td><td>Documents and media</td><td>generating animated video from code.</td></tr>
+          <tr><td>20</td><td>Media Processing</td><td><code>dsh-ffmpeg</code></td><td>v0.7.23</td><td>Documents and media</td><td>handling material in batches, or bringing a finished clip to a platform’s delivery spec.</td></tr>
+          <tr><td>21</td><td>Git Graph</td><td><code>@linxin666/dsh-client-ui-git-graph</code></td><td>v0.4.14</td><td>Code and engineering</td><td>multi-agent parallel development, or not wanting to go back to the terminal to type git.</td></tr>
+          <tr><td>22</td><td>Code Review</td><td><code>@michengai/dsh-code-review</code></td><td>v1.0.17</td><td>Code and engineering</td><td>a machine review pass before merging.</td></tr>
+          <tr><td>23</td><td>Configuration Manager</td><td><code>dsh-config-manager</code></td><td>v0.13.0</td><td>Connectivity and automation</td><td>moving a whole environment to a new machine.</td></tr>
+          <tr><td>24</td><td>MCP Connector</td><td><code>dsh-mcp-connector</code></td><td>v0.2.125</td><td>Connectivity and automation</td><td>connecting enterprise, financial, legal, patent and research data.</td></tr>
+          <tr><td>25</td><td>Input History</td><td><code>dsh-nonead-prompt-recall</code></td><td>v0.8.13</td><td>Connectivity and automation</td><td>reusing the same set of instructions over and over.</td></tr>
+          <tr><td>26</td><td>Conversation Rewind</td><td><code>dsh-nonead-prompt-rewind</code></td><td>v0.6.8</td><td>Connectivity and automation</td><td>starting over cleanly after a wrong turn.</td></tr>
+        </tbody>
+        <caption>Table 6　All 26 bundled plugins grouped by category. Versions come from <code>plugin/manifest.json</code> inside the installer; the full description of each plugin is in 9.3.</caption>
+      </table>
+<h3>9.2 How bundling happens</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
@@ -458,7 +495,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Context Compression</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Context Compression</strong><code>billion-context</code><span class="plug-ver">v0.1.219· ranxianglei</span></div>
           <p class="plug-desc">Folds a long session into summaries so it finishes in a smaller context window with fewer tokens; the vendor claims it can carry a single session running for months and billions of tokens in total.</p>
           <p class="plug-use"><strong>Good for:</strong> a session that runs for a long time and keeps hitting the context ceiling.</p>
         </article>
@@ -677,6 +714,7 @@
           <tr><td><code>dsh plugin remove &lt;package&gt;</code></td><td>Uninstall</td></tr>
           <tr><td><code>dsh plugin update</code></td><td>Update the installed plugins</td></tr>
         </tbody>
+      <caption>Table 8　Three terminal commands.</caption>
       </table>
 
       <h3>9.6 Restart after installing, and confirm it loaded</h3>
@@ -733,7 +771,7 @@
           <tr><td>Reset and data management</td><td>View or change the data directory, restore the default directory, reset to factory settings</td><td>Nothing else has worked</td></tr>
           <tr><td>Diagnostics</td><td>View or edit <code>settings.yaml</code>, Profile patches and the plugin list, open the Profile directory, export the diagnostic package</td><td>You want the root cause, or you are filing a report</td></tr>
         </tbody>
-        <caption>Table 8　The six tabs of the recovery assistant.</caption>
+        <caption>Table 9　The six tabs of the recovery assistant.</caption>
       </table>
 
       <p><strong>How roll back works:</strong> after every successful start the app stores a startup checkpoint — the configuration that was known to work at that moment. Rolling back moves the Profile, <code>settings.yaml</code> and the plugin enablement states back to that point together. A checkpoint shows one of three states — restorable, unreadable, or no checkpoint yet; "unreadable" means the checkpoint itself is damaged, so pick an earlier one.</p>
@@ -823,7 +861,7 @@
           <tr><td>The update will not install</td><td>Quit the app from the tray and run the installer again</td><td>Export diagnostics and attach the installer's error</td></tr>
           <tr><td>The settings page is greyed out and cannot be changed</td><td>Most likely you are in safe mode; look at the banner at the top</td><td>Leave safe mode and restart</td></tr>
         </tbody>
-        <caption>Table 9　Common symptoms and what to try.</caption>
+        <caption>Table 10　Common symptoms and what to try.</caption>
       </table>
 
       <h3>Exporting diagnostics</h3>
@@ -844,7 +882,7 @@
           <tr><td>Session files</td><td>The session store inside the data directory; "Diagnostics" in the recovery assistant opens the Profile directory directly</td></tr>
           <tr><td>Your project files</td><td>The working directories you choose for each session; they are <strong>not</strong> in the application data and are not deleted by an uninstall</td></tr>
         </tbody>
-        <caption>Table 10　Where data lives. With a standalone install or a changed install directory, use the actual install path.</caption>
+        <caption>Table 11　Where data lives. With a standalone install or a changed install directory, use the actual install path.</caption>
       </table>
 
       <h3>More documentation</h3>

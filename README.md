@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>2.3.7</code> · DSH 运行时 <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  产品版本 <code>2.3.7</code> · DSH 运行时 <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -69,16 +69,16 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | 产品版本 | `2.3.7`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.2.3-alpha.3`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.3/`（另有若干历史版本目录保留） |
-| 上游 pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| DSH 运行时 | `0.2.3-alpha.4`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.2.3-alpha.4/`（另有若干历史版本目录保留） |
+| 上游 pin | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
 | 插件市场 | `dshmarket` `1.86.1`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
 | 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上游提交 `aa12e7a`） |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录 `stable` 与 `beta` 两条 vendored 运行时线，当前两条都指向上游 `0.2.3-alpha.3`（`841f76d3c51966375ebed9b25512ebce4ac02079`）；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.3`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录 `stable` 与 `beta` 两条 vendored 运行时线，当前两条都指向上游 `0.2.3-alpha.4`（`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`）；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.2.3-alpha.4`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -284,6 +284,8 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `2.3.7` | 2026-12-06 | 运行时升到 DSH `0.2.3-alpha.4`（`da0d9842`；434 个包重新 vendored，14 个新包，25 个补丁家族按新产物重放）；`billion-context` 0.1.219，`dshmarket` 1.86.1；设计文档、FAQ、README 与九语手册的版本同步到 alpha.4 |
+| `2.3.6` | 2026-12-06 | 预装插件集重整：自动记忆换成分层蒸馏记忆 `dsh-prime-memory` 0.31.1，新增消息朗读 `dsh-plugin-tts` 0.11.0 与音视频处理 `dsh-ffmpeg` 0.7.23，移出项目记忆与子 Agent 委派钉包；10 个插件跟到 npm 最新；九语手册插件章节按新插件集重排 |
 | `2.3.5` | 2026-11-30 | 运行时升到 DSH `0.2.3-alpha.3`（`841f76d3`；420 包重新 vendored、25 个新包、移除 tool-executor-native/ptc/tool-office），补上主窗口白屏自愈与启动诊断；随包插件 26 个（移出 `dsh-genui`，`dsh-remotion` 0.13.7）；`dshmarket` 1.85.1；双架构单文件安装器与卸载器按 8 种语言出包；界面资源缺失时改显示深色失败页、Windows 10 关闭 GPU 合成并保持遮挡时绘制、启动页文案跟随界面语言 |
 | `2.3.3` | 2026-11-25 | 运行时升到 DSH `0.2.3-alpha.2`（`4b399c39`），cordis 家族升到 `4.2.0-alpha.1`，父进程凭据握手改用新协议；随包插件 27 个（12 个升级）；`dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | 运行时升到 DSH `0.2.3-alpha.1`（`d98f5d685`；398 包重新 vendored、24 个补丁重定基），桌面认证改为父进程随机凭据 + `desktop-auth` IPC；随包插件 27 个（18 个升级）；按架构各出一份单文件安装器 |

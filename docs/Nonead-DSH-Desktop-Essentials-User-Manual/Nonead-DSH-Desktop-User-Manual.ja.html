@@ -226,7 +226,7 @@
           <tr><td>入力欄</td><td>下部</td><td>要望を入力する。ファイルの添付、モデルの切り替え、作業ディレクトリの選択ができ、送信後もいつでも中断できる</td></tr>
           <tr><td>デスクトップコントロールバー</td><td>ウィンドウ上部</td><td>デスクトップシェルが提供する：戻る／進む、再読み込み、ウィンドウ操作。プラットフォームによって形が少し異なる</td></tr>
         </tbody>
-        <caption>表 3　メイン画面の四つの領域。</caption>
+        <caption>表 2　メイン画面の四つの領域。</caption>
       </table>
 
       <div class="callout">
@@ -274,7 +274,7 @@
           <tr><td>復旧アシスタント…</td><td>現在のプロファイルとプラグインを読み込まず、復旧モードに入る</td></tr>
           <tr><td>終了</td><td>アプリを本当に終了する。バックグラウンドサービスも終わる</td></tr>
         </tbody>
-        <caption>表 4　トレイメニュー。「…」の付いた項目はウィンドウまたはダイアログを開く。</caption>
+        <caption>表 3　トレイメニュー。「…」の付いた項目はウィンドウまたはダイアログを開く。</caption>
       </table>
 
       <p class="small">旧版のマニュアルにあった「モード：強化 / 互換 / 拡張」は廃止された。2.2.9 からウィンドウモードは固定で、設定には「ウィンドウの外観（素材）」だけが残っている。</p>
@@ -299,7 +299,7 @@
           <tr><td>バージョンと更新</td><td>現在のバージョン、更新の確認、再起動</td><td>即時</td></tr>
           <tr><td>プラグインとマーケット</td><td>プラグインページへ移動した：マーケットのスイッチ、リモートコントロールのスイッチはそちらにある</td><td>—</td></tr>
         </tbody>
-        <caption>表 5　デスクトップ設定ページのセクション。</caption>
+        <caption>表 4　デスクトップ設定ページのセクション。</caption>
       </table>
 
       <div class="callout">
@@ -379,7 +379,7 @@
 <tr><td>コードとエンジニアリング</td><td>2</td><td>コードレビューとリポジトリの可視化で、開発の現場をよりはっきり見る</td><td>Git グラフ、コードレビュー…</td></tr>
 <tr><td>接続と自動化</td><td>4</td><td>MCP、設定、履歴のツールをつないで、流れを一本につなぐ</td><td>設定管理、MCP コネクター、入力履歴、会話の巻き戻し…</td></tr>
         </tbody>
-        <caption>表 6　七分類のプリインストールプラグイン概観。分類と数はインストールパッケージ内の <code>plugins/manifest.json</code> による。</caption>
+        <caption>表 5　六分類のプリインストールプラグイン概観。分類と数はインストールパッケージ内の <code>plugins/manifest.json</code> による。</caption>
       </table>
 
       <div class="callout">
@@ -387,7 +387,44 @@
       </div>
 <p class="small">ウィザードの 4 番目のステップで選ぶプラグインマーケット（<code>dsh-market</code>、つまり <code>dshmarket</code> 1.86.1、または内蔵の <code>dsh-community-market</code>）は別の選択肢であり、この同梱プラグインには含まれません。</p>
 
-      <h3>9.2 プリインストールの仕組み</h3>
+      
+      <p>探しやすいよう、26 個のプラグインを分類順に一覧表へまとめました。番号は 9.3 のカードと一対一に対応し、最後の列は「どんな用途に向くか」の一行要約です。詳しい説明は 9.3 をご覧ください。</p>
+
+      <table class="inv-table">
+        <thead>
+          <tr><th class="w-8">No.</th><th class="w-16">プラグイン</th><th class="w-30">パッケージ</th><th class="w-9">バージョン</th><th class="w-14">分類</th><th>向いている用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>階層的蒸留記憶</td><td><code>dsh-prime-memory</code></td><td>v0.31.1</td><td>記憶とコンテキスト</td><td>長期間続くプロジェクトをセッションを変えて再開し、細部は自動で浮かび上がってほしいとき。</td></tr>
+          <tr><td>2</td><td>コンテキスト圧縮</td><td><code>billion-context</code></td><td>v0.1.219</td><td>記憶とコンテキスト</td><td>1 回のセッションが非常に長く、コンテキストがいつも上限に達するとき。</td></tr>
+          <tr><td>3</td><td>コンテキストインサイト</td><td><code>dsh-context</code></td><td>v0.91.0</td><td>記憶とコンテキスト</td><td>「コンテキストをいったい誰が埋めているのか」を突き止めたいとき。</td></tr>
+          <tr><td>4</td><td>タスクボード</td><td><code>@linxin666/dsh-client-ui-task-board</code></td><td>v0.4.23</td><td>UI とワークスペース</td><td>レビュー、巡回、定時パイプラインを無人で走らせたいとき。</td></tr>
+          <tr><td>5</td><td>セッションアーカイブ</td><td><code>@michengai/dsh-archive-manager</code></td><td>v1.5.3</td><td>UI とワークスペース</td><td>履歴を整理したいとき、または誤ってアーカイブした会話を探し戻したいとき。</td></tr>
+          <tr><td>6</td><td>拡張サイドバー</td><td><code>dsh-better-sidebar</code></td><td>v0.33.0</td><td>UI とワークスペース</td><td>会話しながらファイルを直したいが、ウィンドウを何度も行き来したくないとき。</td></tr>
+          <tr><td>7</td><td>自動継続</td><td><code>dsh-client-auto-continue</code></td><td>v0.22.0</td><td>UI とワークスペース</td><td>長時間、無人で走らせるタスク。</td></tr>
+          <tr><td>8</td><td>コストと利用枠のボード</td><td><code>dsh-cost-meter</code></td><td>v1.9.104</td><td>UI とワークスペース</td><td>支出と購読枠を突き合わせたいとき。</td></tr>
+          <tr><td>9</td><td>プラグイン発見</td><td><code>dsh-find-plugins</code></td><td>v0.3.0</td><td>UI とワークスペース</td><td>ある機能に既製のプラグインがあるか先に判断したいとき。</td></tr>
+          <tr><td>10</td><td>メッセージ読み上げ</td><td><code>@memef1f1y/dsh-plugin-tts</code></td><td>v0.11.0</td><td>UI とワークスペース</td><td>画面を見続けずに、他の作業をしながら聞きたいとき。</td></tr>
+          <tr><td>11</td><td>専門家ライブラリ</td><td><code>@michengai/dsh-agency-agents</code></td><td>v1.4.3</td><td>エージェントとスキル</td><td>特定の専門的な視点が欲しいときに、メインセッションへ漠然と分析させるのではなく、その専門家を名指ししたいとき。</td></tr>
+          <tr><td>12</td><td>スキル管理</td><td><code>@michengai/dsh-skills-manager</code></td><td>v1.5.7</td><td>エージェントとスキル</td><td>あちこちに散らばったスキルを一か所にまとめて維持したいとき。</td></tr>
+          <tr><td>13</td><td>アーキテクチャ図</td><td><code>@tt-a1i/archify-dsh</code></td><td>v1.2.0</td><td>エージェントとスキル</td><td>システム構成を整理したいとき、または技術案を伝えたいとき。</td></tr>
+          <tr><td>14</td><td>エンジニアリングスキルパック</td><td><code>@wenaixi/dsh-superpower</code></td><td>v8.1.6</td><td>エージェントとスキル</td><td>日常の開発に、体系立った進め方の制約を加えたいとき。</td></tr>
+          <tr><td>15</td><td>GitHub ワークフロースキル</td><td><code>dsh-github-skills</code></td><td>v0.2.1</td><td>エージェントとスキル</td><td>Agent に issue、PR、Actions をより作法どおりに扱わせたいとき。</td></tr>
+          <tr><td>16</td><td>PPT 生成ワークフロー</td><td><code>dsh-ppt-master</code></td><td>v6.1.0</td><td>エージェントとスキル</td><td>アウトラインや文章を手早くプレゼン資料にしたいとき。</td></tr>
+          <tr><td>17</td><td>Excel 対話</td><td><code>dsh-excel-chat</code></td><td>v0.45.0</td><td>ドキュメントとメディア</td><td>表をまとめて直したいとき、汚いデータをクレンジングしたいとき。</td></tr>
+          <tr><td>18</td><td>ドキュメントの Markdown 変換</td><td><code>dsh-markitdown</code></td><td>v0.2.2</td><td>ドキュメントとメディア</td><td>テキスト以外のファイルを読む前に、まず変換したいとき。</td></tr>
+          <tr><td>19</td><td>動画ワークベンチ</td><td><code>dsh-remotion</code></td><td>v0.13.9</td><td>ドキュメントとメディア</td><td>コードでアニメーション付きの動画を生成したいとき。</td></tr>
+          <tr><td>20</td><td>音声・動画処理</td><td><code>dsh-ffmpeg</code></td><td>v0.7.23</td><td>ドキュメントとメディア</td><td>素材をまとめて処理したいとき、または配信先の規定に合わせて書き出したいとき。</td></tr>
+          <tr><td>21</td><td>Git グラフ</td><td><code>@linxin666/dsh-client-ui-git-graph</code></td><td>v0.4.14</td><td>コードとエンジニアリング</td><td>複数 Agent で並行開発するとき、またはターミナルに戻って git を打ちたくないとき。</td></tr>
+          <tr><td>22</td><td>コードレビュー</td><td><code>@michengai/dsh-code-review</code></td><td>v1.0.17</td><td>コードとエンジニアリング</td><td>マージの前に一度、機械レビューを通したいとき。</td></tr>
+          <tr><td>23</td><td>設定管理</td><td><code>dsh-config-manager</code></td><td>v0.13.0</td><td>接続と自動化</td><td>マシンを替えるときに、環境ごと引っ越したいとき。</td></tr>
+          <tr><td>24</td><td>MCP コネクター</td><td><code>dsh-mcp-connector</code></td><td>v0.2.125</td><td>接続と自動化</td><td>企業、金融、法務、特許、研究のデータをつなぎたいとき。</td></tr>
+          <tr><td>25</td><td>入力履歴</td><td><code>dsh-nonead-prompt-recall</code></td><td>v0.8.13</td><td>接続と自動化</td><td>同じ指示を何度も使うとき。</td></tr>
+          <tr><td>26</td><td>会話の巻き戻し</td><td><code>dsh-nonead-prompt-rewind</code></td><td>v0.6.8</td><td>接続と自動化</td><td>道を誤ったときに、きれいにやり直したいとき。</td></tr>
+        </tbody>
+        <caption>表 6　プリインストール 26 個の全一覧（分類順）。バージョンはインストールパッケージ内の <code>plugin/manifest.json</code> による。各プラグインの詳細は 9.3 を参照。</caption>
+      </table>
+<h3>9.2 プリインストールの仕組み</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
@@ -458,7 +495,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>コンテキスト圧縮</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>コンテキスト圧縮</strong><code>billion-context</code><span class="plug-ver">v0.1.219· ranxianglei</span></div>
           <p class="plug-desc">長いセッションを要約へ折りたたみ、より小さなコンテキストウィンドウとより少ない token で走り切る。公式には、数か月に及ぶ単一セッション、累計数十億 token を支えられるとしている。</p>
           <p class="plug-use"><strong>向いている用途：</strong>1 回のセッションが非常に長く、コンテキストがいつも上限に達するとき。</p>
         </article>
@@ -677,6 +714,7 @@
           <tr><td><code>dsh plugin remove &lt;パッケージ名&gt;</code></td><td>アンインストール</td></tr>
           <tr><td><code>dsh plugin update</code></td><td>インストール済みプラグインの更新</td></tr>
         </tbody>
+      <caption>表 8　ターミナルの 3 つのコマンド。</caption>
       </table>
 
       <h3>9.6 入れたら再起動、入れたら確認</h3>
@@ -733,7 +771,7 @@
           <tr><td>リセットとデータ管理</td><td>データディレクトリの表示・変更、既定ディレクトリへの復元、工場出荷状態への復元</td><td>どうしても救えないとき</td></tr>
           <tr><td>診断</td><td><code>settings.yaml</code>、プロファイルのパッチ、プラグイン一覧の表示・編集、プロファイルディレクトリを開く、診断パッケージのエクスポート</td><td>根本原因を調べたい、問題を報告したいとき</td></tr>
         </tbody>
-        <caption>表 8　復旧アシスタントの六つのタブ。</caption>
+        <caption>表 9　復旧アシスタントの六つのタブ。</caption>
       </table>
 
       <p><strong>ロールバックの仕組み：</strong>起動に成功するたびに、アプリは「起動チェックポイント」を保存する——その瞬間に動いていた設定の記録である。ロールバックは、プロファイル、<code>settings.yaml</code>、プラグインの有効状態をその時点までまとめて戻す。チェックポイントには「復元可能 / 読み取れない / チェックポイントなし」の三つの状態が表示される。「読み取れない」はそのチェックポイント自体が壊れているという意味なので、より古いものを選ぶ。</p>
@@ -823,7 +861,7 @@
           <tr><td>更新が入らない</td><td>トレイからアプリを終了し、インストーラーを再実行する</td><td>診断情報をエクスポートし、インストーラーのエラー画面を添える</td></tr>
           <tr><td>設定ページが灰色で変更できない</td><td>セーフモードである可能性が高い。上部の帯を見る</td><td>セーフモードを終了して再起動する</td></tr>
         </tbody>
-        <caption>表 9　よくある症状の対照表。</caption>
+        <caption>表 10　よくある症状の対照表。</caption>
       </table>
 
       <h3>診断情報のエクスポート</h3>
@@ -844,7 +882,7 @@
           <tr><td>セッションファイル</td><td>データディレクトリ下のセッションストア。復旧アシスタントの「診断」からプロファイルディレクトリを直接開ける</td></tr>
           <tr><td>プロジェクトのファイル</td><td>セッションごとに指定した作業ディレクトリ。<strong>アプリデータの中にはなく</strong>、アンインストールしても消えない</td></tr>
         </tbody>
-        <caption>表 10　データの場所。個別インストールやインストール先の変更をした場合は、実際のパスを優先する。</caption>
+        <caption>表 11　データの場所。個別インストールやインストール先の変更をした場合は、実際のパスを優先する。</caption>
       </table>
 
       <h3>追加ドキュメント</h3>

@@ -1,4 +1,4 @@
 # Bilingual-pair consistency record. Both languages carry equal authority.
 # Update both files and record their Git blob hashes after editing either side.
-plugin-ecosystem.md: 82c69666bc98f2b1672a7c1df3dbb67fdef2c0b8
-plugin-ecosystem.en.md: 8aaca53852d437208a22bef549e00affdbfad5e2
+plugin-ecosystem.md: 56a01fb9d716fd015403a335c9964228a9c78106
+plugin-ecosystem.en.md: 4682f9d71725851f22112b4b85440f734eaf795d

@@ -426,3 +426,13 @@
 .w-52{width:52%}
 .cover-hero{height:96mm;background:linear-gradient(135deg,#264653 0%,#2a9d8f 100%);position:relative}
 .cover-hero-bg{position:absolute;inset:0;width:100%;height:100%}
+
+/* 9.1 full inventory table (26 plugins) */
+    .w-8{width:8%}
+    .w-9{width:9%}
+    .w-16{width:16%}
+    .inv-table td { font-size: 8.6pt; line-height: 1.5; }
+    .inv-table { table-layout: fixed; }
+    .inv-table td:first-child { font-weight: 700; color: #8a9a98; }
+    .inv-table td code { font-size: 7.4pt; word-break: break-all; }
+    .inv-table td:nth-child(5) { color: #5f706e; }

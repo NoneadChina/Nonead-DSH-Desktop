@@ -226,7 +226,7 @@
           <tr><td>Eingabefeld</td><td>unten</td><td>Anforderung eingeben; Dateien anhängen, Modell wechseln, Arbeitsverzeichnis wählen; nach dem Senden jederzeit abbrechbar</td></tr>
           <tr><td>Desktop-Leiste</td><td>oben am Fenster</td><td>Kommt von der Desktop-Shell: zurück und vor, neu laden, Fenstersteuerung; je nach Plattform leicht unterschiedlich</td></tr>
         </tbody>
-        <caption>Tab. 3　Die vier Bereiche der Hauptoberfläche.</caption>
+        <caption>Tabelle 2　Die vier Bereiche der Hauptoberfläche.</caption>
       </table>
 
       <div class="callout">
@@ -274,7 +274,7 @@
           <tr><td>Wiederherstellungsassistent…</td><td>Lädt das aktuelle Profil und dessen Plugins nicht, sondern startet den Wiederherstellungsmodus</td></tr>
           <tr><td>Beenden</td><td>Beendet die Anwendung wirklich, der Hintergrunddienst endet mit</td></tr>
         </tbody>
-        <caption>Tab. 4　Das Tray-Menü. Punkte mit „…“ öffnen ein Fenster oder einen Dialog.</caption>
+        <caption>Tabelle 3　Das Tray-Menü. Punkte mit „…“ öffnen ein Fenster oder einen Dialog.</caption>
       </table>
 
       <p class="small">Die in der vorigen Ausgabe erwähnten „Modi: Verstärkt / Kompatibel / Erweitert“ sind entfallen: Ab 2.2.9 ist der Fenstermodus fest, in den Einstellungen bleibt nur „Fensteraussehen (Material)“.</p>
@@ -299,7 +299,7 @@
           <tr><td>Version und Updates</td><td>Aktuelle Version, nach Updates prüfen, neu starten</td><td>sofort</td></tr>
           <tr><td>Plugins und Markt</td><td>Auf die Plugin-Seite verschoben: Marktschalter und Fernsteuerungsschalter liegen jetzt dort</td><td>—</td></tr>
         </tbody>
-        <caption>Tab. 5　Die Bereiche der Desktop-Einstellungsseite.</caption>
+        <caption>Tabelle 4　Die Bereiche der Desktop-Einstellungsseite.</caption>
       </table>
 
       <div class="callout">
@@ -379,7 +379,7 @@
 <tr><td>Code und Technik</td><td>2</td><td>Codeprüfung und Repository-Visualisierung – der technische Stand klarer vor Augen</td><td>Git-Graph, Codeprüfung…</td></tr>
 <tr><td>Verbindung und Automatisierung</td><td>4</td><td>MCP, Konfigurations- und Verlaufswerkzeuge anschließen und Abläufe verbinden</td><td>Konfigurationsverwaltung, MCP-Konnektoren, Eingabeverlauf, Dialog-Rücksprung…</td></tr>
         </tbody>
-        <caption>Tab. 6　Überblick über die sechs Kategorien mitgelieferter Plugins. Kategorien und Anzahl stammen aus <code>plugins/manifest.json</code> im Installationspaket.</caption>
+        <caption>Tabelle 5　Überblick über die sechs Kategorien mitgelieferter Plugins. Kategorien und Anzahl stammen aus <code>plugins/manifest.json</code> im Installationspaket.</caption>
       </table>
 
       <div class="callout">
@@ -387,7 +387,44 @@
       </div>
 <p class="small">Der in Schritt 4 des Assistenten angebotene Plugin-Markt (<code>dsh-market</code>, also <code>dshmarket</code> 1.86.1, oder das integrierte <code>dsh-community-market</code>) ist eine eigene Option und gehört nicht zu diesen mitgelieferten Plugins.</p>
 
-      <h3>9.2 Wie die Mitlieferung abläuft</h3>
+      
+      <p>Zum Nachschlagen fasst die folgende Tabelle alle 26 Plugins nach Kategorie zusammen: Die Nummern entsprechen eins zu eins den Karten in 9.3, die letzte Spalte sagt in einem Satz, für wen das Plugin gedacht ist. Die ausführliche Beschreibung steht in 9.3.</p>
+
+      <table class="inv-table">
+        <thead>
+          <tr><th class="w-8">Nr.</th><th class="w-16">Plugin</th><th class="w-30">Paket</th><th class="w-9">Version</th><th class="w-14">Kategorie</th><th>Passt zu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Layered-Distillation-Gedächtnis</td><td><code>dsh-prime-memory</code></td><td>v0.31.1</td><td>Gedächtnis und Kontext</td><td>lang laufende Projekte, die über Sitzungen hinweg weitergehen und deren Details von selbst wieder auftauchen sollen.</td></tr>
+          <tr><td>2</td><td>Kontextkompression</td><td><code>billion-context</code></td><td>v0.1.219</td><td>Gedächtnis und Kontext</td><td>Sitzungen, die sehr lange laufen und den Kontext ständig an die Grenze treiben.</td></tr>
+          <tr><td>3</td><td>Kontext-Einblick</td><td><code>dsh-context</code></td><td>v0.91.0</td><td>Gedächtnis und Kontext</td><td>die Frage, wer den Kontext eigentlich vollmacht.</td></tr>
+          <tr><td>4</td><td>Aufgabenboard</td><td><code>@linxin666/dsh-client-ui-task-board</code></td><td>v0.4.23</td><td>Oberfläche und Arbeitsbereich</td><td>Prüfungen, Rundgänge und zeitgesteuerte Pipelines, die unbeaufsichtigt laufen.</td></tr>
+          <tr><td>5</td><td>Sitzungsarchiv</td><td><code>@michengai/dsh-archive-manager</code></td><td>v1.5.3</td><td>Oberfläche und Arbeitsbereich</td><td>Aufräumen der Historie oder das Zurückholen versehentlich archivierter Dialoge.</td></tr>
+          <tr><td>6</td><td>Erweiterte Seitenleiste</td><td><code>dsh-better-sidebar</code></td><td>v0.33.0</td><td>Oberfläche und Arbeitsbereich</td><td>Dateien ändern und dabei reden, ohne ständig das Fenster zu wechseln.</td></tr>
+          <tr><td>7</td><td>Automatisches Weitermachen</td><td><code>dsh-client-auto-continue</code></td><td>v0.22.0</td><td>Oberfläche und Arbeitsbereich</td><td>lange Aufgaben ohne Aufsicht.</td></tr>
+          <tr><td>8</td><td>Kosten- und Kontingentboard</td><td><code>dsh-cost-meter</code></td><td>v1.9.104</td><td>Oberfläche und Arbeitsbereich</td><td>die Kontrolle von Ausgaben und Abo-Kontingenten.</td></tr>
+          <tr><td>9</td><td>Plugin-Entdeckung</td><td><code>dsh-find-plugins</code></td><td>v0.3.0</td><td>Oberfläche und Arbeitsbereich</td><td>die erste Frage, ob es für eine Fähigkeit schon ein fertiges Plugin gibt.</td></tr>
+          <tr><td>10</td><td>Nachrichten vorlesen</td><td><code>@memef1f1y/dsh-plugin-tts</code></td><td>v0.11.0</td><td>Oberfläche und Arbeitsbereich</td><td>zuhören statt auf den Bildschirm starren, während man etwas anderes tut.</td></tr>
+          <tr><td>11</td><td>Expertendatenbank</td><td><code>@michengai/dsh-agency-agents</code></td><td>v1.4.3</td><td>Agenten und Skills</td><td>eine fachliche Sicht, die man direkt benennt, statt die Hauptsitzung allgemein analysieren zu lassen.</td></tr>
+          <tr><td>12</td><td>Skill-Verwaltung</td><td><code>@michengai/dsh-skills-manager</code></td><td>v1.5.7</td><td>Agenten und Skills</td><td>Skills, die überall verstreut liegen, an einer Stelle zu pflegen.</td></tr>
+          <tr><td>13</td><td>Architekturdiagramme</td><td><code>@tt-a1i/archify-dsh</code></td><td>v1.2.0</td><td>Agenten und Skills</td><td>Systemaufbau zu ordnen oder ein technisches Konzept zu zeigen.</td></tr>
+          <tr><td>14</td><td>Engineering-Skill-Paket</td><td><code>@wenaixi/dsh-superpower</code></td><td>v8.1.6</td><td>Agenten und Skills</td><td>methodische Leitplanken im täglichen Entwickeln.</td></tr>
+          <tr><td>15</td><td>GitHub-Workflow-Skills</td><td><code>dsh-github-skills</code></td><td>v0.2.1</td><td>Agenten und Skills</td><td>einen geordneteren Umgang des Agenten mit Issues, PRs und Actions.</td></tr>
+          <tr><td>16</td><td>PPT-Generierung</td><td><code>dsh-ppt-master</code></td><td>v6.1.0</td><td>Agenten und Skills</td><td>Gliederungen oder Artikel schnell in eine Präsentation zu verwandeln.</td></tr>
+          <tr><td>17</td><td>Excel-Dialog</td><td><code>dsh-excel-chat</code></td><td>v0.45.0</td><td>Dokumente und Medien</td><td>Tabellen im Stapel zu ändern und unsaubere Daten zu bereinigen.</td></tr>
+          <tr><td>18</td><td>Dokument zu Markdown</td><td><code>dsh-markitdown</code></td><td>v0.2.2</td><td>Dokumente und Medien</td><td>die Umwandlung vor dem Lesen jeder Datei, die kein reiner Text ist.</td></tr>
+          <tr><td>19</td><td>Video-Werkbank</td><td><code>dsh-remotion</code></td><td>v0.13.9</td><td>Dokumente und Medien</td><td>Videos mit Animation, die aus Code entstehen.</td></tr>
+          <tr><td>20</td><td>Medienverarbeitung</td><td><code>dsh-ffmpeg</code></td><td>v0.7.23</td><td>Dokumente und Medien</td><td>Material in Stapeln bearbeiten oder ein fertiges Video auf das Format einer Plattform bringen.</td></tr>
+          <tr><td>21</td><td>Git-Graph</td><td><code>@linxin666/dsh-client-ui-git-graph</code></td><td>v0.4.14</td><td>Code und Technik</td><td>parallele Entwicklung mit mehreren Agenten oder wenn das Terminal dafür nicht geöffnet werden soll.</td></tr>
+          <tr><td>22</td><td>Codeprüfung</td><td><code>@michengai/dsh-code-review</code></td><td>v1.0.17</td><td>Code und Technik</td><td>eine maschinelle Prüfung vor dem Zusammenführen.</td></tr>
+          <tr><td>23</td><td>Konfigurationsverwaltung</td><td><code>dsh-config-manager</code></td><td>v0.13.0</td><td>Verbindung und Automatisierung</td><td>den Umzug der ganzen Umgebung auf einen anderen Rechner.</td></tr>
+          <tr><td>24</td><td>MCP-Konnektoren</td><td><code>dsh-mcp-connector</code></td><td>v0.2.125</td><td>Verbindung und Automatisierung</td><td>Unternehmens-, Finanz-, Rechts-, Patent- und Forschungsdaten anzubinden.</td></tr>
+          <tr><td>25</td><td>Eingabeverlauf</td><td><code>dsh-nonead-prompt-recall</code></td><td>v0.8.13</td><td>Verbindung und Automatisierung</td><td>dieselben Befehle immer wieder.</td></tr>
+          <tr><td>26</td><td>Dialog-Rücksprung</td><td><code>dsh-nonead-prompt-rewind</code></td><td>v0.6.8</td><td>Verbindung und Automatisierung</td><td>einen sauberen Neuanfang, wenn der Weg falsch war.</td></tr>
+        </tbody>
+        <caption>Tabelle 6　Alle 26 mitgelieferten Plugins nach Kategorie. Die Versionen stammen aus <code>plugin/manifest.json</code> im Installationspaket; die ausführliche Beschreibung jedes Plugins steht in 9.3.</caption>
+      </table>
+<h3>9.2 Wie die Mitlieferung abläuft</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
@@ -458,7 +495,7 @@
         </article>
 
         <article class="plug">
-          <div class="plug-head"><span class="plug-idx">2</span><strong>Kontextkompression</strong><code>billion-context</code><span class="plug-ver">v0.1.218· ranxianglei</span></div>
+          <div class="plug-head"><span class="plug-idx">2</span><strong>Kontextkompression</strong><code>billion-context</code><span class="plug-ver">v0.1.219· ranxianglei</span></div>
           <p class="plug-desc">Faltet lange Sitzungen zu Zusammenfassungen und kommt mit kleinerem Kontextfenster und weniger Tokens durch; laut Anbieter reicht das für einzelne Sitzungen über Monate und insgesamt Milliarden Tokens.</p>
           <p class="plug-use"><strong>Geeignet für:</strong> Sitzungen, die sehr lange laufen und den Kontext ständig an die Grenze treiben.</p>
         </article>
@@ -656,7 +693,7 @@
           <tr><td>Plugin-Markt</td><td>Community-Plugins von Drittanbietern</td><td>Zuerst auf der Plugin-Seite (oder in Schritt 2 des Assistenten) einen Markt aktivieren und neu starten, dann im Markt suchen und installieren</td></tr>
           <tr><td>DSH-Terminal</td><td>bekannte Paketnamen, Stapeloperationen</td><td>Tray → „DSH-Terminal öffnen“, dann <code>dsh plugin add &lt;Paketname&gt;</code> ausführen</td></tr>
         </tbody>
-        <caption>Tab. 7　Die drei Installationswege.</caption>
+        <caption>Tabelle 7　Die drei Installationswege.</caption>
       </table>
 
       <p><strong>Die Plugin-Seite</strong> (links „Plugins“, Untertitel „Plugins installieren, aktivieren und konfigurieren“) deckt zwei Dinge ab:</p>
@@ -677,6 +714,7 @@
           <tr><td><code>dsh plugin remove &lt;Paketname&gt;</code></td><td>deinstallieren</td></tr>
           <tr><td><code>dsh plugin update</code></td><td>installierte Plugins aktualisieren</td></tr>
         </tbody>
+      <caption>Tabelle 8　Drei Befehle im Terminal.</caption>
       </table>
 
       <h3>9.6 Nach der Installation neu starten und prüfen</h3>
@@ -733,7 +771,7 @@
           <tr><td>Zurücksetzen und Daten</td><td>Datenverzeichnis ansehen und ändern, Standardverzeichnis wiederherstellen, Werkseinstellungen zurücksetzen</td><td>Wenn sich nichts mehr retten lässt</td></tr>
           <tr><td>Diagnose</td><td><code>settings.yaml</code>, Profil-Patches und Plugin-Liste ansehen und bearbeiten, Profilverzeichnis öffnen, Diagnosepaket exportieren</td><td>Ursache suchen oder ein Problem melden</td></tr>
         </tbody>
-        <caption>Tab. 8　Die sechs Register des Wiederherstellungsassistenten.</caption>
+        <caption>Tabelle 9　Die sechs Register des Wiederherstellungsassistenten.</caption>
       </table>
 
       <p><strong>Wie das Zurückrollen funktioniert:</strong> Nach jedem erfolgreichen Start legt die Anwendung einen „Startprüfpunkt“ an – die Konfiguration, mit der es in diesem Moment lief. Zurückrollen heißt, Profil, <code>settings.yaml</code> und den Aktivierungszustand der Plugins gemeinsam auf diesen Zeitpunkt zurückzusetzen. Prüfpunkte zeigen einen von drei Zuständen: „wiederherstellbar / nicht lesbar / noch kein Prüfpunkt“; „nicht lesbar“ bedeutet, dass dieser Prüfpunkt selbst beschädigt ist – dann einen älteren wählen.</p>
@@ -823,7 +861,7 @@
           <tr><td>Update lässt sich nicht installieren</td><td>Anwendung über das Tray beenden und den Installer erneut ausführen</td><td>Diagnoseinformationen exportieren, mit Screenshot der Installer-Meldung</td></tr>
           <tr><td>Einstellungsseite ist ausgegraut</td><td>Wahrscheinlich Sicherheitsmodus – den Hinweis oben prüfen</td><td>Sicherheitsmodus beenden und neu starten</td></tr>
         </tbody>
-        <caption>Tab. 9　Häufige Symptome im Überblick.</caption>
+        <caption>Tabelle 10　Häufige Symptome im Überblick.</caption>
       </table>
 
       <h3>Diagnoseinformationen exportieren</h3>
@@ -844,7 +882,7 @@
           <tr><td>Sitzungsdateien</td><td>Sitzungsspeicher im Datenverzeichnis; im Wiederherstellungsassistenten unter „Diagnose“ lässt sich das Profilverzeichnis direkt öffnen</td></tr>
           <tr><td>Ihre Projektdateien</td><td>Das Arbeitsverzeichnis, das Sie je Sitzung festlegen – <strong>nicht</strong> in den Anwendungsdaten, bleiben auch nach einer Deinstallation erhalten</td></tr>
         </tbody>
-        <caption>Tab. 10　Datenorte. Bei einer eigenständigen Installation oder einem geänderten Installationsverzeichnis gilt der tatsächliche Pfad.</caption>
+        <caption>Tabelle 11　Datenorte. Bei einer eigenständigen Installation oder einem geänderten Installationsverzeichnis gilt der tatsächliche Pfad.</caption>
       </table>
 
       <h3>Weitere Dokumentation</h3>

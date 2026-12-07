@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>2.3.7</code> · Runtime DSH <code>0.2.3-alpha.3</code> · Electron 44 · Licence MIT
+  Version du produit <code>2.3.7</code> · Runtime DSH <code>0.2.3-alpha.4</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -66,19 +66,19 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `2.3.6` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `2.3.7` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
-| Runtime DSH | `0.2.3-alpha.3`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
-| Runtime vendored | `vendor/dsh-runtime/0.2.3-alpha.3/` (plusieurs répertoires de versions historiques sont conservés) |
-| Pin en amont | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` dans `upstream.json`, également consigné dans `nonead-dsh-desktop/upstream-reference.json`) |
+| Runtime DSH | `0.2.3-alpha.4`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
+| Runtime vendored | `vendor/dsh-runtime/0.2.3-alpha.4/` (plusieurs répertoires de versions historiques sont conservés) |
+| Pin en amont | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` (`channels.beta` dans `upstream.json`, également consigné dans `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / outil de packaging | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` patché) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1` ; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Marché de plugins | `dshmarket` `1.86.1`, ainsi que `dsh-community-market` `0.1.0-dev.0` de ce dépôt |
 | Pont de contrôle à distance | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (commit en amont `aa12e7a`) |
 | Habillage de marque | `dsh-nonead-client-skin` (fourni avec l’installateur, monté par profil) |
 
-`upstream.json` consigne deux lignes de runtime vendored, `stable` et `beta` ; toutes deux pointent aujourd’hui vers l’amont `0.2.3-alpha.3` (`841f76d3c51966375ebed9b25512ebce4ac02079`). Ce qui est réellement embarqué dans un installateur est la ligne épinglée exactement par un espace de travail — actuellement, les deux espaces de travail de bureau épinglent `0.2.3-alpha.3`. **Les noms de canal décrivent des lignes de runtime, pas le canal de publication interrogé par un espace de travail.**
+`upstream.json` consigne deux lignes de runtime vendored, `stable` et `beta` ; toutes deux pointent aujourd’hui vers l’amont `0.2.3-alpha.4` (`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`). Ce qui est réellement embarqué dans un installateur est la ligne épinglée exactement par un espace de travail — actuellement, les deux espaces de travail de bureau épinglent `0.2.3-alpha.4`. **Les noms de canal décrivent des lignes de runtime, pas le canal de publication interrogé par un espace de travail.**
 
 <a id="download"></a>
 
@@ -284,6 +284,8 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 
 | Version | Date | Points clés |
 | --- | --- | --- |
+| `2.3.7` | 2026-12-06 | Le runtime passe à DSH `0.2.3-alpha.4` (`da0d9842` ; 434 paquets re-vendored, 14 nouveaux paquets, les 25 familles de correctifs réappliquées sur la nouvelle compilation) ; `billion-context` 0.1.219, `dshmarket` 1.86.1 ; les documents de conception, la FAQ, le README et le manuel en neuf langues passent à alpha.4 |
+| `2.3.6` | 2026-12-06 | Le jeu de plugins préinstallés est réorganisé : la mémoire automatique devient la mémoire distillée par couches `dsh-prime-memory` 0.31.1, la lecture vocale `dsh-plugin-tts` 0.11.0 et le traitement audio/vidéo `dsh-ffmpeg` 0.7.23 sont ajoutés, la mémoire de projet et l’épinglage de délégation aux sous-agents sont retirés ; 10 plugins suivent npm latest et le chapitre plugins du manuel est refait sur ce nouveau jeu |
 | `2.3.5` | 2026-11-30 | Runtime porté à DSH `0.2.3-alpha.3` (`841f76d3` ; 420 paquets re-vendored, 25 nouveaux paquets, retrait de tool-executor-native/ptc/tool-office), avec auto-rétablissement de la fenêtre principale blanche et diagnostics de démarrage ; 26 greffons intégrés (`dsh-genui` retiré, `dsh-remotion` 0.13.7) ; `dshmarket` 1.85.1 ; installateur et désinstallateur monofichier pour les deux architectures en 8 langues ; si les ressources de l'interface manquent, une page d'échec sombre s'affiche, Windows 10 désactive la composition GPU tandis que la fenêtre masquée continue de dessiner, et le texte de démarrage suit la langue de l'interface |
 | `2.3.3` | 2026-11-25 | Runtime porté à DSH `0.2.3-alpha.2` (`4b399c39`), la famille cordis passe à `4.2.0-alpha.1` et la poignée de main des identifiants du processus parent adopte le nouveau protocole ; 27 greffons intégrés (12 mis à jour) ; `dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | Runtime porté à DSH `0.2.3-alpha.1` (`d98f5d685` ; 398 paquets re-vendored, 24 patchs rebasés), l''authentification de bureau passe à un identifiant aléatoire du processus parent + IPC `desktop-auth` ; 27 greffons intégrés (18 mis à jour) ; un installateur monofichier par architecture |

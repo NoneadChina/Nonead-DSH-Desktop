@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>2.3.7</code> · DSH ランタイム <code>0.2.3-alpha.3</code> · Electron 44 · MIT License
+  製品バージョン <code>2.3.7</code> · DSH ランタイム <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -69,16 +69,16 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | 製品バージョン | `2.3.7`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.2.3-alpha.3`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.3/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
+| DSH ランタイム | `0.2.3-alpha.4`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.4/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
 | プラグインマーケット | `dshmarket` `1.86.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
 | スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は `stable` と `beta` の 2 本の vendored ランタイム系列を記録しており、現在はどちらも上流 `0.2.3-alpha.3`（`841f76d3c51966375ebed9b25512ebce4ac02079`）を指しています。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.3` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は `stable` と `beta` の 2 本の vendored ランタイム系列を記録しており、現在はどちらも上流 `0.2.3-alpha.4`（`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`）を指しています。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.4` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -284,6 +284,8 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
+| `2.3.7` | 2026-12-06 | ランタイムを DSH `0.2.3-alpha.4`（`da0d9842`）へ更新（434 パッケージを再 vendored、14 個の新規パッケージ、25 個のパッチ系列を新ビルドで再適用）。`billion-context` 0.1.219、`dshmarket` 1.86.1。設計文書・FAQ・README・9 言語マニュアルの版を alpha.4 に同期 |
+| `2.3.6` | 2026-12-06 | 同梱プラグイン構成を再編：自動記憶を階層蒸留記憶 `dsh-prime-memory` 0.31.1 に置き換え、読み上げ `dsh-plugin-tts` 0.11.0 と音声・動画処理 `dsh-ffmpeg` 0.7.23 を追加、プロジェクト記憶とサブエージェント委譲のピンを削除。10 個のプラグインを npm 最新へ更新し、マニュアルのプラグイン章を新構成に合わせて再構成 |
 | `2.3.5` | 2026-11-30 | ランタイムを DSH `0.2.3-alpha.3` へ（`841f76d3`、420 パッケージ再 vendored、25 の新規パッケージ、tool-executor-native/ptc/tool-office を削除）。メインウィンドウの白画面自動復旧と起動診断を追加。同梱プラグイン 26 個（`dsh-genui` を外し `dsh-remotion` 0.13.7）。`dshmarket` 1.85.1。両アーキテクチャの単一ファイルインストーラー／アンインストーラーを 8 言語で提供。インターフェースのリソース欠落時はダークな失敗ページを表示し、Windows 10 では GPU 合成を無効化して背面でも描画を続け、起動画面の文言はインターフェースの言語に従う |
 | `2.3.3` | 2026-11-25 | ランタイムを DSH `0.2.3-alpha.2` へ（`4b399c39`）。cordis ファミリーを `4.2.0-alpha.1` へ、親プロセス資格情報ハンドシェイクを新プロトコルに。同梱プラグイン 27 個（12 個更新）。`dshmarket` 1.83.3 |
 | `2.3.1` | 2026-11-24 | ランタイムを DSH `0.2.3-alpha.1` へ（`d98f5d685`、398 パッケージ再 vendored、24 パッチ再適用）。デスクトップ認証を親プロセスのランダム資格情報 + `desktop-auth` IPC に変更。同梱プラグイン 27 個（18 個更新）。アーキテクチャ別の単一ファイルインストーラー |
