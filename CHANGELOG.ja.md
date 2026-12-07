@@ -23,6 +23,7 @@
 - 同梱コンポーネント：`dshmarket` を 1.86.1 に更新し、デスクトップパッチを新しいマニフェスト文脈へ移行（15 ハンク / 4 ファイル）して `market:check` を通しました。AA のスマートフォン遠隔操作ブリッジは alpha.4 の peer に合わせて `2.2.0-desktop.caa12e7a2c181.r19879698` として再構築しました。
 - カーネルインターフェース：同梱セットに `dsh-remote-config`、`dsh-session-store`、`dsh-session-data`、`dsh-session-data-persisted`、`dsh-session-auto-resume`、`dsh-tool-environment`、`dsh-fs-env`、`dsh-util-bwrap`、`dsh-util-file-operations`、`dsh-client-ui-react`、`dsh-client-ui-environment`、`dsh-client-ui-im-connector`、`dsh-im-connector`、`dsh-im-connector-lark`、`dsh-im-connector-qq`、`dsh-im-telegram-store` の計 16 パッケージが加わりました。
 - インストーラー：Windows x64 / arm64 の NSIS 単一ファイルインストーラーを新しいランタイムで再作成しました。8 言語 UI、Windows の表示言語への追従、インストール／アンインストール前の実行中プログラムの終了、アップグレード時の既存インストール先の継続利用は従来どおりです。
+- 修正：インストール後に新しいセッションで Agent プリセットが `agent-preset/invalid` で失敗していた問題。実行時クロージャに同一パッケージのバイト単位で同一なコピーが 2 つ含まれ（`@deepseek-ai/dsh-agent-preset` が `node_modules/@deepseek-ai/` へホイストされつつ `@deepseek-ai/dsh/node_modules/@deepseek-ai/` にも入れ子で存在）、プリセットのスキルファイルシステムがアーカイブ内のコピーを解決し、アーカイブビューの `stat` は通常の数値しか返さないため検証で弾かれていた。パッケージングのクロージャを内容ダイジェストで重複排除し（入れ子コピーがホイスト版とバイト単位で同一ならホイスト版を再利用）、アーカイブビューではアーカイブ内パスを `app.asar.unpacked` の物理ファイルへミラーするよう変更。同梱ファイル一覧は 47,487 件から 36,905 件へ減り、インストーラーも相応に小さくなった。
 
 ## 2.3.6 — 2026-11-30
 

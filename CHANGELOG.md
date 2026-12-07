@@ -23,6 +23,7 @@
 - 随包组件：`dshmarket` 升到 1.86.1，桌面补丁迁到新的清单上下文（15 个 hunk / 4 个文件），`market:check` 通过；AA 手机远控桥按 alpha.4 的 peer 重建为 `2.2.0-desktop.caa12e7a2c181.r19879698`。
 - 内核接口：随包集合新增 `dsh-remote-config`、`dsh-session-store`、`dsh-session-data`、`dsh-session-data-persisted`、`dsh-session-auto-resume`、`dsh-tool-environment`、`dsh-fs-env`、`dsh-util-bwrap`、`dsh-util-file-operations`、`dsh-client-ui-react`、`dsh-client-ui-environment`、`dsh-client-ui-im-connector`、`dsh-im-connector`、`dsh-im-connector-lark`、`dsh-im-connector-qq`、`dsh-im-telegram-store` 共 16 个包。
 - 安装包：Windows x64 与 arm64 的 NSIS 单文件安装包按新运行时重打，八语种界面、跟随 Windows 显示语言、安装与卸载前关闭运行中的程序、升级沿用原安装目录等行为保持不变。
+- 修复：安装后新建会话时 Agent 预设报 `agent-preset/invalid`、无法使用的问题。根因是运行时闭包里同一个包存在两份逐字节相同的副本（`@deepseek-ai/dsh-agent-preset` 同时被提升到 `node_modules/@deepseek-ai/` 与嵌在 `@deepseek-ai/dsh/node_modules/@deepseek-ai/` 下），预设的技能文件系统解析到归档内的副本，而归档视图的 `stat` 只能返回普通数字，校验随即失败。打包闭包改为按内容摘要去重（嵌入副本与提升副本逐字节相同时复用后者），归档视图下把归档内路径镜像到 `app.asar.unpacked` 的物理文件；随包文件清单由 47,487 条降到 36,905 条，安装包体积相应减小。
 
 ## 2.3.6 — 2026-11-30
 

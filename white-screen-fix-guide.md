@@ -2,7 +2,7 @@
 
 > 适用场景：Electron 桌面应用，安装/启动后主窗口客户区纯白（只有菜单条 / 标题栏，正文空白），
 > 或「安全模式 / 干净环境正常，正常模式白屏」。
-> 本文以 Nonead DSH Desktop 2.3.6（内核 dsh-0.2.3-alpha.3，Electron 44）为例，但每一层的思路是通用的，
+> 本文以 Nonead DSH Desktop 2.3.8（内核 dsh-0.2.3-alpha.4，Electron 44）为例，但每一层的思路是通用的，
 > 可按需移植到其他 Electron 项目。
 
 ---
@@ -232,8 +232,8 @@ for await (const view of account.watch(signal)) {
 
 ### 5.3 最终交付物
 
-- x64：`Nonead-DSH-Desktop-2.3.6-x64-Setup.exe`
-- arm64：`Nonead-DSH-Desktop-2.3.6-arm64-Setup.exe`
+- x64：`Nonead-DSH-Desktop-2.3.8-x64-Setup.exe`
+- arm64：`Nonead-DSH-Desktop-2.3.8-arm64-Setup.exe`
 
 > 实际文件大小与 sha256 以当次构建产物为准；本文只约定命名与验证方法。
 

@@ -1,4 +1,4 @@
 # Bilingual-pair consistency record. Both languages carry equal authority.
 # Update both files and record their Git blob hashes after editing either side.
-why-desktop.md: 9576e41b2874b9c8226fc250e0963906e1ed6c80
-why-desktop.en.md: 1cdc1fb466eeb3f72139fd87793afffe6f2a2364
+why-desktop.md: 7a48a98b1f99e8e83d543bae023d38f66af724d6
+why-desktop.en.md: 0ccdf126e933fa91facade964254eda1dc3acb17

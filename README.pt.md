@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.3-4B32C3" alt="DSH runtime 0.2.3-alpha.3">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.4-4B32C3" alt="DSH runtime 0.2.3-alpha.4">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produto <code>2.3.6</code> · runtime do DSH <code>0.2.3-alpha.3</code> · Electron 44 · Licença MIT
+  Produto <code>2.3.8</code> · runtime do DSH <code>0.2.3-alpha.4</code> · Electron 44 · Licença MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Download em um clique, pronto para usar.</a></h3>
@@ -80,11 +80,11 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 
 | Item | Valor |
 | --- | --- |
-| Versão do produto | `2.3.6` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
+| Versão do produto | `2.3.8` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
 | Workspace do canal estável | `nonead-dsh-desktop` (os scripts da raiz usam o sufixo `:stable`) |
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
-| Runtime do DSH | `0.2.3-alpha.3`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
-| Runtime vendorizado | `vendor/dsh-runtime/0.2.3-alpha.3/` (vários diretórios de versões históricas são mantidos) |
+| Runtime do DSH | `0.2.3-alpha.4`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
+| Runtime vendorizado | `vendor/dsh-runtime/0.2.3-alpha.4/` (vários diretórios de versões históricas são mantidos) |
 | Pin upstream | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 | Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528` (commit upstream `aa12e7a`) |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
-O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.2.3-alpha.3` e `beta` para o upstream `0.2.3-alpha.3`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.2.3-alpha.3`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
+O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.2.3-alpha.4` e `beta` para o upstream `0.2.3-alpha.4`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.2.3-alpha.4`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
+| `2.3.8` | 2026-12-06 | Runtime elevado para DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 pacotes); os 25 patches de desktop são rebaseados linha a linha e validados na aplicação direta; `cordis`, `schemastery` e a família de plugins cordis vão para alpha.3 para acompanhar as faixas declaradas pelo kernel; o `dshmarket` empacotado sobe para 1.86.1 com o patch migrado para o novo contexto de manifesto; a ponte AA é reconstruída para os peers do alpha.4 como `r19879698`; corrigido o erro `agent-preset/invalid` dos presets de agente após a instalação — as cópias duplicadas do fechamento de execução são deduplicadas por digest e as visões de arquivo recorrem à cópia física |
 | `2.3.6` | 2026-11-30 | Runtime elevado a DSH `0.2.3-alpha.3` (upstream `841f76d3c5`, 420 pacotes) com os 24 patches rebaseados e verificados nos dois sentidos; `dshmarket` sobe para 1.85.1 com o contexto de atualização migrado; ponte AA reconstruída para os peers do alpha.3 como `ra5308528`; corrige a janela vazia na primeira instalação (sem `.dsh`): o documento vazio é recarregado uma vez e depois vai para Recuperação, e o observador de login não falha mais por `attempt` ausente, e são removidos a página de plugins integrados do assistente, o diretório de plugins incluídos e quatro scripts de manifesto; agora os plugins vêm do mercado ; as correções de tela em branco da primeira instalação entram nesta versão: o assistente volta ao portal do body, a janela principal pinta o primeiro quadro escuro com a página de inicialização da marca, erros de inicialização chegam antes ao processo principal, e um prazo de 120 s com diagnósticos `boot-trace` acompanha o release; se a interface faltar, uma página de falha escura é exibida, o Windows 10 desativa a composição por GPU e continua a desenhar mesmo oculta, e o texto de abertura segue o idioma |
 | `2.3.4` | 2026-11-26 | Runtime elevado para DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 pacotes) com os 24 patches de desktop rebaseados linha a linha; requisito de Node.js elevado para 24.22.3; `dshmarket` empacotado sobe para 1.84.1; ponte AA reconstruída para os peers do alpha.2 |
 | `2.3.2` | 2026-11-24 | Runtime elevado para DSH `0.2.3-alpha.1` (upstream `d98f5d6851`, 398 pacotes), os 24 patches de desktop rebaseados e o shell migrado para a entrega de credenciais por IPC; `dshmarket` empacotado sobe para 1.80.1; ponte AA reconstruída com os novos peers |
