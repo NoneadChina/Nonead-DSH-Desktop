@@ -94,8 +94,8 @@
     },
     {
       "name": "dsh-better-sidebar",
-      "version": "0.33.0",
-      "file": "dsh-better-sidebar-0.33.0.tgz",
+      "version": "0.34.0-alpha.4",
+      "file": "dsh-better-sidebar-0.34.0-alpha.4.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。",
