@@ -22,8 +22,8 @@
     },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
-      "version": "0.11.0",
-      "file": "memef1f1y-dsh-plugin-tts-0.11.0.tgz",
+      "version": "0.12.2",
+      "file": "memef1f1y-dsh-plugin-tts-0.12.2.tgz",
       "category": "workspace",
       "author": "memef1f1y",
       "description": "Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.",
@@ -31,8 +31,8 @@
     },
     {
       "name": "@michengai/dsh-agency-agents",
-      "version": "1.4.3",
-      "file": "michengai-dsh-agency-agents-1.4.3.tgz",
+      "version": "1.4.4",
+      "file": "michengai-dsh-agency-agents-1.4.4.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
@@ -40,8 +40,8 @@
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.5.3",
-      "file": "michengai-dsh-archive-manager-1.5.3.tgz",
+      "version": "1.6.0",
+      "file": "michengai-dsh-archive-manager-1.6.0.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
@@ -49,8 +49,8 @@
     },
     {
       "name": "@michengai/dsh-code-review",
-      "version": "1.0.17",
-      "file": "michengai-dsh-code-review-1.0.17.tgz",
+      "version": "1.0.18",
+      "file": "michengai-dsh-code-review-1.0.18.tgz",
       "category": "engineering",
       "author": "MichengAI",
       "description": "代码审查：在当前会话发起审查，由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话。可按范围或要求审查，报告支持中英文。",
@@ -58,8 +58,8 @@
     },
     {
       "name": "@michengai/dsh-skills-manager",
-      "version": "1.5.7",
-      "file": "michengai-dsh-skills-manager-1.5.7.tgz",
+      "version": "1.5.8",
+      "file": "michengai-dsh-skills-manager-1.5.8.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "技能管理：统一加载并安全管理本机 Agent 技能，支持从 GitHub 安装、预览更新与备份回退。适合把散落的技能收拢到一处维护。",
@@ -121,8 +121,8 @@
     },
     {
       "name": "dsh-context",
-      "version": "0.91.0",
-      "file": "dsh-context-0.91.0.tgz",
+      "version": "0.91.1",
+      "file": "dsh-context-0.91.1.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
@@ -130,12 +130,12 @@
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.104",
-      "file": "dsh-cost-meter-1.9.104.tgz",
+      "version": "1.9.106",
+      "file": "dsh-cost-meter-1.9.106.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查 16 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
-      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 170+ 模型 ID 价格目录与自动匹配)、主流 Coding Plan 订阅额度查询与显示(18 家,含 Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 本地 Credits 计量与火山方舟 Volcano Ark Coding Plan AK/SK 签名查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (built-in 170+ model-ID catalog with auto-matching), Coding Plan quota queries & display for 18 providers (including Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, local credits metering for the SCNet Token Plan and Volcano Ark Coding Plan via AK/SK signature), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI."
+      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 170+ 模型 ID 价格目录与自动匹配)、主流 Coding Plan 订阅额度查询与显示(19 家,含 OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 本地 Credits 计量与火山方舟 Volcano Ark Coding Plan AK/SK 签名查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (built-in 170+ model-ID catalog with auto-matching), Coding Plan quota queries & display for 19 providers (including OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, local credits metering for the SCNet Token Plan and Volcano Ark Coding Plan via AK/SK signature), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI."
     },
     {
       "name": "dsh-excel-chat",
@@ -193,8 +193,8 @@
     },
     {
       "name": "dsh-nonead-prompt-recall",
-      "version": "0.8.13",
-      "file": "dsh-nonead-prompt-recall-0.8.13.tgz",
+      "version": "0.8.14",
+      "file": "dsh-nonead-prompt-recall-0.8.14.tgz",
       "category": "integration",
       "author": "拓德科技",
       "description": "输入历史：空输入框按 ↑ 召回上一条指令，再按 ↑ 往前翻、↓ 往回走，按工作区保存且重启不丢。模型选择器旁还有改写按钮，可在保留 @ 引用的前提下优化草稿。",
@@ -202,8 +202,8 @@
     },
     {
       "name": "dsh-nonead-prompt-rewind",
-      "version": "0.6.8",
-      "file": "dsh-nonead-prompt-rewind-0.6.8.tgz",
+      "version": "0.6.9",
+      "file": "dsh-nonead-prompt-rewind-0.6.9.tgz",
       "category": "integration",
       "author": "拓德科技",
       "description": "对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。",
@@ -220,8 +220,8 @@
     },
     {
       "name": "dsh-prime-memory",
-      "version": "0.31.1",
-      "file": "dsh-prime-memory-0.31.1.tgz",
+      "version": "0.31.4",
+      "file": "dsh-prime-memory-0.31.4.tgz",
       "category": "core",
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
