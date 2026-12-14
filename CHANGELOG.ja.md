@@ -11,7 +11,18 @@
 
 - 各リリースでは言語ごとに 1 件ずつ追記し（`CHANGELOG.md`、`CHANGELOG.en.md`、および ja/es/fr/de/ru/pt 版）、`CHANGELOG.i18n.yaml` に記録された Git blob ハッシュを更新します。そうしないと `corepack yarn check:bilingual-docs` が失敗します。
 - エントリには「ユーザーが認識できる変更」と「メンテナーが知っておくべき境界の変更」だけを書き、単なるリファクタリングは独立した項目にしません。
-- それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）とコミットログを参照してください。
+- それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）とコミットログを参照してください。
+
+## 3.0.2 — 2026-12-14
+
+カーネルの大型アップデートに追随するリリースで、デスクトップシェルと同梱コンポーネントを rc.1 に揃えました：
+
+- ランタイム：DSH を `0.3.0-rc.1`（上流 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`）へ更新し、同梱ランタイムは 445 パッケージ。両デスクトップワークスペースの `@deepseek-ai/dsh*` 依存、`upstream-reference.json`、ルートの resolutions を同じ版に揃えました。
+- ツールチェーン：`@deepseek-ai/cordis` を 4.2.0、`@deepseek-ai/schemastery` を 3.20.0 へ、cordis プラグイン群（`-loader`、`-include`、`-group`、`-timer`）を安定版 1.2.0 / 1.3.0 へ更新。tarball は `vendor/cordis/` から供給し integrity を個別検証するため、alpha セレクタは不要になりました。
+- パッチ：デスクトップ用 25 パッチをすべて `@0.3.0-rc.1` へ再適用し、前方適用検証を通過。うち 23 件はスクリプトで、2 件は新しい成果物に合わせて手作業で移植（ワイド表の常時表示スクロールバー規則と、inspector の chunk 再アタッチ）。
+- 同梱マーケット：`dshmarket` を 1.88.1 へ更新し、「ホスト内蔵のマーケット版を更新確認へ渡す」呼び出し箇所をパッチで復元。空のプロファイルでもマーケット未導入のプロファイルでも更新が見えます。
+- Agents Anywhere：ブリッジを rc.1 の peers 向けに `2.2.0-desktop.caa12e7a2c181.r0c34cb43` として再構築。
+- Computer Use：デスクトップは独自の CUA driver を同梱せず、カーネルの Profile スイッチ（`@deepseek-ai/dsh-cua-bundle`。Windows では `dsh-cua-windows`、macOS では `dsh-cua-macos`）に委ねます。シェルは `dsh.profile.bundles` への追加・削除のみを行い、ユーザーの `cordis.patch.yml` は判断に関与しません。
 
 ## 2.3.8 — 2026-12-06
 

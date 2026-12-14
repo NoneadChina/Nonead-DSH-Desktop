@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.4-4B32C3" alt="DSH runtime 0.2.3-alpha.4">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.1-4B32C3" alt="DSH runtime 0.3.0-rc.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>2.3.8</code> · DSH runtime <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
+  Product <code>3.0.2</code> · DSH runtime <code>0.3.0-rc.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,19 +80,19 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `2.3.8` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.2` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.2.3-alpha.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.2.3-alpha.4/` (several historical version directories are kept) |
-| Upstream pin | `841f76d3c51966375ebed9b25512ebce4ac02079` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
+| DSH runtime | `0.3.0-rc.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.3.0-rc.1/` (several historical version directories are kept) |
+| Upstream pin | `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Plugin market | `dshmarket` `1.85.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
-| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528` (upstream commit `aa12e7a`) |
+| Plugin market | `dshmarket` `1.88.1`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
+| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r0c34cb43` (upstream commit `aa12e7a`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.2.3-alpha.4` and `beta` to upstream `0.2.3-alpha.4`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.2.3-alpha.4`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.1` and `beta` to upstream `0.3.0-rc.1`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.1`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 

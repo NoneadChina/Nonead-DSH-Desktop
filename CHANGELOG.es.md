@@ -11,7 +11,18 @@ Convenciones de mantenimiento:
 
 - Cada versión añade una entrada por idioma (`CHANGELOG.md`, `CHANGELOG.en.md` y las versiones ja/es/fr/de/ru/pt) y refresca los hashes de blob de Git registrados en `CHANGELOG.i18n.yaml`; de lo contrario, `corepack yarn check:bilingual-docs` falla.
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
-- El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) y en el registro de confirmaciones.
+- El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
+
+## 3.0.2 — 2026-12-14
+
+Una versión de seguimiento del kernel importante; el shell de escritorio y los componentes empaquetados pasan a rc.1:
+
+- Runtime: DSH sube a `0.3.0-rc.1` (upstream `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`) con 445 paquetes en el runtime incluido; todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo, `upstream-reference.json` y las resolutions de la raíz siguen esa versión.
+- Cadena de herramientas: `@deepseek-ai/cordis` pasa a 4.2.0 y `@deepseek-ai/schemastery` a 3.20.0, y la familia de plugins de cordis (`-loader`, `-include`, `-group`, `-timer`) se asienta en las versiones estables 1.2.0 / 1.3.0; sus tarballs vienen de `vendor/cordis/` con verificación de integridad por paquete, así que desaparecen los selectores alpha.
+- Parches: los 25 parches de escritorio se rebasan sobre `@0.3.0-rc.1` y se validan en aplicación directa; 23 se reproducen con el script y 2 se portan a mano sobre los nuevos artefactos (las reglas de barra de desplazamiento siempre visible de tablas anchas y la re-sujeción del chunk del inspector).
+- Mercado empaquetado: `dshmarket` pasa a 1.88.1 y su parche restaura el punto de llamada que entrega la versión de mercado provista por el host a la comprobación de actualizaciones, de modo que tanto los perfiles vacíos como los que no tienen mercado siguen viendo actualizaciones.
+- Agents Anywhere: el puente se reconstruye para los peers de rc.1 como `2.2.0-desktop.caa12e7a2c181.r0c34cb43`.
+- Computer Use: el escritorio ya no incluye su propio driver CUA y en su lugar activa el bundle del kernel (`@deepseek-ai/dsh-cua-bundle`, que elige `dsh-cua-windows` en Windows y `dsh-cua-macos` en macOS); el shell solo agrega o quita esa entrada en `dsh.profile.bundles`, y el `cordis.patch.yml` del usuario nunca forma parte de la decisión.
 
 ## 2.3.8 — 2026-12-06
 

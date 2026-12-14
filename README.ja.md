@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.2.3--alpha.4-4B32C3" alt="DSH runtime 0.2.3-alpha.4">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.1-4B32C3" alt="DSH runtime 0.3.0-rc.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>2.3.8</code> · DSH ランタイム <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
+  製品バージョン <code>3.0.2</code> · DSH ランタイム <code>0.3.0-rc.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -80,19 +80,19 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `2.3.8`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `3.0.2`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.2.3-alpha.4`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.4/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `841f76d3c51966375ebed9b25512ebce4ac02079`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
+| DSH ランタイム | `0.3.0-rc.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.3.0-rc.1/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
-| プラグインマーケット | `dshmarket` `1.85.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
-| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.ra5308528`（上流コミット `aa12e7a`） |
+| プラグインマーケット | `dshmarket` `1.88.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
+| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r0c34cb43`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.2.3-alpha.4`、`beta` は上流 `0.2.3-alpha.4` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.4` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.3.0-rc.1`、`beta` は上流 `0.3.0-rc.1` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.3.0-rc.1` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 

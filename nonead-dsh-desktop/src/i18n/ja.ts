@@ -126,13 +126,7 @@ export const ja: DesktopDictionary = {
   'Setup navigation': 'セットアップのナビゲーション',
   'Could not change the plugin state.': 'プラグインの状態を変更できませんでした。',
   'Saved. Restart the background service to apply.': '保存しました。適用するにはバックグラウンドサービスを再起動してください。',
-  'Saved, but another configuration overrides this switch.': '保存しましたが、別の設定がこのスイッチを上書きしています。',
   'Loading…': '読み込み中…',
-  'Unavailable in this Profile': 'このプロファイルでは利用できません',
-  Disabled: '無効',
-  Running: '実行中',
-  'Failed to load': '読み込みに失敗しました',
-  'Waiting to load': '読み込み待ち',
   'Manage system permissions in the desktop app running DSH.': 'DSH を実行しているデスクトップアプリでシステム権限を管理してください。',
   Retry: '再試行',
   Allowed: '許可済み',
@@ -217,5 +211,5 @@ export const ja: DesktopDictionary = {
   'Update available: {version}': '新しいバージョンがあります: {version}',
   'Version {version} skipped': 'バージョン {version} をスキップしました',
   'Downloading update {progress}': 'アップデートをダウンロード中 {progress}',
-  '{version} downloaded — Install and restart': '{version} をダウンロードしました — インストールして再起動',
+  '{version} downloaded — Install and restart': '{version} をダウンロードしました — インストールして再起動'
 }

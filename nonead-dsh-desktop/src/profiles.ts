@@ -1,5 +1,5 @@
 /** Next-owned profile state. Recovery works without importing any user plugin. */
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync, unlinkSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { atomicJson, atomicText, isLinkedPath, linkedPathTarget, readPrivateFile
 import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.ts'
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
-import { computerUsePatch } from './profile-computer-use.ts'
+import { applyComputerUse, CUA_BUNDLE_PACKAGE } from './profile-computer-use.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
@@ -219,9 +219,9 @@ export class NextProfiles {
       atomicJson(join(dir, 'package.json'), manifest)
     })
   }
-  /** Read the saved native-provider choice without importing any user plugin. */
+  /** Read the saved Computer Use bundle choice without importing any user plugin. */
   computerUseEnabled(name: string): boolean {
-    return computerUsePatch(readPrivateFile(join(this.directory(name), 'cordis.patch.yml')) ?? '[]\n').enabled
+    return this.manifest(name).dsh.profile.bundles.includes(CUA_BUNDLE_PACKAGE)
   }
   /** Save choices before completion. Skip preserves both bundles and the user's patch verbatim. */
   finishOnboarding(name: string, value?: unknown): void {
@@ -229,14 +229,11 @@ export class NextProfiles {
     withProfileWriteLock(dir, () => this.writeOnboarding(name, dir, value))
   }
   /**
-   * Unlocked: the caller holds the Profile writer lock, so the manifest read,
-   * the patch read and the two-file commit cannot interleave with another writer.
+   * Unlocked: the caller holds the Profile writer lock, so the manifest read and
+   * the commit cannot interleave with another writer.
    */
   private writeOnboarding(name: string, dir: string, value?: unknown): void {
     const manifest = this.manifest(name)
-    const patchPath = join(dir, 'cordis.patch.yml')
-    let originalPatch: string | undefined
-    let nextPatch: string | undefined
     if (value !== undefined) {
       if (!value || typeof value !== 'object' || Array.isArray(value)
         || Object.keys(value).some(key => !['features', 'computerUse'].includes(key))) throw new Error('Invalid onboarding choices')
@@ -244,25 +241,16 @@ export class NextProfiles {
       const features = parseFeatures(choices.features)
       if (features.market && features.dshMarket) throw new Error('Select only one plugin market')
       if (typeof choices.computerUse !== 'boolean') throw new Error('Invalid Computer Use choice')
-      originalPatch = readPrivateFile(patchPath)
-      nextPatch = computerUsePatch(originalPatch ?? '[]\n', choices.computerUse).text
       applyFeatures(manifest, features)
+      // Computer Use rides the kernel's optional bundle, in the same list as the
+      // markets and the bridge; the Profile patch file stays the user's alone.
+      manifest.dsh.profile.bundles = applyComputerUse(manifest.dsh.profile.bundles, choices.computerUse)
     }
     manifest.dsh.desktopNextOnboarding = { version: 1, outcome: value === undefined ? 'skipped' : 'completed',
       ...(value === undefined ? {} : { accountPending: true }) }
-    const patchChanged = nextPatch !== undefined && nextPatch !== originalPatch
-    if (patchChanged && nextPatch !== undefined) atomicText(patchPath, nextPatch)
-    try {
-      // Completion is the final write: a failed/interrupted save must never start the Host.
-      atomicJson(join(dir, 'package.json'), manifest)
-      syncAgentsAnywhereExemption(dir, manifest)
-    } catch (error) {
-      if (patchChanged) {
-        if (originalPatch === undefined) unlinkSync(patchPath)
-        else atomicText(patchPath, originalPatch)
-      }
-      throw error
-    }
+    // Completion is the final write: a failed/interrupted save must never start the Host.
+    atomicJson(join(dir, 'package.json'), manifest)
+    syncAgentsAnywhereExemption(dir, manifest)
   }
   /** Once per Profile, preserve the old choices without overriding future plugin-manager edits. */
   migrateFeatures(name: string): void {

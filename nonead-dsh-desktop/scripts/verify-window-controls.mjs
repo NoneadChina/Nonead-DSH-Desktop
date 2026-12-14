@@ -370,22 +370,10 @@ try {
   assert.equal(await communityChoice.getAttribute('aria-checked'), 'true')
   await controls.getByRole('button', { name: /^(重试|Retry)$/ }).click()
   await controls.getByRole('alert').waitFor({ state: 'hidden' })
-  const cuaSettings = controls.locator('[data-next-computer-use]')
-  // The overview now uses compact plugin rows; runtime status lives on the detail page.
-  const checkCuaStatus = async status => {
-    await controls.getByRole('button', { name: /^Computer Use — / }).click()
-    await page.locator('[data-next-computer-use]').getByRole('status').getByText(status).waitFor()
-    await page.getByRole('button', { name: /^(返回插件(?:列表)?|Back to plugins)$/ }).click()
-    await controls.waitFor({ state: 'visible' })
-    await page.waitForFunction(() => {
-      const toggle = document.querySelector('[data-next-plugin-controls] [data-next-computer-use] [role="switch"]')
-      return toggle instanceof HTMLButtonElement && !toggle.disabled && toggle.getAttribute('aria-disabled') !== 'true'
-    })
-  }
-  await checkCuaStatus(/^(已停用|Disabled)$/)
-  const cuaSwitch = cuaSettings.getByRole('switch', { name: /启用 Computer Use|Enable Computer Use/ })
-  assert.equal(await cuaSwitch.isChecked(), false)
-  assert.equal(await cuaSwitch.isDisabled(), false)
+  // Computer Use is a kernel optional bundle toggled in the official plugin page; the Desktop controls
+  // must not render a second panel for it.
+  assert.equal(await controls.locator('[data-next-computer-use]').count(), 0,
+    'Computer Use belongs to the kernel optional bundle, not to the Desktop plugin controls')
   const firstGroup = page.locator('[data-plugin-group]').first()
   const topBox = await controls.boundingBox()
   const groupBox = await firstGroup.boundingBox()
@@ -422,21 +410,6 @@ try {
   assert.ok(permissionActions.every(item => item.action === 'query'))
   await permissionDialog.press('Escape')
   await permissionDialog.waitFor({ state: 'hidden' })
-  if (process.argv.includes('--computer-use')) {
-    // Explicit native SDK activation in a temporary Profile; no driver tool is called.
-    await cuaSwitch.click()
-    await checkCuaStatus(/^(运行中|Running)$/)
-    assert.equal(await cuaSwitch.isChecked(), true)
-    await page.getByRole('button', { name: /^(新建会话|New session)$/i }).last().click()
-    await page.getByRole('button', { name: /^(插件|Plugins)$/ }).click()
-    await checkCuaStatus(/^(运行中|Running)$/)
-    assert.equal(await remote.isChecked(), true)
-    assert.equal(await communityChoice.getAttribute('aria-checked'), 'true')
-    await cuaSwitch.click()
-    await checkCuaStatus(/^(已停用|Disabled)$/)
-    assert.equal(await cuaSwitch.isChecked(), false)
-    console.log('Cua native provider independently enabled and disabled from the Plugins overview; no input, screenshots or OS permission requests sent.')
-  }
   await checkDrag()
   const refresh = page.getByRole('button', { name: /^(刷新|Refresh)$/ })
   assert.equal(await refresh.evaluate(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')), 'no-drag')
@@ -806,9 +779,8 @@ try {
   await webPage.getByRole('button', { name: /^(关闭|Close)$/ }).click()
   await webPage.getByRole('button', { name: /^(插件|Plugins)$/ }).click()
   await webPage.locator('[data-next-plugin-controls]').waitFor()
-  await webPage.locator('[data-next-computer-use]').getByRole('button', { name: /^(权限设置|Permission settings)$/ }).click()
-  await webPage.getByRole('dialog', { name: /^(系统权限|System permissions)$/ }).getByText(/请在运行 DSH 的桌面应用中管理系统权限/).waitFor()
-  await webPage.getByRole('dialog', { name: /^(系统权限|System permissions)$/ }).press('Escape')
+  assert.equal(await webPage.locator('[data-next-computer-use]').count(), 0,
+    'Computer Use is provided by the kernel optional bundle, not by the Desktop panel')
   await verifyWebBrowserFallback(webPage)
   await webContext.close()
   assert.deepEqual(errors, [])

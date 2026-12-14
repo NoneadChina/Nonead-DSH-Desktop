@@ -126,13 +126,7 @@ export const es: DesktopDictionary = {
   'Setup navigation': 'Navegación de la configuración',
   'Could not change the plugin state.': 'No se ha podido cambiar el estado del plugin.',
   'Saved. Restart the background service to apply.': 'Guardado. Reinicia el servicio en segundo plano para aplicarlo.',
-  'Saved, but another configuration overrides this switch.': 'Guardado, pero otra configuración anula este interruptor.',
   'Loading…': 'Cargando…',
-  'Unavailable in this Profile': 'No disponible en este perfil',
-  Disabled: 'Desactivado',
-  Running: 'En ejecución',
-  'Failed to load': 'No se ha podido cargar',
-  'Waiting to load': 'Pendiente de carga',
   'Manage system permissions in the desktop app running DSH.': 'Gestiona los permisos del sistema en la aplicación de escritorio que ejecuta DSH.',
   Retry: 'Reintentar',
   Allowed: 'Permitido',
@@ -217,5 +211,5 @@ export const es: DesktopDictionary = {
   'Update available: {version}': 'Actualización disponible: {version}',
   'Version {version} skipped': 'Se omitió la versión {version}',
   'Downloading update {progress}': 'Descargando actualización {progress}',
-  '{version} downloaded — Install and restart': '{version} descargada: instalar y reiniciar',
+  '{version} downloaded — Install and restart': '{version} descargada: instalar y reiniciar'
 }

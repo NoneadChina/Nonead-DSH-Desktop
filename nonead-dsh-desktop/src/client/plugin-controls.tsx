@@ -6,14 +6,12 @@ import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import { Button, PluginArtworkDefault, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
 import { Choice, MARKET_OPTIONS, marketBody, marketTitle } from '../../../dsh-plugin-desktop-beta/src/client/DesktopSettingsSection.tsx'
-import { ComputerUseSettings } from './computer-use.tsx'
 import { COMMUNITY_MARKET as COMMUNITY, DSH_MARKET as MARKET, marketToggleTargets, type MarketName } from './market-toggle.ts'
 import type { DesktopCommand } from '../desktop-contract.ts'
 import { desktopText as shellText } from '../desktop-i18n.ts'
 import { desktopSettingsText as settingsText } from '../i18n/settings.ts'
 
 const REMOTE = '@agents-anywhere/dsh-bridge-next'
-const COMPUTER_ITEM = 'nonead-dsh-desktop-computer-use'
 
 type Translate = (cn: string, en: string) => string
 
@@ -24,21 +22,13 @@ export function registerPluginControls(ctx: Context): void {
         locale: 'nonead-dsh-desktop', inject: () => ({ context: inner }),
       }, PluginControls)
       const hidden = [COMMUNITY, MARKET, REMOTE].map(key => inner.slots.register({ name: 'plugins.bundle.hidden', key }, () => null))
-      const item = inner.slots.register({ name: 'plugins.item', id: COMPUTER_ITEM, label: 'Computer Use',
-        locale: 'nonead-dsh-desktop', inject: () => ({ context: inner }),
-      }, ComputerUseItem)
-      const hiddenItem = inner.slots.register({ name: 'plugins.item.hidden', key: COMPUTER_ITEM }, () => null)
-      const actions = inner.slots.register({ name: 'plugins.detail.actions', id: COMPUTER_ITEM,
-        locale: 'nonead-dsh-desktop', inject: () => ({ context: inner }),
-      }, ComputerUseActions)
-      return () => { actions(); hiddenItem(); item(); for (const off of hidden) off(); dispose() }
+      return () => { for (const off of hidden) off(); dispose() }
     })
   })
 }
 
-function PluginControls({ context, t: translate, onOpenBundle, onOpenItem }: PropsLocale<'nonead-dsh-desktop'> & PropsRuntime<'plugins.overview'> & { context: Context }) {
+function PluginControls({ context, t: translate, onOpenBundle }: PropsLocale<'nonead-dsh-desktop'> & PropsRuntime<'plugins.overview'> & { context: Context }) {
   const locale = translate('language')
-  const zh = locale === 'zh'
   const t = (cn: string, en: string): string => shellText(locale, cn, en)
   const desktopText = (key: string): string => settingsText(locale, key)
   const [bundles, setBundles] = useState<BundleInfo[]>([])
@@ -121,10 +111,6 @@ function PluginControls({ context, t: translate, onOpenBundle, onOpenItem }: Pro
         icon={<PluginArtworkDefault size={36} />} onOpen={() => { onOpenBundle(REMOTE) }}>
         <RemoteControlSettings context={context} t={t} />
       </PluginCard>
-      <PluginCard title="Computer Use" description={computerDescription(t)}
-        icon={<PluginArtworkDefault size={36} />} onOpen={() => { onOpenItem(COMPUTER_ITEM) }}>
-        <ComputerUseSettings context={context} zh={zh} locale={locale} />
-      </PluginCard>
     </div>
     {notice && <p role="status" className="dshDesktopSettingsHint">{notice}</p>}
     {error && <div role="alert" className="dshDesktopSettingsError">{error} <Button variant="outline" size="sm" disabled={loading || busy} onClick={() => { setError(''); refresh(value => value + 1) }}>{t('重试', 'Retry')}</Button></div>}
@@ -135,23 +121,6 @@ const remoteDescription = (t: Translate): string => t(
   '通过 Agents Anywhere 从手机或其他设备连接。启用后，在侧边栏的“远程控制”中完成配对。',
   'Connect from your phone or another device with Agents Anywhere. After enabling, pair it from Remote Control in the sidebar.',
 )
-
-const computerDescription = (t: Translate): string => t(
-  '让 AI 查看屏幕、操作鼠标和键盘。截图理解需要支持图片输入的模型。',
-  'Let AI view the screen and control the mouse and keyboard. Understanding screenshots requires a model with image input.',
-)
-
-function ComputerUseItem({ context, t, view }: PropsLocale<'nonead-dsh-desktop'> & PropsRuntime<'plugins.item'> & { context: Context }) {
-  const locale = t('language')
-  const zh = locale === 'zh'
-  if (view === 'summary') return computerDescription((cn, en) => shellText(locale, cn, en))
-  return <ComputerUseSettings context={context} zh={zh} locale={locale} mode="page" />
-}
-
-function ComputerUseActions({ context, t, subject }: PropsLocale<'nonead-dsh-desktop'> & PropsRuntime<'plugins.detail.actions'> & { context: Context }) {
-  if (subject.kind !== 'item' || subject.id !== COMPUTER_ITEM) return null
-  return <ComputerUseSettings context={context} zh={t('language') === 'zh'} locale={t('language')} mode="actions" />
-}
 
 function PluginCard({ title, description, icon, onOpen, children }: {
   title: string; description: string; icon: ReactNode; onOpen(): void; children: ReactNode

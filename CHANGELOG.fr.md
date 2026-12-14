@@ -11,7 +11,18 @@ Conventions de maintenance :
 
 - Chaque version ajoute une entrée par langue (`CHANGELOG.md`, `CHANGELOG.en.md` et les versions ja/es/fr/de/ru/pt) et rafraîchit les hachages de blob Git enregistrés dans `CHANGELOG.i18n.yaml`, sans quoi `corepack yarn check:bilingual-docs` échoue.
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
-- L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`) et dans le journal des commits.
+- L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
+
+## 3.0.2 — 2026-12-14
+
+Une version de suivi du noyau majeur ; la coque de bureau et les composants embarqués passent à rc.1 :
+
+- Runtime : DSH passe à `0.3.0-rc.1` (amont `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`) avec 445 paquets dans le runtime embarqué ; toutes les dépendances `@deepseek-ai/dsh*` des deux espaces de travail, `upstream-reference.json` et les resolutions racine suivent cette version.
+- Chaîne d’outils : `@deepseek-ai/cordis` passe à 4.2.0 et `@deepseek-ai/schemastery` à 3.20.0, tandis que la famille de plugins cordis (`-loader`, `-include`, `-group`, `-timer`) s’établit sur les versions stables 1.2.0 / 1.3.0 ; leurs tarballs proviennent de `vendor/cordis/` avec vérification d’intégrité paquet par paquet, donc les sélecteurs alpha disparaissent.
+- Correctifs : les 25 correctifs de bureau sont rebasés sur `@0.3.0-rc.1` et validés en application directe ; 23 sont rejoués par le script et 2 sont portés à la main sur les nouveaux artefacts (les règles de barre de défilement toujours visible des tableaux larges et le rattachement du chunk de l’inspecteur).
+- Marché embarqué : `dshmarket` passe à 1.88.1 et son correctif rétablit le point d’appel qui transmet la version de marché fournie par l’hôte à la vérification des mises à jour, si bien que les profils vides comme ceux sans marché voient toujours les mises à jour.
+- Agents Anywhere : le pont est reconstruit pour les peers de rc.1 en `2.2.0-desktop.caa12e7a2c181.r0c34cb43`.
+- Computer Use : le bureau n’embarque plus son propre pilote CUA et bascule désormais le bundle du noyau (`@deepseek-ai/dsh-cua-bundle`, qui choisit `dsh-cua-windows` sous Windows et `dsh-cua-macos` sous macOS) ; la coque ne fait qu’ajouter ou retirer cette entrée dans `dsh.profile.bundles`, et le `cordis.patch.yml` de l’utilisateur n’entre jamais dans la décision.
 
 ## 2.3.8 — 2026-12-06
 

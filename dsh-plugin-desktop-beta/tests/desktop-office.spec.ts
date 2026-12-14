@@ -8,6 +8,7 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import { PersistedSessionDataService } from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SkillRegistry from '@deepseek-ai/dsh-skill'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
@@ -39,7 +40,9 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
     const modules = new Map<string, unknown>([
-      ['sessionProjections', SessionProjectionRegistry],
+      // 0.3 projects session state from the `sessionData` service, so a concrete provider has to
+      // be mounted before the projection registry can apply.
+      ['sessionData', PersistedSessionDataService], ['sessionProjections', SessionProjectionRegistry],
       ['agents', AgentRegistry], ['systemPrompt', SystemPrompt], ['tools', ToolRuntime],
       ['skills', SkillRegistry], ['office', desktopOffice],
     ])
@@ -52,7 +55,7 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     } as unknown as NonNullable<typeof ctx.loader.internal>
     const config = join(root, 'cordis.yml')
     await writeFile(config, [
-      '- name: sessionProjections', '- name: agents', '- name: systemPrompt', '- name: tools', '- name: skills', '- name: office',
+      '- name: sessionData', '- name: sessionProjections', '- name: agents', '- name: systemPrompt', '- name: tools', '- name: skills', '- name: office',
       '  config:', `    source: ${JSON.stringify(source)}`,
       `    root: ${JSON.stringify(join(root, 'installed'))}`, '',
     ].join('\n'))

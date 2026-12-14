@@ -126,13 +126,7 @@ export const ru: DesktopDictionary = {
   'Setup navigation': 'Навигация по настройке',
   'Could not change the plugin state.': 'Не удалось изменить состояние плагина.',
   'Saved. Restart the background service to apply.': 'Сохранено. Чтобы применить, перезапустите фоновую службу.',
-  'Saved, but another configuration overrides this switch.': 'Сохранено, но этот переключатель переопределяется другой конфигурацией.',
   'Loading…': 'Загрузка…',
-  'Unavailable in this Profile': 'Недоступно в этом профиле',
-  Disabled: 'Отключено',
-  Running: 'Работает',
-  'Failed to load': 'Не удалось загрузить',
-  'Waiting to load': 'Ожидание загрузки',
   'Manage system permissions in the desktop app running DSH.': 'Управляйте системными разрешениями в десктопном приложении, в котором работает DSH.',
   Retry: 'Повторить',
   Allowed: 'Разрешено',
@@ -217,5 +211,5 @@ export const ru: DesktopDictionary = {
   'Update available: {version}': 'Доступно обновление: {version}',
   'Version {version} skipped': 'Версия {version} пропущена',
   'Downloading update {progress}': 'Загрузка обновления: {progress}',
-  '{version} downloaded — Install and restart': 'Версия {version} загружена — установить и перезапустить',
+  '{version} downloaded — Install and restart': 'Версия {version} загружена — установить и перезапустить'
 }

@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { composeEntries, loadOverlayPatches, loadProfileDirectory } from '@deepseek-ai/dsh-app-boot'
 import { OPTIONAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
 import { AA_PACKAGE, COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
+import { CUA_BUNDLE_PACKAGE } from '../src/profile-computer-use.ts'
 import * as privateFiles from '../src/private-files.ts'
 import * as linkProjections from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 
@@ -144,27 +145,22 @@ it.each([
   expect(manager.onboardingRequired('desktop')).toBe(true)
 })
 
-it.each([true, false])('saves Computer Use=%s in the official row without losing comments, expressions or other overrides', enabled => {
+it.each([true, false])('records Computer Use=%s as the kernel optional bundle and leaves the user patch byte-for-byte', enabled => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
   const patchPath = join(dir, 'cordis.patch.yml')
-  writeFileSync(patchPath, `# My Profile\n- id: agent\n  config:\n    label: !!js "'keep'"\n- id: computer-use-cua-driver-native\n  disabled: false # first override\n- id: computer-use-cua-driver-native\n  name: '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native'\n  disabled: true # final override\n`)
+  const patch = `# My Profile\n- id: agent\n  config:\n    label: !!js "'keep'"\n- id: computer-use-cua-driver-native\n  disabled: false # stale provider override\n`
+  writeFileSync(patchPath, patch)
   expect(manager.computerUseEnabled('desktop')).toBe(false)
   manager.finishOnboarding('desktop', { features: { market: false, remoteControl: false }, computerUse: enabled })
-  const saved = readFileSync(patchPath, 'utf8')
-  expect(saved).toContain('# My Profile')
-  expect(saved).toContain('!!js')
-  expect(saved).toContain('# first override')
-  expect(saved).toContain('# final override')
-  const profile = loadNextProfile(dir, manager.home)
-  const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
-  expect(rows.find(row => row.id === 'computer-use-cua-driver-native')?.disabled).toBe(!enabled)
+  expect(readFileSync(patchPath, 'utf8')).toBe(patch)
+  const saved = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles as string[]
+  expect(saved.includes(CUA_BUNDLE_PACKAGE)).toBe(enabled)
   expect(manager.computerUseEnabled('desktop')).toBe(enabled)
-  // Subsequent official manager edits own the row; completion never forces it back on.
-  writeFileSync(patchPath, '- id: computer-use-cua-driver-native\n  disabled: true\n')
-  manager.ensure('desktop')
-  expect(manager.computerUseEnabled('desktop')).toBe(false)
-  expect(manager.onboardingRequired('desktop')).toBe(false)
+  // Repeating the same choice must not append a second copy of the bundle.
+  manager.finishOnboarding('desktop', { features: { market: false, remoteControl: false }, computerUse: true })
+  const again = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles as string[]
+  expect(again.filter(name => name === CUA_BUNDLE_PACKAGE)).toHaveLength(1)
 })
 
 it.each([undefined, 'yes', 1, null])('rejects an invalid Computer Use choice %j before writing either file', computerUse => {
@@ -177,25 +173,30 @@ it.each([undefined, 'yes', 1, null])('rejects an invalid Computer Use choice %j 
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
 })
 
-it('reads the saved enablement through later configuration-only and name-mismatched overrides', () => {
+it('reads the Computer Use bundle from the manifest and ignores rows of the retired provider', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  writeFileSync(join(dir, 'cordis.patch.yml'), '- id: computer-use-cua-driver-native\n  disabled: false\n- id: computer-use-cua-driver-native\n  config: {}\n- id: computer-use-cua-driver-native\n  name: another-plugin\n  disabled: true\n')
+  // A Profile carried over from the desktop-provided provider keeps its row, but the row no longer decides anything.
+  writeFileSync(join(dir, 'cordis.patch.yml'), '- id: computer-use-cua-driver-native\n  disabled: false\n')
+  expect(manager.computerUseEnabled('desktop')).toBe(false)
+  const file = join(dir, 'package.json')
+  const manifest = JSON.parse(readFileSync(file, 'utf8'))
+  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, CUA_BUNDLE_PACKAGE, CUA_BUNDLE_PACKAGE]
+  writeFileSync(file, JSON.stringify(manifest))
   expect(manager.computerUseEnabled('desktop')).toBe(true)
 })
 
-it.each([': broken: [yaml', 'disabled: false\n'])('does not overwrite an invalid patch while completing onboarding: %s', patch => {
+it.each([': broken: [yaml', 'disabled: false\n'])('completes onboarding without parsing the user patch: %s', patch => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
   writeFileSync(join(dir, 'cordis.patch.yml'), patch)
-  expect(() => manager.finishOnboarding('desktop', { features: { market: false, remoteControl: false }, computerUse: true })).toThrow()
-  expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe(manifest)
+  manager.finishOnboarding('desktop', { features: { market: false, remoteControl: false }, computerUse: true })
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
-  expect(manager.onboardingRequired('desktop')).toBe(true)
+  expect(manager.onboardingRequired('desktop')).toBe(false)
+  expect(manager.computerUseEnabled('desktop')).toBe(true)
 })
 
-it('restores the original patch and leaves onboarding pending when completion cannot be saved', () => {
+it('leaves onboarding pending and the user patch untouched when completion cannot be saved', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
   const patch = readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')
@@ -262,8 +263,9 @@ it('composes optional AA and Market while retaining the official Web layout', ()
   expect(rows.some(row => row.name === COMMUNITY_MARKET_PACKAGE && !row.disabled)).toBe(true)
   expect(rows.some(row => row.name === DSH_MARKET_PACKAGE && !row.disabled)).toBe(true)
   expect(rows.some(row => row.id === 'ui-layout' && !row.disabled)).toBe(true)
-  expect(rows.some(row => row.name === '@deepseek-ai/dsh-computer-use' && !row.disabled)).toBe(true)
-  expect(rows.some(row => row.name === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native' && row.disabled)).toBe(true)
+  // Computer Use is the kernel optional bundle now: the Desktop patch mounts no provider of its own.
+  expect(rows.some(row => row.name === '@deepseek-ai/dsh-computer-use')).toBe(false)
+  expect(rows.some(row => row.name === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native')).toBe(false)
   // A relative entry stays resolvable from app.asar: the loader anchors it beside the patch file.
   const capabilityEntry = pathToFileURL(fileURLToPath(new URL('../lib/extensions.js', import.meta.url))).href
   expect(rows.find(row => row.id === 'nonead-dsh-desktop-capabilities')?.name).toBe(capabilityEntry)
@@ -275,10 +277,10 @@ it('composes optional AA and Market while retaining the official Web layout', ()
   expect(reconciled.find(row => row.id === 'webserver')?.disabled).toBe(true)
   const webserverEntry = pathToFileURL(fileURLToPath(new URL('../lib/webserver.js', import.meta.url))).href
   expect(reconciled.some(row => row.name === webserverEntry && !row.disabled)).toBe(true)
-  writeFileSync(profile.patchPath, '- id: ui-sidebar-browser\n  disabled: true\n- id: computer-use-cua-driver-native\n  disabled: false\n')
+  writeFileSync(profile.patchPath, '- id: ui-sidebar-browser\n  disabled: true\n- id: command-feedback\n  disabled: false\n')
   const updated = composeEntries([readNextProfilePatches(dir, manager.home, overlays)])
   expect(updated.find(row => row.id === 'ui-sidebar-browser')?.disabled).toBe(true)
-  expect(updated.find(row => row.id === 'computer-use-cua-driver-native')?.disabled).toBe(false)
+  expect(updated.find(row => row.id === 'command-feedback')?.disabled).toBe(false)
   const pending = composeEntries([readNextProfilePatches(dir, manager.home, overlays,
     [{ id: 'ui-sidebar-browser', disabled: false }])])
   expect(pending.find(row => row.id === 'ui-sidebar-browser')?.disabled).toBe(false)

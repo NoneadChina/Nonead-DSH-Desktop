@@ -108,7 +108,7 @@ it('retains native prebuilds and Office engines for every architecture of a univ
 })
 
 it('keeps every other platform file and unrecognized asset', () => {
-  for (const path of ['@trycua/cua-driver-darwin-x64/cua_driver_node_runtime.node', '@dataiku/uv-darwin-arm64/bin/uv',
+  for (const path of ['@dataiku/uv-darwin-arm64/bin/uv',
     'sherpa-onnx-darwin-x64/libonnxruntime.dylib', 'lucide-react/dist/esm/icons/a.js', 'openai/src/client.ts', 'dshmarket/package.json']) {
     expect(nextRuntimeFileExclusion(path, universal), path).toBeUndefined()
   }

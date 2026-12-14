@@ -355,30 +355,19 @@ try {
   await switchedState.body?.cancel()
   await stop()
   if (process.argv.includes('--computer-use')) {
+    // The Desktop no longer mounts a provider itself: Computer Use is a kernel optional bundle whose
+    // selection lives in the Profile manifest, and the Profile patch file must stay exactly as the user left it.
     manager.create('computer-use')
     manager.finishOnboarding('computer-use', { features: { remoteControl: false, market: false }, computerUse: true })
     assert.equal(manager.onboardingRequired('computer-use'), false)
-    const enabled = await boot('computer-use')
-    const rpcId = crypto.randomUUID()
-    const response = await hostFetch(`${enabled.origin}/api/pluginManager/listPlugins`, {
-      method: 'POST', headers: { cookie: enabled.cookie, origin: enabled.origin, 'content-type': 'application/json' },
-      body: JSON.stringify({ type: 'client-request', rpcId, method: 'pluginManager/listPlugins', payload: { args: {} } }),
-    })
-    assert.equal(response.status, 200)
-    const reply = await response.json()
-    assert.equal(reply.rpcId, rpcId)
-    assert.equal(reply.result.ok, true, JSON.stringify(reply))
-    const provider = reply.result.value.find(row => row.moduleName === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native')
-    assert.equal(provider?.enabled, true)
-    assert.equal(provider?.fiberPhase, 'active', JSON.stringify(provider))
-    // Onboarding writes a normal Profile row; official settings must remain authoritative.
-    ;({ origin, cookie } = enabled)
-    const disabled = await rpc('setPluginEnabled', { id: provider.entryId, enabled: false })
-    assert.equal(disabled.application, 'applied', JSON.stringify(disabled))
-    assert.equal((await rpc('listPlugins')).find(row => row.entryId === provider.entryId)?.enabled, false)
-    assert.equal(manager.computerUseEnabled('computer-use'), false)
-    await stop()
-    console.log('Onboarding Cua native provider activation and teardown passed without capturing screens, sending input or prompting for OS permissions.')
+    assert.equal(manager.computerUseEnabled('computer-use'), true)
+    const dir = manager.directory('computer-use')
+    const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
+    assert.ok(manifest.dsh.profile.bundles.includes('@deepseek-ai/dsh-cua-bundle'),
+      `the kernel optional bundle must be recorded in the Profile: ${JSON.stringify(manifest.dsh.profile.bundles)}`)
+    assert.ok(!readFileSync(join(dir, 'cordis.patch.yml'), 'utf8').includes('computer-use'),
+      'the Computer Use choice must not rewrite the Profile patch')
+    console.log('Onboarding records Computer Use as the kernel optional bundle in the Profile and leaves the patch untouched.')
   }
   console.log(`Next Host smoke passed (${process.argv.includes('--electron') ? 'Electron Node mode' : 'Node'}): authenticated 0.2.1-alpha.2 Web, exclusive market selection and independent AA persisted, official row toggles, dshmarket offline install and cross-market toggle and removal through the official manager, official install/remove with a freshly published locked dependency, native dshmarket update origin gate, graceful shutdown, recovery boot and profile switch.`)
 } finally {

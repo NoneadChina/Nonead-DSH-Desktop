@@ -22,9 +22,9 @@ const STYLES = `
 .dshNextPluginCardOpen:focus-visible::after { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
 .dshNextPluginCardDescription { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-tertiary); font-size: 13px; line-height: 18px; }
 .dshNextPluginCardActions { position: relative; z-index: 1; flex: none; }
-.dshNextPluginCardActions .dshNextPluginDetail, .dshNextPluginCardActions .dshNextComputerUse { display: block; }
+.dshNextPluginCardActions .dshNextPluginDetail { display: block; }
 .dshNextPluginCardActions .dshNextPluginActions { flex-wrap: nowrap; }
-.dshNextPluginDetail, .dshNextComputerUse { display: grid; gap: 12px; }
+.dshNextPluginDetail { display: grid; gap: 12px; }
 .dshNextPluginActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dshNextPluginCardActions [role="status"], .dshNextPluginCardActions [role="alert"] { display: block; max-width: 220px; white-space: normal; }
 button.dshNextSettingsGear { width: 28px; padding: 0; }

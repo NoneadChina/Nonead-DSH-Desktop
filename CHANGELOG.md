@@ -11,7 +11,18 @@
 
 - 每次发布为每种语言各加一条（`CHANGELOG.md`、`CHANGELOG.en.md` 及 ja/es/fr/de/ru/pt 版本），并刷新 `CHANGELOG.i18n.yaml` 记录的 Git blob 哈希，否则 `corepack yarn check:bilingual-docs` 会失败。
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
-- 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`）与提交记录。
+- 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
+
+## 3.0.2 — 2026-12-14
+
+一次内核大版本跟进发布，桌面外壳与随包组件同步到 rc.1：
+
+- 运行时：DSH 升级到 `0.3.0-rc.1`（上游 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`），预置运行时收录 445 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖、`upstream-reference.json` 与根 resolutions 同步到该版本。
+- 工具链：`@deepseek-ai/cordis` 升到 4.2.0、`@deepseek-ai/schemastery` 升到 3.20.0，cordis 插件家族（`-loader`、`-include`、`-group`、`-timer`）升到 1.2.0 / 1.3.0 稳定版，tarball 由 `vendor/cordis/` 提供并逐个校验 integrity，不再需要 alpha 选择器。
+- 补丁：25 个桌面定制补丁全部重定基到 `@0.3.0-rc.1` 并通过正向应用校验；其中 23 个脚本化重放，2 个按新产物手工端口（宽表滚动条常显规则、inspector 的 chunk 重挂）。
+- 随包市场：`dshmarket` 升到 1.88.1，补丁补回「把宿主内置的市场版本交给更新检查」的调用点，空 Profile 与未装市场的 Profile 都能看到市场更新。
+- Agents Anywhere：桥按 rc.1 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r0c34cb43`。
+- Computer Use：桌面不再自带 CUA driver，改为内核的 Profile 开关（`@deepseek-ai/dsh-cua-bundle`，Windows 走 `dsh-cua-windows`、macOS 走 `dsh-cua-macos`）；桌面只负责在 `dsh.profile.bundles` 里增删这一项，用户自己的 `cordis.patch.yml` 不参与。
 
 ## 2.3.8 — 2026-12-06
 
