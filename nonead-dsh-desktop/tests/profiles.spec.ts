@@ -6,8 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 import { composeEntries, loadOverlayPatches, loadProfileDirectory } from '@deepseek-ai/dsh-app-boot'
 import { OPTIONAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
-import { CUA_BUNDLE_PACKAGE } from '../src/profile-computer-use.ts'
+import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
 import * as privateFiles from '../src/private-files.ts'
 import * as linkProjections from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 
@@ -59,7 +58,7 @@ it('opens an existing Web Profile without recording a Next bundle for other laun
   expect(readdirSync(manager.home)).not.toContain('recovery')
   // The only Next write is its one-time Scheduled Tasks migration marker.
   const { desktopNextScheduleBundle, ...shared } = adopted.dsh
-  expect(desktopNextScheduleBundle).toBe(2)
+  expect(desktopNextScheduleBundle).toBe(3)
   expect(shared).toEqual(original.dsh)
   const marked = readFileSync(path, 'utf8')
   manager.ensure('work')
@@ -88,7 +87,7 @@ it('records onboarding per Profile together with its plugin choices and retains 
   manifest.custom = 'keep'
   writeFileSync(file, JSON.stringify(manifest))
   expect(manager.onboardingRequired('desktop')).toBe(true)
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
   const reread = new NextProfiles(manager.home)
   reread.ensure('desktop')
   expect(reread.onboardingRequired('desktop')).toBe(false)
@@ -97,8 +96,7 @@ it('records onboarding per Profile together with its plugin choices and retains 
   reread.dismissAccountSetup('desktop')
   expect(new NextProfiles(manager.home).accountSetupPending('desktop')).toBe(false)
   expect(reread.onboardingRequired('work')).toBe(true)
-  expect(reread.computerUseEnabled('desktop')).toBe(true)
-  expect(reread.computerUseEnabled('work')).toBe(false)
+  expect(JSON.parse(readFileSync(file, 'utf8')).dsh.profile.bundles).not.toContain(CUA_BUNDLE_PACKAGE)
   expect(JSON.parse(readFileSync(file, 'utf8'))).toMatchObject({
     custom: 'keep', dependencies: manifest.dependencies,
     dsh: { desktopNextOnboarding: { version: 1, outcome: 'completed' }, profile: { bundles: expect.arrayContaining(['my-plugin']) } },
@@ -121,13 +119,13 @@ it('skips onboarding without changing current choices, while a recreated Profile
   rmSync(dir, { recursive: true })
   manager.create('work')
   expect(manager.onboardingRequired('work')).toBe(true)
-  expect(manager.computerUseEnabled('work')).toBe(false)
 })
 
 it.each([
-  { features: { market: true }, computerUse: false },
-  { computerUse: 'yes' },
-  { computerUse: false, extra: true },
+  { features: { market: true } },
+  { features: { remoteControl: 'yes' } },
+  { computerUse: true },
+  { features: { remoteControl: false }, extra: true },
 ])('leaves onboarding incomplete and configuration untouched on invalid choices %j', value => {
   const manager = profiles()
   const file = join(manager.ensure('desktop'), 'package.json')
@@ -137,55 +135,35 @@ it.each([
   expect(manager.onboardingRequired('desktop')).toBe(true)
 })
 
-it.each([true, false])('records Computer Use=%s as the kernel optional bundle and leaves the user patch byte-for-byte', enabled => {
+it('retires the desktop-era Computer Use bundle once and keeps the user patch byte-for-byte', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
   const patchPath = join(dir, 'cordis.patch.yml')
   const patch = `# My Profile\n- id: agent\n  config:\n    label: !!js "'keep'"\n- id: computer-use-cua-driver-native\n  disabled: false # stale provider override\n`
   writeFileSync(patchPath, patch)
-  expect(manager.computerUseEnabled('desktop')).toBe(false)
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: enabled })
-  expect(readFileSync(patchPath, 'utf8')).toBe(patch)
-  const saved = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles as string[]
-  expect(saved.includes(CUA_BUNDLE_PACKAGE)).toBe(enabled)
-  expect(manager.computerUseEnabled('desktop')).toBe(enabled)
-  // Repeating the same choice must not append a second copy of the bundle.
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
-  const again = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles as string[]
-  expect(again.filter(name => name === CUA_BUNDLE_PACKAGE)).toHaveLength(1)
-})
-
-it.each([undefined, 'yes', 1, null])('rejects an invalid Computer Use choice %j before writing either file', computerUse => {
-  const manager = profiles()
-  const dir = manager.ensure('desktop')
-  const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
-  const patch = readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')
-  expect(() => manager.finishOnboarding('desktop', { computerUse })).toThrow('Computer Use')
-  expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe(manifest)
-  expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
-})
-
-it('reads the Computer Use bundle from the manifest and ignores rows of the retired provider', () => {
-  const manager = profiles()
-  const dir = manager.ensure('desktop')
-  // A Profile carried over from the desktop-provided provider keeps its row, but the row no longer decides anything.
-  writeFileSync(join(dir, 'cordis.patch.yml'), '- id: computer-use-cua-driver-native\n  disabled: false\n')
-  expect(manager.computerUseEnabled('desktop')).toBe(false)
   const file = join(dir, 'package.json')
   const manifest = JSON.parse(readFileSync(file, 'utf8'))
   manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, CUA_BUNDLE_PACKAGE, CUA_BUNDLE_PACKAGE]
+  manifest.dsh.desktopNextScheduleBundle = 2
   writeFileSync(file, JSON.stringify(manifest))
-  expect(manager.computerUseEnabled('desktop')).toBe(true)
+  manager.ensure('desktop')
+  const after = JSON.parse(readFileSync(file, 'utf8'))
+  expect(after.dsh.profile.bundles).not.toContain(CUA_BUNDLE_PACKAGE)
+  expect(after.dsh.desktopNextScheduleBundle).toBe(3)
+  expect(readFileSync(patchPath, 'utf8')).toBe(patch)
+  expect(readdirSync(join(manager.home, 'recovery'))).toHaveLength(1)
+  const saved = readFileSync(file, 'utf8')
+  manager.ensure('desktop')
+  expect(readFileSync(file, 'utf8')).toBe(saved)
 })
 
 it.each([': broken: [yaml', 'disabled: false\n'])('completes onboarding without parsing the user patch: %s', patch => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
   writeFileSync(join(dir, 'cordis.patch.yml'), patch)
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
   expect(manager.onboardingRequired('desktop')).toBe(false)
-  expect(manager.computerUseEnabled('desktop')).toBe(true)
 })
 
 it('leaves onboarding pending and the user patch untouched when completion cannot be saved', () => {
@@ -194,7 +172,7 @@ it('leaves onboarding pending and the user patch untouched when completion canno
   const patch = readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')
   const write = vi.spyOn(privateFiles, 'atomicJson').mockImplementationOnce(() => { throw new Error('Cannot save manifest') })
   try {
-    expect(() => manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })).toThrow('Cannot save manifest')
+    expect(() => manager.finishOnboarding('desktop', { features: { remoteControl: false } })).toThrow('Cannot save manifest')
     expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
     expect(manager.onboardingRequired('desktop')).toBe(true)
   } finally { write.mockRestore() }
@@ -355,7 +333,7 @@ it('keeps the recovery deselection ledger across onboarding and never reselects 
   manifest.dsh.desktopNextDeselectedBundles = ['my-plugin']
   writeFileSync(file, JSON.stringify(manifest))
 
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: false })
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
 
   const after = JSON.parse(readFileSync(file, 'utf8'))
   expect(after.dsh.desktopNextDeselectedBundles).toEqual(['my-plugin'])
@@ -402,7 +380,7 @@ it('retires the Scheduled Tasks bundle and stale clock overrides while Schedule 
   const profile = loadNextProfile(dir, manager.home)
   const after = read()
   expect(after.manifest.dsh.profile.bundles).not.toContain(SCHEDULE_BUNDLE)
-  expect(after.manifest.dsh.desktopNextScheduleBundle).toBe(2)
+  expect(after.manifest.dsh.desktopNextScheduleBundle).toBe(3)
   expect(after.patch).toBe('# keep me\n- id: ui-sidebar-browser\n  disabled: true\n- id: schedule\n  disabled: false\n- id: ui-schedule\n  disabled: false\n')
   expect(readdirSync(join(manager.home, 'recovery'))).toHaveLength(1)
   // The Web composition mounts Schedule itself now.
@@ -451,7 +429,7 @@ it('leaves a malformed patch for recovery and retires the Scheduled Tasks bundle
   expect(read().patch).toBe('- id: time-context\n  disabled: [\n')
   writeFileSync(join(dir, 'cordis.patch.yml'), '- id: time-context\n  disabled: true\n')
   manager.ensure('desktop')
-  expect(read().manifest.dsh.desktopNextScheduleBundle).toBe(2)
+  expect(read().manifest.dsh.desktopNextScheduleBundle).toBe(3)
   expect(read().manifest.dsh.profile.bundles).not.toContain(SCHEDULE_BUNDLE)
   expect(read().patch).toBe('[]\n')
 })
@@ -543,12 +521,12 @@ function commitLocks(directory: string, operation: () => void): string[] {
 it('holds the shared writer lock across every configuration read-modify-write', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: false })
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
   expect(manager.accountSetupPending('desktop')).toBe(true)
   const held = `package.json=${process.pid}`
   const writes = commitLocks(dir, () => {
     manager.dismissAccountSetup('desktop')
-    manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: false })
+    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
   })
   expect(writes).toEqual([held, held])
   // The lock is released, so a finished shell write cannot block the Host.
@@ -574,7 +552,7 @@ it('holds the lock while `ensure` migrates the manifest it just read', () => {
 it('waits for another writer process instead of starting from a stale manifest', async () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: false })
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
   expect(manager.accountSetupPending('desktop')).toBe(true)
   const scripts = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-writer-'))
   roots.push(scripts)

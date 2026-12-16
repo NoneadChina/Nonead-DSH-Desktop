@@ -5,6 +5,7 @@ import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-ui-settings-account/client'
 import { Button, Toast } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { DesktopOnboardingBridge, DesktopOnboardingSnapshot } from '../setup-onboarding-bridge.ts'
+import { onboardingText } from './onboarding-i18n.ts'
 
 export type SetupNavigation = PropsRuntime<'onboarding.desktop.before'>['renderNavigation']
 /** Languages the shared Desktop shell serves (the same set as the official frontend). */
@@ -62,7 +63,7 @@ function DesktopOnboarding({ bridge, content, locale, zh, renderSurface, renderL
     return () => { disposed = true }
   }, [bridge, snapshot, accountStatus])
   if (error) return renderSurface(<div role="alert" style={{ padding: 48 }}>
-    <p>{error}</p><Button onClick={() => { setError(''); setSnapshot(undefined); refresh(value => value + 1) }}>{zh ? '重试' : 'Retry'}</Button>
+    <p>{error}</p><Button onClick={() => { setError(''); setSnapshot(undefined); refresh(value => value + 1) }}>{onboardingText(locale, 'retry')}</Button>
   </div>)
   if (snapshot === undefined) return renderLoading()
   if (snapshot === null) return renderNext()
@@ -77,8 +78,8 @@ function DesktopOnboarding({ bridge, content, locale, zh, renderSurface, renderL
       finally { setBusy(false) }
     }
     return <>{renderNext()}<Toast tone="success" holdMs={8000}
-      text={zh ? '桌面设置已保存，下次重启后生效。' : 'Desktop settings saved. They will take effect after restarting.'}
-      actions={[{ label: zh ? '立即重启' : 'Restart now', onClick: () => { void apply() } }]}
+      text={onboardingText(locale, 'saved')}
+      actions={[{ label: onboardingText(locale, 'restartNow'), onClick: () => { void apply() } }]}
       onDone={() => { setSnapshot(null) }} /></>
   }
   if (!snapshot.required) {
@@ -95,13 +96,13 @@ function DesktopOnboarding({ bridge, content, locale, zh, renderSurface, renderL
     }
     return renderSurface(<section className="dshDesktopAccountSetup" aria-labelledby="desktop-account-title" aria-busy={busy}>
       <div>
-        <h1 id="desktop-account-title">{zh ? '桌面设置已完成' : 'Desktop setup is complete'}</h1>
-        <p>{zh ? `请至 DeepSeek 官网获取 API Key，开始使用 Profile「${snapshot.profile}」。` : `Get an API key from the DeepSeek website to get started with Profile “${snapshot.profile}”.`}</p>
-        <p>{zh ? '感谢你使用拓德科技的 Nonead-DSH-Desktop AI 产品。设置完成后你可以到插件市场安装需要的插件，我们的插件产品：dsh-nonead-universal-robots & dsh-nonead-ursim。' : 'Thanks for using the Nonead-DSH-Desktop AI product from Tuode Technology. After setup you can install the plugins you need from the plugin market; our plugins: dsh-nonead-universal-robots & dsh-nonead-ursim.'}</p>
-        {accountStatus === 'error' && <p role="alert">{zh ? '暂时无法读取登录状态，可以稍后在账号菜单中登录。' : 'Account status is unavailable. You can sign in later from the account menu.'}</p>}
+        <h1 id="desktop-account-title">{onboardingText(locale, 'completeTitle')}</h1>
+        <p>{onboardingText(locale, 'apiKey', { profile: snapshot.profile })}</p>
+        <p>{onboardingText(locale, 'thanks')}</p>
+        {accountStatus === 'error' && <p role="alert">{onboardingText(locale, 'accountUnavailable')}</p>}
         <div className="dshDesktopAccountActions">
-          <Button variant="primary" onClick={() => { window.open(noneadOpenSourceUrl(locale ?? (zh ? 'zh' : 'en')), '_blank', 'noopener,noreferrer') }}>{zh ? '访问 NONEAD' : 'Visit NONEAD'}</Button>
-          <Button variant="outline" disabled={busy} onClick={() => { void dismiss() }}>{zh ? '暂时跳过' : 'Not now'}</Button>
+          <Button variant="primary" onClick={() => { window.open(noneadOpenSourceUrl(locale ?? (zh ? 'zh' : 'en')), '_blank', 'noopener,noreferrer') }}>{onboardingText(locale, 'visitNonead')}</Button>
+          <Button variant="outline" disabled={busy} onClick={() => { void dismiss() }}>{onboardingText(locale, 'notNow')}</Button>
         </div>
       </div>
     </section>)

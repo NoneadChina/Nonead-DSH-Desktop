@@ -10,7 +10,6 @@ import { atomicJson, atomicText, isLinkedPath, linkedPathTarget, readPrivateFile
 import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.ts'
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
-import { applyComputerUse, CUA_BUNDLE_PACKAGE } from './profile-computer-use.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
@@ -22,13 +21,15 @@ const NEXT_BUNDLE_PATCH = fileURLToPath(new URL('../cordis.patch.yml', import.me
 export const AA_PACKAGE = '@agents-anywhere/dsh-bridge-next'
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
 export const DSH_MARKET_PACKAGE = 'dshmarket'
+/** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
+export const CUA_BUNDLE_PACKAGE = '@deepseek-ai/dsh-cua-bundle'
 /**
  * The desktop remote-control switch. Plugin markets are managed on the Plugins
  * page now, but early feature records still carry the removed market fields;
  * `parseFeatures` tolerates and ignores them when reading old Profiles.
  */
 export interface Features { remoteControl: boolean }
-export interface OnboardingChoices { features: Features; computerUse: boolean }
+export interface OnboardingChoices { features: Features }
 export const DEFAULT_FEATURES: Readonly<Features> = { remoteControl: false }
 
 interface ProfileManifest {
@@ -36,7 +37,8 @@ interface ProfileManifest {
     desktopNextPlugins?: number
     /**
      * Scheduled Tasks migration step: 1 carried 0.1.7 Web-row choices onto the
-     * rc.2 optional bundle, 2 retired that bundle once upstream removed it.
+     * rc.2 optional bundle, 2 retired that bundle once upstream removed it, 3
+     * removed the desktop-era Computer Use bundle now built into the kernel.
      */
     desktopNextScheduleBundle?: number
     desktopNextOnboarding?: { version: number; outcome: 'completed' | 'skipped'; accountPending?: boolean }
@@ -202,10 +204,6 @@ export class NextProfiles {
       atomicJson(join(dir, 'package.json'), manifest)
     })
   }
-  /** Read the saved Computer Use bundle choice without importing any user plugin. */
-  computerUseEnabled(name: string): boolean {
-    return this.manifest(name).dsh.profile.bundles.includes(CUA_BUNDLE_PACKAGE)
-  }
   /** Save choices before completion. Skip preserves both bundles and the user's patch verbatim. */
   finishOnboarding(name: string, value?: unknown): void {
     const dir = this.directory(name)
@@ -219,14 +217,10 @@ export class NextProfiles {
     const manifest = this.manifest(name)
     if (value !== undefined) {
       if (!value || typeof value !== 'object' || Array.isArray(value)
-        || Object.keys(value).some(key => !['features', 'computerUse'].includes(key))) throw new Error('Invalid onboarding choices')
+        || Object.keys(value).some(key => key !== 'features')) throw new Error('Invalid onboarding choices')
       const choices = value as Record<string, unknown>
-      if (typeof choices.computerUse !== 'boolean') throw new Error('Invalid Computer Use choice')
       const features = parseFeatures(choices.features)
       applyFeatures(manifest, features)
-      // Computer Use rides the kernel's optional bundle, in the same list as the
-      // bridge; the Profile patch file stays the user's alone.
-      manifest.dsh.profile.bundles = applyComputerUse(manifest.dsh.profile.bundles, choices.computerUse)
     }
     manifest.dsh.desktopNextOnboarding = { version: 1, outcome: value === undefined ? 'skipped' : 'completed',
       ...(value === undefined ? {} : { accountPending: true }) }
@@ -254,21 +248,21 @@ export class NextProfiles {
    */
   private writeMigrateSchedule(name: string): void {
     const manifest = this.manifest(name)
-    if (manifest.dsh.desktopNextScheduleBundle === 2) return
+    if (manifest.dsh.desktopNextScheduleBundle === 3) return
     const patchPath = join(this.directory(name), 'cordis.patch.yml')
     let patch: string | undefined
     // A malformed patch is left for recovery to handle; retry on the next start.
     try { patch = retiredSchedulePatch(readPrivateFile(patchPath) ?? '[]\n') } catch { return }
     // Upstream keeps the retired list in `@deepseek-ai/dsh-official-bundles`; following it
     // means a bundle retired in a later DSH release is dropped here without another edit.
-    const bundles = manifest.dsh.profile.bundles.filter(bundle => !RETIRED_BUNDLES.has(bundle))
+    const bundles = manifest.dsh.profile.bundles.filter(bundle => !RETIRED_BUNDLES.has(bundle) && bundle !== CUA_BUNDLE_PACKAGE)
     if (patch !== undefined || bundles.length !== manifest.dsh.profile.bundles.length) {
       new NextRecovery(this).backup(name, 'before-schedule-bundle-retirement')
     }
     // Patch first: both steps are idempotent, so an interrupted run simply repeats.
     if (patch !== undefined) atomicText(patchPath, patch)
     manifest.dsh.profile.bundles = bundles
-    manifest.dsh.desktopNextScheduleBundle = 2
+    manifest.dsh.desktopNextScheduleBundle = 3
     atomicJson(join(this.directory(name), 'package.json'), manifest)
     syncAgentsAnywhereExemption(this.directory(name), manifest)
   }

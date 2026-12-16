@@ -70,7 +70,6 @@ export interface DesktopState {
   /** The selected Profile needs Desktop setup in the running official client. */
   onboarding?: boolean
   /** Initial saved choice for setup; live state belongs to pluginManager. */
-  onboardingComputerUse?: boolean
   home: string
   platform: string
   version: string

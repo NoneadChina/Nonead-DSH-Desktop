@@ -78,6 +78,10 @@
 .next-onboarding-tablet { grid-column: 4 / 21; }
 .next-onboarding-phone { grid-column: 1 / 7; z-index: 1; transform: translateY(6%); }
 .next-onboarding-computer { width: 100%; margin: auto; }
+.next-onboarding-computer-list { display: flex; flex-direction: column; gap: 12px; max-width: 440px; margin: 20px 0 22px; padding: 0; list-style: none; }
+.next-onboarding-computer-list li { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--foreground) 16%, transparent); }
+.next-onboarding-computer-list strong { display: block; font-size: 13px; font-weight: 500; line-height: 22px; }
+.next-onboarding-computer-list p { margin: 2px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
 .next-onboarding-screen { position: relative; display: flex; flex-direction: column; aspect-ratio: 1.4; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: 0 18px 50px color-mix(in srgb, var(--foreground) 5%, transparent); }
 .next-onboarding-screen-toolbar { display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
 .next-onboarding-screen-toolbar i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted-foreground); opacity: .45; }
@@ -89,10 +93,8 @@
 .next-onboarding-screen-document > i { margin-bottom: 10px; }
 .next-onboarding-screen-document > i:first-child { width: 50%; height: 9px; margin-bottom: 20px; opacity: .5; }
 .next-onboarding-screen-document > i:nth-child(3) { width: 70%; }
-.next-onboarding-screen-selection { margin-top: 24px; width: 82%; height: 42px; border: 1px solid var(--border); border-radius: 8px; transition: border-color 250ms, background 250ms; }
-.next-onboarding-pointer { position: absolute; width: 36px; height: 36px; left: 69%; top: 65%; fill: var(--foreground); color: var(--background); stroke-width: 1.5; transform: translate(8px, 8px); transition: transform 300ms; }
-.next-onboarding-computer[data-enabled="true"] .next-onboarding-screen-selection { border-color: var(--muted-foreground); background: var(--secondary); }
-.next-onboarding-computer[data-enabled="true"] .next-onboarding-pointer { transform: none; }
+.next-onboarding-screen-selection { margin-top: 24px; width: 82%; height: 42px; border: 1px solid var(--muted-foreground); border-radius: 8px; background: var(--secondary); }
+.next-onboarding-pointer { position: absolute; width: 36px; height: 36px; left: 69%; top: 65%; fill: var(--foreground); color: var(--background); stroke-width: 1.5; }
 .next-onboarding-computer figcaption { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 28px; color: var(--muted-foreground); font-size: 12px; }
 .next-onboarding-computer figcaption span { display: flex; align-items: center; gap: 7px; }
 .next-onboarding-computer figcaption svg { width: 16px; height: 16px; stroke-width: 1.5; }

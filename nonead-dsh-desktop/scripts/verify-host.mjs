@@ -338,21 +338,6 @@ try {
   assert.equal(switchedState.status, 200)
   await switchedState.body?.cancel()
   await stop()
-  if (process.argv.includes('--computer-use')) {
-    // The Desktop no longer mounts a provider itself: Computer Use is a kernel optional bundle whose
-    // selection lives in the Profile manifest, and the Profile patch file must stay exactly as the user left it.
-    manager.create('computer-use')
-    manager.finishOnboarding('computer-use', { features: { remoteControl: false }, computerUse: true })
-    assert.equal(manager.onboardingRequired('computer-use'), false)
-    assert.equal(manager.computerUseEnabled('computer-use'), true)
-    const dir = manager.directory('computer-use')
-    const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
-    assert.ok(manifest.dsh.profile.bundles.includes('@deepseek-ai/dsh-cua-bundle'),
-      `the kernel optional bundle must be recorded in the Profile: ${JSON.stringify(manifest.dsh.profile.bundles)}`)
-    assert.ok(!readFileSync(join(dir, 'cordis.patch.yml'), 'utf8').includes('computer-use'),
-      'the Computer Use choice must not rewrite the Profile patch')
-    console.log('Onboarding records Computer Use as the kernel optional bundle in the Profile and leaves the patch untouched.')
-  }
   console.log(`Next Host smoke passed (${process.argv.includes('--electron') ? 'Electron Node mode' : 'Node'}): authenticated 0.2.1-alpha.2 Web, exclusive market selection persisted, official row toggles, dshmarket offline install and cross-market toggle and removal through the official manager, official install/remove with a freshly published locked dependency, native dshmarket update origin gate, graceful shutdown, recovery boot and profile switch.`)
 } finally {
   await runner?.dispose()

@@ -13,6 +13,16 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
+## 3.0.4 — 2026-12-17
+
+一次内核跟进发布，桌面外壳与随包组件同步到 rc.3：
+
+- 运行时：DSH 升级到 `0.3.0-rc.3`（上游 `181d6850adc0aee018af2e4d66def7f42f23e3be`），预置运行时收录 444 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖、`upstream-reference.json` 与根 resolutions 同步到该版本。
+- 工具链：`@deepseek-ai/cordis` 升到 4.2.1、`@deepseek-ai/schemastery` 升到 3.20.1，cordis 插件家族（`-loader`、`-include`、`-group`、`-timer`）升到 1.2.1 / 1.3.1，tarball 仍由 `vendor/cordis/` 提供并逐个校验 integrity。
+- 补丁：26 个桌面定制补丁全部重定基到 `@0.3.0-rc.3` 并通过正向应用校验；其中 25 个脚本化重放，1 个按新产物手工端口（插件管理器的 `renderComponents` 参数与 rc.3 新增的插槽声明）。
+- 随包市场：`dshmarket` 升到 1.88.3，桌面补丁沿用并通过。
+- Agents Anywhere：Beta 通道的桥按 rc.3 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r943e2da9`；稳定端携带同一桥，设置与首次引导行为不变。
+
 ## 3.0.2 — 2026-12-14
 
 一次内核大版本跟进发布，桌面外壳与随包组件同步到 rc.1：

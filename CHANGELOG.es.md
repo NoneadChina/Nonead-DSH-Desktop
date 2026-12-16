@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 3.0.4 — 2026-12-17
+
+Una versión de seguimiento del kernel que lleva el shell de escritorio y los componentes incluidos a rc.3:
+
+- Runtime: DSH sube a `0.3.0-rc.3` (upstream `181d6850adc0aee018af2e4d66def7f42f23e3be`) con 444 paquetes en el runtime incluido; todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo, `upstream-reference.json` y las resolutions de la raíz siguen esa versión.
+- Cadena de herramientas: `@deepseek-ai/cordis` pasa a 4.2.1 y `@deepseek-ai/schemastery` a 3.20.1, mientras que la familia de plugins cordis (`-loader`, `-include`, `-group`, `-timer`) pasa a 1.2.1 / 1.3.1; sus tarballs siguen viniendo de `vendor/cordis/` con comprobación de integridad por paquete.
+- Parches: los 26 parches de escritorio se rebasan sobre `@0.3.0-rc.3` y se validan en aplicación directa; 25 se reproducen con el script y 1 se porta a mano sobre los nuevos artefactos (el argumento `renderComponents` del gestor de plugins y las nuevas declaraciones de slots de rc.3).
+- Mercado empaquetado: `dshmarket` pasa a 1.88.3; el parche de escritorio se mantiene y pasa la validación.
+- Agents Anywhere: el puente del canal Beta se reconstruye para los peers de rc.3 como `2.2.0-desktop.caa12e7a2c181.r943e2da9`; el escritorio estable incluye el mismo puente, sin cambios en ajustes ni en el asistente inicial.
+
 ## 3.0.2 — 2026-12-14
 
 Una versión de seguimiento del kernel importante; el shell de escritorio y los componentes empaquetados pasan a rc.1:

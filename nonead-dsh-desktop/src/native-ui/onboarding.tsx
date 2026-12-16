@@ -7,23 +7,19 @@ import { Alert, AlertDescription } from '../../../dsh-plugin-desktop-beta/src/na
 import { DesktopFrame } from '../../../dsh-plugin-desktop-beta/src/native-ui/shared/DesktopFrame.tsx'
 import type { DesktopBridge, DesktopState } from '../desktop-contract.ts'
 import type { SetupNavigation } from '../../../dsh-plugin-desktop-beta/src/client/onboarding.tsx'
-import { initialOnboardingComputerUse } from '../onboarding-defaults.ts'
 import './onboarding.css'
 import brandLogo from '../../build/app-icon.png'
 import { desktopTemplate, desktopText, type DesktopLocale } from '../desktop-i18n.ts'
 import phoneArtwork from './assets/agents-anywhere-phone.webp'
 import tabletArtwork from './assets/agents-anywhere-tablet.webp'
 
-export function Onboarding({ state, locale, bridge, renderNavigation, embedded = false }: { state: Pick<DesktopState, 'selected' | 'features' | 'onboardingComputerUse'>; locale: DesktopLocale; bridge: Pick<DesktopBridge, 'command'>; renderNavigation: SetupNavigation; embedded?: boolean }) {
+export function Onboarding({ state, locale, bridge, renderNavigation, embedded = false }: { state: Pick<DesktopState, 'selected' | 'features'>; locale: DesktopLocale; bridge: Pick<DesktopBridge, 'command'>; renderNavigation: SetupNavigation; embedded?: boolean }) {
   const t = (zh: string, en: string, values?: Readonly<Record<string, string>>) => values ? desktopTemplate(locale, zh, en, values) : desktopText(locale, zh, en)
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState(1)
   const [transitioning, setTransitioning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState('')
-  // Reopening the wizard shows what this Profile stored; a Profile that never recorded
-  // Computer Use falls back to the documented default instead of a hardcoded value.
-  const [computerUse] = useState(initialOnboardingComputerUse(state.onboardingComputerUse))
   const [remote, setRemote] = useState(state.features.remoteControl)
   const slide = useRef<HTMLDivElement>(null)
   const navigationLock = useRef(false)
@@ -31,14 +27,14 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
   const mounted = useRef(true)
   const animation = useRef<Animation | undefined>(undefined)
   const disabled = busy || transitioning
-  const steps = [t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('远程控制', 'Remote control'), 'Computer Use', t('恢复模式', 'Recovery')]
+  const steps = [t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('远程控制', 'Remote control'), t('自动电脑操作', 'Computer use'), t('恢复模式', 'Recovery')]
   const lastPage = steps.length - 1
   const titles = [t('欢迎使用\nNonead DSH Desktop', 'Welcome to\nNonead DSH Desktop'), t('用插件，\n拓展更多可能。', 'Make room\nfor more possibilities.'), t('离开电脑，\n也能继续。', 'Keep going.\nAway from your desk.'), t('让 AI 帮你\n操作电脑。', 'Let AI work\non your desktop.'), t('遇到问题，\n从这里恢复。', 'A way back,\nwhen you need it.')]
   const descriptions = [
     t('为 Profile「{profile}」选好常用功能。\n几步设置，就可以开始。', 'Set up the essentials for Profile “{profile}”.\nA few choices, then you’re ready to go.', { profile: state.selected }),
     t('在插件页面浏览和安装社区插件，\n按需拓展你的工作环境。', 'Browse and install community plugins on the Plugins page\nto extend your workspace.'),
     t('通过 Agents Anywhere，在手机、平板或其他电脑上，\n继续与你的 Agent 对话。', 'Use Agents Anywhere on your phone, tablet or another computer\nto keep the conversation going.'),
-    t('查看屏幕内容，操作鼠标和键盘。\n理解截图需要支持图片输入的模型。', 'View the screen and control the mouse and keyboard.\nUnderstanding screenshots requires a model with image input.'),
+    t('自动电脑操作是核心 dsh 自带的能力。在获得授权后，Agent 可以查看屏幕、移动鼠标、点击和输入，帮你完成跨应用的任务。', 'Computer use is built into core dsh. With your permission, the agent can see the screen, move the mouse, click and type to complete tasks across apps.'),
     t('恢复助手可以在 Profile 无法启动时打开。\n先检查问题，再选择合适的恢复方式。', 'The recovery assistant works even when a Profile cannot start.\nCheck what happened, then choose how to recover.'),
   ]
 
@@ -78,7 +74,7 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
     setBusy(true); setFailure('')
     try {
       await bridge.command(skip ? { type: 'onboarding-skip', profile: state.selected }
-        : { type: 'onboarding-complete', profile: state.selected, computerUse, features: { remoteControl: remote } })
+        : { type: 'onboarding-complete', profile: state.selected, features: { remoteControl: remote } })
     } catch (error) {
       if (!mounted.current) return
       setFailure(error instanceof Error ? error.message : String(error))
@@ -97,6 +93,11 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
           {page > 0 && <p className="next-onboarding-eyebrow">{steps[page]}</p>}
           <h1 id="onboarding-title" tabIndex={-1}>{titles[page]!.split('\n').map((line, i) => <span className="next-onboarding-reveal" key={i} style={{ animationDelay: `${80 + i * 130}ms` }}>{line}</span>)}</h1>
           <p className="next-onboarding-description next-onboarding-reveal">{descriptions[page]}</p>
+          {page === 3 && <ul className="next-onboarding-computer-list next-onboarding-reveal">
+            <li><strong>{t('看懂屏幕', 'See the screen')}</strong><p>{t('截取当前屏幕并识别窗口、文字和控件，需要支持图片输入的模型。', 'Captures the current screen and recognizes windows, text and controls. Requires a model with image input.')}</p></li>
+            <li><strong>{t('操作应用', 'Control apps')}</strong><p>{t('移动鼠标、点击、拖拽、滚动和键盘输入，按任务步骤操作不同应用。', 'Moves the mouse, clicks, drags, scrolls and types to work across different apps step by step.')}</p></li>
+            <li><strong>{t('由你掌控', 'Stay in control')}</strong><p>{t('由你授予系统权限；敏感操作仍受审批、安全策略与会话控制，可随时停止。', 'You grant the system permissions; sensitive actions remain subject to approvals, safety policies and session controls, and you can stop at any time.')}</p></li>
+          </ul>}
           {page === 2 && <div className="next-onboarding-option next-onboarding-reveal">
             <div className="next-onboarding-toggle"><label htmlFor="onboarding-remote">{t('启用远程控制', 'Enable remote control')}</label><Switch id="onboarding-remote" checked={remote} disabled={disabled} onCheckedChange={setRemote} /></div>
             <p>{t('完成后，在侧边栏的“远程控制”中登录并配对。', 'After setup, sign in and pair your device in “Remote Control” in the sidebar.')}</p>
@@ -138,7 +139,7 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
             <img className="next-onboarding-tablet" src={tabletArtwork} width="1500" height="1067" alt="" draggable={false} />
             <img className="next-onboarding-phone" src={phoneArtwork} width="720" height="1487" alt="" draggable={false} />
           </figure>}
-          {page === 3 && <figure className="next-onboarding-computer" data-enabled={computerUse} aria-hidden="true">
+          {page === 3 && <figure className="next-onboarding-computer" aria-hidden="true">
             <div className="next-onboarding-screen">
               <div className="next-onboarding-screen-toolbar"><i /><i /><i /></div>
               <div className="next-onboarding-screen-content">

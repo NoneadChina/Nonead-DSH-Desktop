@@ -1,10 +1,10 @@
 # Nonead DSH Desktop 用户指南
 
-本指南面向安装并使用 Nonead DSH Desktop 的普通用户，覆盖安装与首次启动、窗口与托盘、Profile、插件、终端、更新与排查。稳定版 Nonead DSH Desktop 的行为是本文基准；涉及 Beta 版（DSH Desktop Beta，另一个安装包与产品标识）的差异会单独标出。当前产品版本为 3.0.2。
+本指南面向安装并使用 Nonead DSH Desktop 的普通用户，覆盖安装与首次启动、窗口与托盘、Profile、插件、终端、更新与排查。稳定版 Nonead DSH Desktop 的行为是本文基准；涉及 Beta 版（DSH Desktop Beta，另一个安装包与产品标识）的差异会单独标出。当前产品版本为 3.0.4。
 
 ## 安装与首次启动
 
-从产品下载页获取 macOS 或 Windows 安装包。安装包已内置 Electron、Node.js、pnpm 与固定版本的 DSH 运行时（当前为 DSH `0.3.0-rc.1`，随包提供，无需联网下载），普通用户不必单独安装 Node.js 或 pnpm。
+从产品下载页获取 macOS 或 Windows 安装包。安装包已内置 Electron、Node.js、pnpm 与固定版本的 DSH 运行时（当前为 DSH `0.3.0-rc.3`，随包提供，无需联网下载），普通用户不必单独安装 Node.js 或 pnpm。
 
 首次启动会准备默认 Profile，并在本机启动官方 DSH Web 界面。首次启动向导依次介绍欢迎、插件市场、远程控制、Computer Use 与恢复模式；其中「远程控制」页提供启用远程控制的开关，其余页面为介绍，不含其他可操作选项。托盘可用时，关闭窗口默认只是隐藏窗口，退出请使用托盘菜单中的退出操作。
 

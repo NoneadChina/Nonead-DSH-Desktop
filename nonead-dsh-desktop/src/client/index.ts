@@ -56,10 +56,6 @@ export function apply(ctx: Context): void {
       features: {
         remoteControl: snapshot.input.aaEnabled ?? false,
       },
-      // Pass the stored flag through unchanged: `undefined` means the Profile never
-      // recorded one, and the wizard's own documented default then keeps Computer Use
-      // on instead of this hand-off turning it off behind the user's back.
-      onboardingComputerUse: snapshot.computerUse,
     },
     bridge: {
       command: async command => {
@@ -69,7 +65,6 @@ export function apply(ctx: Context): void {
         await finish(snapshot.profile, {
           ...selection,
           aaEnabled: command.features.remoteControl,
-          computerUse: command.computerUse,
         })
       },
     },

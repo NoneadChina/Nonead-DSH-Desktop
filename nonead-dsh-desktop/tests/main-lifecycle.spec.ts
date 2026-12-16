@@ -791,17 +791,16 @@ it.each(['complete', 'skip'] as const)('continues first-run setup in the officia
     const manager = new NextProfiles(home)
     expect(window.webContents.mainFrame.url).toBe('dsh-app://app/')
     expect(fixture.start).toHaveBeenCalledOnce()
-    expect(await setup(sender, { action: 'read' })).toMatchObject({ required: true, edition: 'next', computerUse: false })
+    expect(await setup(sender, { action: 'read' })).toMatchObject({ required: true, edition: 'next' })
     await expect(setup({ ...sender, senderFrame: { url: 'dsh-app://app/' } }, { action: 'read' })).rejects.toThrow()
     await expect(setup(sender, { action: 'finish', profile: 'other' })).rejects.toThrow('unavailable')
-    await expect(setup(sender, { action: 'finish', profile: 'desktop', selection: { computerUse: 'invalid' } })).rejects.toThrow('Invalid setup choices')
+    await expect(setup(sender, { action: 'finish', profile: 'desktop', selection: { aaEnabled: 'invalid' } })).rejects.toThrow('Invalid setup choices')
     expect(manager.onboardingRequired('desktop')).toBe(true)
     fixture.restart.mockImplementationOnce(async () => {
       expect(manager.onboardingRequired('desktop')).toBe(false)
-      expect(manager.computerUseEnabled('desktop')).toBe(outcome === 'complete')
     })
     await setup(sender, { action: 'finish', profile: 'desktop', ...(outcome === 'complete' ? {
-      selection: { aaEnabled: false, computerUse: true },
+      selection: { aaEnabled: false },
     } : {}) })
     expect(fixture.restart).toHaveBeenCalledOnce()
     expect(fixture.windows).toHaveLength(1)
@@ -821,7 +820,7 @@ it('reopens setup through a confirmed relaunch without resetting the Profile or 
     const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     const command = fixture.handlers.get('nonead-dsh-desktop:command')!
     const manager = new NextProfiles(home)
-    manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
+    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
     const { app, dialog } = await import('electron')
     window.visible = true
     vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
@@ -838,7 +837,6 @@ it('reopens setup through a confirmed relaunch without resetting the Profile or 
     expect(fixture.close).toHaveBeenCalledOnce()
     expect(app.relaunch).not.toHaveBeenCalled()
     expect(manager.onboardingRequired('desktop')).toBe(false)
-    expect(manager.computerUseEnabled('desktop')).toBe(true)
     finishClose()
     await vi.waitFor(() => expect(app.relaunch).toHaveBeenCalledWith({ args: expect.arrayContaining(['--next-onboarding']) }))
     expect(fixture.start).toHaveBeenCalledOnce()
@@ -853,7 +851,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
   try {
     const manager = new NextProfiles(home)
     manager.ensure('desktop')
-    manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
+    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
     await import('../src/main.ts')
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
@@ -861,7 +859,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
     const command = fixture.handlers.get('nonead-dsh-desktop:command')!
     expect(window.webContents.mainFrame.url).toBe('dsh-app://app/')
     expect(fixture.start).toHaveBeenCalledOnce()
-    expect(fixture.handlers.get('nonead-dsh-desktop:state')!(sender)).toMatchObject({ onboarding: true, onboardingComputerUse: true })
+    expect(fixture.handlers.get('nonead-dsh-desktop:state')!(sender)).toMatchObject({ onboarding: true })
     // Reopening is a launch mode, not a deletion of the completion record.
     expect(manager.onboardingRequired('desktop')).toBe(false)
     if (outcome === 'close') {
@@ -869,12 +867,11 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
       expect(fixture.start).toHaveBeenCalledOnce()
     } else {
       await command(sender, outcome === 'skip' ? { type: 'onboarding-skip', profile: 'desktop' }
-        : { type: 'onboarding-complete', profile: 'desktop', computerUse: false, features: { remoteControl: false } })
+        : { type: 'onboarding-complete', profile: 'desktop', features: { remoteControl: false } })
       expect(fixture.start).toHaveBeenCalledOnce()
       expect(fixture.restart).toHaveBeenCalledOnce()
       expect(window.loadedUrls).toEqual(['dsh-app://app/', 'dsh-app://app/'])
     }
-    expect(manager.computerUseEnabled('desktop')).toBe(outcome !== 'complete')
     expect(manager.onboardingRequired('desktop')).toBe(false)
     if (outcome !== 'close') {
       const { app } = await import('electron')

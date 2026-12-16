@@ -59,7 +59,7 @@ try {
   await context.exposeFunction('__bootFailed', message => { errors.push(message) })
   await context.exposeFunction('__readSetup', () => {
     if (rejectRead) { rejectRead = false; throw new Error('Fixture: setup state unavailable') }
-    return { required, accountPending, edition: 'next', profile: 'desktop', computerUse: undefined,
+    return { required, accountPending, edition: 'next', profile: 'desktop',
       input: { ...selection, appVersion: '2.0.14-next', platform: 'darwin', profileName: 'desktop' } }
   })
   await context.exposeFunction('__finishSetup', (profile, value) => {
@@ -175,7 +175,8 @@ try {
   await surface.locator('[data-page="3"]').waitFor()
   assert.match(await surface.locator('h1').innerText(), /让 AI/)
   assert.equal(await surface.locator('[role="switch"]').count(), 0, 'The Computer Use page is an introduction with no switch')
-  assert.equal(await surface.locator('figure.next-onboarding-computer').getAttribute('data-enabled'), 'true')
+  assert.equal(await surface.locator('.next-onboarding-computer-list li').count(), 3, 'The Computer Use page lists the three kernel capabilities')
+  assert.equal(await surface.locator('figure.next-onboarding-computer').count(), 1, 'The Computer Use page keeps its illustration')
   await page.screenshot({ path: join(screenshots, 'onboarding-official-computer-use.png') })
   // The wizard has five pages (welcome, market, remote control, Computer Use, recovery), so
   // advance until the final page offers to finish instead of assuming one more step.
@@ -202,7 +203,7 @@ try {
   await finish()
   await surface.waitFor({ state: 'hidden' })
   assert.equal(finishes.length, 1)
-  assert.deepEqual(finishes[0], { profile: 'desktop', selection: { ...selection, aaEnabled: true, computerUse: true } })
+  assert.deepEqual(finishes[0], { profile: 'desktop', selection: { ...selection, aaEnabled: true } })
   // The native app restarts after saving. No authorization should start in the old renderer.
   await page.reload()
   await surface.getByRole('heading', { name: '桌面设置已完成' }).waitFor()

@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 3.0.4 — 2026-12-17
+
+A kernel follow-up release that moves the desktop shell and bundled components to rc.3:
+
+- Runtime: DSH moves to `0.3.0-rc.3` (upstream `181d6850adc0aee018af2e4d66def7f42f23e3be`) with 444 packages in the vendored runtime; every `@deepseek-ai/dsh*` dependency in both desktop workspaces, `upstream-reference.json` and the root resolutions follow that version.
+- Toolchain: `@deepseek-ai/cordis` moves to 4.2.1 and `@deepseek-ai/schemastery` to 3.20.1, while the cordis plugin family (`-loader`, `-include`, `-group`, `-timer`) moves to 1.2.1 / 1.3.1; their tarballs still come from `vendor/cordis/` with per-package integrity checks.
+- Patches: all 26 desktop patches are rebased onto `@0.3.0-rc.3` and forward-checked; 25 replay from the script and 1 is ported by hand against the new artifacts (the plugin manager's `renderComponents` argument and rc.3's new slot declarations).
+- Bundled market: `dshmarket` moves to 1.88.3; the desktop patch carries over and passes.
+- Agents Anywhere: the Beta channel's bridge is rebuilt for the rc.3 peers as `2.2.0-desktop.caa12e7a2c181.r943e2da9`; the stable desktop ships the same bridge, with settings and first-run setup unchanged.
+
 ## 3.0.2 — 2026-12-14
 
 A major kernel follow-up release; the desktop shell and bundled components move to rc.1:

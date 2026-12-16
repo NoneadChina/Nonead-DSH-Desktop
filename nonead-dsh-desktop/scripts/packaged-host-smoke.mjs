@@ -25,10 +25,9 @@ const runtime = new NextDesktopRuntime({ root, home, primaryRuntime: join(dirnam
 try {
   runtime.initialize()
   runtime.profiles.ensure('desktop')
-  // Computer Use is not enabled here: its kernel optional bundle is a profile dependency this
-  // smoke does not install, and the selection itself is covered by the Profile tests.
-  runtime.profiles.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: false })
-  if (runtime.profiles.computerUseEnabled('desktop')) throw new Error('The smoke profile must not enable Computer Use')
+  // Computer Use is no longer a Desktop onboarding choice: the rc.3 kernel mounts it in the
+  // Web profile itself, so finishing setup only records the desktop features.
+  runtime.profiles.finishOnboarding('desktop', { features: { remoteControl: false } })
   // The badge skill bundle is off by default; enabled, the Host loads its provider from the unpacked copy through the resolver.
   const manifestPath = join(runtime.profiles.directory('desktop'), 'package.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))

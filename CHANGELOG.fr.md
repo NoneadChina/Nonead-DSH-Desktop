@@ -13,6 +13,16 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
 
+## 3.0.4 — 2026-12-17
+
+Une version de suivi du noyau qui amène le shell de bureau et les composants embarqués à rc.3 :
+
+- Runtime : DSH passe à `0.3.0-rc.3` (amont `181d6850adc0aee018af2e4d66def7f42f23e3be`) avec 444 paquets dans le runtime embarqué ; toutes les dépendances `@deepseek-ai/dsh*` des deux espaces de travail, `upstream-reference.json` et les resolutions racine suivent cette version.
+- Chaîne d’outils : `@deepseek-ai/cordis` passe à 4.2.1 et `@deepseek-ai/schemastery` à 3.20.1, tandis que la famille de plugins cordis (`-loader`, `-include`, `-group`, `-timer`) passe à 1.2.1 / 1.3.1 ; leurs tarballs viennent toujours de `vendor/cordis/` avec vérification d’intégrité par paquet.
+- Correctifs : les 26 correctifs de bureau sont rebasés sur `@0.3.0-rc.3` et validés en application directe ; 25 sont rejoués par le script et 1 est porté à la main sur les nouveaux artefacts (l’argument `renderComponents` du gestionnaire de plugins et les nouvelles déclarations d’emplacements de rc.3).
+- Marché embarqué : `dshmarket` passe à 1.88.3 ; le correctif de bureau est conservé et passe la validation.
+- Agents Anywhere : le pont du canal Beta est reconstruit pour les peers de rc.3 en `2.2.0-desktop.caa12e7a2c181.r943e2da9` ; le bureau stable embarque le même pont, sans changement des paramètres ni de l’assistant de premier lancement.
+
 ## 3.0.2 — 2026-12-14
 
 Une version de suivi du noyau majeur ; la coque de bureau et les composants embarqués passent à rc.1 :

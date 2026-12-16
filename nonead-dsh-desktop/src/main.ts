@@ -139,7 +139,6 @@ let pendingSettings: DesktopSettingsPage | undefined
 let quitting = false
 let onboarding = false
 let onboardingSurfaceActive = false
-let onboardingComputerUse = false
 let relaunch: string[] | undefined
 /** Link waiting for the application or the page to become ready; one request at a time. */
 let pendingDeepLink: DesktopDeepLink | undefined
@@ -269,7 +268,7 @@ function state(): DesktopState {
     recovery = { bundles: [], checkpoints: [], profileDirectory: join(home, 'profiles', runtime.selected),
       usingDefaultDirectory: home === defaultHome, error: String(error), diagnosticsFile, notice: recoveryNotice }
   }
-  return { ...runtime.state(), recovery, onboarding, ...(onboarding ? { onboardingComputerUse } : {}), platform: process.platform, version, updates: updates.snapshot(),
+  return { ...runtime.state(), recovery, onboarding, platform: process.platform, version, updates: updates.snapshot(),
     openAtLogin: readOpenAtLogin(app), trayAvailable: native.available, notificationsAvailable: Notification.isSupported() }
 }
 function run(value: DesktopCommand): void { void command(value, 'native').catch(error => runtime.report(error)) }
@@ -1030,7 +1029,7 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
       await runtime.restart(async () => {
         runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete'
-          ? { features: input.features, computerUse: input.computerUse } : undefined)
+          ? { features: input.features } : undefined)
         onboarding = false
       })
       await reloadMain()
@@ -1397,7 +1396,6 @@ async function main(): Promise<void> {
       // must still show where to start, and a failed exchange later reports the real error.
       const required = onboarding
       let accountPending = false
-      let computerUse = false
       let input = { appVersion: version, profileName: runtime.selected, platform: process.platform,
         mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback',
         market: 'disabled' as 'disabled' | 'community-market' | 'dsh-market', aaEnabled: false,
@@ -1405,12 +1403,11 @@ async function main(): Promise<void> {
       try {
         const features = runtime.profiles.features(runtime.selected)
         accountPending = !onboarding && runtime.profiles.accountSetupPending(runtime.selected)
-        computerUse = runtime.profiles.computerUseEnabled(runtime.selected)
         input = { ...input, aaEnabled: features.remoteControl }
       } catch (error) {
         runtime.diagnostics.append(`Onboarding settings unavailable: ${String(error)}`, 'warn')
       }
-      return { required, edition: 'next', profile: runtime.selected, accountPending, computerUse, input,
+      return { required, edition: 'next', profile: runtime.selected, accountPending, input,
         ...(runtime.recoveryMode ? { recovery: String(startupFailure ?? 'Recovery mode') } : {}) }
     }
     if (value.action === 'dismiss-account') {
@@ -1421,9 +1418,8 @@ async function main(): Promise<void> {
     if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Setup is unavailable')
     if (value.selection === undefined) return command({ type: 'onboarding-skip', profile: value.profile })
     const choice = value.selection as Record<string, unknown>
-    if (!choice || typeof choice !== 'object' || typeof choice.aaEnabled !== 'boolean' || typeof choice.computerUse !== 'boolean') throw new Error('Invalid setup choices')
-    return command({ type: 'onboarding-complete', profile: value.profile, computerUse: choice.computerUse,
-      features: { remoteControl: choice.aaEnabled } })
+    if (!choice || typeof choice !== 'object' || typeof choice.aaEnabled !== 'boolean') throw new Error('Invalid setup choices')
+    return command({ type: 'onboarding-complete', profile: value.profile, features: { remoteControl: choice.aaEnabled } })
   })
   ipcMain.handle(IPC.settingsTake, event => {
     assertSender(event, mainWindow, APP_URL)
@@ -1530,7 +1526,6 @@ async function main(): Promise<void> {
     try {
       runtime.profiles.ensure(runtime.selected)
       onboarding = process.argv.includes(ONBOARDING_ARGUMENT) || runtime.profiles.onboardingRequired(runtime.selected)
-      if (onboarding) onboardingComputerUse = runtime.profiles.computerUseEnabled(runtime.selected)
     } catch (error) {
       // Keep the first-run wizard reachable: when the completion marker cannot be read,
       // treating the launch as never onboarded is what the user can act on.
