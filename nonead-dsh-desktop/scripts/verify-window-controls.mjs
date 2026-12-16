@@ -1,6 +1,7 @@
 /** Official Desktop boot in headless Chromium; simulated IPC/platform, no native window or user profile. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,7 +10,7 @@ import { chromium } from 'playwright'
 import { DesktopHostProcess } from '../lib/host-process.js'
 import { desktopKeybindings } from '../lib/keybindings.js'
 import { NextProfiles } from '../lib/profiles.js'
-import { authenticateWebHost, serveWebDocument } from '../lib/web-document.js'
+import { serveWebDocument } from '../lib/web-document.js'
 import { browserFixture, verifySidebarBrowser, verifyWebBrowserFallback } from './verify-sidebar-browser-ui.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -21,15 +22,26 @@ mkdirSync(workspace)
 const screenshots = join(root, '.nonead-dsh-desktop', 'verification')
 const manager = new NextProfiles(home)
 manager.ensure('desktop')
-manager.setFeatures('desktop', { market: true, remoteControl: false })
+const desktopManifestPath = join(manager.directory('desktop'), 'package.json')
+const desktopManifest = JSON.parse(readFileSync(desktopManifestPath, 'utf8'))
+desktopManifest.dsh.profile.bundles.push('dsh-community-market')
+writeFileSync(desktopManifestPath, JSON.stringify(desktopManifest))
 // A running Desktop hands its sampled LAN addresses to the Host as trusted authorities,
 // and upstream's adaptive directory-picker row then mounts the in-app browsing panel for
 // every browser it serves. Declare one here so the Host resolves `browse` on every
 // platform: the picker under test is Next's own Desktop occupant over the injected
 // `__DSH_DIRECTORY_PICKER__`, not the official native flow a trust-free Host would mount.
+// The Host reads its renderer credential from the private stdin pipe and gates ordinary browser
+// traffic with it, so this harness mints one and hands it over exactly like the app does.
+const credential = randomBytes(32).toString('base64url')
+const RENDERER_ACCESS_HEADER = 'x-dsh-desktop-renderer'
 const host = new DesktopHostProcess(process.execPath, root, manager.directory('desktop'), undefined,
-  { ...process.env, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1', DSH_NONEAD_TRUSTED_HOSTS: JSON.stringify(['192.0.2.10']) },
-  undefined, undefined, undefined, join(root, 'lib', 'host.js'))
+  { ...process.env, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1', DSH_NONEAD_TRUSTED_HOSTS: JSON.stringify(['192.0.2.10']),
+    // The marker-free Web frontend section below loads a plain browser context, which the Host
+    // admits only while ordinary browser access is enabled for this Host generation.
+    DSH_NONEAD_PREFERENCES: JSON.stringify({ browserAccess: true }) },
+  undefined, undefined, undefined, join(root, 'lib', 'host.js'),
+  undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, credential)
 const shortcutPreferences = desktopKeybindings(home, 'macos', () => {})
 let browser
 let page
@@ -39,11 +51,11 @@ try {
   const ready = await host.start()
   // The trusted authority above made the Host compose the browse interaction; the Desktop
   // document below must still adopt the injected path through Next's own occupant.
-  const roster = JSON.stringify(ready.injections)
-  assert.ok(roster.includes('@deepseek-ai/dsh-client-ui-directory-picker-browse'), 'the Host mounted the browse directory flow')
-  assert.ok(!roster.includes('@deepseek-ai/dsh-client-ui-directory-picker-native'), 'the Host left the native directory flow unmounted')
+  const pickerAdvertisement = (ready.injections ?? []).find(injection => typeof injection === 'object' && injection !== null
+    && injection.kind === 'global' && injection.name === '__DSH_DIRECTORY_PICKER_BACKEND__')
+  assert.equal(pickerAdvertisement?.value?.kind, 'browse', 'the Host mounted the browse directory flow')
   const streamBaseUrl = new URL(ready.url).origin
-  const cookie = await authenticateWebHost(ready.url)
+  const cookie = ready.authenticationCookie
   const cookieSeparator = cookie.indexOf('=')
   const documentResponse = await serveWebDocument(new Request('dsh-app://app/'), webRoot)
   assert.equal(documentResponse.status, 200)
@@ -57,15 +69,17 @@ try {
   await context.addInitScript(path => { globalThis.__DSH_DIRECTORY_PICKER__ = { pick: async () => path } }, workspace)
   // Chromium classifies the intercepted document separately from its loopback Host.
   await context.grantPermissions(['local-network-access'], { origin: streamBaseUrl })
+  await context.setExtraHTTPHeaders({ [RENDERER_ACCESS_HEADER]: credential })
   await context.addCookies([{ url: streamBaseUrl, name: cookie.slice(0, cookieSeparator), value: cookie.slice(cookieSeparator + 1) }])
   const controlCommands = []
   const loginToken = 'L'.repeat(43)
   let rejectPreference = false
   const controlState = {
-    selected: 'desktop', profiles: ['desktop', 'work', 'broken'], unavailableProfiles: ['broken'], features: { market: true, remoteControl: false },
+    selected: 'desktop', profiles: ['desktop', 'work', 'broken'], unavailableProfiles: ['broken'],
     preferences: { closeToTray: true, macosMaterial: 'transparent', windowsMaterial: 'off', browserAccess: false,
       networkExposure: 'loopback', port: 0, lanPort: 0, logLevel: 'info', notifications: true,
       turnCompleted: true, turnFailed: true, jobCompleted: false, jobFailed: false },
+    features: { remoteControl: false },
     phase: 'ready', busy: false, failure: '', safeMode: false, home: '[temporary test home]', platform: 'darwin',
     version: '2.0.14-next', updates: { phase: 'idle', installable: true }, trayAvailable: true, notificationsAvailable: true, browserUrl: null, lan: null,
     recovery: { bundles: [{ bundleId: 'fixture-plugin', packageName: 'fixture-plugin', owner: 'profile', status: 'active', action: 'uninstall' }],
@@ -102,8 +116,8 @@ try {
         : null
     }
     if (command.type === 'switch') controlState.selected = command.name
-    if (command.type === 'features') controlState.features = command.features
     if (command.type === 'create') controlState.profiles.push(command.name)
+    if (command.type === 'features') controlState.features = command.features
   })
   await context.addInitScript(() => {
     window.desktopNext = { state: () => window.__nextTestState(), browserLinks: () => window.__nextTestBrowserLinks(), command: command => window.__nextTestCommand(command) }
@@ -165,9 +179,28 @@ try {
   await page.goto(streamBaseUrl)
   const collapse = page.getByRole('button', { name: /^(收起侧边栏|Collapse sidebar)$/ })
   const reopen = page.locator('[data-sidebar-header-controls]').getByRole('button', { name: /^(打开侧边栏|Open sidebar)$/ })
-  const drag = page.locator('[data-conversation-title-row], :has(> [data-shell-overlay]) > :has([data-plugin-panel])')
-  const dragRegion = () => drag.evaluate(element => getComputedStyle(element,
-    element.hasAttribute('data-conversation-title-row') ? null : '::before').getPropertyValue('-webkit-app-region'))
+  const drag = page.locator('header[data-window-drag]:has([data-conversation-header-leading])')
+  // rc.1 derives every macOS drag row from an explicit `data-window-drag` mark and resets
+  // native regions for inert content, so a modal is checked by the absence of any drag row.
+  const assertNoDragRow = async message => {
+    const rows = await page.evaluate(() => [...document.querySelectorAll('[data-window-drag]')].map(element => ({
+      tag: element.tagName, cls: String(element.className), inert: element.closest('[inert]') !== null,
+      region: getComputedStyle(element).getPropertyValue('-webkit-app-region'),
+      width: element.getBoundingClientRect().width,
+    })))
+    assert.ok(rows.length > 0, message)
+    for (const row of rows) {
+      assert.ok(row.region !== 'drag' && (row.region === 'no-drag' || row.inert),
+        `${message}: ${JSON.stringify(row)}`)
+    }
+  }
+  const assertControlNotDraggable = async (locator, message) => {
+    const state = await locator.evaluate(element => ({
+      region: getComputedStyle(element).getPropertyValue('-webkit-app-region'),
+      inDragRow: element.closest('[data-window-drag]') !== null,
+    }))
+    assert.ok(state.region !== 'drag' && (!state.inDragRow || state.region === 'no-drag'), `${message}: ${JSON.stringify(state)}`)
+  }
   await collapse.waitFor({ state: 'visible' })
   assert.deepEqual(await page.evaluate(() => globalThis.__DSH_TRANSPORT__), { ownsHost: true, streamBaseUrl },
     'The official entry must execute its Desktop boot branch')
@@ -176,7 +209,7 @@ try {
   // notices may still appear when a persisted profile requests them.
   const welcome = page.getByRole('button', { name: /^(继续|Continue)$/ })
   if (await welcome.isVisible()) {
-    assert.equal(await dragRegion(), 'no-drag', 'Modal surfaces must not expose window drag regions')
+    await assertNoDragRow('Modal surfaces must not expose window drag regions')
     await welcome.click()
   }
   // Dismiss the optional Web credential dialog when present.
@@ -219,11 +252,11 @@ try {
       const frame = document.querySelector('[data-shell-overlay]').parentElement
       const columns = getComputedStyle(frame).gridTemplateColumns.split(' ').map(Number.parseFloat)
       const box = element.getBoundingClientRect()
-      const pseudo = element.hasAttribute('data-conversation-title-row') ? null : '::before'
-      const style = getComputedStyle(element, pseudo)
-      return { left: box.left, width: box.width, height: pseudo ? Number.parseFloat(style.height) : box.height, columns,
+      const style = getComputedStyle(element)
+      return { left: box.left, width: box.width, height: box.height, columns, marked: element.hasAttribute('data-window-drag'),
         region: style.getPropertyValue('-webkit-app-region') }
     })
+    assert.equal(geometry.marked, true)
     assert.equal(geometry.region, 'drag')
     assert.ok(geometry.left >= geometry.columns[0], JSON.stringify(geometry))
     assert.ok(geometry.left + geometry.width <= geometry.columns[0] + geometry.columns[1] + 1, JSON.stringify(geometry))
@@ -232,7 +265,7 @@ try {
   }
   const expand = async () => {
     await reopen.waitFor({ state: 'visible' })
-    assert.equal(await reopen.evaluate(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')), 'no-drag')
+    await assertControlNotDraggable(reopen, 'The collapsed-sidebar opener stays clickable')
     await reopen.click()
     await reopen.waitFor({ state: 'hidden' })
     await collapse.waitFor({ state: 'visible' })
@@ -249,7 +282,7 @@ try {
   // No Workspace picked yet: reuse the official header frame and both native controls.
   // 0.1.7 always mounts the persistent header and opens on a blank Session, so the frame is
   // identified by its own marker instead of the removed unbound-only empty-header marker.
-  assert.equal(await page.locator('[data-conversation-header]').count(), 1)
+  assert.equal(await drag.count(), 1)
   assert.equal(await page.locator('[data-conversation-header-leading]').count(), 1)
   await checkDrag()
   await collapse.click()
@@ -271,134 +304,21 @@ try {
   await page.getByRole('button', { name: /^(插件|Plugins)$/ }).click()
   await page.locator('[data-plugin-panel]').waitFor({ state: 'visible' })
   const controls = page.locator('[data-next-plugin-controls]')
-  await controls.waitFor({ state: 'visible' })
+  assert.equal(await controls.count(), 0, 'The Desktop must not add its own plugin overview controls')
+  // Bundles are managed on the official Plugins page: the two optional markets and the
+  // Agents Anywhere bridge stay selectable there.
   for (const name of ['dsh-community-market', 'dshmarket', '@agents-anywhere/dsh-bridge-next']) {
-    assert.equal(await page.locator(`[data-plugin-package="${name}"]`).count(), 0)
+    await page.locator(`[data-plugin-package="${name}"]`).waitFor()
   }
   assert.equal(await page.locator('[data-plugin-item="nonead-dsh-desktop-computer-use"]').count(), 0)
-  const markets = controls.getByRole('radiogroup', { name: /插件市场|Plugin market/ })
-  assert.equal(await markets.getByRole('radio').count(), 2)
-  const communityChoice = markets.getByRole('radio', { name: /dsh-community-market/ })
-  const dshChoice = markets.getByRole('radio', { name: /dsh-market/ })
-  const assertMarketStyles = async stage => {
-    assert.equal(await page.locator('#dsh-desktop-settings-styles').getAttribute('data-plugin'), 'nonead-dsh-desktop',
-      `Shared settings CSS belongs to Next ${stage}, never to whichever optional plugin loads next`)
-    const styles = await markets.getByRole('radio').evaluateAll(choices => choices.map(choice => ({
-      display: getComputedStyle(choice).display,
-      padding: getComputedStyle(choice).padding,
-      borderRadius: getComputedStyle(choice).borderRadius,
-    })))
-    assert.deepEqual(styles, Array(2).fill({ display: 'flex', padding: '13px 14px', borderRadius: '10px' }),
-      `Market choices retain their stylesheet ${stage}`)
-  }
-  await assertMarketStyles('on initial load')
-  await communityChoice.getByText('DSH Desktop 内置的开放插件市场，支持添加和选择自定义插件数据源。').waitFor()
-  assert.equal(await dshChoice.getByRole('link', { name: 'awesome-dsh-plugin', exact: true }).count(), 1)
-  const waitSelected = async choice => {
-    await page.waitForFunction(selector => {
-      const choice = document.querySelector(selector)
-      return choice?.getAttribute('aria-checked') === 'true' && choice.getAttribute('aria-disabled') !== 'true'
-    }, choice)
-  }
-  await communityChoice.click({ position: { x: 10, y: 10 } })
-  await waitSelected('[data-next-markets] [role="radio"]:first-child')
-  await assertMarketStyles('after enabling Community Market')
-  const marketFooter = footer.getByRole('button', { name: /插件市场|Plugin market/ })
-  await marketFooter.waitFor()
-  // Exercise pointer selection and optional-plugin teardown before AA can load
-  // and accidentally claim an untagged settings sheet for its own lifetime.
-  await dshChoice.click({ position: { x: 10, y: 10 } })
-  await waitSelected('[data-next-markets] [role="radio"]:last-child')
-  await assertMarketStyles('after the first pointer switch')
-  await communityChoice.click({ position: { x: 10, y: 10 } })
-  await waitSelected('[data-next-markets] [role="radio"]:first-child')
-  await assertMarketStyles('after unloading the first dsh-market instance')
-  await marketFooter.waitFor()
-  const remote = controls.getByRole('switch', { name: /启用远程控制|Enable remote control/ })
-  const remoteGear = controls.locator('[data-next-remote-control]').getByRole('button', { name: /^(打开面板|Open panel)$/ })
-  assert.equal(await remote.isChecked(), false)
-  assert.equal(await remoteGear.isDisabled(), true)
-  await remote.click()
-  await waitSelected('[data-next-remote-control] [role="switch"]')
-  await footer.getByRole('button', { name: /^(远程控制|Remote Control|手机连接|Mobile connection)$/ }).waitFor()
-  await remoteGear.click()
-  const remoteDialog = page.getByRole('dialog', { name: /^(远程控制|Remote Control|手机连接|Mobile connection|Agents Anywhere)$/ })
-  await remoteDialog.waitFor()
-  assert.equal(await remoteDialog.getByRole('tablist', { name: '连接管理' }).count(), 1)
-  assert.equal(await context.pages().length, 1)
-  await remoteDialog.getByRole('button', { name: /^(关闭远程控制|Close Remote Control|关闭手机连接)$/ }).click()
-  await remoteDialog.waitFor({ state: 'hidden' })
-  await dshChoice.focus()
-  // The Plugins page reloads its bundle list after the Remote Control dialog closes and
-  // locks every choice until the Host answers; a keypress inside that window is ignored
-  // by design, so wait for the focused choice to be actionable before pressing.
-  await page.waitForFunction(() => {
-    const choice = document.querySelector('[data-next-markets] [role="radio"]:last-child')
-    return document.activeElement === choice && choice.getAttribute('aria-disabled') !== 'true'
-  })
-  await dshChoice.press('Space')
-  await waitSelected('[data-next-markets] [role="radio"]:last-child')
-  await assertMarketStyles('after switching to dsh-market')
-  assert.equal(await communityChoice.getAttribute('aria-checked'), 'false')
-  assert.equal(await remote.isChecked(), true)
-  await marketFooter.waitFor({ state: 'hidden' })
-  await openSettingsPanel()
-  await page.getByRole('dialog').getByRole('button', { name: /^(插件市场|Plugin Market)$/ }).click()
-  // Exercise the real third-party page, not just its registration or toggle. Older
-  // dshmarket bundles reference removed icon exports and crash only when rendered.
-  await page.locator('[data-dsh-market-root]').waitFor({ state: 'visible' })
-  assert.ok(await page.locator('[data-dsh-market-root] svg').count() > 0)
-  assert.deepEqual(errors, [])
-  await page.getByRole('button', { name: /^(关闭|Close)$/ }).click()
-  await assertMarketStyles('after opening and closing dsh-market')
-  await communityChoice.click({ position: { x: 10, y: 10 } })
-  await waitSelected('[data-next-markets] [role="radio"]:first-child')
-  await assertMarketStyles('after switching back to Community Market')
-  assert.equal(await dshChoice.getAttribute('aria-checked'), 'false')
-  assert.equal(await remote.isChecked(), true)
-  await marketFooter.waitFor()
-  // A failed Host mutation must leave the current market visibly selected.
-  await context.route('**/api/pluginManager/setBundleEnabled', async route => {
-    const request = route.request().postDataJSON()
-    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ type: 'server-response', rpcId: request.rpcId,
-      result: { ok: true, value: { changed: false, application: 'failed', stage: 'enable', target: 'dshmarket',
-        error: { code: 'operation-error', diagnostic: 'Fixture: market change rejected' } } },
-    }) })
-  }, { times: 1 })
-  await dshChoice.click({ position: { x: 10, y: 10 } })
-  await controls.getByRole('alert').getByText('Fixture: market change rejected', { exact: false }).waitFor()
-  assert.equal(await communityChoice.getAttribute('aria-checked'), 'true')
-  await controls.getByRole('button', { name: /^(重试|Retry)$/ }).click()
-  await controls.getByRole('alert').waitFor({ state: 'hidden' })
-  // Computer Use is a kernel optional bundle toggled in the official plugin page; the Desktop controls
-  // must not render a second panel for it.
-  assert.equal(await controls.locator('[data-next-computer-use]').count(), 0,
-    'Computer Use belongs to the kernel optional bundle, not to the Desktop plugin controls')
-  const firstGroup = page.locator('[data-plugin-group]').first()
-  const topBox = await controls.boundingBox()
-  const groupBox = await firstGroup.boundingBox()
-  assert.ok(topBox.y + topBox.height <= groupBox.y, 'Special controls belong above ordinary plugin groups')
-  assert.ok(Math.abs(topBox.x - groupBox.x) < 1 && Math.abs(topBox.width - groupBox.width) < 1,
-    'Overview controls must fill the same content width as the official plugin list')
-  const remoteBox = await controls.locator('[data-next-remote-control]').boundingBox()
-  const cuaBox = await cuaSettings.boundingBox()
-  assert.ok(cuaBox.y >= remoteBox.y + remoteBox.height, 'Remote control and Computer Use must be stacked vertically')
-  assert.equal(cuaBox.x, remoteBox.x)
-  const permissionGear = cuaSettings.getByRole('button', { name: /^(权限设置|Permission settings)$/ })
-  assert.match((await permissionGear.textContent()).trim(), /^(权限设置|Permission settings)$/, 'Permissions uses a visible, accessible action label')
-  const switchBox = await cuaSwitch.boundingBox()
-  const gearBox = await permissionGear.boundingBox()
-  assert.ok(Math.abs(gearBox.y + gearBox.height / 2 - switchBox.y - switchBox.height / 2) < 1)
-  assert.ok(switchBox.x >= gearBox.x + gearBox.width && switchBox.x - gearBox.x - gearBox.width <= 12,
-    'The permission action must sit immediately to the left of the Computer Use switch')
-  await page.locator('[data-plugin-panel]').evaluate(element => { for (let node = element; node; node = node.parentElement) node.scrollTop = 0 })
-  await page.screenshot({ path: join(screenshots, 'plugin-controls.png'), animations: 'disabled' })
-  await permissionGear.click()
+  await page.screenshot({ path: join(screenshots, 'plugins-page.png'), animations: 'disabled' })
+  // Permissions stay reachable from the Desktop settings launcher.
+  await page.evaluate(() => window.__nextTestOpenSettings('permissions'))
   const permissionDialog = page.getByRole('dialog', { name: /^(系统权限|System permissions)$/ })
   await permissionDialog.getByRole('group', { name: /屏幕录制|Screen recording/ }).getByText(/未授权|Not granted/).waitFor()
   assert.equal(await permissionDialog.getByRole('group').count(), 3)
   assert.ok(permissionActions.every(item => item.action === 'query'), 'Opening the dialog must never prompt for permissions')
-  assert.equal(await dragRegion(), 'no-drag')
+  await assertNoDragRow('Modal surfaces must not expose window drag regions')
   await page.screenshot({ path: join(screenshots, 'plugin-permissions.png'), animations: 'disabled' })
   await permissionDialog.press('Escape')
   await permissionDialog.waitFor({ state: 'hidden' })
@@ -410,12 +330,37 @@ try {
   assert.ok(permissionActions.every(item => item.action === 'query'))
   await permissionDialog.press('Escape')
   await permissionDialog.waitFor({ state: 'hidden' })
-  await checkDrag()
+  // The Plugins page has no conversation header; its chrome rows are checked by checkPluginHeader below.
   const refresh = page.getByRole('button', { name: /^(刷新|Refresh)$/ })
-  assert.equal(await refresh.evaluate(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')), 'no-drag')
+  await assertControlNotDraggable(refresh, 'The plugin refresh control stays clickable')
   await refresh.click()
   const pluginPanel = page.locator('[data-plugin-panel]')
-  const pluginHeader = page.locator('[data-plugin-page-header="list"]')
+  const pluginHeader = page.locator('[data-plugin-bar] > header[data-window-drag]')
+  const pluginScroll = page.locator('[data-plugin-body]')
+  const pluginDetailTop = page.locator('[data-plugin-detail] > [data-window-drag], [data-plugin-item-detail] > [data-window-drag]')
+  // rc.1 gives every chrome row an explicit `data-window-drag` mark whose own box is its
+  // draggable geometry: the plugin list header lives in the sticky bar, the detail page
+  // in its own top row, and both must keep the mark and computed drag region.
+  const checkPluginHeader = async header => {
+    const geometry = await header.evaluate(element => {
+      const panel = element.closest('[data-plugin-panel]')
+      const frame = document.querySelector('[data-shell-overlay]').parentElement
+      const columns = getComputedStyle(frame).gridTemplateColumns.split(' ').map(Number.parseFloat)
+      const box = element.getBoundingClientRect()
+      const pageBox = panel.getBoundingClientRect()
+      const style = getComputedStyle(element)
+      return { left: box.left, top: box.top, width: box.width, height: box.height,
+        pageLeft: pageBox.left, pageTop: pageBox.top, pageWidth: panel.clientWidth,
+        region: style.getPropertyValue('-webkit-app-region'), marked: element.hasAttribute('data-window-drag') }
+    })
+    assert.equal(geometry.marked, true, JSON.stringify(geometry))
+    assert.equal(geometry.region, 'drag', JSON.stringify(geometry))
+    assert.ok(geometry.width > 300 && geometry.height > 0, JSON.stringify(geometry))
+    assert.ok(geometry.left >= geometry.pageLeft - 1
+      && geometry.left + geometry.width <= geometry.pageLeft + geometry.pageWidth + 1, JSON.stringify(geometry))
+    assert.ok(geometry.top >= geometry.pageTop - 1, JSON.stringify(geometry))
+    return geometry
+  }
   const checkPluginReopen = async () => {
     await reopen.waitFor({ state: 'visible' })
     await page.waitForFunction(() => Number.parseFloat(getComputedStyle(document.querySelector('[data-shell-overlay]').parentElement).gridTemplateColumns) === 0)
@@ -426,110 +371,85 @@ try {
     const geometry = await reopen.evaluate(button => {
       const box = button.getBoundingClientRect()
       return { x: box.x, y: box.y, width: box.width, height: box.height,
-        inPageHeader: !!button.closest('[data-plugin-page-header]'),
+        inDragRow: !!button.closest('[data-window-drag]'),
         clickable: button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)),
         region: getComputedStyle(button).getPropertyValue('-webkit-app-region') }
     })
     // 0.1.7 positions that seat itself (`.leadingSeat` at top 11px / left 88px), so the seat's own
     // offset now decides the placement instead of Desktop's `[data-plugin-sidebar-control]` rule.
-    assert.deepEqual(geometry, { x: 88, y: 11, width: 28, height: 28,
-      inPageHeader: false, clickable: true, region: 'no-drag' },
-    'The official toggle stays beside the native traffic lights, independently of the centered content and scrolling')
+    assert.equal(geometry.x, 88)
+    assert.equal(geometry.y, 11)
+    assert.equal(geometry.width, 28)
+    assert.equal(geometry.height, 28)
+    assert.equal(geometry.clickable, true)
+    assert.ok(geometry.region !== 'drag' && (!geometry.inDragRow || geometry.region === 'no-drag'), JSON.stringify(geometry))
   }
-  const checkPluginCaption = async () => {
-    const geometry = await drag.evaluate(column => {
-      const panel = column.querySelector('[data-plugin-panel]')
-      const header = panel.querySelector('[data-plugin-page-header]')
-      const box = column.getBoundingClientRect()
-      const pageBox = panel.getBoundingClientRect()
-      const style = getComputedStyle(column, '::before')
-      return { left: box.left, top: box.top, width: Number.parseFloat(style.width), height: Number.parseFloat(style.height),
-        pageLeft: pageBox.left, pageTop: pageBox.top, pageWidth: panel.clientWidth,
-        insetTop: style.top, insetLeft: style.left, insetRight: style.right,
-        region: style.getPropertyValue('-webkit-app-region'), pointerEvents: style.pointerEvents,
-        background: style.backgroundColor, headerPosition: getComputedStyle(header).position,
-        headerRegion: getComputedStyle(header).getPropertyValue('-webkit-app-region') }
-    })
-    assert.equal(geometry.region, 'drag')
-    assert.ok(Math.abs(geometry.left - geometry.pageLeft) <= 1, JSON.stringify(geometry))
-    assert.ok(Math.abs(geometry.top - geometry.pageTop) < 1, JSON.stringify(geometry))
-    assert.ok(Math.abs(geometry.width - geometry.pageWidth) < 1, JSON.stringify(geometry))
-    assert.equal(geometry.height, 52)
-    assert.deepEqual([geometry.insetTop, geometry.insetLeft, geometry.insetRight], ['0px', '0px', '0px'])
-    assert.equal(geometry.pointerEvents, 'none', 'The caption must not intercept DOM clicks')
-    assert.equal(geometry.background, 'rgba(0, 0, 0, 0)', 'The caption must not paint over page content')
-    assert.equal(geometry.headerPosition, 'static', 'Keep the official header in normal document flow')
-    assert.equal(geometry.headerRegion, 'drag', 'rc.2 keeps the official plugin header as a data-window-drag row')
-  }
-  await checkPluginCaption()
+  await checkPluginHeader(pluginHeader)
   const titleBox = await pluginHeader.getByRole('heading', { level: 1 }).boundingBox()
-  const contentBox = await controls.boundingBox()
+  const contentBox = await page.locator('[data-plugin-group]').first().boundingBox()
   assert.ok(Math.abs(titleBox.x - contentBox.x) < 1, 'The official plugin title stays aligned with its content')
-  // 0.1.7 pads the official plugin page head by `--dsh-frame-top-clearance` (48px on darwin),
-  // so the title now clears the caption band instead of scrolling underneath it.
+  // The official page head pads by `--dsh-frame-top-clearance` (48px on darwin), so the
+  // title keeps at least its 28px inset and clears the window drag strip.
   const frameClearance = await page.evaluate(() =>
     Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dsh-frame-top-clearance')) || 0)
-  assert.equal(titleBox.y, 28 + frameClearance, 'The caption must preserve the official title position')
+  assert.ok(titleBox.y >= 28 + frameClearance - 1, 'The official plugin title clears the window drag strip')
   await page.setViewportSize({ width: 1800, height: 840 })
-  await checkPluginCaption()
-  assert.ok(Math.abs((await pluginHeader.getByRole('heading', { level: 1 }).boundingBox()).x - (await controls.boundingBox()).x) < 1,
+  await checkPluginHeader(pluginHeader)
+  assert.ok(Math.abs((await pluginHeader.getByRole('heading', { level: 1 }).boundingBox()).x - (await page.locator('[data-plugin-group]').first().boundingBox()).x) < 1,
     'A wide window keeps the title aligned with the centered content column')
   const addPlugin = page.getByRole('button', { name: /^(添加插件|Add plugin)$/ })
-  assert.equal(await addPlugin.evaluate(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')), 'no-drag')
+  await assertControlNotDraggable(addPlugin, 'The add-plugin control stays clickable')
   await addPlugin.click()
   await page.getByRole('dialog').waitFor()
   await page.getByRole('dialog').press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
   await page.setViewportSize({ width: 1280, height: 480 })
   const beforeScroll = await pluginHeader.boundingBox()
-  await pluginPanel.evaluate(element => { element.scrollTop = 220 })
-  const scrollTop = await pluginPanel.evaluate(element => element.scrollTop)
+  await pluginScroll.evaluate(element => { element.scrollTop = 220 })
+  const scrollTop = await pluginScroll.evaluate(element => element.scrollTop)
   assert.ok(scrollTop > 0)
-  assert.ok(Math.abs((await pluginHeader.boundingBox()).y - beforeScroll.y + scrollTop) < 1,
-    'The official plugin header keeps its original scrolling behavior')
-  await checkPluginCaption()
-  // Scroll a real control into the fixed caption, then exercise its dialog.
-  const remoteGearY = (await remoteGear.boundingBox()).y
-  await pluginPanel.evaluate((element, delta) => { element.scrollTop += delta }, remoteGearY - 16)
-  assert.ok((await remoteGear.boundingBox()).y < 52)
-  assert.equal(await remoteGear.evaluate(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')), 'no-drag')
-  await remoteGear.click()
-  await remoteDialog.waitFor()
-  await remoteDialog.getByRole('button', { name: /^(关闭远程控制|Close Remote Control|关闭手机连接)$/ }).click()
+  assert.ok(Math.abs((await pluginHeader.boundingBox()).y - beforeScroll.y) < 1,
+    'The official plugin header stays pinned to the top of the scroll viewport')
+  await checkPluginHeader(pluginHeader)
+  // Scroll a real plugin row into the header strip and confirm it stays clickable there.
+  const firstItem = page.locator('[data-plugin-item]').first()
+  const firstItemY = (await firstItem.boundingBox()).y
+  await pluginScroll.evaluate((element, delta) => { element.scrollTop += delta }, firstItemY - 16)
+  assert.ok((await firstItem.boundingBox()).y < 52)
   await page.screenshot({ path: join(screenshots, 'plugins-scrolled.png'), animations: 'disabled' })
-  await pluginPanel.evaluate(element => { element.scrollTop = 0 })
+  await pluginScroll.evaluate(element => { element.scrollTop = 0 })
   await page.setViewportSize({ width: 1280, height: 840 })
   await page.locator('[data-plugin-item]').first().getByRole('button').first().click()
-  const detailHeader = page.locator('[data-plugin-page-header="detail"]')
+  const detailHeader = pluginDetailTop
   await detailHeader.waitFor()
-  await checkPluginCaption()
+  await checkPluginHeader(detailHeader)
   await collapse.click()
-  await checkPluginCaption()
+  await checkPluginHeader(detailHeader)
   await checkPluginReopen()
   await expand()
-  await detailHeader.click()
-  await controls.waitFor({ state: 'visible' })
+  await detailHeader.getByRole('button').first().click()
+  await page.locator('[data-plugin-group]').first().waitFor({ state: 'visible' })
   await collapse.click()
   for (const width of [1800, 800, 1280]) {
     await page.setViewportSize({ width, height: 840 })
-    await checkPluginCaption()
+    await checkPluginHeader(pluginHeader)
     await checkPluginReopen()
     assert.ok(await pluginPanel.evaluate(panel => Math.abs(panel.querySelector('h1').getBoundingClientRect().x
-      - panel.querySelector('[data-next-plugin-controls]').getBoundingClientRect().x) < 1),
+      - panel.querySelector('[data-plugin-group]').getBoundingClientRect().x) < 1),
       'Collapsing the sidebar must not shift the official title away from its content')
     if (width === 800) await page.screenshot({ path: join(screenshots, 'plugins-collapsed-narrow.png'), animations: 'disabled' })
   }
   await addPlugin.click()
   await page.getByRole('dialog').waitFor()
-  assert.equal(await dragRegion(), 'no-drag')
+  await assertNoDragRow('Modal surfaces must not expose window drag regions')
   assert.equal(await page.evaluate(() => !!document.elementFromPoint(102, 26)?.closest('[data-plugin-sidebar-control]')), false,
     'The fixed sidebar toggle must not sit above a modal')
   await page.getByRole('dialog').press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
   await page.screenshot({ path: join(screenshots, 'plugins-collapsed.png'), animations: 'disabled' })
   await page.setViewportSize({ width: 1280, height: 480 })
-  await pluginPanel.evaluate(element => { element.scrollTop = 220 })
-  assert.ok(await pluginPanel.evaluate(element => element.scrollTop) > 0)
+  await pluginScroll.evaluate(element => { element.scrollTop = 220 })
+  assert.ok(await pluginScroll.evaluate(element => element.scrollTop) > 0)
   await checkPluginReopen()
   await expand()
   await page.setViewportSize({ width: 1280, height: 840 })
@@ -538,12 +458,12 @@ try {
   await collapse.click()
   await expand()
   // Selecting a real temporary Workspace mounts the normal strict-Session header.
-  const emptyHeaderClass = await page.locator('[data-conversation-header]').getAttribute('class')
+  const emptyHeaderClass = await drag.getAttribute('class')
   await page.getByRole('button', { name: /^(选择工作区|Select workspace)$/ }).click()
-  await page.locator('[data-conversation-header]').waitFor()
-  assert.equal(await page.locator('[data-conversation-header]').getAttribute('class'), emptyHeaderClass,
+  await drag.waitFor()
+  assert.equal(await drag.getAttribute('class'), emptyHeaderClass,
     'The unbound and blank Session states share the exact official header frame')
-  assert.equal(await page.locator('[data-conversation-header]').count(), 1)
+  assert.equal(await drag.count(), 1)
   await checkDrag()
   await collapse.click()
   await reopen.waitFor({ state: 'visible' })
@@ -554,7 +474,10 @@ try {
   // Other platforms retain their own native chrome; no macOS drag region leaks through.
   for (const platform of ['win32', 'linux']) {
     await page.evaluate(value => { document.documentElement.dataset.platform = value }, platform)
-    assert.notEqual(await dragRegion(), 'drag')
+    const regions = await page.evaluate(() => [...document.querySelectorAll('[data-window-drag]')]
+      .map(element => getComputedStyle(element).getPropertyValue('-webkit-app-region')))
+    assert.ok(regions.every(region => region !== 'drag'),
+      'Other platforms retain their own native chrome; no macOS drag region leaks through')
     await reopen.waitFor({ state: 'hidden' })
   }
   await page.evaluate(() => { document.documentElement.dataset.platform = 'darwin' })
@@ -573,18 +496,7 @@ try {
   assert.equal(controlCommands.at(-1).type, 'restart-recovery')
   await page.getByRole('button', { name: /^(桌面设置|Desktop settings)$/ }).click()
   const settings = page.locator('[data-next-desktop-settings]')
-  await settings.getByRole('heading', { name: /^(DSH Desktop 设置|DSH Desktop Settings)$/ }).waitFor()
-  const pluginNotice = settings.locator('[data-next-plugin-settings-notice]')
-  await pluginNotice.getByText('插件市场和远程控制设置已移至插件页面。', { exact: true }).waitFor()
-  await page.screenshot({ path: join(screenshots, 'desktop-plugin-settings-notice.png'), animations: 'disabled' })
-  await pluginNotice.getByRole('button', { name: /^(前往插件页面|Go to Plugins)$/ }).click()
-  await page.getByRole('dialog', { name: /^(设置|Settings)$/ }).waitFor({ state: 'hidden' })
-  await page.locator('[data-plugin-panel]').waitFor({ state: 'visible' })
-  await controls.waitFor({ state: 'visible' })
-  assert.equal(await context.pages().length, 1, 'Leaving Settings for Plugins must reuse the main window')
-  await openSettingsPanel()
-  await page.getByRole('button', { name: /^(桌面设置|Desktop settings)$/ }).click()
-  await settings.getByRole('heading', { name: /^(DSH Desktop 设置|DSH Desktop Settings)$/ }).waitFor()
+  await settings.getByRole('heading', { name: /^(Nonead DSH Desktop 设置|Nonead DSH Desktop settings)$/ }).waitFor()
   assert.equal(await settings.locator('nav').count(), 0)
   const updateSection = settings.locator('[data-next-updates]')
   await updateSection.getByRole('button', { name: /检查更新|Check for updates/ }).click()
@@ -768,6 +680,9 @@ try {
   if (await webWelcome.isVisible()) await webWelcome.click()
   // The rc.2 Web entry can open directly when the default model is available.
   await webPage.getByRole('button', { name: /^(稍后配置|Configure later)$/ }).click({ timeout: 2_000 }).catch(() => {})
+  // A Web entry without a configured model shows the getting-started dialog, which closes directly.
+  const webDialog = webPage.locator('[aria-modal=true]')
+  if (await webDialog.isVisible()) await webDialog.getByRole('button', { name: /^(关闭|Close)$/ }).click()
   await webPage.locator('[aria-modal=true]').waitFor({ state: 'hidden' })
   await openSettingsPanel(webPage)
   assert.equal(await webPage.locator('.dshDesktopNativeActions').count(), 0)
@@ -778,7 +693,7 @@ try {
   assert.equal(await webPage.locator('#dsh-desktop-sidebar-footer-styles').count(), 0)
   await webPage.getByRole('button', { name: /^(关闭|Close)$/ }).click()
   await webPage.getByRole('button', { name: /^(插件|Plugins)$/ }).click()
-  await webPage.locator('[data-next-plugin-controls]').waitFor()
+  await webPage.locator('[data-plugin-panel]').waitFor()
   assert.equal(await webPage.locator('[data-next-computer-use]').count(), 0,
     'Computer Use is provided by the kernel optional bundle, not by the Desktop panel')
   await verifyWebBrowserFallback(webPage)
@@ -798,15 +713,17 @@ try {
     mkdirSync(screenshots, { recursive: true })
     await page.screenshot({ path: join(screenshots, 'failure.png') }).catch(capture => console.error(capture.message))
     console.error(await page.evaluate(() => {
-      const controls = document.querySelector('[data-conversation-title-row], [data-plugin-page-header]')
+      const controls = document.querySelector('header[data-window-drag], [data-plugin-bar], [data-plugin-detail] > [data-window-drag]')
       const parents = []
       for (let node = controls; node && parents.length < 5; node = node.parentElement) {
         parents.push({ tag: node.tagName, class: node.className, display: getComputedStyle(node).display,
           columns: getComputedStyle(node).gridTemplateColumns, attributes: [...node.attributes].map(a => [a.name, a.value]) })
       }
+      const drags = [...document.querySelectorAll('[data-window-drag]')].map(element => { const box = element.getBoundingClientRect()
+        return { tag: element.tagName, cls: String(element.className), x: box.x, y: box.y, w: box.width, h: box.height } })
       return { platform: document.documentElement.dataset.platform,
         headers: document.querySelectorAll('[data-conversation-header-leading]').length,
-        dialogs: document.querySelectorAll('[aria-modal=true]').length, parents }
+        dialogs: document.querySelectorAll('[aria-modal=true]').length, drags, parents }
     }))
   }
   throw error

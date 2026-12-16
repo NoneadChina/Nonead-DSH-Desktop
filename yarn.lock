@@ -36,7 +36,7 @@ __metadata:
 
 "@agents-anywhere/dsh-bridge-next@patch:@agents-anywhere/dsh-bridge-next@file%3Avendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r0c34cb43.tgz#./patches/agents-anywhere-connector-httpx.patch::locator=deepseek-harness-desktop%40workspace%3A.":
   version: 2.2.0-desktop.caa12e7a2c181.r0c34cb43
-  resolution: "@agents-anywhere/dsh-bridge-next@patch:@agents-anywhere/dsh-bridge-next@file%3Avendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r0c34cb43.tgz%23vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r0c34cb43.tgz%3A%3Ahash=17ebe1&locator=deepseek-harness-desktop%2540workspace%253A.#./patches/agents-anywhere-connector-httpx.patch::version=2.2.0-desktop.caa12e7a2c181.r0c34cb43&hash=41a0a2&locator=deepseek-harness-desktop%40workspace%3A."
+  resolution: "@agents-anywhere/dsh-bridge-next@patch:@agents-anywhere/dsh-bridge-next@file%3Avendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r0c34cb43.tgz%23vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r0c34cb43.tgz%3A%3Ahash=17ebe1&locator=deepseek-harness-desktop%2540workspace%253A.#./patches/agents-anywhere-connector-httpx.patch::version=2.2.0-desktop.caa12e7a2c181.r0c34cb43&hash=70a3d7&locator=deepseek-harness-desktop%40workspace%3A."
   dependencies:
     "@dataiku/uv": "npm:0.12.0"
     clsx: "npm:2.1.1"
@@ -50,7 +50,7 @@ __metadata:
     "@deepseek-ai/dsh-typert-protocol": 0.3.0-rc.1
     "@deepseek-ai/schemastery": ~3.18.4 || ~3.19.0
     react: ^18.3.1
-  checksum: 10c0/096b30588272f41f5ff79fa16d6e068dfa72c262de3d10e90c7441327e9511be6dd09a52b7831c4cf9403442cfde30c39fbb3a2d2e24c6f5456cb3c8e13f267f
+  checksum: 10c0/f6b8ca387690c91afb438b3772471b23e7fd1f9fe5018206d47bce9802cbe670d24df490594e2edf7ed963af314b78347801e72429283fa0d77ed9f3dabd28b8
   languageName: node
   linkType: hard
 

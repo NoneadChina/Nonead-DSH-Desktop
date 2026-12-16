@@ -21,8 +21,10 @@
 - 工具链：`@deepseek-ai/cordis` 升到 4.2.0、`@deepseek-ai/schemastery` 升到 3.20.0，cordis 插件家族（`-loader`、`-include`、`-group`、`-timer`）升到 1.2.0 / 1.3.0 稳定版，tarball 由 `vendor/cordis/` 提供并逐个校验 integrity，不再需要 alpha 选择器。
 - 补丁：25 个桌面定制补丁全部重定基到 `@0.3.0-rc.1` 并通过正向应用校验；其中 23 个脚本化重放，2 个按新产物手工端口（宽表滚动条常显规则、inspector 的 chunk 重挂）。
 - 随包市场：`dshmarket` 升到 1.88.1，补丁补回「把宿主内置的市场版本交给更新检查」的调用点，空 Profile 与未装市场的 Profile 都能看到市场更新。
-- Agents Anywhere：桥按 rc.1 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r0c34cb43`。
+- Agents Anywhere：Beta 通道的桥按 rc.1 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r0c34cb43`；稳定端同样携带该桥，并在桌面设置的「远程控制」分组与首次引导的远程控制页提供启用开关（默认关闭），状态目录与 Beta 共享。
 - Computer Use：桌面不再自带 CUA driver，改为内核的 Profile 开关（`@deepseek-ai/dsh-cua-bundle`，Windows 走 `dsh-cua-windows`、macOS 走 `dsh-cua-macos`）；桌面只负责在 `dsh.profile.bundles` 里增删这一项，用户自己的 `cordis.patch.yml` 不参与。
+- 插件市场：桌面端不再提供市场切换开关与远程控制卡片，Community Market 与 dshmarket 两个随包市场统一在官方插件页管理；旧的功能开关文件仅作为远程控制选择的只读兼容保留，市场字段不再读取。
+- 首次引导：五页保留欢迎、插件市场、远程控制、Computer Use、恢复说明；仅远程控制页提供「启用远程控制」开关，其余页面为纯介绍，完成时保存远程控制与 Computer Use 选择。
 
 ## 2.3.8 — 2026-12-06
 

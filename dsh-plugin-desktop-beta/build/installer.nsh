@@ -83,8 +83,13 @@ LangString dshCannotCloseAppUninstallHint  1046 "Feche-o manualmente e execute o
 ; Exact-image match by file name, independent of the install directory, so a previous
 ; version installed elsewhere is found too. Contract: the return value is 0 when the
 ; application runs, non-zero otherwise.
+;
+; Match Get-Process results by ProcessName (+ .exe) instead of .Path: the NSIS
+; installer/uninstaller is 32-bit, so $SYSDIR resolves to SysWOW64 PowerShell, whose
+; Get-Process cannot read .Path of a 64-bit process (it is null), which made detection
+; miss Electron entirely. ProcessName matching has no such bitness restriction.
 !macro dshInstallerFindApp _RETURN
-  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "if ((Get-Process | Where-Object { $$_.Path -and [System.IO.Path]::GetFileName($$_.Path) -ieq '${APP_EXECUTABLE_FILENAME}' }).Count -gt 0) { exit 0 } else { exit 1 }"`
+  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "if ((Get-Process | Where-Object { ($$_.ProcessName + '.exe') -ieq '${APP_EXECUTABLE_FILENAME}' }).Count -gt 0) { exit 0 } else { exit 1 }"`
   Pop ${_RETURN}
   ${if} ${_RETURN} != 0
     ; PowerShell can be missing or blocked by execution policy, and Get-Process cannot read the
@@ -102,15 +107,17 @@ LangString dshCannotCloseAppUninstallHint  1046 "Feche-o manualmente e execute o
 
 !macro dshInstallerKillApp _FORCE
   ${if} ${_FORCE} == 1
-    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "Get-Process | Where-Object { $$_.Path -and [System.IO.Path]::GetFileName($$_.Path) -ieq '${APP_EXECUTABLE_FILENAME}' } | Stop-Process -Force"`
+    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "Get-Process | Where-Object { ($$_.ProcessName + '.exe') -ieq '${APP_EXECUTABLE_FILENAME}' } | Stop-Process -Force"`
   ${else}
     ; Stop-Process without -Force still terminates the process tree gracefully enough for
     ; Electron, which has no window message loop to close from here.
-    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "Get-Process | Where-Object { $$_.Path -and [System.IO.Path]::GetFileName($$_.Path) -ieq '${APP_EXECUTABLE_FILENAME}' } | Stop-Process"`
+    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "Get-Process | Where-Object { ($$_.ProcessName + '.exe') -ieq '${APP_EXECUTABLE_FILENAME}' } | Stop-Process"`
   ${endIf}
   Pop $0
-  ; Fallback for hosts where PowerShell is blocked by policy.
-  nsExec::Exec `taskkill /IM "${APP_EXECUTABLE_FILENAME}" /F /FI "USERNAME eq %USERNAME%"`
+  ; Fallback for hosts where PowerShell is blocked by policy. Do NOT filter by
+  ; %USERNAME%: nsExec runs taskkill without cmd, so the literal "%USERNAME%" never
+  ; expands and the filter matches nothing. The image name is already product-specific.
+  nsExec::Exec `taskkill /IM "${APP_EXECUTABLE_FILENAME}" /F`
   Pop $0
 !macroend
 
@@ -169,13 +176,15 @@ LangString dshCannotCloseAppUninstallHint  1046 "Feche-o manualmente e execute o
 ; Language selection (requirement: follow the Windows display language, and only ask when
 ; it cannot be resolved to one of the 8 bundled languages).
 ;
-; $LANGUAGE must not be trusted here. NSIS only knows the language files compiled into the
-; installer, and when the system language is not among them it silently falls back to the
-; first compiled one - so a system in a language we do not ship looks exactly like that
-; first language and the selector would never appear. GetUserDefaultUILanguage asks Windows
-; for the real per-user UI language instead (1033 en-US, 2052 zh-CN, 1041 ja-JP, 3082 es-ES,
-; 1036 fr-FR, 1031 de-DE, 1049 ru-RU, 1046 pt-BR - the LCIDs electron-builder maps the 8
-; `installerLanguages` entries to, es_ES being SpanishInternational and pt_BR PortugueseBR).
+; System::Call's `.rN` writes the NSIS register variable `$N` (not `$RN`), so the old
+; GetUserDefaultUILanguage() result in `$0` was never read by the `$R0` checks and the
+; selector was shown on every run. Match on the primary language id (the low 10 bits) so
+; regional variants (en-GB, es-MX, fr-CA, pt-PT, ...) still resolve to the bundled
+; language instead of falling through to the prompt.
+;
+; `$LANGUAGE` values are the exact LCIDs electron-builder maps the 8 `installerLanguages`
+; entries to: 2052 zh-CN, 1033 en-US, 1041 ja-JP, 3082 es-ES, 1036 fr-FR, 1031 de-DE,
+; 1049 ru-RU, 1046 pt-BR (es_ES is SpanishInternational, pt_BR PortugueseBR).
 ;
 ; The hook is named preInit because that is the name templates/nsis/installer.nsi:56 inserts
 ; inside .onInit, ahead of its own DISPLAY_LANG_SELECTOR branch at :60. It runs after
@@ -185,32 +194,91 @@ LangString dshCannotCloseAppUninstallHint  1046 "Feche-o manualmente e execute o
 ; this, silent installs are skipped inside MUI_LANGDLL_DISPLAY, and the elevated inner
 ; instance is skipped so one run never asks twice.
 ; ---------------------------------------------------------------------------
+!macro dshInstallerValidateBundledLanguage _VALUE _FOUND
+  StrCpy ${_FOUND} 0
+  ${if} ${_VALUE} == 2052
+  ${OrIf} ${_VALUE} == 1033
+  ${OrIf} ${_VALUE} == 1041
+  ${OrIf} ${_VALUE} == 3082
+  ${OrIf} ${_VALUE} == 1036
+  ${OrIf} ${_VALUE} == 1031
+  ${OrIf} ${_VALUE} == 1049
+  ${OrIf} ${_VALUE} == 1046
+    StrCpy ${_FOUND} 1
+  ${endIf}
+!macroend
+
+!macro dshInstallerSelectBundledLanguage
+  System::Call 'kernel32::GetUserDefaultUILanguage() i .r0'
+  IntOp $0 $0 & 0x3FF
+  !insertmacro dshInstallerMapPrimaryLanguage $0
+!macroend
+
+!macro dshInstallerMapPrimaryLanguage _PRIMARY
+  StrCpy $R9 0
+  ${if} ${_PRIMARY} == 4
+    StrCpy $LANGUAGE 2052
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 9
+    StrCpy $LANGUAGE 1033
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 17
+    StrCpy $LANGUAGE 1041
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 10
+    StrCpy $LANGUAGE 3082
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 12
+    StrCpy $LANGUAGE 1036
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 7
+    StrCpy $LANGUAGE 1031
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 25
+    StrCpy $LANGUAGE 1049
+    StrCpy $R9 1
+  ${elseIf} ${_PRIMARY} == 22
+    StrCpy $LANGUAGE 1046
+    StrCpy $R9 1
+  ${endIf}
+!macroend
+
 !ifndef BUILD_UNINSTALLER
 !macro preInit
-  System::Call 'kernel32::GetUserDefaultUILanguage() i .r0'
-
-  ; Known UI language: select it explicitly, so NSIS's fallback to the first compiled
-  ; language can never win. Unknown: offer the selector once so the operator can pick.
-  ${if} $R0 == 2052
-    StrCpy $LANGUAGE 2052
-  ${elseIf} $R0 == 1033
-    StrCpy $LANGUAGE 1033
-  ${elseIf} $R0 == 1041
-    StrCpy $LANGUAGE 1041
-  ${elseIf} $R0 == 3082
-    StrCpy $LANGUAGE 3082
-  ${elseIf} $R0 == 1036
-    StrCpy $LANGUAGE 1036
-  ${elseIf} $R0 == 1031
-    StrCpy $LANGUAGE 1031
-  ${elseIf} $R0 == 1049
-    StrCpy $LANGUAGE 1049
-  ${elseIf} $R0 == 1046
-    StrCpy $LANGUAGE 1046
+  ; The elevated inner instance must keep the outer instance's chosen language. The outer
+  ; instance exports it through the environment because UAC::_ relaunches this executable.
+  StrCpy $0 ""
+  ReadEnvStr $0 "DSH_INSTALLER_LANGUAGE"
+  !insertmacro dshInstallerValidateBundledLanguage $0 $1
+  ${if} $1 == 1
+    StrCpy $LANGUAGE $0
   ${else}
-    ${ifNot} ${UAC_IsInnerInstance}
+    !insertmacro dshInstallerSelectBundledLanguage
+    ${if} $R9 == 1
+      ; Display language resolved to one of the 8 bundled languages.
+    ${elseIf} ${UAC_IsInnerInstance}
+      ; Without the inherited choice the inner instance cannot prompt again; fall back to
+      ; English instead of NSIS's first-compiled language.
+      StrCpy $LANGUAGE 1033
+    ${else}
       !insertmacro MUI_LANGDLL_DISPLAY
+      ${if} ${Silent}
+        ; The dialog is skipped in /S mode and $LANGUAGE would stay at the first compiled
+        ; language; use English as the documented fallback.
+        StrCpy $LANGUAGE 1033
+      ${else}
+        System::Call 'kernel32::SetEnvironmentVariable(t "DSH_INSTALLER_LANGUAGE", t "$LANGUAGE")i'
+      ${endIf}
     ${endIf}
+  ${endIf}
+!macroend
+!endif
+
+!ifdef BUILD_UNINSTALLER
+!macro customUnInit
+  !insertmacro dshInstallerSelectBundledLanguage
+  ${if} $R9 == 0
+    StrCpy $LANGUAGE 1033
   ${endIf}
 !macroend
 !endif
@@ -306,21 +374,14 @@ Var dshFreshInstall
 ; localized notice telling them to quit it manually and uninstall again.
 !ifdef BUILD_UNINSTALLER
 !macro customUnInstall
-  ; The release build executes this uninstaller payload once - as the freshly built Setup.exe -
-  ; to write Uninstall.exe, and the release machine usually has some copy of this application
-  ; running. Only a real uninstallation runs from an Uninstall*.exe, so identify that first:
-  ; closing a running instance is required there, and attempting it during the build would abort
-  ; the release with exit code 2 whenever any copy of the application happens to be open.
-  StrCpy $R0 $EXEFILE 9
-  StrCmp $R0 "Uninstall" 0 dsh_installer_uninstall_close_done
-  ; A real uninstallation of an installed copy has the executable under $INSTDIR.
-  StrCmp $INSTDIR "" dsh_installer_uninstall_close_done
-  IfFileExists "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 dsh_installer_uninstall_close_done
+  ; A real uninstaller is Un.exe, not Uninstall*.exe (NSIS picks the installed copy's image
+  ; name), and the release-time BUILD_UNINSTALLER stub quits from .onInit before this section
+  ; ever runs. Do not gate the close on the executable file name: that guard skipped this
+  ; block for every real uninstall, leaving the running app's files locked.
   !insertmacro dshInstallerFindApp $R0
   ${if} $R0 == 0
     !insertmacro dshInstallerCloseRunningApp `dshCannotCloseAppUninstall` `dshCannotCloseAppUninstallHint`
   ${endif}
-  dsh_installer_uninstall_close_done:
 !macroend
 !endif
 

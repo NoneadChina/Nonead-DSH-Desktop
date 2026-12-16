@@ -121,7 +121,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | ネイティブデスクトップシェル | 単一インスタンスロック、ネイティブなウィンドウとメニュー、システムトレイ、Dock アイコン。ウィンドウのマテリアルはプラットフォームの機能に応じて制限されます（macOS は `off`/`transparent` に対応し既定は `transparent`、Linux は両方を受け付けますが常に `off` に解決、Windows は `off` のみ） |
 | ローカル Host の管理 | シェルが自動的に Node モードで Host 子プロセスを spawn し、そのライフサイクルを管理します。まず正常終了を要求し、10 秒で終了しなければ `SIGTERM`、さらに 5 秒で終了しなければ `SIGKILL` を送ります。インストーラーの更新には正常終了が必要で、そうでなければインストールを拒否します |
 | 公式 Web UI | 既定では `127.0.0.1` にのみバインドし、ポートはシステムが割り当てます。シェルは Host generation ごとに 32 バイトのランダムな認証情報を生成し、`x-dsh-desktop-renderer` ヘッダーで配布します |
-| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ようこそ、プラグインマーケット、リモートコントロール、Computer Use、リカバリーの 5 ステップ）を表示し、完了またはスキップした後に Host を起動します |
+| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ようこそ、プラグインマーケット、リモート接続、Computer Use、リカバリー — 全 5 ステップ。リモート接続のページには遠隔操作を有効にするスイッチがあります）を表示し、完了またはスキップした後に Host を起動します |
 | ブラウザーと LAN アクセス | 「ブラウザーで開く」はシステムのブラウザーを自動で起動するかどうかだけを制御し、公開範囲は変わりません。LAN アクセスは独立したスイッチで、有効にすると現在利用可能な LAN の URL を表示します |
 | 組み込みプラグインマーケット | DSH Community Market は「発見 / インストール可能 / インストール済み / ソース」の 4 つのビューを提供し、拡張可能なカタログソースと審査済みのアダプターに対応します |
 | ブランドスキン | `dsh-nonead-client-skin` はインストーラーに同梱され、Profile によってすべてのプロファイルに既定で読み込まれます。個別のインストールは不要です |
@@ -132,7 +132,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | 環境変数ファイル | 厳密な `.env` のレイヤリングに対応し、Host 子プロセスに不足している変数だけを補い、既存の環境を上書きしません |
 | マーケットの強化 | プラグインマーケットは画像以外のメディアのプレビューに対応し、名前を指定してプラグインをインストールできます |
 | ターミナルと作業ディレクトリ | デスクトップシェルはターミナル機能と作業ディレクトリの選択を提供し、Desktop サービスとしてプラグインに公開します |
-| 実験的な機能 | onboarding ではプラグインマーケットと Computer Use が既定で有効になります。音声、翻訳、Agent Team、Ralph などはランタイムに同梱されています |
+| 実験的な機能 | セットアップウィザードでは Computer Use が既定で有効になり、「プラグイン → 実験的なプラグイン → Computer Use」から変更できます。音声、翻訳、Agent Team、Ralph などはランタイムに同梱されています |
 
 <a id="security"></a>
 
@@ -184,7 +184,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 
 | パス | 役割 |
 | --- | --- |
-| `nonead-dsh-desktop/` | 安定チャネルのデスクトップワークスペース：独立したシェル（プロファイルと復旧、window controls、onboarding）、Agents Anywhere bridge と Community Market のアダプター、Electron bootstrap とパッケージング |
+| `nonead-dsh-desktop/` | 安定チャネルのデスクトップワークスペース：独立したシェル（プロファイルと復旧、window controls、onboarding）、Agents Anywhere ブリッジと Community Market のアダプター、Electron bootstrap とパッケージング |
 | `dsh-plugin-desktop-beta/` | Beta チャネルのデスクトップワークスペース：Cordis Host / Client の両面、Electron bootstrap、packaging とリリーステスト |
 | `dsh-community-market/` | 組み込みプラグインマーケットの製品・セキュリティ設計、catalog provider contract、テストとビルド |
 | `dsh-community-fabric/` | コミュニティ相互運用 RFC：Manifest/Capability、Runtime/Presentation、service composition、来歴診断の提案 |

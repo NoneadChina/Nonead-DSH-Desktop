@@ -1133,7 +1133,7 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
     if (type === 'rollback' && !runtime.recovery.latest(next)) throw new Error(t('尚无成功启动的配置备份。', 'No successful-start configuration is available.'))
     const messages: Record<string, string> = {
       switch: t('切换到 Profile「{next}」并重启应用？', 'Switch to Profile “{next}” and restart the application?', { next }),
-      recover: t('备份并修复当前 Profile？将禁用第三方插件、远控和市场。', 'Back up and repair this Profile? Third-party plugins, remote control and Market will be disabled.'),
+      recover: t('备份并修复当前 Profile？将禁用第三方插件和远程控制。', 'Back up and repair this Profile? Third-party plugins and remote control will be disabled.'),
       'repair-global': t('备份并停用全局补丁？这会影响所有 Next Profile。', 'Back up and disable the global patch? This affects every Next Profile.'),
       rollback: t('恢复最近成功启动的 Profile 配置？当前配置会先备份。', 'Restore the last successful-start Profile configuration? The current configuration will be backed up first.'),
       'safe-mode': t('在独立的临时环境中进入安全模式？原有数据和配置会保留。', 'Enter safe mode in a separate temporary environment? Existing data and configuration are preserved.'),
@@ -1156,6 +1156,17 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       app.quit()
       return
     }
+    if (type === 'features') {
+      // Desktop settings changes (for example the Remote control switch) alter
+      // which bundles the next Host boot loads. Restarting only the in-process
+      // Host leaves the existing renderer reconnecting to a previous session;
+      // use the same graceful desktop relaunch as the other settings actions.
+      if (!features) throw new Error('Invalid Next command')
+      runtime.profiles.setFeatures(next, features)
+      relaunch = relaunchArguments(process.argv.slice(1), false, false)
+      app.quit()
+      return
+    }
     // Recovery actions can always bypass first-run setup to repair or inspect a Profile.
     onboarding = false
     await recoveryStopping
@@ -1163,7 +1174,6 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       if (type === 'recover') await runtime.profiles.recover(next)
       if (type === 'rollback') await restoreCheckpoint()
       if (type === 'repair-global') runtime.recovery.repairGlobalPatch()
-      if (features) runtime.profiles.setFeatures(next, features)
     }
     if (runtime.safeMode) {
       await runtime.backend.stop()
@@ -1396,7 +1406,7 @@ async function main(): Promise<void> {
         const features = runtime.profiles.features(runtime.selected)
         accountPending = !onboarding && runtime.profiles.accountSetupPending(runtime.selected)
         computerUse = runtime.profiles.computerUseEnabled(runtime.selected)
-        input = { ...input, market: features.market ? 'community-market' : features.dshMarket ? 'dsh-market' : 'disabled', aaEnabled: features.remoteControl }
+        input = { ...input, aaEnabled: features.remoteControl }
       } catch (error) {
         runtime.diagnostics.append(`Onboarding settings unavailable: ${String(error)}`, 'warn')
       }
@@ -1411,10 +1421,9 @@ async function main(): Promise<void> {
     if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Setup is unavailable')
     if (value.selection === undefined) return command({ type: 'onboarding-skip', profile: value.profile })
     const choice = value.selection as Record<string, unknown>
-    if (!choice || typeof choice !== 'object' || !['disabled', 'community-market', 'dsh-market'].includes(String(choice.market))
-      || typeof choice.aaEnabled !== 'boolean' || typeof choice.computerUse !== 'boolean') throw new Error('Invalid setup choices')
+    if (!choice || typeof choice !== 'object' || typeof choice.aaEnabled !== 'boolean' || typeof choice.computerUse !== 'boolean') throw new Error('Invalid setup choices')
     return command({ type: 'onboarding-complete', profile: value.profile, computerUse: choice.computerUse,
-      features: { market: choice.market === 'community-market', dshMarket: choice.market === 'dsh-market', remoteControl: choice.aaEnabled } })
+      features: { remoteControl: choice.aaEnabled } })
   })
   ipcMain.handle(IPC.settingsTake, event => {
     assertSender(event, mainWindow, APP_URL)

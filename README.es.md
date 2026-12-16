@@ -121,7 +121,7 @@ Los pasos detallados de uso, los perfiles y los comandos de plugins están en la
 | Shell de escritorio nativo | Bloqueo de instancia única, ventanas y menús nativos, bandeja del sistema, icono del Dock; los materiales de ventana están sujetos a la capacidad de cada plataforma (macOS acepta `off`/`transparent` y usa `transparent` por defecto, Linux acepta ambos pero siempre resuelve a `off`, Windows solo `off`) |
 | Gestión del Host local | El shell lanza el proceso hijo del Host y gestiona su ciclo de vida: primero pide un cierre ordenado, `SIGTERM` a los 10 s y `SIGKILL` 5 s después; las actualizaciones del instalador exigen un cierre ordenado y se rechazan en caso contrario |
 | Interfaz web oficial | Se enlaza solo a `127.0.0.1`, con puerto efímero por defecto; el shell genera una credencial aleatoria de 32 bytes por cada generación del Host y la entrega mediante `x-dsh-desktop-renderer` |
-| Perfiles y configuración inicial | Los directorios de perfil están en `$DSH_HOME/profiles/<name>`; un perfil sin inicializar muestra primero el asistente de configuración de Desktop (bienvenida, mercado de plugins, control remoto, Computer Use y recuperación: cinco pasos) y solo después arranca el Host |
+| Perfiles y configuración inicial | Los directorios de perfil están en `$DSH_HOME/profiles/<name>`; un perfil sin inicializar muestra primero el asistente de configuración de Desktop (bienvenida, mercado de plugins, control remoto, Computer Use y recuperación: cinco pasos; la página de control remoto incluye un interruptor para activar el control remoto) y solo después arranca el Host |
 | Acceso desde el navegador y la LAN | «Abrir en el navegador» solo decide si se lanza el navegador del sistema y no cambia la exposición; el acceso a la LAN es una opción independiente que además muestra la URL de LAN actual |
 | Mercado de plugins integrado | DSH Community Market ofrece las vistas de descubrimiento / instalables / instalados / fuentes, con fuentes de catálogo ampliables y adaptadores revisados |
 | Skin de marca | `dsh-nonead-client-skin` se distribuye con el instalador y el Perfil lo monta en todos los perfiles, sin instalación aparte |
@@ -132,7 +132,7 @@ Los pasos detallados de uso, los perfiles y los comandos de plugins están en la
 | Archivo de entorno | Compatibilidad estricta con `.env` por capas: rellena las variables que faltan para el proceso hijo del Host y nunca sobrescribe el entorno existente |
 | Mejoras del mercado | El mercado de plugins previsualiza medios que no son imágenes y puede instalar un plugin por su nombre |
 | Terminal y directorio de trabajo | El shell expone las capacidades de terminal y de directorio de trabajo como servicios de Desktop para los plugins |
-| Capacidades experimentales | La configuración inicial activa por defecto el mercado de plugins y Computer Use; voz, traducción, Agent Team y Ralph vienen con el runtime |
+| Capacidades experimentales | La configuración inicial activa Computer Use por defecto; puede cambiarse en Plugins → Plugins experimentales → Computer Use; voz, traducción, Agent Team y Ralph vienen con el runtime |
 
 <a id="security"></a>
 
@@ -184,7 +184,7 @@ La raíz es un espacio de trabajo de Yarn `4.18.0` (`nodeLinker: node-modules`) 
 
 | Ruta | Responsabilidad |
 | --- | --- |
-| `nonead-dsh-desktop/` | Espacio de trabajo de escritorio del canal estable: su propio shell (perfiles y recuperación, controles de ventana, configuración inicial), el puente de Agents Anywhere y los adaptadores de Community Market, el arranque de Electron y el empaquetado |
+| `nonead-dsh-desktop/` | Espacio de trabajo de escritorio del canal estable: su propio shell (perfiles y recuperación, controles de ventana, configuración inicial), el puente Agents Anywhere y los adaptadores de Community Market, el arranque de Electron y el empaquetado |
 | `dsh-plugin-desktop-beta/` | Espacio de trabajo de escritorio del canal Beta: doble cara Host / Client, arranque de Electron, empaquetado y pruebas de publicación |
 | `dsh-community-market/` | Diseño de producto y de seguridad del mercado de plugins integrado, contrato de proveedor de catálogo, pruebas y compilación |
 | `dsh-community-fabric/` | RFC de interoperabilidad comunitaria: Manifest/Capability, Runtime/Presentation, composición de servicios y diagnóstico de procedencia |

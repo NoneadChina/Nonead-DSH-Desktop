@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { DesktopHostProcess } from '../lib/host-process.js'
 import { NextProfiles } from '../lib/profiles.js'
-import { authenticateWebHost, serveWebDocument } from '../lib/web-document.js'
+import { serveWebDocument } from '../lib/web-document.js'
 
 // Renderer capability header. `lib/desktop-browser-access.js` is emitted under a content-hashed
 // name, so the contract value is mirrored here instead of imported (`src/desktop-contract.ts`).
@@ -21,7 +21,6 @@ const webRoot = dirname(require.resolve('@deepseek-ai/dsh-web-frontend/dist/inde
 const home = mkdtempSync(join(tmpdir(), 'dsh-official-onboarding-'))
 const profiles = new NextProfiles(home)
 profiles.ensure('desktop')
-profiles.setFeatures('desktop', { market: false, remoteControl: false })
 // Exercise both fresh official progress and an already completed official flow.
 // Desktop eligibility must not depend on either condition.
 const officialPending = process.argv.includes('--official-pending')
@@ -40,12 +39,12 @@ let browser, page
 let required = true, accountPending = false, rejectDismiss = true, rejectSave = false, rejectRead = true
 const finishes = [], errors = []
 const selection = { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false,
-  networkExposure: 'loopback', market: 'community-market', aaEnabled: false,
+  networkExposure: 'loopback', market: 'disabled',
   notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false } }
 try {
   const ready = await host.start()
   const origin = new URL(ready.url).origin
-  const cookie = await authenticateWebHost(ready.url, credential), separator = cookie.indexOf('=')
+  const cookie = ready.authenticationCookie, separator = cookie.indexOf('=')
   const document = await (await serveWebDocument(new Request('dsh-app://app/'), webRoot)).text()
   const browserChannel = process.env.DSH_NONEAD_TEST_BROWSER_CHANNEL ?? process.env.DSH_NEXT_TEST_BROWSER_CHANNEL
   browser = await chromium.launch({ headless: true, ...(browserChannel ? { channel: browserChannel } : {}) })
@@ -60,7 +59,7 @@ try {
   await context.exposeFunction('__bootFailed', message => { errors.push(message) })
   await context.exposeFunction('__readSetup', () => {
     if (rejectRead) { rejectRead = false; throw new Error('Fixture: setup state unavailable') }
-    return { required, accountPending, edition: 'next', profile: 'desktop', computerUse: false,
+    return { required, accountPending, edition: 'next', profile: 'desktop', computerUse: undefined,
       input: { ...selection, appVersion: '2.0.14-next', platform: 'darwin', profileName: 'desktop' } }
   })
   await context.exposeFunction('__finishSetup', (profile, value) => {
@@ -80,11 +79,15 @@ try {
   page = await context.newPage(); page.setDefaultTimeout(20_000)
   page.on('pageerror', error => errors.push(error.stack ?? error.message))
   const surface = page.locator('[data-desktop-onboarding="desktop-extension"]')
+  const settleAnimations = () => page.evaluate(async () => {
+    await Promise.race([
+      Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .map(animation => animation.finished.catch(() => {}))),
+      new Promise(resolve => setTimeout(resolve, 2_000)),
+    ])
+  })
   const captureAccount = async name => {
-    await page.evaluate(async () => {
-      await Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
-        .map(animation => animation.finished.catch(() => {})))
-    })
+    await settleAnimations()
     await page.screenshot({ path: join(screenshots, name) })
   }
   const navigate = async (name, delta) => {
@@ -152,29 +155,27 @@ try {
   const mainBounds = await surface.locator('main').boundingBox()
   assert.ok(progressBounds.y >= 36 && progressBounds.y + progressBounds.height <= mainBounds.y, 'Progress belongs above the content, clear of traffic lights')
   assert.ok(backBounds.y >= mainBounds.y + mainBounds.height, 'Official Back navigation belongs below the content')
-  for (const element of await surface.locator('.next-onboarding-choice, [role="radio"]').all()) {
-    assert.equal(await element.evaluate(node => getComputedStyle(node).getPropertyValue('-webkit-app-region')), 'no-drag', 'Choice cards and radio controls must subtract the official drag region')
-  }
-  await surface.getByText('dsh-market', { exact: true }).click()
+  await surface.locator('[data-page="1"]').waitFor()
+  assert.match(await surface.locator('h1').innerText(), /用插件/)
+  assert.equal(await surface.locator('[role="switch"], [role="radio"]').count(), 0, 'The market page is an introduction with no choices')
   await page.screenshot({ path: join(screenshots, 'onboarding-official-market-macos.png') })
   await next()
-  await surface.getByRole('switch').check()
-  assert.equal(await surface.getByRole('switch').evaluate(node => getComputedStyle(node).getPropertyValue('-webkit-app-region')), 'no-drag')
+  await surface.locator('[data-page="2"]').waitFor()
+  assert.match(await surface.locator('h1').innerText(), /离开电脑/)
+  assert.equal(await surface.locator('figure.next-onboarding-devices img').count(), 2, 'The remote connection page keeps its device artwork')
   assert.equal(await surface.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)), true)
+  const remoteSwitch = surface.getByRole('switch')
+  assert.equal(await remoteSwitch.count(), 1)
+  assert.equal(await remoteSwitch.getAttribute('aria-checked'), 'false', 'Remote control is off by default')
+  await remoteSwitch.click()
+  await surface.waitForFunction(() => document.querySelector('[data-desktop-onboarding="desktop-extension"] [role="switch"]')?.getAttribute('aria-checked') === 'true')
   await back()
-  assert.equal(await surface.getByRole('radio', { name: 'dsh-market', exact: true }).isChecked(), true)
-  await next()
-  assert.equal(await surface.getByRole('switch').isChecked(), true)
-  await next()
-  await surface.getByRole('switch').check()
-  await surface.getByRole('button', { name: /^(权限设置|Permission settings)$/ }).click()
-  const permissions = page.getByRole('dialog', { name: /^(系统权限|System permissions)$/ })
-  await permissions.waitFor()
-  await permissions.getByRole('button', { name: /^(关闭|Close)$/ }).click()
-  await permissions.waitFor({ state: 'hidden' })
-  // The dialog keeps its exit layer mounted for a moment after `hidden`; a click sent inside that
-  // window lands on the layer instead of the wizard's footer, so let the frame settle first.
-  await page.waitForTimeout(1_500)
+  await surface.locator('[data-page="1"]').waitFor()
+  await next(); await next()
+  await surface.locator('[data-page="3"]').waitFor()
+  assert.match(await surface.locator('h1').innerText(), /让 AI/)
+  assert.equal(await surface.locator('[role="switch"]').count(), 0, 'The Computer Use page is an introduction with no switch')
+  assert.equal(await surface.locator('figure.next-onboarding-computer').getAttribute('data-enabled'), 'true')
   await page.screenshot({ path: join(screenshots, 'onboarding-official-computer-use.png') })
   // The wizard has five pages (welcome, market, remote control, Computer Use, recovery), so
   // advance until the final page offers to finish instead of assuming one more step.
@@ -193,10 +194,7 @@ try {
     if (state.finish) break
     await page.waitForTimeout(400)
   }
-  await page.evaluate(async () => {
-    await Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
-      .map(animation => animation.finished.catch(() => {})))
-  })
+  await settleAnimations()
   await page.screenshot({ path: join(screenshots, 'onboarding-official-recovery.png') })
   rejectSave = true
   await finish()
@@ -204,7 +202,7 @@ try {
   await finish()
   await surface.waitFor({ state: 'hidden' })
   assert.equal(finishes.length, 1)
-  assert.deepEqual(finishes[0], { profile: 'desktop', selection: { ...selection, market: 'dsh-market', aaEnabled: true, computerUse: true } })
+  assert.deepEqual(finishes[0], { profile: 'desktop', selection: { ...selection, aaEnabled: true, computerUse: true } })
   // The native app restarts after saving. No authorization should start in the old renderer.
   await page.reload()
   await surface.getByRole('heading', { name: '桌面设置已完成' }).waitFor()
@@ -236,11 +234,11 @@ try {
   assert.equal(await surface.locator('h1').evaluate(heading => heading === document.activeElement), true)
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   await page.screenshot({ path: join(screenshots, 'onboarding-official-next-small.png') })
-  await next(); await surface.getByRole('switch').check(); await skip()
+  await next(); await skip()
   await surface.waitFor({ state: 'hidden' })
   assert.equal(finishes.at(-1).selection, undefined)
   assert.deepEqual(errors, [])
-  console.log(`Original Next onboarding passed inside the official surface: independent native eligibility, official progress ${officialPending ? 'unfinished' : 'completed'}, state-read and save retries, five original pages, artwork, back navigation, choices, skip, completion, inert cleanup, and no repeat.`)
+  console.log(`Original Next onboarding passed inside the official surface: independent native eligibility, official progress ${officialPending ? 'unfinished' : 'completed'}, state-read and save retries, five pages, remote control switch defaulting off and saved on finish, artwork, back navigation, skip, completion, inert cleanup, and no repeat.`)
 } catch (error) {
   console.error(errors)
   if (page) { console.error(await page.locator('body').innerText()); await page.screenshot({ path: join(screenshots, 'onboarding-failure.png') }).catch(() => {}) }

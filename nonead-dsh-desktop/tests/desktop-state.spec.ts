@@ -33,7 +33,6 @@ it('backs up a malformed manifest, repairs without deleting data, and restores t
   const { profiles, recovery, home } = environment()
   const dir = profiles.directory('desktop')
   writeFileSync(join(dir, 'cordis.patch.yml'), '# working\n[]\n')
-  profiles.setFeatures('desktop', { market: true, remoteControl: true })
   const original = readFileSync(join(dir, 'package.json'), 'utf8')
   recovery.checkpoint('desktop')
   const checkpoint = recovery.latest('desktop')!
@@ -47,15 +46,11 @@ it('backs up a malformed manifest, repairs without deleting data, and restores t
   expect(readFileSync(backup!, 'utf8')).toBe('[broken: yaml')
   expect(readFileSync(join(checkpoint.directory, 'package.json'), 'utf8')).toBe(original)
   expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
-  expect(profiles.features('desktop')).toEqual({ market: false, remoteControl: false })
   expect(readFileSync(join(home, 'credentials.json'), 'utf8')).toBe('do not change')
   expect(readFileSync(join(home, 'cordis.patch.yml'), 'utf8')).toBe('global broken')
   await recovery.restore('desktop')
   expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe(original)
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe('# working\n[]\n')
-  // setFeatures also records the three-state market choice, so match the restored flags without
-  // pinning the extra bookkeeping field this test does not exercise.
-  expect(profiles.features('desktop')).toMatchObject({ market: true, remoteControl: true })
   recovery.repairGlobalPatch()
   expect(readFileSync(join(home, 'cordis.patch.yml'), 'utf8')).toBe('[]\n')
 })
@@ -98,7 +93,7 @@ it('exports only bounded redacted diagnostics, including secrets split across ch
   log.hostChunk('er private-token\nCookie: secret-cookie\n')
   log.append('debug information', 'debug')
   const data = log.export({ version: 'next-dev', platform: 'test', selected: 'desktop', profiles: [], unavailableProfiles: [], phase: 'error',
-    safeMode: false, failure: 'token=private-token', features: { market: false, remoteControl: false }, preferences: { ...DEFAULT_PREFERENCES },
+    safeMode: false, failure: 'token=private-token', features: { remoteControl: false }, preferences: { ...DEFAULT_PREFERENCES },
     trayAvailable: true, openAtLogin: false, browserUrl: null, lan: null, busy: false, home, notificationsAvailable: true, checkpoint: null, logs: '' } satisfies DesktopState)
   expect(data).not.toContain('private-token')
   expect(data).not.toContain('secret-cookie')

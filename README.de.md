@@ -121,7 +121,7 @@ Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutz
 | Native Desktop-Shell | Einzelinstanz-Sperre, native Fenster und Menüs, System-Tray, Dock-Symbol; die Fenstermaterialien sind an die Plattformfähigkeiten gebunden (macOS akzeptiert `off`/`transparent` und verwendet standardmäßig `transparent`, Linux akzeptiert beides, löst aber immer zu `off` auf, Windows nur `off`) |
 | Lokale Host-Verwaltung | Die Shell startet den Host-Kindprozess und verwaltet dessen Lebenszyklus: zuerst geordnetes Herunterfahren, `SIGTERM` nach 10 s, `SIGKILL` nach weiteren 5 s; die Installation eines Updates setzt ein geordnetes Herunterfahren voraus und wird sonst abgelehnt |
 | Offizielle Web UI | Bindet nur `127.0.0.1`, standardmäßig ein flüchtiger Port; die Shell erzeugt pro Host-Generation 32 zufällige Byte als Anmeldedaten und liefert sie über `x-dsh-desktop-renderer` aus |
-| Profile und Ersteinrichtung | Profilverzeichnisse liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den Desktop-Einrichtungsassistenten (Willkommen, Plugin-Marktplatz, Fernsteuerung, Computer Use, Wiederherstellung – fünf Schritte), bevor der Host startet |
+| Profile und Ersteinrichtung | Profilverzeichnisse liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den Desktop-Einrichtungsassistenten (Willkommen, Plugin-Marktplatz, Fernsteuerung, Computer Use, Wiederherstellung – fünf Schritte; die Seite Fernsteuerung enthält einen Schalter zum Aktivieren der Fernsteuerung), bevor der Host startet |
 | Browser- und LAN-Zugriff | „Im Browser öffnen“ steuert nur, ob der Systembrowser gestartet wird, und ändert nichts an der Exposition; LAN-Zugriff ist eine separate Option, die zusätzlich die aktuelle LAN-URL anzeigt |
 | Integrierter Plugin-Marktplatz | DSH Community Market bietet die Ansichten Entdecken / Installierbar / Installiert / Quellen mit erweiterbaren Katalogquellen und geprüften Adaptern |
 | Marken-Skin | `dsh-nonead-client-skin` wird mit dem Installationsprogramm ausgeliefert und vom Profil für jedes Profil eingebunden, ohne separate Installation |
@@ -132,7 +132,7 @@ Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutz
 | Umgebungsdatei | Strikte geschichtete `.env`-Unterstützung ergänzt fehlende Variablen für den Host-Kindprozess und überschreibt niemals die vorhandene Umgebung |
 | Marktplatz-Verbesserungen | Der Plugin-Marktplatz zeigt auch Nicht-Bildmedien als Vorschau an und kann ein Plugin anhand seines Namens installieren |
 | Terminal und Arbeitsverzeichnis | Die Shell stellt Terminal- und Arbeitsverzeichnis-Funktionen als Desktop-Dienste für Plugins bereit |
-| Experimentelle Funktionen | Das Onboarding aktiviert den Plugin-Marktplatz und Computer Use standardmäßig; Sprache, Übersetzung, Agent Team und Ralph sind mit der Laufzeit enthalten |
+| Experimentelle Funktionen | Die Ersteinrichtung aktiviert Computer Use standardmäßig; einstellbar unter Plugins → Experimentelle Plugins → Computer Use; Sprache, Übersetzung, Agent Team und Ralph sind mit der Laufzeit enthalten |
 
 <a id="security"></a>
 

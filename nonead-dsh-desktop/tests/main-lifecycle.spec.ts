@@ -49,7 +49,7 @@ vi.mock('../src/desktop-runtime.ts', async () => { const { NextProfiles } = awai
   async restart(change: () => Promise<void>) { await fixture.stop(); await change(); this.recoveryMode = false; await fixture.restart() }
   terminalTarget = fixture.terminalTarget
   browserLinks() { return { localUrl: null, lanUrls: [] } }
-  state() { return { selected: 'desktop', profiles: ['desktop'], unavailableProfiles: [], features: fixture.corruptProfile ? { remoteControl: false, market: true } : this.profiles.features(this.selected),
+  state() { return { selected: 'desktop', profiles: ['desktop'], unavailableProfiles: [],
     preferences: this.preferences, phase: this.recoveryMode ? 'recovery' : fixture.phase, busy: this.busy, failure: 'Fixture Host failure', safeMode: this.safeMode,
     home: 'temporary', browserUrl: null, lan: null, checkpoint: null, logs: '' } }
   report = fixture.report
@@ -753,6 +753,31 @@ it('persists a Profile switch and relaunches the app only after hiding windows a
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
 
+it('persists the Remote control switch and relaunches the desktop app instead of reloading the Host', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-features-relaunch-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
+    const command = fixture.handlers.get('nonead-dsh-desktop:command')!
+    const { app, dialog } = await import('electron')
+    const loadsBefore = [...window.loadedUrls]
+    vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
+    await command(sender, { type: 'features', features: { remoteControl: true } })
+    expect(new NextProfiles(home).features('desktop')).toEqual({ remoteControl: false })
+    expect(app.quit).not.toHaveBeenCalled()
+    await command(sender, { type: 'features', features: { remoteControl: true } })
+    expect(new NextProfiles(home).features('desktop')).toEqual({ remoteControl: true })
+    expect(fixture.restart).not.toHaveBeenCalled()
+    expect(fixture.start).toHaveBeenCalledOnce()
+    expect(window.loadedUrls).toEqual(loadsBefore)
+    expect(app.quit).toHaveBeenCalledOnce()
+    await vi.waitFor(() => expect(app.relaunch).toHaveBeenCalledWith({ args: expect.any(Array) }))
+  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+})
+
 it.each(['complete', 'skip'] as const)('continues first-run setup in the official app and saves before restarting on %s', async outcome => {
   const home = mkdtempSync(join(tmpdir(), 'next-onboarding-'))
   vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
@@ -769,16 +794,14 @@ it.each(['complete', 'skip'] as const)('continues first-run setup in the officia
     expect(await setup(sender, { action: 'read' })).toMatchObject({ required: true, edition: 'next', computerUse: false })
     await expect(setup({ ...sender, senderFrame: { url: 'dsh-app://app/' } }, { action: 'read' })).rejects.toThrow()
     await expect(setup(sender, { action: 'finish', profile: 'other' })).rejects.toThrow('unavailable')
-    await expect(setup(sender, { action: 'finish', profile: 'desktop', selection: { market: 'invalid', aaEnabled: false, computerUse: false } })).rejects.toThrow('Invalid setup choices')
+    await expect(setup(sender, { action: 'finish', profile: 'desktop', selection: { computerUse: 'invalid' } })).rejects.toThrow('Invalid setup choices')
     expect(manager.onboardingRequired('desktop')).toBe(true)
     fixture.restart.mockImplementationOnce(async () => {
       expect(manager.onboardingRequired('desktop')).toBe(false)
-      expect(manager.features('desktop')).toEqual(outcome === 'skip'
-        ? { market: false, remoteControl: false } : { market: false, dshMarket: true, marketChoice: 'dsh', remoteControl: true })
       expect(manager.computerUseEnabled('desktop')).toBe(outcome === 'complete')
     })
     await setup(sender, { action: 'finish', profile: 'desktop', ...(outcome === 'complete' ? {
-      selection: { market: 'dsh-market', aaEnabled: true, computerUse: true },
+      selection: { aaEnabled: false, computerUse: true },
     } : {}) })
     expect(fixture.restart).toHaveBeenCalledOnce()
     expect(fixture.windows).toHaveLength(1)
@@ -798,7 +821,7 @@ it('reopens setup through a confirmed relaunch without resetting the Profile or 
     const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     const command = fixture.handlers.get('nonead-dsh-desktop:command')!
     const manager = new NextProfiles(home)
-    manager.finishOnboarding('desktop', { features: { market: false, dshMarket: true, remoteControl: true }, computerUse: true })
+    manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
     const { app, dialog } = await import('electron')
     window.visible = true
     vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
@@ -815,7 +838,6 @@ it('reopens setup through a confirmed relaunch without resetting the Profile or 
     expect(fixture.close).toHaveBeenCalledOnce()
     expect(app.relaunch).not.toHaveBeenCalled()
     expect(manager.onboardingRequired('desktop')).toBe(false)
-    expect(manager.features('desktop')).toEqual({ market: false, dshMarket: true, marketChoice: 'dsh', remoteControl: true })
     expect(manager.computerUseEnabled('desktop')).toBe(true)
     finishClose()
     await vi.waitFor(() => expect(app.relaunch).toHaveBeenCalledWith({ args: expect.arrayContaining(['--next-onboarding']) }))
@@ -831,8 +853,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
   try {
     const manager = new NextProfiles(home)
     manager.ensure('desktop')
-    const features = { market: false, dshMarket: true, marketChoice: 'dsh' as const, remoteControl: true }
-    manager.finishOnboarding('desktop', { features, computerUse: true })
+    manager.finishOnboarding('desktop', { features: { remoteControl: false }, computerUse: true })
     await import('../src/main.ts')
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
@@ -840,7 +861,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
     const command = fixture.handlers.get('nonead-dsh-desktop:command')!
     expect(window.webContents.mainFrame.url).toBe('dsh-app://app/')
     expect(fixture.start).toHaveBeenCalledOnce()
-    expect(fixture.handlers.get('nonead-dsh-desktop:state')!(sender)).toMatchObject({ onboarding: true, onboardingComputerUse: true, features })
+    expect(fixture.handlers.get('nonead-dsh-desktop:state')!(sender)).toMatchObject({ onboarding: true, onboardingComputerUse: true })
     // Reopening is a launch mode, not a deletion of the completion record.
     expect(manager.onboardingRequired('desktop')).toBe(false)
     if (outcome === 'close') {
@@ -848,13 +869,11 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
       expect(fixture.start).toHaveBeenCalledOnce()
     } else {
       await command(sender, outcome === 'skip' ? { type: 'onboarding-skip', profile: 'desktop' }
-        : { type: 'onboarding-complete', profile: 'desktop', features: { market: true, remoteControl: false }, computerUse: false })
+        : { type: 'onboarding-complete', profile: 'desktop', computerUse: false, features: { remoteControl: false } })
       expect(fixture.start).toHaveBeenCalledOnce()
       expect(fixture.restart).toHaveBeenCalledOnce()
       expect(window.loadedUrls).toEqual(['dsh-app://app/', 'dsh-app://app/'])
     }
-    expect(manager.features('desktop')).toEqual(outcome === 'complete'
-      ? { market: true, marketChoice: 'community', remoteControl: false } : features)
     expect(manager.computerUseEnabled('desktop')).toBe(outcome !== 'complete')
     expect(manager.onboardingRequired('desktop')).toBe(false)
     if (outcome !== 'close') {

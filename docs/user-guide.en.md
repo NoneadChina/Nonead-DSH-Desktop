@@ -4,9 +4,9 @@ This guide is for people who install and use Nonead DSH Desktop. It covers insta
 
 ## Installation and first launch
 
-Download the macOS or Windows installer from the product download page. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.2.2-rc.5`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
+Download the macOS or Windows installer from the product download page. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.1`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
 
-The first launch prepares the default profile and starts the official DSH Web surface locally. The first-run wizard walks through welcome, plugin market, remote control, Computer Use, and recovery mode. The market choice made in the wizard is remembered (choosing "no market" is remembered as well), so reopening the wizard does not ask again. When a tray is available, closing the window only hides it by default; quit from the tray menu instead.
+The first launch prepares the default profile and starts the official DSH Web surface locally. The first-run wizard walks through welcome, plugin market, remote control, Computer Use, and recovery mode; the Remote control page provides a switch to enable remote control, and the other pages are introductions without interactive choices. When a tray is available, closing the window only hides it by default; quit from the tray menu instead.
 
 ## Launching with a folder (Beta)
 
@@ -74,7 +74,7 @@ dsh plugin --profile desktop update
 
 In the terminal opened from the tray, `dsh plugin` commands without `--profile` target the active profile; an explicit `--profile <name>` always wins. Restart the application after plugin changes so the new bundle enters the Loader composition.
 
-The bundled DSH Community Market lets you browse and install plugins; it is mutually exclusive with `dsh-market` in the same profile's bundles. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition. The market can preview non-image media (video, for example) and install a plugin directly by name; market data and install records follow the profile.
+The bundled DSH Community Market lets you browse and install plugins; it is mutually exclusive with `dsh-market` in the same profile's bundles, and both markets are managed on the official Plugins page. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition. The market can preview non-image media (video, for example) and install a plugin directly by name; market data and install records follow the profile.
 
 ## Opening the terminal
 

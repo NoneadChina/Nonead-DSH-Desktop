@@ -12,16 +12,13 @@ const notificationFields = { enabled: 'notifications', notifyOnTurnCompletion: '
 
 export function projectSettings(state: DesktopState, links: DesktopBrowserLinks = { localUrl: null, lanUrls: [] }): DesktopSettingsView {
   const enabled = !state.safeMode && state.phase === 'ready'
-  // Same three-way reading as the Host report in main.ts: a Profile whose market is off must not be
-  // reported as the community market, and the dsh market must not be reported as off.
-  const market = state.features.market ? 'community-market' : state.features.dshMarket ? 'dsh-market' : 'disabled'
   const lan = state.lan
   const lanUrls = links.lanUrls
   return {
     current: state.selected,
     profiles: state.profiles.map(name => ({ name, exists: true, webCapable: !state.unavailableProfiles.includes(name), selectable: !state.unavailableProfiles.includes(name), deletable: name !== state.selected && name !== DEFAULT_PROFILE })),
     aa: { requested: state.features.remoteControl, effective: enabled && state.features.remoteControl },
-    market: { requested: market, effective: enabled ? market : 'disabled', legacyDefaulted: false },
+    market: { requested: 'disabled', effective: 'disabled', legacyDefaulted: false },
     web: { localUrl: links.localUrl ?? '', lanUrls, lanState: lan?.state ?? 'inactive', lanError: lan?.errorCode ?? null, lanCaFingerprint: lan?.caFingerprint ?? null,
       lanCaUrls: lanUrls.map(value => new URL('/.well-known/dsh-desktop-ca.crt', value).href) },
   }
@@ -94,7 +91,7 @@ export class NextSettingsAdapter {
     createProfile: async name => { await this.command({ type: 'create', name }); return this.readSettings() },
     deleteProfile: async name => { await this.command({ type: 'delete', name }); return this.readSettings() },
     selectProfile: async name => { await this.command({ type: 'switch', name }); return { accepted: true, restartRequired: false } },
-    selectMarket: async () => { throw new Error('Manage markets in the Plugins page') },
+    selectMarket: async () => ({ accepted: true, restartRequired: false }),
     openBrowser: url => this.command({ type: 'open-browser-url', url }),
     copyBrowser: url => this.command({ type: 'copy-browser-url', url }),
     openTerminal: () => this.command({ type: 'terminal' }),

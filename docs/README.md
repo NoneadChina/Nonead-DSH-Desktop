@@ -32,7 +32,7 @@
 | [Market 目录提供方合同](../dsh-community-market/docs/catalog-provider-contract.zh.md) | 面向实现团队的 Schema、query 参数、多来源和适配器规范 |
 | [Desktop service 参考](../dsh-plugin-desktop-beta/docs/plugin-services.md) | `desktopProfiles`、`desktopPnpm` 的稳定 contract 和 TypeScript 示例 |
 | [Beta 包级参考](../dsh-plugin-desktop-beta/README.md) | Beta 工作区（`dsh-plugin-desktop-beta`）的构建、运行、发布和已知限制 |
-| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及 Agents Anywhere bridge 和 Community Market 适配 |
+| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及 Community Market 适配 |
 | [品牌皮肤插件](../dsh-nonead-client-skin/README.md) | 随安装包分发的 `dsh-nonead-client-skin`：由 Profile 组合为每个 Profile 默认加载 |
 | [实测证据存档](evidence/) | 发布与安装行为的日期化实测记录（Windows 安装器升级、NSIS A/B 方法），是历史证据，不随版本更新 |
 
@@ -61,6 +61,6 @@
 
 - 窗口有三种模式：`compatibility`（兼容模式，在 Desktop 独立窗口框架里运行未修改的上游默认 Web 客户端）、`extended`（扩展模式，额外安装 Desktop 自己的 layout/sidebar surface，并在倒 L 布局里承载官方 occupant）、`advanced`（保留独立 root registration 与紧凑的内部 caption）。历史配置里的其他取值都按 `compatibility` 处理。
 - 原生材质按平台能力提供：macOS/Linux 接受 `off`/`transparent`，Windows 只接受 `off`（历史 `acrylic`/`mica` 一律读作 `off`）。
-- 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，可在 Profile 的 bundles 中选择，并与 `dsh-market` 互斥。
-- 手机远程控制（Agents Anywhere bridge）随包分发，但仍按可选能力对待：它是桥接通道，不代表当前安装包已经提供完整的远程控制产品入口。
+- 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，与 `dshmarket` 一起在 Profile 的 bundles 中由官方插件页管理，且两者互斥。
+- 远程控制由桌面端随包分发的 Agents Anywhere 桥接（`@agents-anywhere/dsh-bridge-next`）提供。
 - 具体的实现缺口（`Resources/runtime` 解释器树未纳入封印、`runtime.json` 的 `payloadDigest` 只写不校验、Windows 安装包尚无密码学校验、Linux 不自动下载安装包等）集中写在[架构说明的"已知限制"](architecture.md#已知限制)与[更新日志的"已知问题"](../CHANGELOG.md#已知问题)里。

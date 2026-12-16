@@ -9,7 +9,7 @@
  * Run `node scripts/build-installer-sidebar.mjs` after changing app-icon.png; the output is
  * committed because the packaging host must not need an image decoder.
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -80,5 +80,13 @@ for (let y = 0; y < height; y += 1) {
   }
 }
 
-writeFileSync(destination, Buffer.concat([header, body]))
-console.log(`Wrote ${destination} (${String(54 + imageSize)} bytes, ${String(width)}x${String(height)})`)
+const output = Buffer.concat([header, body])
+if (process.argv.includes('--check')) {
+  if (!existsSync(destination) || !readFileSync(destination).equals(output)) {
+    throw new Error('build/installer-sidebar.bmp 不是 build/app-icon.png 的当前渲染：先跑 yarn workspace nonead-dsh-desktop icons:sidebar 再打包')
+  }
+  console.log(`Checked ${destination} against ${source}`)
+} else {
+  writeFileSync(destination, output)
+  console.log(`Wrote ${destination} (${String(54 + imageSize)} bytes, ${String(width)}x${String(height)})`)
+}

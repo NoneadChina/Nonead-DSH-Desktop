@@ -95,8 +95,6 @@ it('describes the architectures each release target carries', () => {
     writeFileSync(join(app, 'README.md'), '# leak\n')
     writeFileSync(join(app, 'node_modules', '@deepseek-ai', 'dsh', 'index.js.map'), '{}')
     writeFileSync(join(app, 'node_modules', 'native-pkg', 'helper'), machO('helper'))
-    mkdirSync(join(app, 'node_modules', '@agents-anywhere', 'dsh-bridge-next', 'lib', 'bundled-connector'), { recursive: true })
-    writeFileSync(join(app, 'node_modules', '@agents-anywhere', 'dsh-bridge-next', 'lib', 'bundled-connector', 'main.py'), 'print()\n')
     mkdirSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-agent-preset', 'skills', 'agent-experience'), { recursive: true })
     writeFileSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-agent-preset', 'skills', 'agent-experience', 'SKILL.md'), '---\nname: agent-experience\n---\n')
     mkdirSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-skill-badge', 'assets'), { recursive: true })
@@ -107,7 +105,6 @@ it('describes the architectures each release target carries', () => {
     expect(auditNextPayload(source, target)).toEqual([
       '.nonead-dsh-desktop: outside the declared application files',
       'README.md: outside the declared application files',
-      'node_modules/@agents-anywhere/dsh-bridge-next/lib/bundled-connector/main.py: must be unpacked beside app.asar',
       'node_modules/@deepseek-ai/dsh-agent-preset/skills/agent-experience/SKILL.md: must be unpacked beside app.asar',
       'node_modules/@deepseek-ai/dsh-skill-badge/assets/dsh-badge.png: must be unpacked beside app.asar',
       'node_modules/@deepseek-ai/dsh/index.js.map: source map must not be packaged',

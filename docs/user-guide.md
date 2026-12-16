@@ -4,9 +4,9 @@
 
 ## 安装与首次启动
 
-从产品下载页获取 macOS 或 Windows 安装包。安装包已内置 Electron、Node.js、pnpm 与固定版本的 DSH 运行时（当前为 DSH `0.2.2-rc.5`，随包提供，无需联网下载），普通用户不必单独安装 Node.js 或 pnpm。
+从产品下载页获取 macOS 或 Windows 安装包。安装包已内置 Electron、Node.js、pnpm 与固定版本的 DSH 运行时（当前为 DSH `0.3.0-rc.1`，随包提供，无需联网下载），普通用户不必单独安装 Node.js 或 pnpm。
 
-首次启动会准备默认 Profile，并在本机启动官方 DSH Web 界面。首次启动向导依次介绍欢迎、插件市场、远程控制、Computer Use 与恢复模式；向导里选择的市场方案会被记住（选择“不启用市场”同样会被记住），重新进入向导不会重复询问。托盘可用时，关闭窗口默认只是隐藏窗口，退出请使用托盘菜单中的退出操作。
+首次启动会准备默认 Profile，并在本机启动官方 DSH Web 界面。首次启动向导依次介绍欢迎、插件市场、远程控制、Computer Use 与恢复模式；其中「远程控制」页提供启用远程控制的开关，其余页面为介绍，不含其他可操作选项。托盘可用时，关闭窗口默认只是隐藏窗口，退出请使用托盘菜单中的退出操作。
 
 ## 用文件夹启动（Beta）
 
@@ -74,7 +74,7 @@ dsh plugin --profile desktop update
 
 在托盘打开的终端里，不带 `--profile` 的 `dsh plugin` 命令默认作用于当前激活的 Profile；显式给出 `--profile <name>` 时始终以显式值为准。插件变更后需要重启应用，新的 bundle 才会进入 Loader 组合。
 
-内置的 DSH 社区市场提供插件浏览与安装，它和 `dsh-market` 在同一 Profile 的 bundle 中互斥；品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。市场支持预览非图片媒体（例如视频），也可以直接按名字安装插件；市场数据与安装记录随 Profile 保存。
+内置的 DSH 社区市场提供插件浏览与安装，它和 `dsh-market` 在同一 Profile 的 bundle 中互斥，两个市场均由官方插件页管理；品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。市场支持预览非图片媒体（例如视频），也可以直接按名字安装插件；市场数据与安装记录随 Profile 保存。
 
 ## 打开终端
 

@@ -156,20 +156,20 @@
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de cinq étapes s'affiche d'abord ; vous pouvez choisir « Ignorer la configuration » à tout moment et compléter plus tard dans les réglages.</p>
+      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de cinq étapes s'affiche d'abord ; vous pouvez choisir « Ignorer la configuration » à tout moment. La page « Contrôle à distance » propose un interrupteur pour activer le contrôle à distance ; les pages marché de plugins et Computer Use sont des présentations sans autre choix interactif.</p>
 
       <table>
         <thead>
-          <tr><th class="w-20">Étape</th><th class="w-46">Ce qu'elle demande</th><th>Conseil</th></tr>
+          <tr><th class="w-20">Étape</th><th class="w-46">Ce qu'elle présente</th><th>Pour continuer</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Bienvenue</td><td>Ce que l'assistant va configurer</td><td>Cliquez sur « Commencer »</td></tr>
-          <tr><td>2 Place de marché</td><td>Désactivée / dsh-market / dsh-community-market ; un seul à la fois</td><td>La laisser désactivée ne gêne pas ; activez-la plus tard</td></tr>
-          <tr><td>3 Contrôle à distance</td><td>Voulez-vous continuer à dialoguer depuis un téléphone, une tablette ou un autre ordinateur via Agents Anywhere (Beta)</td><td>En cas de doute, laissez désactivé ; une fois activé, associez l'appareil dans « Contrôle à distance » de la barre latérale</td></tr>
-          <tr><td>4 Computer Use</td><td>Si l'IA peut voir l'écran et piloter souris et clavier (lire une capture exige un modèle acceptant les images)</td><td>Laissez désactivé si vous ne comptez pas l'utiliser ; activable plus tard sur la page des plugins</td></tr>
+          <tr><td>1 Bienvenue</td><td>Bienvenue et ce que présente l'assistant</td><td>Cliquez sur « Continuer »</td></tr>
+          <tr><td>2 Place de marché</td><td>Présente les deux marchés fournis, DSH Community Market et dshmarket</td><td>Cliquez sur « Continuer »</td></tr>
+          <tr><td>3 Contrôle à distance</td><td>Présente la connexion par téléphone Agents Anywhere et permet d'activer ou de désactiver le contrôle à distance ici même</td><td>Choisissez de l'activer ou non, puis cliquez sur « Continuer »</td></tr>
+          <tr><td>4 Computer Use</td><td>Présente le contrôle du bureau Computer Use et ses autorisations (lire une capture exige un modèle acceptant les images)</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>5 Récupération</td><td>Comment ouvrir l'assistant de récupération quand un Profile ne démarre pas</td><td>Rien à faire maintenant ; accessible depuis le menu de la barre d'état</td></tr>
         </tbody>
-        <caption>Tableau 2　Les cinq étapes de l'assistant au premier démarrage.</caption>
+        <caption>Tableau 2　Les cinq pages de l'assistant au premier démarrage.</caption>
       </table>
 
       <p>Une fois l'assistant terminé, l'interface principale apparaît. <strong>Fermer la fenêtre ne veut pas dire quitter l'application</strong> : par défaut, la fermeture ne fait que replier la fenêtre dans le plateau système, tandis que le service d'arrière-plan et les tâches en cours continuent de tourner ; pour quitter réellement, utilisez « Quitter » dans le menu du plateau.</p>
@@ -239,7 +239,7 @@
 
     <section class="flow-block">
       <h2>7. La page des réglages</h2>
-      <p>L’entrée se trouve en bas de la barre latérale (Réglages → Réglages du bureau). Un avis en haut indique que le marché de plugins et le contrôle à distance ont été déplacés vers la page des plugins, avec un raccourci. Cette page ne concerne que l’application :</p>
+      <p>L’entrée se trouve en bas de la barre latérale (Réglages → Réglages du bureau). Cette page ne concerne que l’application :</p>
       <table>
         <thead>
           <tr><th class="w-22">Section</th><th class="w-52">Ce que l'on change</th><th>Prise d'effet</th></tr>
@@ -337,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Page des plugins</td><td>Plugins officiels et plugins tiers</td><td>Barre latérale « Plugins » → « Ajouter un plugin » → « Installer un plugin tiers », puis saisir un nom de package npm, une adresse de dépôt Git ou un répertoire local</td></tr>
-          <tr><td>Marché de plugins</td><td>Plugins tiers de la communauté</td><td>Choisissez d'abord un marché sur la page des plugins et redémarrez, puis cherchez et installez depuis ce marché</td></tr>
+          <tr><td>Marché de plugins</td><td>Plugins tiers de la communauté</td><td>Activez l'un des marchés sur la page officielle des plugins, puis recherchez et installez depuis celui-ci</td></tr>
           <tr><td>Terminal DSH</td><td>Plugins tiers dont le nom du package est connu, opérations en lot</td><td>Plateau → « Ouvrir le terminal DSH », puis exécuter <code>dsh plugin add &lt;nom-du-package&gt;</code></td></tr>
         </tbody>
         <caption>Tableau 6 Les trois voies d'installation.</caption>
@@ -353,7 +353,7 @@
 
       <p>Les composants de base fournis avec DSH (comme <code>dsh-base</code> et <code>dsh-web-app</code>) n'apparaissent pas dans la liste gérable de la page Plugins : ils font partie de l'application, ne s'installent pas et ne se gèrent pas séparément.</p>
 
-      <p><strong>Le marché des plugins</strong> compte actuellement deux options : <code>dsh-community-market</code> (le marché ouvert intégré, qui accepte des sources de données personnalisées) et <code>dsh-market</code> (le marché des projets populaires de la communauté, alimenté par awesome-dsh-plugin). Un seul peut être actif à la fois.</p>
+      <p><strong>Le marché des plugins</strong> compte actuellement deux options : <code>dsh-community-market</code> (le marché ouvert intégré, qui accepte des sources de données personnalisées) et <code>dsh-market</code> (le marché des projets populaires de la communauté, alimenté par awesome-dsh-plugin). Un seul peut être actif à la fois, et les deux se gèrent sur la page officielle des plugins.</p>
 
       <p><strong>Les trois commandes du terminal</strong> (sans <code>--profile</code>, elles s'appliquent au profil actif) :</p>
       <table>
@@ -379,7 +379,7 @@
       <ul>
 <li><strong>Désactiver d’abord, désinstaller ensuite</strong> : désactiver empêche seulement le chargement au prochain démarrage ; fichiers et configuration restent, réactivables à tout moment. Désinstaller passe par <code>dsh plugin remove</code> et supprime le paquet ; l’interface demande « Ce qu’il fournit disparaît à la désinstallation ». Dans l’assistant de récupération, « désactiver » s’appelle « Désactivé » : c’est la même chose.</li>
 <li>Les composants dont la gestion des plugins a besoin (le Host, le service web, l'accès aux fichiers, etc.) portent la mention « Nécessaire à la gestion des plugins ; ne peut pas être désactivé ni désinstallé », ce qui évite de rendre l'application inutilisable. En revanche, des composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent jamais dans la liste gérable.</li>
-<li>Sur les Profiles issus d'une version antérieure, le marché de plugins reste désactivé par défaut tant que vous n'en choisissez pas un explicitement sur la page des plugins. Ce n'est pas une panne.</li>
+<li>Sur les Profiles issus d'une version antérieure, le marché de plugins se gère désormais sur la page officielle des plugins et l'application ne gère plus l'ancien choix de marché ; le réglage de contrôle à distance existant est conservé et reste modifiable dans les réglages ou à l'étape 3 de l'assistant.</li>
 </ul>
 
       <h3>9.5 Que faire si un plugin casse l'application</h3>

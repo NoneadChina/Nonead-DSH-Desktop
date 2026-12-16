@@ -157,20 +157,20 @@
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit fünf Schritten; Sie können jederzeit „Setup überspringen“ wählen und alles später in den Einstellungen nachholen.</p>
+      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit fünf Schritten; Sie können jederzeit „Setup überspringen“ wählen. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seiten Plugin-Markt und Computer Use sind reine Einführungen ohne weitere interaktive Optionen.</p>
 
       <table>
         <thead>
-          <tr><th class="w-20">Schritt</th><th class="w-46">Was hier gefragt wird</th><th>Empfehlung</th></tr>
+          <tr><th class="w-20">Schritt</th><th class="w-46">Was hier vorgestellt wird</th><th>So geht es weiter</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Willkommen</td><td>Was der Assistent einrichtet</td><td>„Setup starten“ klicken</td></tr>
-          <tr><td>2 Plugin-Markt</td><td>Aus / dsh-market / dsh-community-market – immer nur einer</td><td>Aus lassen ist in Ordnung; später umschalten</td></tr>
-          <tr><td>3 Fernsteuerung</td><td>Ob Sie über Agents Anywhere (Beta) von Handy, Tablet oder einem anderen Rechner weiterreden wollen</td><td>Im Zweifel aus; nach dem Einschalten im Seitenleisten-Eintrag „Fernsteuerung“ koppeln</td></tr>
-          <tr><td>4 Computer Use</td><td>Ob die KI den Bildschirm sehen und Maus und Tastatur bedienen darf (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>Wenn nicht geplant, aus lassen; später auf der Plugin-Seite aktivierbar</td></tr>
+          <tr><td>1 Willkommen</td><td>Willkommen und was der Assistent vorstellt</td><td>„Weiter“ klicken</td></tr>
+          <tr><td>2 Plugin-Markt</td><td>Stellt die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
+          <tr><td>3 Fernsteuerung</td><td>Stellt die Agents-Anywhere-Handyverbindung vor; hier lässt sich die Fernsteuerung direkt ein- oder ausschalten</td><td>Entscheiden, ob aktiviert, dann „Weiter“ klicken</td></tr>
+          <tr><td>4 Computer Use</td><td>Stellt die Computer-Use-Desktopsteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
           <tr><td>5 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
-        <caption>Tabelle 2　Die fünf Schritte des Assistenten beim ersten Start.</caption>
+        <caption>Tabelle 2　Die fünf Seiten des Assistenten beim ersten Start.</caption>
       </table>
 
       <p>Danach öffnet sich die Hauptoberfläche. <strong>Das Fenster zu schließen bedeutet nicht, die Anwendung zu beenden</strong>: Standardmäßig wandert es nur ins Tray, Hintergrunddienst und laufende Aufgaben arbeiten weiter. Zum echten Beenden im Tray-Menü „Beenden“ wählen.</p>
@@ -240,7 +240,7 @@
 
     <section class="flow-block">
       <h2>7. Die Einstellungsseite</h2>
-      <p>Der Einstieg liegt unten in der Seitenleiste (Einstellungen → Desktop-Einstellungen). Oben weist ein Hinweis darauf hin, dass Plugin-Markt und Fernsteuerung auf die Plugin-Seite umgezogen sind, mit direktem Sprung dorthin. Diese Seite betrifft die Anwendung selbst:</p>
+      <p>Der Einstieg liegt unten in der Seitenleiste (Einstellungen → Desktop-Einstellungen). Diese Seite betrifft die Anwendung selbst:</p>
       <table>
         <thead>
           <tr><th class="w-22">Bereich</th><th class="w-52">Änderbar</th><th>Wirkt</th></tr>
@@ -338,7 +338,7 @@
         </thead>
         <tbody>
           <tr><td>Plugin-Seite</td><td>offizielle und Drittanbieter-Plugins</td><td>Links „Plugins“ → „Plugin hinzufügen“ → „Installieren Sie ein Drittanbieter-Plugin“, dann npm-Paketname, Git-Repository oder lokales Verzeichnis eintragen</td></tr>
-          <tr><td>Plugin-Markt</td><td>Community-Plugins von Drittanbietern</td><td>Zuerst auf der Plugin-Seite einen Markt wählen und neu starten, dann dort suchen und installieren</td></tr>
+          <tr><td>Plugin-Markt</td><td>Community-Plugins von Drittanbietern</td><td>Einen der Märkte auf der offiziellen Plugin-Seite aktivieren, dann dort suchen und installieren</td></tr>
           <tr><td>DSH-Terminal</td><td>Plugins mit bekanntem Paketnamen, Stapeloperationen</td><td>Tray → „DSH-Terminal öffnen“, dann <code>dsh plugin add &lt;Paketname&gt;</code> ausführen</td></tr>
         </tbody>
         <caption>Tab. 6　Die drei Installationswege.</caption>
@@ -354,7 +354,7 @@
 
       <p>Mit DSH gelieferte Basisbausteine (etwa <code>dsh-base</code> und <code>dsh-web-app</code>) erscheinen nicht in der verwaltbaren Liste der Plugin-Seite – sie gehören zur App, müssen nicht installiert und nicht einzeln verwaltet werden.</p>
 
-      <p><strong>Für den Plugin-Markt stehen derzeit zwei zur Wahl:</strong> <code>dsh-community-market</code> (der eingebaute offene Markt, eigene Datenquellen möglich) und <code>dsh-market</code> (der beliebte Community-Markt, Daten von awesome-dsh-plugin). Es lässt sich immer nur einer aktivieren.</p>
+      <p><strong>Für den Plugin-Markt stehen derzeit zwei zur Wahl:</strong> <code>dsh-community-market</code> (der eingebaute offene Markt, eigene Datenquellen möglich) und <code>dsh-market</code> (der beliebte Community-Markt, Daten von awesome-dsh-plugin). Es lässt sich immer nur einer aktivieren; beide werden auf der offiziellen Plugin-Seite verwaltet.</p>
 
       <p><strong>Drei Befehle im Terminal</strong> (ohne <code>--profile</code> wirken sie auf das gerade aktive Profil):</p>
       <table>
@@ -380,7 +380,7 @@
       <ul>
 <li><strong>Erst deaktivieren, dann deinstallieren</strong>: Deaktivieren verhindert nur das Laden beim nächsten Start; Dateien und Konfiguration bleiben, jederzeit wieder einschaltbar. Deinstallieren läuft über <code>dsh plugin remove</code> und löscht das Paket; die Oberfläche fragt „Was es bereitstellt, verschwindet beim Deinstallieren“. Im Wiederherstellungsassistenten heißt „deaktivieren“ „Deaktiviert“ — dasselbe.</li>
 <li>Bausteine, die die Plugin-Verwaltung selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Für die Plugin-Verwaltung nötig; kann nicht deaktiviert oder deinstalliert werden“ – das verhindert, dass die App unbrauchbar wird. Basisbausteine wie <code>dsh-base</code> und <code>dsh-web-app</code> landen gar nicht erst in der verwaltbaren Liste.</li>
-<li>Bei Profilen aus älteren Versionen bleibt der Plugin-Markt standardmäßig aus, bis du auf der Plugin-Seite einen ausdrücklich wählst. Das ist kein Defekt.</li>
+<li>Bei Profilen aus älteren Versionen wird der Plugin-Markt jetzt auf der offiziellen Plugin-Seite verwaltet; die alte Marktwahl wird nicht mehr von der Desktop-App verwaltet. Die vorhandene Fernsteuerungs-Einstellung bleibt erhalten und lässt sich weiterhin in den Einstellungen oder auf Schritt 3 des Assistenten umschalten.</li>
 </ul>
 
       <h3>9.5 Was tun, wenn ein Plugin die Anwendung lahmlegt</h3>

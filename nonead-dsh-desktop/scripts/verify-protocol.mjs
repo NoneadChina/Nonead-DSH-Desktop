@@ -169,7 +169,10 @@ async function verify() {
     stage = 'Host startup'
     runtime.initialize()
     runtime.profiles.ensure('desktop')
-    runtime.profiles.setFeatures('desktop', { market: true, remoteControl: false })
+    const seedPath = join(runtime.profiles.directory('desktop'), 'package.json')
+    const seed = JSON.parse(readFileSync(seedPath, 'utf8'))
+    seed.dsh.profile.bundles.push('dsh-community-market')
+    writeFileSync(seedPath, JSON.stringify(seed))
     await runtime.start()
     const { url, cookie, token } = runtime.auth
     const browser = await fetch(new URL(url).origin, { headers: { cookie } })

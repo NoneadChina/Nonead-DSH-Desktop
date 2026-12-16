@@ -21,8 +21,10 @@ A major kernel follow-up release; the desktop shell and bundled components move 
 - Toolchain: `@deepseek-ai/cordis` moves to 4.2.0 and `@deepseek-ai/schemastery` to 3.20.0, while the cordis plugin family (`-loader`, `-include`, `-group`, `-timer`) settles on the stable 1.2.0 / 1.3.0 releases; their tarballs come from `vendor/cordis/` with per-package integrity checks, so the alpha selectors are gone.
 - Patches: all 25 desktop patches are rebased onto `@0.3.0-rc.1` and forward-checked; 23 replay from the script and 2 are ported by hand against the new artifacts (the always-visible wide-table scrollbar rules and the inspector chunk re-attachment).
 - Bundled market: `dshmarket` moves to 1.88.1 and its patch restores the call site that hands the host-provided market version to the update check, so both empty and market-less profiles still see market updates.
-- Agents Anywhere: the bridge is rebuilt for the rc.1 peers as `2.2.0-desktop.caa12e7a2c181.r0c34cb43`.
+- Agents Anywhere: the Beta channel’s bridge is rebuilt for the rc.1 peers as `2.2.0-desktop.caa12e7a2c181.r0c34cb43`; the stable desktop ships the same bridge and exposes an enable switch (off by default) in Desktop settings → Remote control and on the wizard’s remote control page, sharing its state directory with Beta.
 - Computer Use: the desktop no longer ships a CUA driver of its own and instead toggles the kernel bundle (`@deepseek-ai/dsh-cua-bundle`, which picks `dsh-cua-windows` on Windows and `dsh-cua-macos` on macOS); the shell only adds or removes that entry in `dsh.profile.bundles`, and the user's own `cordis.patch.yml` is never part of the decision.
+- Plugin market: the desktop no longer offers a market switcher or remote-control cards. Community Market and dshmarket remain bundled optional plugins managed on the official Plugins page; the legacy feature-switch file is kept only as a read-only compatibility source for the remote-control choice, and its market fields are no longer read.
+- First-run setup: the five pages stay welcome, plugin market, remote control, Computer Use, and recovery guidance. Only the remote control page carries the Enable remote control switch; the others are introductions, and finishing saves the remote control and Computer Use choices.
 
 ## 2.3.8 — 2026-12-06
 

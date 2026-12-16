@@ -2,8 +2,6 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { registerPluginControls } from '../src/client/plugin-controls.tsx'
 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
   Button: 'button', PluginArtworkDefault: 'svg', Switch: 'input', StateDot: 'span',
@@ -90,8 +88,8 @@ function fixture() {
     return noop()
   }
   apply!(ctx)
-  const remote = { name: '@agents-anywhere/dsh-bridge-next', enabled: true, installed: false, optional: true, official: true,
-    version: '0.1.0', description: 'Remote connection', rows: [{ entryId: undefined as string | undefined, rowId: 'bridge', moduleName: 'bridge', enabled: true, phase: 'active' }] }
+  const remote = { name: '@example/community-bundle', enabled: true, installed: false, optional: true, official: true,
+    version: '0.1.0', description: 'Community bundle', rows: [{ entryId: undefined as string | undefined, rowId: 'bundle', moduleName: 'bundle', enabled: true, phase: 'active' }] }
   const official = { ...remote, name: 'official-team', rows: [] }
   const state = { status: 'ready', packages: [official, remote], busy: [] as string[], notice: null, highlight: null, confirm: null,
     // 0.2.2-alpha.2 起的卡片从 state.versions 读每包的可更新版本。
@@ -204,19 +202,8 @@ it('places keyed bundle actions before the native switch without sharing the car
   expect(nodes(openButton).some(node => node.props.name === 'plugins.bundle.actions')).toBe(false)
 })
 
-it('keeps an official optional bundle in the extensions group with its artwork, badge, native switches and component details under Next composition', () => {
+it('keeps an official optional bundle in the extensions group with its artwork, badge, native switches and component details', () => {
   const app = fixture()
-  const ctx = {
-    inject: (_services: unknown, callback: (context: unknown) => void) => { callback(ctx) },
-    slots: {
-      inject: (_name: string, callback: () => unknown) => { callback() },
-      register: (options: { name: string; key?: string }) => {
-        if (options.name === 'plugins.bundle.hidden') app.ledger.hiddenBundles.add(options.key!)
-        return () => {}
-      },
-    },
-  }
-  registerPluginControls(ctx as unknown as Context)
   const name = '@deepseek-ai/dsh-experimental-inspector-profile'
   const { meta } = JSON.parse(readFileSync(createRequire(import.meta.url).resolve(`${name}/locale/zh.json`), 'utf8'))
   const inspector = { ...app.remote, name, enabled: false, meta: { ...meta, icon: '/inspector/icon.svg' },

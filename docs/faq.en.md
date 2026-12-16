@@ -36,7 +36,7 @@ Use the official Harness plugin system. Open DSH Terminal from the tray and run 
 
 ## What can the plugin market do?
 
-The bundled DSH Community Market browses and installs plugins and is mutually exclusive with `dsh-market` in a profile's bundles. It can preview non-image media such as video and install a plugin by name. The market choice made in the first-run wizard is remembered, including "no market", so reopening the wizard does not ask again. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition.
+The bundled DSH Community Market browses and installs plugins and is mutually exclusive with `dsh-market` in a profile's bundles. It can preview non-image media such as video and install a plugin by name. Both markets are managed on the official Plugins page, and the desktop no longer offers a separate market toggle. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition.
 
 ## Do Desktop profiles and existing profiles sync automatically?
 

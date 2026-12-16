@@ -36,7 +36,7 @@ Host、Profile 与 DSH home 都在本机。是否把内容发送到外部服务�
 
 ## 插件市场支持哪些操作？
 
-内置的 DSH Community Market 可以浏览与安装插件，在 Profile 的 bundle 中与 `dsh-market` 二选一。市场支持预览非图片媒体（例如视频），也支持按名字安装插件。首次启动向导里选过的市场方案会被记住，包括“不启用市场”；重新进入向导不会再次追问。品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。
+内置的 DSH Community Market 可以浏览与安装插件，在 Profile 的 bundle 中与 `dsh-market` 二选一。市场支持预览非图片媒体（例如视频），也支持按名字安装插件。两个市场均由官方插件页管理，桌面端不再提供单独的市场切换控件。品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。
 
 ## Desktop profile 和已有 profile 会自动同步吗？
 

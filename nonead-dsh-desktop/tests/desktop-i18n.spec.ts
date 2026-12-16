@@ -122,8 +122,16 @@ describe('dictionary coverage', () => {
 })
 
 describe('settings-page copy', () => {
-  it('translates every shared settings key for each registered language', () => {
-    const keys = Object.keys(settingsZh)
+  it('translates every shared settings key shown in the stable shell for each registered language', () => {
+    // The shared table also carries copy for the Next-only market and phone-connection sections,
+    // which the stable settings page does not render (pluginSelectors: false).
+    const nextOnly = new Set([
+      'remoteControl', 'remoteControlNew', 'aaSaving', 'aaLoadFailed', 'retryAa', 'aaSaveFailed', 'aaSaved',
+      'aaTitle', 'aaIntro', 'aaDisabled', 'aaDisabledBody', 'aaEnabled', 'aaEnabledBody',
+      'marketTitle', 'marketIntro', 'marketDisabled', 'marketDisabledBody', 'communityMarket', 'communityMarketBody',
+      'dshMarket', 'dshMarketBody', 'legacyMarketNotice', 'marketLoadFailed', 'retryMarket',
+    ])
+    const keys = Object.keys(settingsZh).filter(key => !nextOnly.has(key))
     expect(keys.length).toBeGreaterThan(100)
     expect(Object.keys(settingsDictionaries).sort()).toEqual(['de', 'es', 'fr', 'ja', 'pt', 'ru'])
     for (const [language, dictionary] of Object.entries(settingsDictionaries)) {

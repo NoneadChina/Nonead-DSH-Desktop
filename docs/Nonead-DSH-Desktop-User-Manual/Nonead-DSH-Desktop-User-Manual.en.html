@@ -157,20 +157,20 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point and fill things in later on the settings page.</p>
+      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point; the Remote control page offers a switch to enable remote control, while the plugin market and Computer Use pages are introductions with no other interactive choices.</p>
 
       <table>
         <thead>
-          <tr><th class="w-20">Step</th><th class="w-46">What it asks</th><th>Suggestion</th></tr>
+          <tr><th class="w-20">Step</th><th class="w-46">What it introduces</th><th>How to continue</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Welcome</td><td>What the wizard is going to configure</td><td>Click "Start setup"</td></tr>
-          <tr><td>2 Plugin market</td><td>Off / dsh-market / dsh-community-market; only one can be on at a time</td><td>Leaving it off works fine — switch one on later</td></tr>
-          <tr><td>3 Remote control</td><td>Whether to keep talking to your Agent from a phone, tablet or another computer via Agents Anywhere (Beta)</td><td>Leave it off if unsure; once on, pair it in the sidebar's "Remote control"</td></tr>
-          <tr><td>4 Computer Use</td><td>Whether the AI may view the screen and drive mouse and keyboard (reading screenshots needs an image-capable model)</td><td>Leave it off if you will not use it; you can enable it later on the plugins page</td></tr>
+          <tr><td>1 Welcome</td><td>A welcome and what the wizard covers</td><td>Click "Continue"</td></tr>
+          <tr><td>2 Plugin market</td><td>Introduces the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
+          <tr><td>3 Remote control</td><td>Introduces Agents Anywhere phone connection and lets you turn remote control on or off right here</td><td>Decide whether to enable it, then click "Continue"</td></tr>
+          <tr><td>4 Computer Use</td><td>Introduces Computer Use desktop control and its permissions (reading screenshots needs an image-capable model)</td><td>Click "Continue"</td></tr>
           <tr><td>5 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
-        <caption>Table 2　The five steps of the first-launch wizard.</caption>
+        <caption>Table 2　The five pages of the first-launch wizard.</caption>
       </table>
 
       <p>When the wizard finishes you land in the main interface. <strong>Closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
@@ -240,7 +240,7 @@
 
     <section class="flow-block">
       <h2>7. Settings page</h2>
-      <p>The settings entry sits at the bottom of the sidebar (Settings → Desktop settings). A notice at the top says the plugin market and remote control options have moved to the plugins page, with a shortcut there. This page covers the app itself:</p>
+      <p>The settings entry sits at the bottom of the sidebar (Settings → Desktop settings). This page covers the app itself:</p>
       <table>
         <thead>
           <tr><th class="w-22">Section</th><th class="w-52">What you can change</th><th>Takes effect</th></tr>
@@ -337,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Plugins page</td><td>Official and third-party plugins</td><td>Sidebar "Plugins" → "Add plugin" → "Install a third-party plugin", then enter an npm package name, a Git repository address or a local directory</td></tr>
-          <tr><td>Plugin market</td><td>Community third-party plugins</td><td>Pick a market on the plugins page, restart, then search and install from it</td></tr>
+          <tr><td>Plugin market</td><td>Community third-party plugins</td><td>Enable either market on the official Plugins page, then search and install from it</td></tr>
           <tr><td>DSH terminal</td><td>Third-party plugins whose package name you know; batch operations</td><td>Tray → "Open DSH terminal", then run <code>dsh plugin add &lt;package&gt;</code></td></tr>
         </tbody>
         <caption>Table 6　The three ways to install a plugin.</caption>
@@ -353,7 +353,7 @@
 
       <p>Base components bundled with DSH (such as <code>dsh-base</code> and <code>dsh-web-app</code>) do not appear in the manageable list on the plugins page — they ship with the app, need no install, and are not managed individually.</p>
 
-      <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dsh-market</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one of them can be enabled at a time.</p>
+      <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dsh-market</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one can be enabled at a time, and both are managed on the official Plugins page.</p>
 
       <p><strong>Three commands in the terminal</strong> (without <code>--profile</code> they act on the currently active Profile):</p>
       <table>
@@ -379,7 +379,7 @@
       <ul>
 <li><strong>Disable first, uninstall second.</strong> Disabling only stops it loading next time: installed files and configuration stay, and you can turn it back on whenever. Uninstalling goes through <code>dsh plugin remove</code> and deletes the package; the interface asks “The features it provides disappear when it is uninstalled”. In the recovery assistant, “disable” is called “Disabled” — same thing.</li>
 <li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all.</li>
-<li>Profiles upgraded from older versions keep the plugin market off by default until you pick one explicitly on the plugins page. That is not a fault.</li>
+<li>For Profiles upgraded from older versions, the plugin market is now managed on the official Plugins page and the old market choice is no longer maintained by the app; the existing remote-control setting is kept and can still be toggled in Settings or on step 3 of the wizard.</li>
 </ul>
 
       <h3>9.5 When a plugin breaks the app</h3>

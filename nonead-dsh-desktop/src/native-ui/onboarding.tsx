@@ -1,42 +1,30 @@
-/** AA-inspired first-run flow, using the existing Desktop theme and controls. */
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react'
+/** First-run introduction pages, using the existing Desktop theme and controls. */
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, Check, Keyboard, LifeBuoy, LoaderCircle, MousePointer2, Scan } from 'lucide-react'
 import { Button } from '../../../dsh-plugin-desktop-beta/src/native-ui/components/ui/button.tsx'
 import { Switch } from '../../../dsh-plugin-desktop-beta/src/native-ui/components/ui/switch.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../dsh-plugin-desktop-beta/src/native-ui/components/ui/radio-group.tsx'
 import { Alert, AlertDescription } from '../../../dsh-plugin-desktop-beta/src/native-ui/components/ui/alert.tsx'
 import { DesktopFrame } from '../../../dsh-plugin-desktop-beta/src/native-ui/shared/DesktopFrame.tsx'
 import type { DesktopBridge, DesktopState } from '../desktop-contract.ts'
 import type { SetupNavigation } from '../../../dsh-plugin-desktop-beta/src/client/onboarding.tsx'
-import { installPluginControlsStyles } from '../client/plugin-controls-styles.ts'
 import { initialOnboardingComputerUse } from '../onboarding-defaults.ts'
 import './onboarding.css'
 import brandLogo from '../../build/app-icon.png'
-import { desktopText } from '../desktop-i18n.ts'
-// Reuse the portable device family artwork and composition from the AA landing page.
+import { desktopTemplate, desktopText, type DesktopLocale } from '../desktop-i18n.ts'
 import phoneArtwork from './assets/agents-anywhere-phone.webp'
 import tabletArtwork from './assets/agents-anywhere-tablet.webp'
-type Market = 'none' | 'community' | 'dsh'
-// Keep official dialog dependencies out of recovery and the earlier setup pages.
-const DesktopPermissionsButton = lazy(() => import('../client/permissions.tsx').then(module => ({ default: module.DesktopPermissionsButton })))
 
-export function Onboarding({ state, locale, bridge, renderNavigation, embedded = false }: { state: Pick<DesktopState, 'selected' | 'features' | 'onboardingComputerUse'>; locale: 'zh' | 'en'; bridge: Pick<DesktopBridge, 'command' | 'permissions'>; renderNavigation: SetupNavigation; embedded?: boolean }) {
-  const t = (zh: string, en: string) => desktopText(locale, zh, en)
+export function Onboarding({ state, locale, bridge, renderNavigation, embedded = false }: { state: Pick<DesktopState, 'selected' | 'features' | 'onboardingComputerUse'>; locale: DesktopLocale; bridge: Pick<DesktopBridge, 'command'>; renderNavigation: SetupNavigation; embedded?: boolean }) {
+  const t = (zh: string, en: string, values?: Readonly<Record<string, string>>) => values ? desktopTemplate(locale, zh, en, values) : desktopText(locale, zh, en)
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState(1)
   const [transitioning, setTransitioning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState('')
-  // Reopening the wizard must show the market this profile already uses; only a fresh
-  // setup (no feature flags yet) falls back to dsh-market so it has a working market.
-  // "none" has to come back as "none": the two booleans alone cannot tell a skipped
-  // market apart from dsh-market, which is why the manifest stores marketChoice.
-  const [market, setMarket] = useState<Market>(() =>
-    state.features.marketChoice ?? (state.features.market ? 'community' : state.features.dshMarket ? 'dsh' : 'dsh'))
-  const [remote, setRemote] = useState(state.features.remoteControl)
   // Reopening the wizard shows what this Profile stored; a Profile that never recorded
   // Computer Use falls back to the documented default instead of a hardcoded value.
-  const [computerUse, setComputerUse] = useState(initialOnboardingComputerUse(state.onboardingComputerUse))
+  const [computerUse] = useState(initialOnboardingComputerUse(state.onboardingComputerUse))
+  const [remote, setRemote] = useState(state.features.remoteControl)
   const slide = useRef<HTMLDivElement>(null)
   const navigationLock = useRef(false)
   const saving = useRef(false)
@@ -47,15 +35,14 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
   const lastPage = steps.length - 1
   const titles = [t('欢迎使用\nNonead DSH Desktop', 'Welcome to\nNonead DSH Desktop'), t('用插件，\n拓展更多可能。', 'Make room\nfor more possibilities.'), t('离开电脑，\n也能继续。', 'Keep going.\nAway from your desk.'), t('让 AI 帮你\n操作电脑。', 'Let AI work\non your desktop.'), t('遇到问题，\n从这里恢复。', 'A way back,\nwhen you need it.')]
   const descriptions = [
-    t(`为 Profile「${state.selected}」选好常用功能。\n几步设置，就可以开始。`, `Set up the essentials for Profile “${state.selected}”.\nA few choices, then you’re ready to go.`),
-    t('选择一个插件市场，浏览和安装社区插件。\n也可以暂不开启，以后在插件页面调整。', 'Choose a market to browse and install community plugins.\nYou can also leave it off and decide later in Plugins.'),
+    t('为 Profile「{profile}」选好常用功能。\n几步设置，就可以开始。', 'Set up the essentials for Profile “{profile}”.\nA few choices, then you’re ready to go.', { profile: state.selected }),
+    t('在插件页面浏览和安装社区插件，\n按需拓展你的工作环境。', 'Browse and install community plugins on the Plugins page\nto extend your workspace.'),
     t('通过 Agents Anywhere，在手机、平板或其他电脑上，\n继续与你的 Agent 对话。', 'Use Agents Anywhere on your phone, tablet or another computer\nto keep the conversation going.'),
     t('查看屏幕内容，操作鼠标和键盘。\n理解截图需要支持图片输入的模型。', 'View the screen and control the mouse and keyboard.\nUnderstanding screenshots requires a model with image input.'),
     t('恢复助手可以在 Profile 无法启动时打开。\n先检查问题，再选择合适的恢复方式。', 'The recovery assistant works even when a Profile cannot start.\nCheck what happened, then choose how to recover.'),
   ]
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; animation.current?.cancel() } }, [])
-  useEffect(installPluginControlsStyles, [])
   useEffect(() => {
     if (page > 0 || direction < 0) slide.current?.querySelector('h1')?.focus({ preventScroll: true })
     slide.current?.closest('main')?.scrollTo({ top: 0 })
@@ -91,21 +78,13 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
     setBusy(true); setFailure('')
     try {
       await bridge.command(skip ? { type: 'onboarding-skip', profile: state.selected }
-        : { type: 'onboarding-complete', profile: state.selected, computerUse, features: {
-          market: market === 'community', dshMarket: market === 'dsh', marketChoice: market, remoteControl: remote,
-        } })
+        : { type: 'onboarding-complete', profile: state.selected, computerUse, features: { remoteControl: remote } })
     } catch (error) {
       if (!mounted.current) return
       setFailure(error instanceof Error ? error.message : String(error))
       setBusy(false); saving.current = false
     }
   }
-
-  const markets = [
-    { value: 'community', title: 'dsh-community-market', detail: t('DSH Desktop 内置的开放插件市场，支持添加和选择自定义插件数据源。', 'DSH Desktop’s open plugin market, with support for custom plugin sources.') },
-    { value: 'dsh', title: 'dsh-market', detail: t('社区热门的插件市场，数据来自 awesome-dsh-plugin。', 'A popular community market, powered by awesome-dsh-plugin.') },
-    { value: 'none', title: t('暂不开启', 'Not now'), detail: t('以后可以在插件页面开启。', 'Enable a market later in Plugins.') },
-  ]
 
   return <>{embedded ? null : <DesktopFrame />}<div className="next-onboarding dshNativeContent" lang={locale}>
     <header className="next-onboarding-progress">
@@ -122,29 +101,39 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
             <div className="next-onboarding-toggle"><label htmlFor="onboarding-remote">{t('启用远程控制', 'Enable remote control')}</label><Switch id="onboarding-remote" checked={remote} disabled={disabled} onCheckedChange={setRemote} /></div>
             <p>{t('完成后，在侧边栏的“远程控制”中登录并配对。', 'After setup, sign in and pair your device in “Remote Control” in the sidebar.')}</p>
           </div>}
-          {page === 3 && <div className="next-onboarding-option next-onboarding-reveal">
-            <div className="next-onboarding-toggle">
-              <label htmlFor="onboarding-computer-use">{t('启用 Computer Use', 'Enable Computer Use')}</label>
-              <div className="next-onboarding-option-actions">
-                <Suspense fallback={<span className="next-onboarding-permissions-loading" aria-hidden="true"><LoaderCircle className="animate-spin" /></span>}>
-                  <DesktopPermissionsButton service={bridge.permissions} language={locale} label={t('权限设置', 'Permission settings')} disabled={disabled} />
-                </Suspense>
-                <Switch id="onboarding-computer-use" checked={computerUse} disabled={disabled} onCheckedChange={setComputerUse} />
-              </div>
-            </div>
-            <p>{t('通过“权限设置”管理系统权限，也可以稍后在插件页面调整。', 'Manage system permissions in “Permission settings”. You can also change these settings later in Plugins.')}</p>
-          </div>}
         </section>
         <aside className="next-onboarding-panel next-onboarding-reveal" aria-label={steps[page]}>
           {page === 0 && <div className="next-onboarding-wordmark" aria-hidden="true">
             <img className="next-onboarding-whale" src={brandLogo} width="1024" height="1024" alt="" draggable={false} /><span>NONEAD.COM</span>
           </div>}
-          {page === 1 && <RadioGroup aria-label={t('插件市场', 'Plugin market')} value={market} disabled={disabled} onValueChange={value => setMarket(value as Market)}>
-            {markets.map(option => <label className="next-onboarding-choice" data-selected={market === option.value} key={option.value}>
-              <span className="next-onboarding-choice-copy"><strong><span id={`market-${option.value}`}>{option.title}</span>{option.value === 'community' && <small>Beta</small>}</strong><span>{option.detail}</span></span>
-              <RadioGroupItem value={option.value} aria-labelledby={`market-${option.value}`} />
-            </label>)}
-          </RadioGroup>}
+          {page === 1 && <div className="next-onboarding-market">
+            <h2 className="next-onboarding-market-title">{t('dshmarket · 逛一逛，点一下，装好。', 'dshmarket · Browse, click, done.')}</h2>
+            <p className="next-onboarding-market-intro">{t('可选的可视化插件市场。在「插件」页启用后，从「插件市场」标签打开。', 'An optional visual plugin market. Enable it on the Plugins page, then open the Plugin Market tab.')}</p>
+            <ol className="next-onboarding-market-list">
+              <li>
+                <span className="next-onboarding-market-number" aria-hidden="true">1</span>
+                <div>
+                  <strong>{t('逛社区插件', 'Browse community plugins')}</strong>
+                  <p>{t('浏览 12,000+ 社区插件，支持搜索、分类、截图与评论，确认来源后一键安装。', 'Explore 12,000+ community plugins with search, categories, screenshots and comments, then install in one click after confirming the source.')}</p>
+                </div>
+              </li>
+              <li>
+                <span className="next-onboarding-market-number" aria-hidden="true">2</span>
+                <div>
+                  <strong>{t('让 AI 帮你找', 'Ask AI to find plugins')}</strong>
+                  <p>{t('在对话中输入 /find-plugin，描述你需要的功能，AI 会推荐合适的插件并给出安装入口。', 'Type /find-plugin in chat and describe what you need; AI recommends matching plugins with an install entry.')}</p>
+                </div>
+              </li>
+              <li>
+                <span className="next-onboarding-market-number" aria-hidden="true">3</span>
+                <div>
+                  <strong>{t('装好之后也好管', 'Stay in control after installing')}</strong>
+                  <p>{t('插件可单独或批量更新；收藏、分组、备注常用项；配置支持导出、WebDAV 与私有 Gist 备份恢复。', 'Update plugins individually or all at once; favorite, group and annotate them; export your setup or back it up to WebDAV or a private Gist.')}</p>
+                </div>
+              </li>
+            </ol>
+            <p className="next-onboarding-market-note">{t('插件由第三方开发者提供，市场收录不代表安全审核。安装前可查看文件、网络与命令行为扫描结果，请确认来源可信。', 'Plugins are provided by third-party developers. A listing is not a security review. Check the static scan of file, network and command behavior before installing, and only install from sources you trust.')}</p>
+          </div>}
           {page === 2 && <figure className="next-onboarding-devices" aria-hidden="true">
             <img className="next-onboarding-tablet" src={tabletArtwork} width="1500" height="1067" alt="" draggable={false} />
             <img className="next-onboarding-phone" src={phoneArtwork} width="720" height="1487" alt="" draggable={false} />

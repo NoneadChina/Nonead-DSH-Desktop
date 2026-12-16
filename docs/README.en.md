@@ -32,7 +32,7 @@ Ordinary users can start with the [user guide](user-guide.en.md) and never need 
 | [Market catalog provider contract](../dsh-community-market/docs/catalog-provider-contract.md) | Schemas, query parameters, multi-source behavior, and adapter rules for the implementation team |
 | [Desktop service reference](../dsh-plugin-desktop-beta/docs/plugin-services.md) | Stable `desktopProfiles` and `desktopPnpm` contracts with TypeScript examples |
 | [Beta package reference](../dsh-plugin-desktop-beta/README.md) | Build, runtime, release, and known limitations for the `dsh-plugin-desktop-beta` workspace |
-| [Nonead workspace notes](../nonead-dsh-desktop/README.md) | The Nonead DSH Desktop workspace (`nonead-dsh-desktop`): its shell, Profiles and recovery, and its Agents Anywhere bridge and Community Market adapters |
+| [Nonead workspace notes](../nonead-dsh-desktop/README.md) | The Nonead DSH Desktop workspace (`nonead-dsh-desktop`): its shell, Profiles and recovery, and its Community Market adapter |
 | [Brand skin plugin](../dsh-nonead-client-skin/README.md) | `dsh-nonead-client-skin`, distributed inside the installer and inserted for every profile |
 | [Measured evidence archive](evidence/) | Dated records of release and installer behavior (Windows installer upgrade, NSIS A/B method); historical evidence that does not follow the product version |
 
@@ -61,6 +61,6 @@ These pages distinguish **shipped behavior**, **platform limits** and **not-yet-
 
 - The window has three modes: `compatibility` (the unmodified upstream Web client inside an independent Desktop frame), `extended` (installs Desktop's own layout/sidebar surface on top and hosts official occupants in an inverted-L layout), and `advanced` (a separate root registration with compact internal captions). Any other persisted value is read as `compatibility`.
 - Native materials are capability-gated per platform: macOS/Linux accept `off`/`transparent`, Windows only accepts `off` (legacy `acrylic`/`mica` values all read as `off`).
-- The plugin marketplace [`dsh-community-market`](../dsh-community-market/README.md) ships built in, is selectable from a profile's bundles, and is mutually exclusive with `dsh-market`.
-- Mobile remote control (the Agents Anywhere bridge) ships with the installer but stays an optional capability: it is a bridge channel, not a promise that the current installer exposes a complete remote-control product entry point.
+- The plugin markets [`dsh-community-market`](../dsh-community-market/README.md) and `dshmarket` ship built in, are managed on the official Plugins page, and are mutually exclusive in a profile's bundles.
+- Remote control is provided by the Agents Anywhere bridge shipped with the desktop app (`@agents-anywhere/dsh-bridge-next`).
 - Concrete implementation gaps (`Resources/runtime` interpreter tree outside the seal, `runtime.json` `payloadDigest` written but never verified, no cryptographic verification for Windows installers, no in-app installer download on Linux) are collected in [Architecture → Known limitations](architecture.en.md#known-limitations) and [Changelog → Known issues](../CHANGELOG.en.md#known-issues).

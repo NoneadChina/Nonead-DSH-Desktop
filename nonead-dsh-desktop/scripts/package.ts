@@ -1,6 +1,6 @@
 /** Next entry points reuse Stable/Beta's native packaging and credential boundaries. */
 import { spawnSync } from 'node:child_process'
-import { readFileSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -101,6 +101,29 @@ const prepareRuntime = (platform: NodeJS.Platform = process.platform): void => {
   preparePayload(platform)
 }
 
+/**
+ * 安装包 logo 必须是 build/app-icon.png 的当前渲染：NSIS 的 installerIcon/uninstallerIcon
+ * 吃 .ico，欢迎/结束页侧栏吃 164x314 的 .bmp；两者都由 build/app-icon.png 导出，打包前
+ * 校验它们没有落后于源图，避免安装包显示旧 logo。
+ */
+function assertCurrentInstallerAssets(): void {
+  for (const file of ['app-icon.png', 'app-icon.ico', 'installer-sidebar.bmp']) {
+    const path = join(desktopRoot, 'build', file)
+    if (!existsSync(path)) throw new Error(`缺少安装包 logo 资源：${path}`)
+  }
+  const checks: ReadonlyArray<readonly [string, readonly string[]]> = [
+    ['export-app-icons.mjs', ['--check', '--channel', 'stable']],
+    ['build-installer-sidebar.mjs', ['--check']],
+  ]
+  for (const [script, args] of checks) {
+    const scriptPath = script === 'export-app-icons.mjs' ? join(workspaceRoot, 'scripts', script) : join(desktopRoot, 'scripts', script)
+    const result = spawnSync(process.execPath, [scriptPath, ...args], { cwd: workspaceRoot, stdio: 'inherit' })
+    if (result.error) throw result.error
+    if (result.status !== 0) throw new Error(`${script} 校验失败：安装包 logo 与 build/app-icon.png 不一致，先更新对应导出文件再打包`)
+  }
+  console.log('安装包 logo：build/app-icon.png（图标与侧栏均为其当前渲染）')
+}
+
 /** CPUs every Linux release ships. */
 const LINUX_ARCHES = ['x64', 'arm64'] as const
 
@@ -172,6 +195,7 @@ if (mode === 'dir') {
   packageMacSmoke({ ...shared, workspaceRoot, arch: process.arch, nodeVersion: process.versions.node,
     builderCli: require.resolve('electron-builder/cli.js'), verifier: join(desktopRoot, 'scripts/verify-mac-smoke.ts'), nodeExecutable: process.execPath })
 } else if (mode === 'win') {
+  assertCurrentInstallerAssets()
   await prepareInterpreters()
   packageWindowsInstaller({ ...createWindowsPackageOptions(), desktopRoot, workspaceRoot, run, prepareRuntime,
     verifier: join(desktopRoot, 'scripts/verify-win-installer.ts') })

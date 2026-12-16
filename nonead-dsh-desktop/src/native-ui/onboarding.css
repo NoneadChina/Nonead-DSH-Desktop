@@ -49,6 +49,15 @@
 .next-onboarding-next { height: 42px; padding-inline: 20px; }
 .next-onboarding-reveal { animation: next-onboarding-reveal 600ms cubic-bezier(.22, 1, .36, 1) both; }
 .next-onboarding-panel { grid-area: panel; min-width: 0; animation-delay: 200ms; }
+.next-onboarding-market { max-width: 420px; margin: auto; }
+.next-onboarding-market-title { margin: 0 0 10px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.4; }
+.next-onboarding-market-intro { margin: 0 0 22px; color: var(--muted-foreground); font-size: 13px; line-height: 1.8; }
+.next-onboarding-market-list { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.next-onboarding-market-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.next-onboarding-market-number { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 50%; color: var(--muted-foreground); font-size: 11px; line-height: 1; }
+.next-onboarding-market-list strong { display: block; font-size: 14px; font-weight: 500; line-height: 24px; }
+.next-onboarding-market-list p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.85; overflow-wrap: anywhere; }
+.next-onboarding-market-note { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 11px; line-height: 1.8; }
 .next-onboarding-wordmark { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 21px; letter-spacing: .14em; font-weight: 500; }
 .next-onboarding-whale { display: block; width: 116px; height: 116px; object-fit: contain; border-radius: 24px; }
 .next-onboarding-choice { display: flex; align-items: center; gap: 20px; border: 1px solid var(--border); border-radius: 16px; padding: 19px 20px; cursor: pointer; transition: border-color 180ms, background 180ms; }

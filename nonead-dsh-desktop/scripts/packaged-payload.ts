@@ -167,12 +167,11 @@ function isNativeImage(head: Buffer): boolean {
 
 /**
  * Entries another program opens by path: the shell runs the Node shims, the tray and window
- * read icons through `nativeImage`, pnpm starts as its own process with workers, and uv runs
- * the Connector project. All of them need physical files.
+ * read icons through `nativeImage`, and pnpm starts as its own process with workers. All of
+ * them need physical files.
  */
 const REQUIRED_UNPACKED = [
   /^scripts\/node-bin\//u, /^assets\//u, /^build\//u, /^node_modules\/pnpm\//u,
-  /^node_modules\/@agents-anywhere\/dsh-bridge-next\/lib\/bundled-connector\//u,
   // The Creator preset mounts this package's skills through the Host's filesystem service, which stats with bigint
   // and gets plain-number stats for archived entries; the Host resolves the package manifest to this copy.
   /^node_modules\/@deepseek-ai\/dsh-agent-preset\//u,

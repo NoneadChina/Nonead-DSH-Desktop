@@ -35,7 +35,6 @@ try {
   runtime.safeMode = false
   assert.equal(runtime.selected, 'desktop', 'Fresh installations must select the Desktop Profile')
   runtime.profiles.ensure('desktop')
-  runtime.profiles.setFeatures('desktop', { market: false, remoteControl: false })
   await runtime.start()
   assert.equal(runtime.state().phase, 'ready')
   assert.ok(runtime.state().checkpoint)
@@ -139,7 +138,7 @@ try {
   assert.equal(runtime.state().safeMode, false)
   assert.deepEqual(runtime.terminalTarget(), { homeDir: home, profileDir: dir, profileName: 'desktop', mode: 'normal' })
   assert.equal(existsSync(safeTarget.homeDir), false)
-  assert.deepEqual(runtime.state().features, { remoteControl: false, market: false })
+  assert.deepEqual(runtime.state().features, { remoteControl: false })
   // Broken global patches require their separate repair, never a silent reset.
   await runtime.backend.stop()
   writeFileSync(join(home, 'cordis.patch.yml'), '[broken: yaml')

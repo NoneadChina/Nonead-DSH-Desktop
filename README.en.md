@@ -121,7 +121,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Native desktop shell | Single-instance lock, native windows and menus, system tray, Dock icon; window materials are capability-gated (macOS accepts `off`/`transparent` and defaults to `transparent`, Linux accepts both but always resolves to `off`, Windows only `off`) |
 | Local Host management | The shell spawns the Host child process and owns its lifecycle: graceful shutdown first, `SIGTERM` after 10 s, `SIGKILL` after 5 more; installer updates require a graceful shutdown and are refused otherwise |
 | Official Web UI | Binds `127.0.0.1` only, ephemeral port by default; the shell generates a 32-byte random credential per Host generation and delivers it via `x-dsh-desktop-renderer` |
-| Profiles and first-run setup | Profile directories live at `$DSH_HOME/profiles/<name>`; an uninitialised profile first shows the Desktop Setup Wizard (Welcome, Plugin market, Remote control, Computer Use, Recovery — five steps) before Host starts |
+| Profiles and first-run setup | Profile directories live at `$DSH_HOME/profiles/<name>`; an uninitialised profile first shows the Desktop Setup Wizard (Welcome, Plugin market, Remote control, Computer Use, Recovery — five steps; the Remote control page has a switch to enable remote control) before Host starts |
 | Browser and LAN access | "Open in browser" only controls whether the system browser is launched and does not change exposure; LAN access is a separate opt-in that also shows the current LAN URL |
 | Built-in plugin market | DSH Community Market provides discovery / installable / installed / sources views with extensible catalog sources and reviewed adapters |
 | Brand skin | `dsh-nonead-client-skin` ships with the installer and is mounted by the Profile for every profile, with no separate installation |
@@ -132,7 +132,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Environment file | Strict layered `.env` support fills in missing variables for the Host child process and never overrides the existing environment |
 | Market improvements | The plugin market previews non-image media and can install a plugin by name |
 | Terminal and working directory | The shell exposes terminal and working-directory capabilities as Desktop services for plugins |
-| Experimental capabilities | Onboarding enables the plugin market and Computer Use by default; speech, translation, Agent Team and Ralph ship with the runtime |
+| Experimental capabilities | Onboarding enables Computer Use by default, adjustable under Plugins → Experimental plugins → Computer Use; speech, translation, Agent Team and Ralph ship with the runtime |
 
 <a id="security"></a>
 

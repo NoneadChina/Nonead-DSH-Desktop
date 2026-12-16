@@ -157,20 +157,20 @@
 
     <section class="flow-block">
       <h2>Três, a primeira abertura</h2>
-      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de cinco passos; pode escolher «Pular configuração» a qualquer momento e completar depois na página de ajustes.</p>
+      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de cinco passos; pode escolher «Pular configuração» a qualquer momento. As páginas de mercado de plugins, conexão remota e Computer Use são introduções sem opções interativas.</p>
 
       <table>
         <thead>
-          <tr><th class="w-20">Passo</th><th class="w-46">O que ele pergunta aqui</th><th>Sugestão</th></tr>
+          <tr><th class="w-20">Passo</th><th class="w-46">O que ele apresenta aqui</th><th>Como continuar</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 Boas-vindas</td><td>O que o assistente vai configurar</td><td>Clique em «Começar»</td></tr>
-          <tr><td>2 Mercado de plug-ins</td><td>Desligado / dsh-market / dsh-community-market; só um por vez</td><td>Deixar desligado funciona; ative depois</td></tr>
-          <tr><td>3 Controle remoto</td><td>Se quer continuar a conversa do celular, tablet ou outro computador com Agents Anywhere (Beta)</td><td>Na dúvida, deixe desligado; ao ativar, emparelhe em «Controle remoto» na barra lateral</td></tr>
-          <tr><td>4 Computer Use</td><td>Se o Agent pode ver o ecrã e controlar rato e teclado (ler capturas exige um modelo com entrada de imagens)</td><td>Deixe desligado se não for usar; pode ativar depois na página de plugins</td></tr>
+          <tr><td>1 Boas-vindas</td><td>Boas-vindas e o que o assistente apresenta</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>2 Mercado de plug-ins</td><td>Apresenta os dois mercados incluídos, DSH Community Market e dshmarket</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>3 Conexão remota</td><td>Apresenta a «Conexão remota» integrada do kernel para continuar a conversa pelo celular, tablet ou outro computador</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>4 Computer Use</td><td>Apresenta o controle de desktop Computer Use e as permissões (ler capturas exige um modelo com entrada de imagens)</td><td>Clique em «Continuar»</td></tr>
           <tr><td>5 Recuperação</td><td>Como entrar no assistente de recuperação quando um Profile não inicia</td><td>Nada a fazer agora; fica no menu da bandeja</td></tr>
         </tbody>
-        <caption>Tabela 2　Os cinco passos do assistente de primeira execução.</caption>
+        <caption>Tabela 2　As cinco páginas do assistente de primeira execução.</caption>
       </table>
 
       <p>Ao concluir o assistente você entra na tela principal. <strong>Fechar a janela não é sair do aplicativo</strong>: por padrão, fechar apenas recolhe a janela para a bandeja, e o serviço em segundo plano e as tarefas em andamento continuam rodando; para sair de verdade, use «Sair» no menu da bandeja.</p>
@@ -240,7 +240,7 @@
 
     <section class="flow-block">
       <h2>Sete, a página de configurações</h2>
-      <p>A entrada fica no fundo da barra lateral (Configurações → Configurações do desktop). No topo, um aviso diz que as opções de mercado de plugins e controlo remoto passaram para a página de plugins, com atalho direto. Esta página trata da aplicação em si:</p>
+      <p>A entrada fica no fundo da barra lateral (Configurações → Configurações do desktop). Esta página trata da aplicação em si:</p>
       <table>
         <thead>
           <tr><th class="w-22">Zona</th><th class="w-52">O que dá para mudar</th><th>Quando vale</th></tr>
@@ -337,7 +337,7 @@
         </thead>
         <tbody>
           <tr><td>Página de plug-ins</td><td>Plugins oficiais e de terceiros</td><td>Na barra lateral, «Plug-ins» → «Adicionar plug-in» → «Instale um plugin de terceiros»; informe o nome do pacote npm, o endereço do repositório Git ou um diretório local</td></tr>
-          <tr><td>Mercado de plugins</td><td>Plugins de terceiros da comunidade</td><td>Escolha primeiro um mercado na página de plugins e reinicie; depois procure e instale a partir dele</td></tr>
+          <tr><td>Mercado de plugins</td><td>Plugins de terceiros da comunidade</td><td>Ative um dos mercados na página oficial de Plug-ins e procure e instale a partir dele</td></tr>
           <tr><td>Terminal DSH</td><td>Plugins de terceiros com nome de pacote conhecido, operações em lote</td><td>Bandeja → «Abrir o terminal DSH» e execute <code>dsh plugin add &lt;pacote&gt;</code></td></tr>
         </tbody>
         <caption>Tabela 6　Os três caminhos de instalação.</caption>
@@ -353,7 +353,7 @@
 
       <p>Os componentes básicos que acompanham o DSH (como <code>dsh-base</code> e <code>dsh-web-app</code>) não aparecem na lista gerenciável da página de plug-ins: vêm com o aplicativo, não precisam ser instalados e não são gerenciados individualmente.</p>
 
-      <p><strong>O mercado de plugins</strong> tem hoje duas opções: <code>dsh-community-market</code> (o mercado aberto embutido, com suporte a fontes de dados personalizadas) e <code>dsh-market</code> (o mercado popular da comunidade, com dados do awesome-dsh-plugin). Só é possível ativar um por vez.</p>
+      <p><strong>O mercado de plugins</strong> tem hoje duas opções: <code>dsh-community-market</code> (o mercado aberto embutido, com suporte a fontes de dados personalizadas) e <code>dsh-market</code> (o mercado popular da comunidade, com dados do awesome-dsh-plugin). Só é possível ativar um por vez, e ambos são geridos na página oficial de Plug-ins.</p>
 
       <p><strong>Os três comandos do terminal</strong> (sem <code>--profile</code>, valem para o Profile ativo):</p>
       <table>
@@ -379,7 +379,7 @@
       <ul>
 <li><strong>Desative antes de desinstalar</strong>: desativar só impede o carregamento no próximo arranque; os ficheiros e a configuração continuam lá e dá para reativar quando quiser. Desinstalar passa por <code>dsh plugin remove</code> e apaga o pacote; a interface pergunta «O que ele fornece desaparece quando é desinstalado.». No assistente de recuperação, «desativar» aparece como «Desativado» — é a mesma coisa.</li>
 <li>Componentes de que o próprio gerenciamento de plug-ins precisa (o Host, o serviço web, o acesso a arquivos etc.) aparecem com a marca «Necessário ao gerenciamento de plug-ins; não pode ser desativado nem desinstalado» — isso evita deixar o aplicativo inutilizável. Já componentes básicos como <code>dsh-base</code> e <code>dsh-web-app</code> nunca entram na lista gerenciável.</li>
-<li>Em Profiles atualizados de versões antigas, o mercado de plugins fica desligado por predefinição até escolher um explicitamente na página de plugins. Não é avaria.</li>
+<li>Em Profiles atualizados de versões antigas, o mercado de plugins passa a ser gerido na página oficial de Plug-ins e a aplicação deixa de gerenciar a antiga escolha de mercado; a configuração de controle remoto existente é mantida e continua podendo ser alterada nas Configurações ou no passo 3 do assistente.</li>
 </ul>
 
       <h3>9.5 Quando um plugin quebra o aplicativo</h3>

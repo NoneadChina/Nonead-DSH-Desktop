@@ -121,7 +121,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | 原生桌面封装 | 单实例锁、原生窗口与菜单、系统托盘、Dock 图标；窗口材质按平台能力收敛（macOS 支持 `off`/`transparent`（默认 `transparent`），Linux 接受两者但一律解析为 `off`，Windows 只接受 `off`） |
 | 本地 Host 托管 | 壳自动以 Node 模式 spawn Host 子进程并托管其生命周期：先请求优雅退出，10 秒未退 `SIGTERM`，再 5 秒未退 `SIGKILL`；安装更新要求优雅退出成功，否则拒绝安装 |
 | 官方 Web UI | 默认只绑定 `127.0.0.1`、端口由系统分配；壳为每个 Host generation 生成 32 字节随机凭据，经 `x-dsh-desktop-renderer` 头下发 |
-| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（欢迎、插件市场、远程控制、Computer Use、恢复模式，共 5 步），完成或跳过后才启动 Host |
+| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（欢迎、插件市场、远程控制、Computer Use、恢复模式，共 5 步；其中「远程控制」页可开关启用远程控制），完成或跳过后才启动 Host |
 | 浏览器与局域网访问 | 「用浏览器打开」只影响是否自动唤起系统浏览器，不改变暴露范围；局域网访问是独立开关，开启后显示当前可用的局域网 URL |
 | 内置插件市场 | DSH Community Market 提供发现 / 可安装 / 已安装 / 来源四个视图，支持可扩展的目录来源与受审 adapter |
 | 品牌皮肤 | `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载，不需要单独安装 |
@@ -132,7 +132,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | 环境变量文件 | 支持严格 `.env` 分层文件，只补齐 Host 子进程缺失的变量，不覆盖已有环境 |
 | 市场增强 | 插件市场支持非图片媒体预览，并支持按名字安装插件 |
 | 终端与工作目录 | 桌面壳提供终端能力与工作目录选择，并把它们以 Desktop 服务的形式暴露给插件 |
-| 实验能力 | onboarding 默认启用插件市场与 Computer Use；语音、翻译、Agent Team、Ralph 等随运行时提供 |
+| 实验能力 | onboarding 默认启用 Computer Use，可在「插件 → 实验性插件 → Computer Use」调整；语音、翻译、Agent Team、Ralph 等随运行时提供 |
 
 <a id="security"></a>
 
