@@ -1,6 +1,6 @@
 # Nonead DSH Desktop FAQ
 
-This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 2.3.7. The feature scope follows the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
+This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 2.2.15. The feature scope follows the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
 
 ## What is Nonead DSH Desktop?
 
@@ -16,7 +16,7 @@ The release scripts for official installers cover Windows x64 and universal macO
 
 ## Do I need to install Node.js, pnpm, or DSH first?
 
-No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.2.3-alpha.4`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
+No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.2.2-rc.5`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
 
 ## Does the first launch download a runtime?
 
@@ -24,7 +24,7 @@ No. The runtime and pinned dependencies ship inside the installer, which is why 
 
 ## Does Nonead DSH Desktop modify official Harness?
 
-No. The repository imports the unmodified official Harness at a pinned upstream commit (the current pin is `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`, corresponding to DSH `0.2.3-alpha.4`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
+No. The repository imports the unmodified official Harness at a pinned upstream commit (the Beta channel pin is `9c2670d3bce5275e0d1610272958121af87787bb`, corresponding to DSH `0.2.2-rc.5`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
 
 ## Is my data stored locally?
 
@@ -36,7 +36,7 @@ Use the official Harness plugin system. Open DSH Terminal from the tray and run 
 
 ## What can the plugin market do?
 
-The bundled DSH Community Market browses and installs plugins and is mutually exclusive with `dsh-market` in a profile's bundles. It can preview non-image media such as video and install a plugin by name. The market choice made in the first-run wizard is remembered, including "no market", so reopening the wizard does not ask again. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition.
+The bundled DSH Community Market browses and installs plugins and is mutually exclusive with `dsh-market` in a profile's bundles. It can preview non-image media such as video and install a plugin by name. Both markets are managed on the official Plugins page, and the desktop no longer offers a separate market toggle. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition.
 
 ## Do Desktop profiles and existing profiles sync automatically?
 
@@ -72,7 +72,7 @@ Choose "Skip this version" on the update card. The choice is written into the ap
 
 ## What if an update fails or the new version misbehaves?
 
-Download and installer failures never damage the running version. When an installation fails, the tray and the update card offer "Retry install"; the downloaded, prepared installer is kept, so retrying does not download it again. When the installer never starts (for example because the User Account Control prompt on Windows was cancelled), the update card shows the first line of the reason the installer reported and how many times this process has attempted it, and offers a "Download installer manually" button so you can fetch the installer again outside the in-app installation. If you already installed a version that misbehaves, the recovery assistant can roll back to a saved configuration snapshot — the selectable snapshots are not limited to the last successful start but also include those taken before installation and plugin changes or before a profile repair, and every restore first backs up the current configuration, so the rollback itself can be rolled back.
+Download and installer failures never damage the running version. When an installation fails, the tray and the update card offer "Retry install"; the downloaded, prepared installer is kept, so retrying does not download it again. The card also shows the first line the installer reported (for example a refused administrator elevation) and how many attempts have run, which separates a failure that recurs every time from a transient one. If every retry stops on the same line, retrying will not start working — that is what happens when the installer asks for administrator rights and the system or a group policy refuses — so use "Download the installer manually" on the card to open the official download page and install once by hand. If you already installed a version that misbehaves, the recovery assistant can roll back to a saved configuration snapshot — the selectable snapshots are not limited to the last successful start but also include those taken before installation and plugin changes or before a profile repair, and every restore first backs up the current configuration, so the rollback itself can be rolled back.
 
 ## Is the installer signature checked?
 

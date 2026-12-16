@@ -1,6 +1,6 @@
 # Nonead DSH Desktop 常见问题
 
-本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 2.3.7。功能范围以[最新 GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
+本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 2.2.15。功能范围以[最新 GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
 
 ## Nonead DSH Desktop 是什么？
 
@@ -16,7 +16,7 @@ Nonead DSH Desktop 是面向 Windows 和 macOS 的开源 DeepSeek Harness 桌面
 
 ## 需要先安装 Node.js、pnpm 或 DSH 吗？
 
-不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.2.3-alpha.4`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
+不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.2.2-rc.5`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
 
 ## 首次启动需要联网下载运行环境吗？
 
@@ -24,7 +24,7 @@ Nonead DSH Desktop 是面向 Windows 和 macOS 的开源 DeepSeek Harness 桌面
 
 ## 会修改官方 Harness 吗？
 
-不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（当前 pin 为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，对应 DSH `0.2.3-alpha.4`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
+不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（Beta 通道 pin 为 `9c2670d3bce5275e0d1610272958121af87787bb`，对应 DSH `0.2.2-rc.5`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
 
 ## 数据保存在本地吗？
 
@@ -36,7 +36,7 @@ Host、Profile 与 DSH home 都在本机。是否把内容发送到外部服务�
 
 ## 插件市场支持哪些操作？
 
-内置的 DSH Community Market 可以浏览与安装插件，在 Profile 的 bundle 中与 `dsh-market` 二选一。市场支持预览非图片媒体（例如视频），也支持按名字安装插件。首次启动向导里选过的市场方案会被记住，包括“不启用市场”；重新进入向导不会再次追问。品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。
+内置的 DSH Community Market 可以浏览与安装插件，在 Profile 的 bundle 中与 `dsh-market` 二选一。市场支持预览非图片媒体（例如视频），也支持按名字安装插件。两个市场均由官方插件页管理，桌面端不再提供单独的市场切换控件。品牌皮肤插件 `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载。
 
 ## Desktop profile 和已有 profile 会自动同步吗？
 
@@ -72,7 +72,7 @@ Host、Profile 与 DSH home 都在本机。是否把内容发送到外部服务�
 
 ## 更新失败或新版本有问题怎么办？
 
-下载或安装失败不会影响当前运行版本。安装失败时托盘与更新卡片提供“重试安装”，已下载并准备好的安装包会保留，重试不需要重新下载。安装器没能启动起来时（例如用户在 Windows 的用户账户控制确认里点了取消），更新卡片会显示安装器报告的第一行原因与本进程已尝试的次数，并给出“手动下载安装包”按钮，可以绕开应用内安装重新获取安装包。已经装上新版本但发现问题时，可以在恢复助手里回滚到已保存的配置快照——可选的快照不只最近一次成功启动，还包括安装与插件变更、Profile 修复之前保存的快照；每次回滚前都会先备份当前配置，所以回滚本身也能再撤销。
+下载或安装失败不会影响当前运行版本。安装失败时托盘与更新卡片提供“重试安装”，已下载并准备好的安装包会保留，重试不需要重新下载；卡片同时给出安装器报告的第一行原因（例如管理员授权被拒绝）和本次已尝试的次数，用来区分“每次都会重现的失败”和“偶发失败”。如果每次重试都停在同一句原因，重试不会变成功——安装器请求管理员授权而被系统或企业策略拒绝时就是这种情况——请用卡片上的「手动下载安装包」打开官方下载页，手动安装一次。已经装上新版本但发现问题时，可以在恢复助手里回滚到已保存的配置快照——可选的快照不只最近一次成功启动，还包括安装与插件变更、Profile 修复之前保存的快照；每次回滚前都会先备份当前配置，所以回滚本身也能再撤销。
 
 ## 安装包会校验签名吗？
 

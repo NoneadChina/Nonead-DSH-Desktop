@@ -235,10 +235,14 @@ export class DesktopHostProcess {
   })
   private exitPromise: Promise<void> | undefined
   private stderr = ''
-  private activityAt = 0
   private failureReported = false
   private stopping = false
   private shutdownCompleted = false
+  /**
+   * Epoch milliseconds of the last sign of life from the child. A start is not judged by how long
+   * it has been running but by whether it is still talking (see `awaitHostStart`).
+   */
+  private activityAt = Date.now()
   private nextControlId = 1
   private readonly taskQueries = new Map<number, { resolve: (active: boolean) => void; reject: (error: Error) => void }>()
   private readonly accessRequests = new Map<number, { resolve: () => void; reject: (error: Error) => void }>()
@@ -306,11 +310,15 @@ export class DesktopHostProcess {
       stdio: [this.rendererCredential === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe', 'ipc'],
     })
     this.child = child
-    this.activityAt = Date.now()
     this.handOverCredential(child)
+    this.activityAt = Date.now()
     this.diagnostic({ source: 'host.process', event: 'spawn', pid: child.pid })
     child.stderr?.setEncoding('utf8')
-    child.stderr?.on('data', (chunk: string) => { this.activityAt = Date.now(); this.stderr = (this.stderr + chunk).slice(-MAX_HOST_DIAGNOSTIC_CHARS); this.onLog?.(chunk, 'stderr', child.pid) })
+    child.stderr?.on('data', (chunk: string) => {
+      this.activityAt = Date.now()
+      this.stderr = (this.stderr + chunk).slice(-MAX_HOST_DIAGNOSTIC_CHARS)
+      this.onLog?.(chunk, 'stderr', child.pid)
+    })
     child.stdout?.setEncoding('utf8')
     child.stdout?.on('data', (chunk: string) => { this.activityAt = Date.now(); this.onLog?.(chunk, 'stdout', child.pid) })
     child.stdout?.pipe(process.stdout)
@@ -404,7 +412,11 @@ export class DesktopHostProcess {
     return this.readyPromise
   }
 
-  /** When this Host last proved it was alive: spawn, IPC, stdout or stderr. */
+  /**
+   * Last sign of life from the child, in epoch milliseconds: spawn, an IPC message, or a line on
+   * either stream. A starting child reports progress continuously, so this distinguishes a slow
+   * Profile mount from a wedged one without guessing from elapsed time.
+   */
   lastActivity(): number { return this.activityAt }
 
   private diagnostic(input: LogInput): void { try { this.onDiagnostic?.(input) } catch { /* Observational only. */ } }

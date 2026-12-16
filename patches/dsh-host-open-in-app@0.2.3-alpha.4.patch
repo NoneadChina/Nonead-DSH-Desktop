@@ -1,7 +1,7 @@
 diff --git a/lib/index.js b/lib/index.js
 --- a/lib/index.js
 +++ b/lib/index.js
-@@ -347,13 +347,16 @@
+@@ -347,13 +347,16 @@ const OPEN_IN_APP_CATALOG = [
  * @returns after the launch is counted successful; rejects on early failure.
  */
  const launchDetachedApp = (command, args, options) => new Promise((resolve, reject) => {
@@ -23,7 +23,7 @@ diff --git a/lib/index.js b/lib/index.js
 diff --git a/lib/types/resolver.js b/lib/types/resolver.js
 --- a/lib/types/resolver.js
 +++ b/lib/types/resolver.js
-@@ -36,15 +36,15 @@
+@@ -36,15 +36,15 @@ import { OPEN_IN_APP_CATALOG, PATH_TOKEN, } from "./catalog.js";
   * @returns after the launch is counted successful; rejects on early failure.
   */
  export const launchDetachedApp = (command, args, options) => new Promise((resolve, reject) => {

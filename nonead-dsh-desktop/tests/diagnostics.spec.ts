@@ -14,7 +14,7 @@ const temporary = () => { const home = mkdtempSync(join(tmpdir(), 'next-logging-
 const diagnostics = (home = temporary()) => { const log = new DesktopDiagnostics(home); logs.push(log); return log }
 afterEach(() => { for (const log of logs.splice(0)) log.flush(); vi.useRealTimers(); for (const home of homes.splice(0)) rmSync(home, { recursive: true, force: true }) })
 const state = { version: 'next-test', platform: 'test', selected: 'desktop', profiles: ['desktop'], phase: 'ready', safeMode: false,
-  failure: '', features: { market: false, remoteControl: false }, preferences: { ...DEFAULT_PREFERENCES }, trayAvailable: true,
+    failure: '', preferences: { ...DEFAULT_PREFERENCES }, trayAvailable: true,
   browserUrl: null, lan: null } as DesktopState
 function records(home: string) { return historyFiles(join(home, 'logs')).flatMap(file => readFileSync(file.file, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line))) }
 

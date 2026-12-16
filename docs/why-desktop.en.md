@@ -1,6 +1,6 @@
 # Why a desktop edition
 
-This document explains why Nonead DSH Desktop exists: which work that arguably belongs to the operating system it takes over, why that work has to be added as plugins and profiles on top of an unmodified upstream Harness, and what it deliberately does not do. The current version is 2.3.7.
+This document explains why Nonead DSH Desktop exists: which work that arguably belongs to the operating system it takes over, why that work has to be added as plugins and profiles on top of an unmodified upstream Harness, and what it deliberately does not do. The current version is 3.0.4.
 
 ## The problem we solve
 
@@ -36,7 +36,7 @@ Harness itself does not care which monitor a window belongs on, whether an updat
 - **Environment**: `.env` is strictly layered, filling only variables the Host child process is missing, never replacing an existing environment, and never rewriting `process.env`.
 - **Concurrency safety**: reading, modifying, and writing profile configuration is serialized through a single writer, so saving several settings at once cannot leave a half-written file.
 - **Observability**: unhandled errors in the interface appear in the notice area instead of only in developer tools.
-- **Plugin market**: non-image media previews and installation by name are supported, and choosing "turn the market off" in the wizard is remembered too.
+- **Plugin market**: non-image media previews and installation by name are supported, managed on the official Plugins page.
 
 ## Why we do not modify upstream
 

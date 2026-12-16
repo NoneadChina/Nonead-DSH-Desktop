@@ -10,7 +10,6 @@ export interface DesktopOnboardingSnapshot {
   profile: string
   edition: 'desktop' | 'next'
   input: DesktopSetupWizardInput
-  computerUse?: boolean
   /** Present when startup entered recovery; the wizard still renders and reports the cause. */
   recovery?: string
 }
@@ -20,7 +19,7 @@ export interface DesktopOnboardingBridge {
    * @param applySettings - the renderer generation's live settings writer; the
    *   Profile patch layer it writes is what the next launch composes from.
    */
-  finish(profile: string, selection?: DesktopSetupWizardSelection & { computerUse?: boolean },
+  finish(profile: string, selection?: DesktopSetupWizardSelection,
     applySettings?: (settings: DesktopSetupWizardSettings) => Promise<void>): Promise<void>
   dismissAccount(profile: string): Promise<void>
   applyPending?(profile: string): Promise<void>

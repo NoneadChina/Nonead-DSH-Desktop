@@ -1,6 +1,5 @@
 /** Mount the existing Desktop page and controls against Next's native adapter. */
 import { useState } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
 import { DesktopSettingsSection, DesktopSettingsToggleRow } from '../../../dsh-plugin-desktop-beta/src/client/DesktopSettingsSection.tsx'
 import { DesktopNativeActions } from '../../../dsh-plugin-desktop-beta/src/client/DesktopNativeActions.tsx'
 import type { DesktopCommand, DesktopState } from '../desktop-contract.ts'
@@ -16,6 +15,7 @@ export function desktopTranslate(language: string): (key: string) => string {
   // other key resolves through the settings dictionaries for the active shell language.
   const t = (zh: string, en: string): string => desktopText(language, zh, en)
   return key => {
+    if (key === 'title') return t('Nonead DSH Desktop 设置', 'Nonead DSH Desktop settings')
     if (key === 'presentationTitle') return t('窗口外观', 'Window appearance')
     if (key === 'windowMaterialBody') return t('设置窗口背景效果，更改后立即生效。', 'Set the window background effect. Changes apply immediately.')
     if (key === 'deleteProfileWarning') return t('此 Profile 将移入恢复备份目录。共享的会话和设置会保留。', 'Move this Profile to recovery backups. Shared sessions and settings are retained.')
@@ -25,7 +25,7 @@ export function desktopTranslate(language: string): (key: string) => string {
   }
 }
 
-export function NextDesktopSettings({ adapter, language, onOpenPlugins }: { adapter: NextSettingsAdapter; language: string; onOpenPlugins(): void }) {
+export function NextDesktopSettings({ adapter, language }: { adapter: NextSettingsAdapter; language: string }) {
   const state = useDesktopState(adapter)
   const translate = desktopTranslate(language)
   const t = (zh: string, en: string): string => desktopText(language, zh, en)
@@ -35,10 +35,6 @@ export function NextDesktopSettings({ adapter, language, onOpenPlugins }: { adap
     setMode={async () => { throw new Error('Window modes are not supported in Next') }}
     desktopSettings={adapter.desktopSettings} notificationSettings={adapter.notificationSettings}
     capabilities={{ logging: false, windowModes: false, pluginSelectors: false, updates: false, materialRequiresRestart: false, nativeLanConfirmation: true, jobNotifications: false }}
-    introNotice={<div className="dshDesktopSettingsNotice dshNextPluginSettingsNotice" data-next-plugin-settings-notice>
-      <span>{t('插件市场和远程控制设置已移至插件页面。', 'Plugin market and remote control settings have moved to the Plugins page.')}</span>
-      <Button variant="outline" size="sm" onClick={onOpenPlugins}>{t('前往插件页面', 'Go to Plugins')}</Button>
-    </div>}
     browserActions={state && <NextBrowserActions adapter={adapter} state={state} language={language} />}
     extraSections={<>
       {adapter.bridge.permissions && <DesktopPermissionsSection service={adapter.bridge.permissions} language={language} />}
@@ -89,6 +85,10 @@ function NextDesktopOptions({ adapter, state, language }: { adapter: NextSetting
     <section className="dshDesktopSettingsGroup"><h3>{t('后台运行', 'Background operation')}</h3>
       <DesktopSettingsToggleRow label={t('关闭窗口后保持后台运行', 'Keep running after closing the window')} checked={state.preferences.closeToTray} disabled={busy || state.busy || state.safeMode} onChange={closeToTray => { void run(() => adapter.savePreferences({ closeToTray })) }} />
       <p className="dshDesktopSettingsHint">{state.trayAvailable ? t('可从托盘重新打开窗口。', 'Reopen the window from the tray.') : t('系统托盘不可用，关闭主窗口将退出应用。', 'The tray is unavailable; closing the main window quits the application.')}</p>
+    </section>
+    <section className="dshDesktopSettingsGroup"><h3>{t('远程控制', 'Remote control')}</h3>
+      <DesktopSettingsToggleRow label={t('启用远程控制', 'Enable remote control')} checked={state.features.remoteControl} disabled={busy || state.busy || state.safeMode || state.phase !== 'ready'} onChange={remoteControl => { void run(() => adapter.command({ type: 'features', features: { remoteControl } })) }} />
+      <p className="dshDesktopSettingsHint">{t('通过 Agents Anywhere 在手机、平板或其他电脑上继续对话。开启后，侧边栏设置上方会出现“远程控制”入口；切换需要重启工作环境。', 'Use Agents Anywhere to keep the conversation going on your phone, tablet or another computer. When enabled, a “Remote control” entry appears above Settings in the sidebar; switching restarts the work environment.')}</p>
     </section>
     <section className="dshDesktopSettingsGroup"><h3>{t('桌面工具', 'Desktop tools')}</h3>
       <div className="dshDesktopSettingsDialogActions" style={{ flexWrap: 'wrap' }}>

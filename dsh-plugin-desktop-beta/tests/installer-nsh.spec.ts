@@ -51,8 +51,15 @@ describe('Windows NSIS running-app handoff', () => {
     expect(script).toContain('!insertmacro dshInstallerKillApp 1')
     expect(script).toContain('Stop-Process -Force')
     expect(script).toContain('taskkill /IM "${APP_EXECUTABLE_FILENAME}" /F')
+    // The taskkill fallback must not carry an unexpanded %USERNAME% filter: nsExec
+    // starts taskkill without cmd, so the literal filter matches no process at all.
+    expect(script).not.toContain('USERNAME eq %USERNAME%')
+    // 32-bit NSIS gets SysWOW64 PowerShell, where .Path of a 64-bit Electron process is
+    // null. Detection and kill must match by process name instead of reading .Path.
+    expect(script).toContain("($$_.ProcessName + '.exe') -ieq '${APP_EXECUTABLE_FILENAME}'")
+    expect(script).not.toContain('$$_.Path')
     // Detection must not depend on PowerShell alone: tasklist covers hosts where Get-Process
-    // cannot read the path of another user's process.
+    // cannot see the process at all.
     expect(script).toContain('tasklist /FI "IMAGENAME eq ${APP_EXECUTABLE_FILENAME}"')
 
     // Nothing may let the install continue while the previous version still runs.
@@ -83,17 +90,16 @@ describe('Windows NSIS running-app handoff', () => {
 
   it('uninstall closes a running instance directly and reports in the UI language on failure', () => {
     const script = readInstallerScript()
-    const guard = script.indexOf('!ifdef BUILD_UNINSTALLER')
     const uninstallHook = script.indexOf('!macro customUnInstall')
 
-    expect(guard).toBeGreaterThan(0)
-    expect(uninstallHook).toBeGreaterThan(guard)
+    expect(uninstallHook).toBeGreaterThan(0)
     const body = script.slice(uninstallHook, script.indexOf('!macroend', uninstallHook))
 
     // A silent uninstall must never delete files out from under a live instance: the close
-    // attempt lives inside the "is running" branch. Like the Inno line, the close is
-    // attempted directly - no OK/Cancel pre-prompt anymore.
+    // attempt lives inside the "is running" branch. The real uninstaller executable is named
+    // Un.exe, so the removed $EXEFILE "Uninstall" guard must not come back.
     expect(body).toContain('${if} $R0 == 0')
+    expect(body).not.toContain('$EXEFILE')
     expect(body).not.toContain('MB_OKCANCEL')
     // Failure reports through the localized uninstall strings, not a hardcoded Chinese one.
     expect(body).toContain('`dshCannotCloseAppUninstall`')
@@ -151,24 +157,54 @@ describe('Windows NSIS running-app handoff', () => {
     expect(preInitHook).toBeGreaterThan(0)
     const preInitBody = script.slice(preInitHook, script.indexOf('!macroend', preInitHook))
 
-    // $LANGUAGE is useless as the source of truth: NSIS falls back to the first compiled
-    // language for anything it does not ship, so "unknown" would look like Chinese.
-    expect(preInitBody).not.toContain('$LANGUAGE ==')
-    expect(preInitBody).toContain("System::Call 'kernel32::GetUserDefaultUILanguage() i .r0'")
-
-    // Known UI language -> select it explicitly (no dialog); unknown -> the selector.
+    // Windows reports a full LCID; map its primary language so regional variants
+    // (en-GB, es-MX, fr-CA, pt-PT, ...) follow the display language too.
+    expect(preInitBody).toContain('ReadEnvStr $0 "DSH_INSTALLER_LANGUAGE"')
+    expect(preInitBody).toContain('!insertmacro dshInstallerSelectBundledLanguage')
+    const languageHook = script.indexOf('!macro dshInstallerSelectBundledLanguage')
+    expect(languageHook).toBeGreaterThan(0)
+    const languageBody = script.slice(languageHook, script.indexOf('!macroend', languageHook))
+    expect(languageBody).not.toContain('$R0 ==')
+    expect(languageBody).toContain("System::Call 'kernel32::GetUserDefaultUILanguage() i .r0'")
+    expect(languageBody).toContain('IntOp $0 $0 & 0x3FF')
+    const mapHook = script.indexOf('!macro dshInstallerMapPrimaryLanguage')
+    expect(mapHook).toBeGreaterThan(0)
+    const mapBody = script.slice(mapHook, script.indexOf('!macroend', mapHook))
+    expect(mapBody).not.toContain('$R0 ==')
     for (const lcid of EIGHT_LANG_LCIDS) {
-      expect(preInitBody).toContain(`$R0 == ${lcid}`)
-      expect(preInitBody).toContain(`StrCpy $LANGUAGE ${lcid}`)
+      expect(mapBody).toContain(`StrCpy $LANGUAGE ${lcid}`)
     }
+    for (const primary of ['4', '9', '17', '10', '12', '7', '25', '22']) {
+      expect(mapBody).toContain(`\${_PRIMARY} == ${primary}`)
+    }
+    // The env var can only carry one of the 8 known LCIDs.
+    const validationHook = script.indexOf('!macro dshInstallerValidateBundledLanguage')
+    expect(validationHook).toBeGreaterThan(0)
+    const validationBody = script.slice(validationHook, script.indexOf('!macroend', validationHook))
+    for (const lcid of EIGHT_LANG_LCIDS) {
+      expect(validationBody).toContain(`${lcid}`)
+    }
+
     const selectorAt = preInitBody.indexOf('!insertmacro MUI_LANGDLL_DISPLAY')
     expect(selectorAt).toBeGreaterThan(0)
-    // The selector sits in the fallback branch, after all 8 known-language branches.
-    expect(selectorAt).toBeGreaterThan(preInitBody.lastIndexOf('${elseIf}'))
-    // ... and it is skipped in the elevated inner instance, so one run never asks twice.
-    expect(preInitBody).toContain('${ifNot} ${UAC_IsInnerInstance}')
+    // The selector sits in the unknown-language fallback, which the elevated inner instance
+    // never enters (so one run never asks twice).
+    const unknownAt = preInitBody.indexOf('${elseIf} ${UAC_IsInnerInstance}')
+    expect(unknownAt).toBeGreaterThan(0)
+    expect(selectorAt).toBeGreaterThan(unknownAt)
+    expect(preInitBody).toContain('${if} ${Silent}')
+    // The selected language is exported for the UAC-elevated child and the inner instance
+    // reuses it instead of prompting or falling back to the first compiled language.
+    expect(preInitBody).toContain("SetEnvironmentVariable(t \"DSH_INSTALLER_LANGUAGE\"")
 
-    // The stub build must stay dialog-free; the gate is install-side only.
+    // The uninstaller has no selector; it also follows the display language with English fallback.
+    const unInitHook = script.indexOf('!macro customUnInit')
+    expect(unInitHook).toBeGreaterThan(0)
+    const unInitBody = script.slice(unInitHook, script.indexOf('!macroend', unInitHook))
+    expect(unInitBody).toContain('!insertmacro dshInstallerSelectBundledLanguage')
+    expect(unInitBody).toContain('StrCpy $LANGUAGE 1033')
+
+    // The stub build must stay dialog-free; preInit is install-side only.
     const guard = script.indexOf('!ifndef BUILD_UNINSTALLER')
     expect(guard).toBeGreaterThan(0)
     expect(preInitHook).toBeGreaterThan(guard)

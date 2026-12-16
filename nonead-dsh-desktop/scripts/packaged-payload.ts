@@ -167,21 +167,17 @@ function isNativeImage(head: Buffer): boolean {
 
 /**
  * Entries another program opens by path: the shell runs the Node shims, the tray and window
- * read icons through `nativeImage`, pnpm starts as its own process with workers, and uv runs
- * the Connector project. All of them need physical files.
+ * read icons through `nativeImage`, and pnpm starts as its own process with workers. All of
+ * them need physical files.
  */
 const REQUIRED_UNPACKED = [
   /^scripts\/node-bin\//u, /^assets\//u, /^build\//u, /^node_modules\/pnpm\//u,
-  /^node_modules\/@agents-anywhere\/dsh-bridge-next\/lib\/bundled-connector\//u,
   // The Creator preset mounts this package's skills through the Host's filesystem service, which stats with bigint
   // and gets plain-number stats for archived entries; the Host resolves the package manifest to this copy.
   /^node_modules\/@deepseek-ai\/dsh-agent-preset\//u,
   // The badge skill announces its `assets/` directory to the model as where to take `dsh-badge.png` from; shells and
   // the Host's filesystem service read no archive, and the Host resolves the package to this copy.
   /^node_modules\/@deepseek-ai\/dsh-skill-badge\//u,
-  // The computer-use driver resolves its platform package's manifest and hands the library beside it to the system
-  // loader; the Host resolves that package to this copy.
-  /^node_modules\/@trycua\/cua-driver-/u,
   // The Office CLI and its direct dependencies run under the bundled standalone Node, which reads no archive;
   // beforePack unpacks the complete closure, and these guard its roots.
   /^node_modules\/@deepseek-ai\/libreoffice-kit\//u, /^node_modules\/(?:fflate|fontkit|koffi|saxes)\//u,

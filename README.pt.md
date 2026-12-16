@@ -5,11 +5,25 @@
 <h1 align="center">Nonead DSH Desktop</h1>
 
 <p align="center">
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NoneadChina/Nonead-DSH-Desktop/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/tags"><img src="https://img.shields.io/github/v/tag/NoneadChina/Nonead-DSH-Desktop?label=tag&amp;logo=git&amp;logoColor=white" alt="latest tag"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/stargazers"><img src="https://img.shields.io/github/stars/NoneadChina/Nonead-DSH-Desktop?logo=github" alt="stars"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange" alt="license: MIT"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
+  <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.3-4B32C3" alt="DSH runtime 0.3.0-rc.3">
+  <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+</p>
+
+<p align="center">
   <strong>Um cliente desktop de código aberto para Windows, macOS e Linux, criado sobre o DeepSeek Harness.</strong>
 </p>
 
 <p align="center">
-  Produto <code>2.3.7</code> · runtime do DSH <code>0.2.3-alpha.4</code> · Electron 44 · Licença MIT
+  Produto <code>3.0.4</code> · runtime do DSH <code>0.3.0-rc.3</code> · Electron 44 · Licença MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Download em um clique, pronto para usar.</a></h3>
@@ -39,7 +53,7 @@
 | [Relação com o upstream](#upstream) | Limites e divisão de trabalho |
 | [Registro de alterações](#changelog) | Histórico de versões |
 | [Limitações conhecidas](#limits) | Comportamentos que vale conhecer antes |
-| [Grupo da comunidade](#community) | Grupo de QQ e feedback |
+| [Comunidade](#community) | Grupo de QQ e comunidade |
 | [Links](#links) | Projetos do ecossistema |
 | [Licença](#license) | Licença e avisos |
 
@@ -66,19 +80,19 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 
 | Item | Valor |
 | --- | --- |
-| Versão do produto | `2.3.7` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
+| Versão do produto | `3.0.4` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
 | Workspace do canal estável | `nonead-dsh-desktop` (os scripts da raiz usam o sufixo `:stable`) |
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
-| Runtime do DSH | `0.2.3-alpha.4`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
-| Runtime vendorizado | `vendor/dsh-runtime/0.2.3-alpha.4/` (vários diretórios de versões históricas são mantidos) |
-| Pin upstream | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
+| Runtime do DSH | `0.3.0-rc.3`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
+| Runtime vendorizado | `vendor/dsh-runtime/0.3.0-rc.3/` (vários diretórios de versões históricas são mantidos) |
+| Pin upstream | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Mercado de plugins | `dshmarket` `1.86.1`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
-| Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop` (commit upstream `aa12e7a`) |
+| Mercado de plugins | `dshmarket` `1.88.3`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
+| Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (commit upstream `aa12e7a`) |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
-O `upstream.json` registra duas linhas de runtime vendorizado, `stable` e `beta`; hoje ambas apontam para o upstream `0.2.3-alpha.4` (`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`). O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.2.3-alpha.4`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
+O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.3.0-rc.3` e `beta` para o upstream `0.3.0-rc.3`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.3.0-rc.3`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
 
 <a id="download"></a>
 
@@ -107,7 +121,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Shell desktop nativo | Bloqueio de instância única, janelas e menus nativos, bandeja do sistema, ícone no Dock; os materiais da janela dependem da capacidade da plataforma (o macOS aceita `off`/`transparent` e usa `transparent` por padrão, o Linux aceita ambos mas sempre resolve para `off`, o Windows apenas `off`) |
 | Gerenciamento local do Host | O shell cria o processo filho Host e controla seu ciclo de vida: encerramento gracioso primeiro, `SIGTERM` após 10 s, `SIGKILL` após mais 5; instalar atualizações exige encerramento gracioso e é recusado caso contrário |
 | Interface Web oficial | Vincula apenas `127.0.0.1`, porta efêmera por padrão; o shell gera uma credencial aleatória de 32 bytes por geração do Host e a entrega via `x-dsh-desktop-renderer` |
-| Perfis e configuração inicial | Os diretórios de perfil ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente de configuração do Desktop (modo e material da janela, mercado de plugins, notificações, abertura no navegador padrão, escopo de acesso Web) antes de o Host iniciar |
+| Perfis e configuração inicial | Os diretórios de perfil ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente de configuração do Desktop (boas-vindas, mercado de plugins, controle remoto, Computer Use e recuperação: cinco etapas; a página de controle remoto tem uma chave para ativá-lo) antes de o Host iniciar |
 | Acesso pelo navegador e pela LAN | “Abrir no navegador” só controla se o navegador do sistema é aberto e não muda a exposição; o acesso pela LAN é uma opção separada que também mostra a URL atual da LAN |
 | Mercado de plugins integrado | O DSH Community Market oferece as visualizações de descoberta / instaláveis / instalados / fontes, com fontes de catálogo extensíveis e adaptadores revisados |
 | Skin da marca | `dsh-nonead-client-skin` acompanha o instalador e é montada pelo Perfil para cada perfil, sem instalação separada |
@@ -118,7 +132,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Arquivo de ambiente | O suporte estrito a `.env` em camadas preenche variáveis ausentes do processo filho Host e nunca sobrescreve o ambiente existente |
 | Melhorias no mercado | O mercado de plugins pré-visualiza mídia que não é imagem e pode instalar um plugin pelo nome |
 | Terminal e diretório de trabalho | O shell expõe recursos de terminal e de diretório de trabalho como serviços do Desktop para plugins |
-| Recursos experimentais | O onboarding ativa por padrão o mercado de plugins e o Computer Use; fala, tradução, Agent Team e Ralph vêm com o runtime |
+| Recursos experimentais | O Computer Use (uso do computador) vem integrado no núcleo do dsh e o assistente inicial apenas o apresenta; fica disponível depois de conceder a permissão; fala, tradução, Agent Team e Ralph vêm com o runtime |
 
 <a id="security"></a>
 
@@ -170,7 +184,7 @@ A raiz é um workspace Yarn `4.18.0` (`nodeLinker: node-modules`) com os seguint
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `nonead-dsh-desktop/` | Workspace desktop do canal estável: shell próprio (perfis e recuperação, controles de janela, onboarding), ponte Agents Anywhere e adaptadores do Community Market, bootstrap do Electron e empacotamento |
+| `nonead-dsh-desktop/` | Workspace desktop do canal estável: shell próprio (perfis e recuperação, controles de janela, onboarding), a ponte Agents Anywhere e os adaptadores do Community Market, bootstrap do Electron e empacotamento |
 | `dsh-plugin-desktop-beta/` | Workspace desktop do canal Beta: faces duplas Host/Client, bootstrap do Electron, empacotamento e testes de lançamento |
 | `dsh-community-market/` | Design de produto e de segurança do mercado de plugins integrado, contrato de provedor de catálogo, testes e build |
 | `dsh-community-fabric/` | RFC de interoperabilidade da comunidade: Manifest/Capability, Runtime/Presentation, composição de serviços e diagnósticos de proveniência |
@@ -180,32 +194,43 @@ A raiz é um workspace Yarn `4.18.0` (`nodeLinker: node-modules`) com os seguint
 | `patches/` | Patches do Yarn para o empacotador do Electron, pnpm, `open`, `fs-ext`, subprocesso do DSH e mais |
 | `scripts/` | Scripts de verificação e de lançamento da raiz (documentos bilíngues, direção de dependências do mercado, runtime vendorizado, ícones, layout, lançamento AA) |
 | `docs/` | Documentação do produto; `docs/evidence/` guarda registros medidos de lançamento e de instalador |
-| `deepseek-harness/` | Diretório local opcional do código upstream (diretório comum, não distribuído; o runtime é vendorizado) |
+| `deepseek-harness/` | Submódulo upstream somente leitura, fixado em `channels.beta.commit` no `upstream.json` |
 
-**O diretório de código upstream não é necessário para o desenvolvimento diário.** O runtime é vendorizado, então `corepack yarn install`, `build`, `typecheck`, `test`, `dev:*` e `dist:*` não precisam dele; apenas os scripts `upstream:*` (recompilar e reempacotar o runtime) precisam. Não é mais um submódulo: um clone limpo o deixa vazio, e `corepack yarn check:layout` não depende mais dele.
+**O submódulo não é necessário para o desenvolvimento diário.** O runtime é vendorizado, então `corepack yarn install`, `build`, `typecheck`, `test`, `dev:*` e `dist:*` não precisam dele; apenas os scripts `upstream:*` (recompilar e reempacotar o runtime) precisam. Já `corepack yarn check:layout` verifica o commit e a árvore de trabalho do submódulo, então necessariamente falha em um clone não inicializado — isso é esperado.
 
 <a id="dev"></a>
 
 ## Compilar a partir do código-fonte
 
+### Repositórios
+
+O mesmo código é replicado em quatro repositórios; qualquer um serve para clonar, abrir issues e consultar o histórico de versões.
+
+| Repositório | URL |
+| --- | --- |
+| GitLab interno (principal) | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### Requisitos
 
 - Node.js `^24.22.3` ou `>=26.13.1`
 - Yarn `4.18.0` na raiz via Corepack (não instale as dependências da raiz com pnpm ou npm)
-- Git; necessário apenas para clonar este repositório
+- Git; necessário apenas para inicializar o submódulo upstream ao recompilar o runtime
 
 ```sh
-git clone git@git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials.git
-cd nonead-dsh-desktop-essentials
+git clone https://github.com/NoneadChina/Nonead-DSH-Desktop.git
+cd Nonead-DSH-Desktop
 corepack yarn install
 corepack yarn dev:beta     # workspace Beta
 # corepack yarn dev:stable # workspace do canal estável (nonead-dsh-desktop)
 ```
 
-Ao recompilar o runtime (`upstream:*`), obtenha um snapshot do código upstream do espelho interno e coloque-o em `deepseek-harness/`:
+Quando você realmente precisar do código-fonte upstream:
 
 ```sh
-# o diretório é um checkout comum não rastreado; descompacte ou clone o snapshot e execute corepack yarn upstream:install
+git submodule update --init --recursive
 ```
 
 ### Comandos comuns
@@ -218,7 +243,7 @@ Ao recompilar o runtime (`upstream:*`), obtenha um snapshot do código upstream 
 | `corepack yarn test` | Testes unitários dos três workspaces |
 | `corepack yarn check` | Verificação headless completa: layout, direção da arquitetura, runtime vendorizado, documentos bilíngues, conector AA, verificações por workspace |
 | `corepack yarn check:ci` | A cadeia que a CI realmente executa: igual a `check`, mas o workspace Beta usa `check:ci` (descarta o `verify:aa` pausado pelo upstream) em vez de reescrever o manifesto dentro da CI |
-| `corepack yarn check:layout` | Topologia de workspaces, pins exatos, runtime vendorizado, ícones e verificações de layout |
+| `corepack yarn check:layout` | Topologia de workspaces, pins exatos, submódulo, runtime vendorizado, ícones e verificações de layout |
 | `corepack yarn check:bilingual-docs` | Verifica se os hashes de blob Git registrados em `*.i18n.yaml` correspondem aos documentos |
 | `corepack yarn check:vendored-runtime` | Verifica `vendor/dsh-runtime/` em relação a `upstream.json` |
 | `corepack yarn market:prepare` / `market:check` | `market:prepare` move o `dshmarket` para o `latest` do npm (apenas `resolutions`/dependências dos dois workspaces desktop e `yarn.lock`); `market:check` é a verificação de consistência offline que todo build executa, e só `--latest` acessa a rede |
@@ -232,7 +257,7 @@ Convenções:
 - `build`, `dev:*` e `dist:*` da raiz executam `corepack yarn market:check` primeiro: ele verifica offline que a versão commitada do `dshmarket`, o lockfile e o patch de compatibilidade concordam, sem acessar a rede nem reescrever manifestos. Mover o pin exige que uma pessoa execute `corepack yarn market:prepare` e faça commit da versão, do lockfile e do patch juntos.
 - `nonead-dsh-desktop` e `dsh-plugin-desktop-beta` são **workspaces separados**: mudanças compartilhadas devem entrar nos dois, preservando as diferenças declaradas; execute `corepack yarn check` e a verificação de cada workspace antes do lançamento.
 - Depois de editar `README*.md` ou `CHANGELOG*.md` em qualquer idioma, atualize os hashes de blob Git no `*.i18n.yaml` correspondente (obtenha-os com `git hash-object`), caso contrário `check:bilingual-docs` falha.
-- `corepack yarn check:layout` não precisa mais de um checkout upstream; em um ambiente puramente headless, execute-o diretamente ou valide o código com `typecheck` / `test` / `check` por workspace.
+- `corepack yarn check:layout` precisa de um submódulo inicializado; em um ambiente puramente headless, valide o código de negócio com `typecheck` / `test` / `check` por workspace.
 - **A CI não pode deixar o código em revisão decidir o que roda**: o job `changes` restaura `scripts/` da **base do pull request** antes de executar o classificador e as verificações de documentação/mercado (os documentos ainda vêm da árvore de trabalho); `workflow_dispatch` não tem base, então recua para a cópia head com um aviso. A CI executa `corepack yarn check:ci` (= `check` local sem `verify:aa`) em vez de reescrever `dsh-plugin-desktop-beta/package.json` em tempo de execução.
 - **A paridade de versão faz parte da verificação**: `scripts/verify-layout.mjs` exige que o `version` dos dois workspaces seja igual ao título mais recente `## <version> — <date>` do `CHANGELOG.md`, então esquecer qualquer lado em um lançamento falha.
 
@@ -271,7 +296,7 @@ O upstream fornece as capacidades centrais de agente, o sistema de plugins, a in
 - Empacotamento do aplicativo desktop (processo principal do Electron, janelas, bandeja, menus, materiais)
 - Iniciar, parar e recuperar o serviço Host local, incluindo fallbacks para falhas
 - Perfis e camadas de patch, o assistente de primeira execução, controle de acesso pelo navegador e pela LAN
-- Distribuir o mercado de plugins e a skin da marca dentro do instalador
+- Distribuir a skin da marca dentro do instalador; os plugins são instalados pelo mercado
 - Builds, assinatura e fluxo de lançamento para Windows / macOS / Linux, e atualização automática
 
 Se você só quer usar o DeepSeek Harness pela linha de comando, ou quer trabalhar no núcleo dele, vá ao repositório upstream.
@@ -284,21 +309,20 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
-| `2.3.7` | 2026-12-06 | Runtime elevado para DSH `0.2.3-alpha.4` (`da0d9842`; 434 pacotes re-vendored, 14 pacotes novos, as 25 famílias de patches reaplicadas sobre a nova build); `billion-context` 0.1.219, `dshmarket` 1.86.1; documentos de projeto, FAQ, README e o manual em nove idiomas passam para alpha.4 |
-| `2.3.6` | 2026-12-06 | O conjunto de plugins pré-instalados foi reorganizado: a memória automática dá lugar à memória destilada em camadas `dsh-prime-memory` 0.31.1, entram a leitura em voz alta `dsh-plugin-tts` 0.11.0 e o tratamento de áudio e vídeo `dsh-ffmpeg` 0.7.23, e saem a memória de projeto e o pin de delegação a subagentes; 10 plugins acompanham o npm latest e o capítulo de plugins do manual foi refeito |
-| `2.3.5` | 2026-11-30 | Runtime elevado para DSH `0.2.3-alpha.3` (`841f76d3`; 420 pacotes re-vendored, 25 pacotes novos, remoção de tool-executor-native/ptc/tool-office), com autorrecuperação da janela principal em branco e diagnóstico de inicialização; 26 plugins incluídos (`dsh-genui` removido, `dsh-remotion` 0.13.7); `dshmarket` 1.85.1; instalador e desinstalador de arquivo único para ambas as arquiteturas em 8 idiomas; sem recursos da interface a página escura de falha aparece, o Windows 10 desativa a composição por GPU enquanto a janela ocluída continua desenhando, e o texto da tela inicial segue o idioma da interface |
-| `2.3.3` | 2026-11-25 | Runtime elevado para DSH `0.2.3-alpha.2` (`4b399c39`), a família cordis sobe para `4.2.0-alpha.1` e o handshake de credenciais do processo pai adota o novo protocolo; 27 plugins incluídos (12 atualizados); `dshmarket` 1.83.3 |
-| `2.3.1` | 2026-11-24 | Runtime elevado para DSH `0.2.3-alpha.1` (`d98f5d685`; 398 pacotes re-vendored, 24 patches rebaseados), a autenticação de desktop passa a credencial aleatória do processo pai + IPC `desktop-auth`; 27 plugins incluídos (18 atualizados); um instalador de arquivo único por arquitetura |
-| `2.2.14` | 2026-11-19 | Runtime elevado para DSH `0.2.2-rc.5` (375 pacotes re-vendored, 24 patches rebaseados); a ponte Agents Anywhere é reempacotada para peers do rc.5; 27 plugins empacotados (`dsh-context` 0.86.0); `dshmarket` 1.73.21 |
-| `2.2.12` | 2026-11-14 | Runtime elevado para DSH `0.2.2-rc.3` (375 pacotes re-vendored, 24 patches rebaseados); a ponte do Agents Anywhere sobe para 2.2.0 com peers do rc.3; os 27 plugins incluídos conferidos contra o npm latest (13 atualizados); `dshmarket` 1.73.19 |
-| `2.2.10` | 2026-11-12 | Runtime elevado para DSH `0.2.2-rc.2` (374 pacotes re-vendored, 24 patches rebaseados), com adaptação do pacote agent-team promovido e das dependências peer; a ponte Agents Anywhere continua carregando via isenção do perfil; 27 plugins incluídos |
-| `2.2.9` | 2026-11-10 | Runtime elevado para DSH `0.2.2-rc.1` (373 pacotes re-vendored, 24 patches rebaseados), plugins incluídos ampliados para 35 com apresentação por categorias e agradecimento a cada autor; ponte Agents Anywhere em 2.1.0 |
-| `2.1.15` | 2026-10-22 | Notas de versão no cartão de atualização, na bandeja e nos diálogos nativos, ignorar uma versão, nova tentativa de instalação e reversão por snapshot; estado de janela lembrado, `.env` em camadas, links diretos `dsh-desktop://` e iniciar ao entrar; pré-visualização de mídia no mercado e instalação pelo nome; `dshmarket` `1.66.45` |
+| `2.3.8` | 2026-12-06 | Runtime elevado para DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 pacotes); os 25 patches de desktop são rebaseados linha a linha e validados na aplicação direta; `cordis`, `schemastery` e a família de plugins cordis vão para alpha.3 para acompanhar as faixas declaradas pelo kernel; o `dshmarket` empacotado sobe para 1.86.1 com o patch migrado para o novo contexto de manifesto; a ponte AA é reconstruída para os peers do alpha.4 como `r19879698`; corrigido o erro `agent-preset/invalid` dos presets de agente após a instalação — as cópias duplicadas do fechamento de execução são deduplicadas por digest e as visões de arquivo recorrem à cópia física |
+| `2.3.6` | 2026-11-30 | Runtime elevado a DSH `0.2.3-alpha.3` (upstream `841f76d3c5`, 420 pacotes) com os 24 patches rebaseados e verificados nos dois sentidos; `dshmarket` sobe para 1.85.1 com o contexto de atualização migrado; ponte AA reconstruída para os peers do alpha.3 como `ra5308528`; corrige a janela vazia na primeira instalação (sem `.dsh`): o documento vazio é recarregado uma vez e depois vai para Recuperação, e o observador de login não falha mais por `attempt` ausente, e são removidos a página de plugins integrados do assistente, o diretório de plugins incluídos e quatro scripts de manifesto; agora os plugins vêm do mercado ; as correções de tela em branco da primeira instalação entram nesta versão: o assistente volta ao portal do body, a janela principal pinta o primeiro quadro escuro com a página de inicialização da marca, erros de inicialização chegam antes ao processo principal, e um prazo de 120 s com diagnósticos `boot-trace` acompanha o release; se a interface faltar, uma página de falha escura é exibida, o Windows 10 desativa a composição por GPU e continua a desenhar mesmo oculta, e o texto de abertura segue o idioma |
+| `2.3.4` | 2026-11-26 | Runtime elevado para DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 pacotes) com os 24 patches de desktop rebaseados linha a linha; requisito de Node.js elevado para 24.22.3; `dshmarket` empacotado sobe para 1.84.1; ponte AA reconstruída para os peers do alpha.2 |
+| `2.3.2` | 2026-11-24 | Runtime elevado para DSH `0.2.3-alpha.1` (upstream `d98f5d6851`, 398 pacotes), os 24 patches de desktop rebaseados e o shell migrado para a entrega de credenciais por IPC; `dshmarket` empacotado sobe para 1.80.1; ponte AA reconstruída com os novos peers |
+| `2.2.11` | 2026-11-12 | Runtime atualizado para DSH `0.2.2-rc.2` (upstream `ddac96760b`, 374 pacotes), os 24 patches de desktop rebaseados e o minificador de espaços do upstream desligado; mercado incluído `dshmarket` para 1.73.17; a ponte AA ganha isenção de versão exata |
+| `2.2.8` | 2026-11-04 | Runtime atualizado para DSH `0.2.2-rc.1` (upstream `66491b05`) com o runtime incluído reempacotado (373 pacotes); mercado incluído `dshmarket` elevado para 1.73.10 e os 24 patches renomeados e reaplicados |
+| `2.2.7` | 2026-11-03 | Runtime atualizado para DSH `0.2.2-alpha.3` (upstream `05b1cae8`), mercado incluído `dshmarket` elevado para 1.73.9 e os 24 patches de personalização regenerados sobre a nova compilação |
+| `2.2.6` | 2026-11-02 | Manutenção de estabilidade e validações: corrige a parada das evidências de ciclo de vida após um dia de execução, a saída silenciosa do iniciador a partir de um bin global do npm/pnpm, a ausência de verificação de inode em arquivos privados e no bloqueio de operações de dados, a redefinição de fábrica sem diretório de dados, a falta de gestão de foco no diálogo LAN e o limite de página do mercado frente ao esquema publicado; novos portões cobrem pins de versão, paridade de oito idiomas e avisos de terceiros |
 | `2.2.3` | 2026-10-29 | O shell desktop está totalmente localizado em oito idiomas (chinês, inglês, japonês, espanhol, francês, alemão, russo e português brasileiro): cinco novos dicionários do shell mais dicionários da página de configurações em seis idiomas, consultas baseadas em template para diálogos com interpolação, e o namespace de locale do cliente e os menus nativos seguem o mesmo conjunto |
 | `2.2.2` | 2026-10-28 | Runtime movido para DSH `0.2.2-alpha.2` (370 pacotes re-vendorizados, 24 patches de versão e o patch do mercado rebaseados), dshmarket vai para 1.73.1, e a ponte Agents Anywhere é reconstruída para os novos intervalos de peer |
 | `2.1.18` | 2026-10-24 | Runtime movido para DSH `0.2.2-alpha.2` (344 pacotes re-vendorizados, 24 patches rebaseados), a ponte Agents Anywhere é compilada do código-fonte com um patch de conector rebaseado, um build experimental para Windows ARM64 entra, e o texto do cartão de atualização e o posicionamento do progresso são corrigidos; inclui o lote de correções de auditoria 2.1.17 |
 | `2.1.17` | 2026-10-24 | Lote de correções de auditoria: corrida de atualização do assistente de recuperação, reverificações de inode de checkpoint e degradação para slot único, gravações atômicas de configurações, liberação no caminho de falha de atualização, limpeza de estado de plugin e de staging, propriedade de diálogos da bandeja, paginação do mercado e declaração de skin, correções nas verificações de CI |
 | `2.1.16` | 2026-10-22 | Correções de segurança e das verificações: as verificações de CI executam o classificador do lado base, fuses do Electron apertados (`NODE_OPTIONS`/`--inspect` fechados, o Stable carrega apenas de `app.asar`; `runAsNode` mantido porque os shims do Host/CLI/pnpm precisam dele, e agora fixado por asserções derivadas do layout), credencial do renderer injetada por pipe privado, controle web nega por padrão, lista de permissões de ações de link direto, mascaramento de segredo base64url; o acoplamento `asarUnpack` / `files[].from` do shell Stable agora é fixado por um teste que deriva o prefixo (os padrões existentes verificados como corretos), CI de empacotamento do Stable adicionada, e `verify-layout` agora exige paridade de versão |
+| `2.1.15` | 2026-10-22 | Notas de versão no cartão de atualização, na bandeja e nos diálogos nativos, ignorar uma versão, nova tentativa de instalação e reversão por snapshot; estado de janela lembrado, `.env` em camadas, links diretos `dsh-desktop://` e iniciar ao entrar; pré-visualização de mídia no mercado e instalação pelo nome; `dshmarket` `1.66.45` |
 | `2.1.13` | 2026-10-21 | Runtime movido para DSH `0.2.1-rc.2`, `dshmarket` `1.66.44`, ponte AA `39b82d4`, nova wordmark de boot e orientação de API key no onboarding, a fila AA descarta eventos em vez de travar quando transborda |
 
 <a id="limits"></a>
@@ -314,11 +338,11 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 <a id="community"></a>
 
-## Grupo da comunidade
+## Comunidade
 
-<img src="docs/assets/qq-group.jpg" width="260" alt="Código QR do grupo de QQ">
+Grupo de QQ: **902640851** — escaneie o código para entrar.
 
-Escaneie o código para entrar no nosso grupo de QQ (902640851), trocar experiências com outros usuários e desenvolvedores e relatar problemas.
+![Código QR do grupo de QQ da comunidade Nonead DeepSeek](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 
@@ -352,4 +376,3 @@ Copyright © 2026 **Nonead Corporation**. Distribuído sob a [Licença MIT](LICE
 > Este projeto é completamente gratuito e de código aberto. Se alguém vender este software para você de qualquer forma, recuse a transação.
 
 > O Nonead DSH Desktop é um projeto independente da comunidade e não possui vínculo de subordinação, parceria, licenciamento ou endosso com a DeepSeek.
-

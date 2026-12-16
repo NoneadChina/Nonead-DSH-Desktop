@@ -10,7 +10,7 @@ diff --git a/lib/client.js b/lib/client.js
 diff --git a/lib/types/client/PluginManagerPage.d.ts b/lib/types/client/PluginManagerPage.d.ts
 --- a/lib/types/client/PluginManagerPage.d.ts
 +++ b/lib/types/client/PluginManagerPage.d.ts
-@@ -15,7 +15,7 @@
+@@ -15,7 +15,7 @@ import type { createNavigationStore } from './navigation-store.ts';
  import type { PluginHeaderLayoutFace } from './header-scroll.ts';
  import { type PluginManagerFace } from './manager-store.ts';
  /** Full component props assembled by the main slot renderer. */
@@ -22,7 +22,7 @@ diff --git a/lib/types/client/PluginManagerPage.d.ts b/lib/types/client/PluginMa
 diff --git a/lib/types/client/config-ledger.d.ts b/lib/types/client/config-ledger.d.ts
 --- a/lib/types/client/config-ledger.d.ts
 +++ b/lib/types/client/config-ledger.d.ts
-@@ -27,6 +27,8 @@
+@@ -27,6 +27,8 @@ export interface SettingsSectionItem {
   */
  export interface ConfigLedger {
      readonly items: readonly OfficialItem[];
@@ -42,7 +42,7 @@ diff --git a/lib/types/client/slot-contract.d.ts b/lib/types/client/slot-contrac
  import type { BundleInfo } from '@deepseek-ai/dsh-api-remotes/client';
  import type { ConfigForm, ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client';
  /** The view the page asks a configuration entry for. */
-@@ -26,6 +27,8 @@
+@@ -26,6 +27,8 @@ export interface PluginConfigViewProps {
      readonly view: 'summary' | 'page';
      /** Host-owned configuration values and write actions for this page's entry. */
      readonly form?: ConfigPageForm | undefined;
@@ -51,7 +51,7 @@ diff --git a/lib/types/client/slot-contract.d.ts b/lib/types/client/slot-contrac
  }
  /** One row of a bundle as a detail contribution sees it. */
  export interface PluginRowRef {
-@@ -137,6 +140,19 @@
+@@ -137,6 +140,19 @@ export interface PluginAddActionsProps {
  }
  declare module '@deepseek-ai/dsh-client-ui-slots/client' {
      interface SlotMap {

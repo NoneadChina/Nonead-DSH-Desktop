@@ -32,7 +32,7 @@ it('archives the application like upstream Desktop while keeping fuses and nativ
   // Electron's own fs and dlopen read the archive; child processes, shells and nativeImage need these physically.
   expect(next.build.asarUnpack).toEqual(expect.arrayContaining(['**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper',
     '**/@vscode/ripgrep-*/bin/rg', '**/@dataiku/uv-*/bin/uv', '**/node_modules/@deepseek-ai/libreoffice-kit-*/**/*', '**/node_modules/pnpm/**/*',
-    '**/node_modules/@agents-anywhere/dsh-bridge-next/lib/bundled-connector/**/*', '**/node_modules/@deepseek-ai/dsh-agent-preset/**/*',
+    '**/node_modules/@deepseek-ai/dsh-agent-preset/**/*',
     '**/node_modules/@deepseek-ai/dsh-skill-badge/**/*']))
   // The prepared tree is archived verbatim, as upstream archives its prepared dsh tree: one file set for the
   // shell files and one for the dependency tree, because electron-builder leaves out a file set's root node_modules.
@@ -72,22 +72,16 @@ it('archives the application like upstream Desktop while keeping fuses and nativ
   // per-CPU native packages, pnpm's reflink addons from its bundled dist/node_modules, and the wheels' .dylibs
   // directories, which @electron/universal misses because it matches without the dot option.
   expect(next.build.mac.x64ArchFiles).toBe(beta.build.mac.x64ArchFiles
-    .replace('sherpa-onnx-darwin-*/**}', 'sherpa-onnx-darwin-*/**,@trycua/cua-driver-darwin-*/**,@ubjs/node-darwin-*/**,@reflink/reflink-darwin-*/**}')
+    .replace('sherpa-onnx-darwin-*/**}', 'sherpa-onnx-darwin-*/**,@ubjs/node-darwin-*/**,@reflink/reflink-darwin-*/**}')
     .replace('Contents/Resources/runtime/**}', 'Contents/Resources/runtime/**,Contents/Resources/runtime/**/.*/**}'))
   // Both CPU payloads ride beside the archive as extra resources; electron-builder must not re-sign the pre-signed payloads.
   // macOS also carries the manifest copy the updaters shipped in 2.0.14-next through 2.0.17-next read beside the archive.
-  // The bundled plugin archives ride beside them too: the setup wizard installs from this directory.
-  const bundledPluginsResource = {
-    from: '../plugin',
-    to: 'plugins',
-    filter: ['**/*', '!**/node_modules/**', '!**/.git/**', '!**/.git-ssh/**', '!**/.git.*/**', '!**/.venv/**',
-      '!**/.dsh-project-memory/**', '!**/.tmp/**', '!**/.github/**', '!**/docs/**', '!**/__pycache__/**', '!**/*.map', '!MANIFEST.md'],
-  }
-  expect(next.build.mac.extraResources).toEqual([{ from: '.desktop-build/runtime', to: 'runtime' }, { from: '.desktop-build/payload/package.json', to: 'app/package.json' }, bundledPluginsResource])
-  expect(next.build.win.extraResources).toEqual([{ from: '.desktop-build/runtime', to: 'runtime' }, bundledPluginsResource])
+  const plugins = { from: '../plugin', to: 'plugins', filter: ['**/*', '!**/node_modules/**', '!**/.git/**', '!**/.git-ssh/**', '!**/.git.*/**', '!**/.venv/**', '!**/.dsh-project-memory/**', '!**/.tmp/**', '!**/.github/**', '!**/docs/**', '!**/__pycache__/**', '!**/*.map', '!MANIFEST.md'] }
+  expect(next.build.mac.extraResources).toEqual([{ from: '.desktop-build/runtime', to: 'runtime' }, { from: '.desktop-build/payload/package.json', to: 'app/package.json' }, plugins])
+  expect(next.build.win.extraResources).toEqual([{ from: '.desktop-build/runtime', to: 'runtime' }, plugins])
   expect(next.build.extraResources).toBeUndefined()
-  // Linux carries the plugin archives but no interpreter payload.
-  expect(next.build.linux.extraResources).toEqual([bundledPluginsResource])
+  // Linux carries the same plugin bundle, without the interpreter payload.
+  expect(next.build.linux.extraResources).toEqual([plugins])
   expect(next.build.mac.signIgnore).toContain('/Contents/Resources/runtime/(?:arm64|x64)/primary-runtime(?:/|$)')
   expect(next.scripts['prepare:runtime']).toBe('node scripts/prepare-runtime.ts')
   // Like upstream Desktop's dev launcher, every development launch prepares the payload before the shell starts.

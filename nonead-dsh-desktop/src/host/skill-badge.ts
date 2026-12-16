@@ -3,6 +3,7 @@ import { createRequire, isBuiltin, registerHooks, type ModuleHooks, type Resolve
 import { existsSync, realpathSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { unpackedCopy } from './archived-copy.ts'
 import { runtimeArchivePath } from './office-engine.ts'
 
 /** The package whose `assets/` directory the `dsh-badge` skill announces as its resource base. */
@@ -48,6 +49,8 @@ export function installSkillBadgeResolution(runtimeDir: string): ModuleHooks | u
       if (!resolved.url.startsWith('file:') || !PACKAGE_FILE.test(new URL(resolved.url).pathname)) return resolved
       const canonical = pathToFileURL(realpathSync(fileURLToPath(resolved.url))).href
       if (!canonical.startsWith(source)) {
+        const mirrored = unpackedCopy(archive, fileURLToPath(canonical))
+        if (mirrored !== undefined) return { ...resolved, url: pathToFileURL(realpathSync(mirrored)).href }
         if (canonical.startsWith(pathToFileURL(archive + '/').href)) {
           throw new Error(`desktop badge skill resolved outside the runtime package directory: ${resolved.url}`)
         }

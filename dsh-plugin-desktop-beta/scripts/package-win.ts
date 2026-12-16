@@ -248,6 +248,10 @@ export function packageWindowsArtifact(
   // the override without further configuration.
   const outputDirectory = options.env.DSH_PACKAGE_OUTPUT_DIR
   if (outputDirectory) options.log(`Packaging into ${outputDirectory} instead of the default output directory.`)
+  // Offline hosts cannot fetch the Electron zip or its checksums from GitHub. Point electron-builder
+  // at an already unpacked engine instead; the field is optional so online builds keep the default.
+  const electronDist = options.env.DSH_ELECTRON_DIST
+  if (electronDist) options.log(`Packaging with the local Electron distribution at ${electronDist}.`)
   options.run(
     options.nodeExecutable,
     [
@@ -261,6 +265,7 @@ export function packageWindowsArtifact(
       '--config.npmRebuild=false',
       ...(compression === undefined ? [] : [`--config.win.compression=${compression}`]),
       ...(outputDirectory === undefined ? [] : [`--config.directories.output=${outputDirectory}`]),
+      ...(electronDist === undefined ? [] : [`--config.electronDist=${electronDist}`]),
     ],
     options.desktopRoot,
     // electron-builder runs the hooks in its own process, so the CPU it packages must travel in the

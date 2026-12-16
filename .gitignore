@@ -81,6 +81,7 @@ patches/*@0.2.1-rc.2.patch
 # the tree must also be negated below, otherwise a re-add silently drops it.
 vendor/agents-anywhere/*.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r97f2390e.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r19879698.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data
 # (may carry credentials), build caches, and inspection output.
@@ -93,10 +94,6 @@ vendor/agents-anywhere/*.tgz
 # Relocated Yarn cache (YARN_GLOBAL_FOLDER) for hosts that cannot write outside the checkout.
 /.yarn-global/
 
-# Plugin archives ARE tracked: the corp repository is the distribution source for
-# the preinstalled plugins, so plugin/*.tgz travels with plugin/manifest.json
-# instead of being regenerated locally by the wizard.
-
 # Build logs and package-manager cache.
 /.nsis-build/*.log
 /.yarn/install-state.gz
@@ -108,3 +105,6 @@ vendor/agents-anywhere/*.tgz
 # Local NSIS packaging scratch (tracked scripts were removed 2026-11-14).
 /.nsis-build/
 /.nsis-verify/
+
+# Scratch produced by local verification scripts.
+/tmp/

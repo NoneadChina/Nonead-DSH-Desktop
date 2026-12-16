@@ -5,11 +5,25 @@
 <h1 align="center">Nonead DSH Desktop</h1>
 
 <p align="center">
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NoneadChina/Nonead-DSH-Desktop/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/tags"><img src="https://img.shields.io/github/v/tag/NoneadChina/Nonead-DSH-Desktop?label=tag&amp;logo=git&amp;logoColor=white" alt="latest tag"></a>
+  <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop/stargazers"><img src="https://img.shields.io/github/stars/NoneadChina/Nonead-DSH-Desktop?logo=github" alt="stars"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange" alt="license: MIT"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
+  <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.3-4B32C3" alt="DSH runtime 0.3.0-rc.3">
+  <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
+</p>
+
+<p align="center">
   <strong>DeepSeek Harness を基盤に構築した、Windows・macOS・Linux 向けのオープンソースデスクトップクライアントです。</strong>
 </p>
 
 <p align="center">
-  製品バージョン <code>2.3.7</code> · DSH ランタイム <code>0.2.3-alpha.4</code> · Electron 44 · MIT License
+  製品バージョン <code>3.0.4</code> · DSH ランタイム <code>0.3.0-rc.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -39,7 +53,7 @@
 | [上流との関係](#upstream) | 境界と役割分担 |
 | [更新履歴](#changelog) | バージョンの変更履歴 |
 | [既知の制限](#limits) | 事前に知っておきたい動作 |
-| [交流グループ](#community) | QQ グループとフィードバック |
+| [コミュニティ](#community) | QQ グループとコミュニティ |
 | [リンク](#links) | エコシステムのプロジェクト |
 | [License](#license) | ライセンスと表明 |
 
@@ -66,19 +80,19 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `2.3.7`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `3.0.4`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.2.3-alpha.4`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.2.3-alpha.4/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
+| DSH ランタイム | `0.3.0-rc.3`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.3.0-rc.3/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `181d6850adc0aee018af2e4d66def7f42f23e3be`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
-| プラグインマーケット | `dshmarket` `1.86.1`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
-| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop`（上流コミット `aa12e7a`） |
+| プラグインマーケット | `dshmarket` `1.88.3`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
+| スマートフォン遠隔操作ブリッジ | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9`（上流コミット `aa12e7a`） |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は `stable` と `beta` の 2 本の vendored ランタイム系列を記録しており、現在はどちらも上流 `0.2.3-alpha.4`（`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`）を指しています。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.2.3-alpha.4` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.3.0-rc.3`、`beta` は上流 `0.3.0-rc.3` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.3.0-rc.3` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -107,7 +121,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | ネイティブデスクトップシェル | 単一インスタンスロック、ネイティブなウィンドウとメニュー、システムトレイ、Dock アイコン。ウィンドウのマテリアルはプラットフォームの機能に応じて制限されます（macOS は `off`/`transparent` に対応し既定は `transparent`、Linux は両方を受け付けますが常に `off` に解決、Windows は `off` のみ） |
 | ローカル Host の管理 | シェルが自動的に Node モードで Host 子プロセスを spawn し、そのライフサイクルを管理します。まず正常終了を要求し、10 秒で終了しなければ `SIGTERM`、さらに 5 秒で終了しなければ `SIGKILL` を送ります。インストーラーの更新には正常終了が必要で、そうでなければインストールを拒否します |
 | 公式 Web UI | 既定では `127.0.0.1` にのみバインドし、ポートはシステムが割り当てます。シェルは Host generation ごとに 32 バイトのランダムな認証情報を生成し、`x-dsh-desktop-renderer` ヘッダーで配布します |
-| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ウィンドウモードとマテリアル、プラグインマーケット、通知、システムの既定ブラウザーで開くかどうか、Web アクセスの範囲）を表示し、完了またはスキップした後に Host を起動します |
+| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準のセットアップウィザード（ようこそ、プラグインマーケット、リモート接続、Computer Use、リカバリー — 全 5 ステップ。リモート接続のページには遠隔操作を有効にするスイッチがあります）を表示し、完了またはスキップした後に Host を起動します |
 | ブラウザーと LAN アクセス | 「ブラウザーで開く」はシステムのブラウザーを自動で起動するかどうかだけを制御し、公開範囲は変わりません。LAN アクセスは独立したスイッチで、有効にすると現在利用可能な LAN の URL を表示します |
 | 組み込みプラグインマーケット | DSH Community Market は「発見 / インストール可能 / インストール済み / ソース」の 4 つのビューを提供し、拡張可能なカタログソースと審査済みのアダプターに対応します |
 | ブランドスキン | `dsh-nonead-client-skin` はインストーラーに同梱され、Profile によってすべてのプロファイルに既定で読み込まれます。個別のインストールは不要です |
@@ -118,7 +132,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | 環境変数ファイル | 厳密な `.env` のレイヤリングに対応し、Host 子プロセスに不足している変数だけを補い、既存の環境を上書きしません |
 | マーケットの強化 | プラグインマーケットは画像以外のメディアのプレビューに対応し、名前を指定してプラグインをインストールできます |
 | ターミナルと作業ディレクトリ | デスクトップシェルはターミナル機能と作業ディレクトリの選択を提供し、Desktop サービスとしてプラグインに公開します |
-| 実験的な機能 | onboarding ではプラグインマーケットと Computer Use が既定で有効になります。音声、翻訳、Agent Team、Ralph などはランタイムに同梱されています |
+| 実験的な機能 | Computer Use（自動コンピューター操作）は dsh コアに組み込まれており、初回セットアップウィザードでは紹介のみを行います。許可後に利用できます。音声、翻訳、Agent Team、Ralph などはランタイムに同梱されています |
 
 <a id="security"></a>
 
@@ -170,7 +184,7 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 
 | パス | 役割 |
 | --- | --- |
-| `nonead-dsh-desktop/` | 安定チャネルのデスクトップワークスペース：独立したシェル（プロファイルと復旧、window controls、onboarding）、Agents Anywhere bridge と Community Market のアダプター、Electron bootstrap とパッケージング |
+| `nonead-dsh-desktop/` | 安定チャネルのデスクトップワークスペース：独立したシェル（プロファイルと復旧、window controls、onboarding）、Agents Anywhere ブリッジと Community Market のアダプター、Electron bootstrap とパッケージング |
 | `dsh-plugin-desktop-beta/` | Beta チャネルのデスクトップワークスペース：Cordis Host / Client の両面、Electron bootstrap、packaging とリリーステスト |
 | `dsh-community-market/` | 組み込みプラグインマーケットの製品・セキュリティ設計、catalog provider contract、テストとビルド |
 | `dsh-community-fabric/` | コミュニティ相互運用 RFC：Manifest/Capability、Runtime/Presentation、service composition、来歴診断の提案 |
@@ -180,32 +194,43 @@ Windows ARM64 は現在**実験的なビルド**のみを提供しており、�
 | `patches/` | Yarn パッチ：Electron パッケージャー、pnpm、`open`、`fs-ext`、DSH サブプロセスなど |
 | `scripts/` | ルートのゲートとリリーススクリプト（バイリンガルドキュメント、マーケットの依存方向、vendored runtime、アイコン、layout、AA リリース） |
 | `docs/` | 製品ドキュメント。`docs/evidence/` にはリリースとインストーラーに関する実測記録を保存 |
-| `deepseek-harness/` | 任意の本地上流ソースディレクトリ（通常のディレクトリ。リポジトリには含めず、ランタイムは vendored） |
+| `deepseek-harness/` | 上流の読み取り専用サブモジュール。pin は `upstream.json` の `channels.beta.commit` と一致 |
 
-**上流ソースディレクトリは日常的な開発には不要です**：ランタイムは vendored 済みのため、`corepack yarn install`、`build`、`typecheck`、`test`、`dev:*`、`dist:*` に必要ありません。必要なのは `upstream:*` スクリプト（ランタイムの再ビルドと再パッケージ）だけです。サブモジュールではなくなったため、クリーンなクローンでは空のままで、`corepack yarn check:layout` もこれに依存しません。
+**サブモジュールは日常的な開発には必須ではありません**：ランタイムは vendored 済みのため、`corepack yarn install`、`build`、`typecheck`、`test`、`dev:*`、`dist:*` にサブモジュールは不要です。必要なのは `upstream:*` スクリプト（ランタイムの再ビルドと再パッケージ）だけです。一方、`corepack yarn check:layout` はサブモジュールの commit と作業ツリーの状態を検証するため、未初期化のクローンでは必ず失敗します。これは想定どおりの動作です。
 
 <a id="dev"></a>
 
 ## ソースからのビルド
 
+### リポジトリ
+
+同じコードを 4 つのリポジトリで同期しています。いずれからでもクローン、Issue、リリース履歴を利用できます。
+
+| リポジトリ | URL |
+| --- | --- |
+| 社内 GitLab（メイン） | http://git.corp.nonead.com/tonyke/nonead-dsh-desktop |
+| GitHub | https://github.com/NoneadChina/Nonead-DSH-Desktop |
+| GitCode | https://gitcode.com/nonead/Nonead-DSH-Desktop |
+| Gitee | https://gitee.com/nonead/nonead-dsh-desktop |
+
 ### 環境要件
 
 - Node.js `^24.22.3` または `>=26.13.1`
 - ルートの Yarn `4.18.0`（Corepack 経由。pnpm や npm でルートの依存関係をインストールしないでください）
-- Git。このリポジトリのクローンにのみ必要です
+- Git。上流のサブモジュールを初期化してランタイムを再ビルドする場合にのみ必要です
 
 ```sh
-git clone git@git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials.git
-cd nonead-dsh-desktop-essentials
+git clone https://github.com/NoneadChina/Nonead-DSH-Desktop.git
+cd Nonead-DSH-Desktop
 corepack yarn install
 corepack yarn dev:beta     # Beta ワークスペース
 # corepack yarn dev:stable # 安定チャネルのワークスペース（nonead-dsh-desktop）
 ```
 
-ランタイムを再ビルドする場合（`upstream:*`）、社内ミラーから上流ソースのスナップショットを取得して `deepseek-harness/` に配置します：
+上流のソースが実際に必要な場合は次を実行します：
 
 ```sh
-# このディレクトリは通常の未追跡チェックアウトです。スナップショットを展開またはクローンした後、corepack yarn upstream:install を実行します
+git submodule update --init --recursive
 ```
 
 ### よく使うコマンド
@@ -218,7 +243,7 @@ corepack yarn dev:beta     # Beta ワークスペース
 | `corepack yarn test` | 3 つのワークスペースのユニットテスト |
 | `corepack yarn check` | 完全な headless ゲート：layout、アーキテクチャの方向性、vendored runtime、バイリンガルドキュメント、AA connector、各ワークスペースの check |
 | `corepack yarn check:ci` | CI が実際に実行するチェーン：`check` と同じですが、Beta ワークスペースは `check:ci` を使い（上流側で停止中の `verify:aa` を外します）、CI 内で manifest を書き換えません |
-| `corepack yarn check:layout` | ワークスペースのトポロジー、厳密な pin、vendored runtime、アイコン / レイアウトのゲート |
+| `corepack yarn check:layout` | ワークスペースのトポロジー、厳密な pin、サブモジュール、vendored runtime、アイコン / レイアウトのゲート |
 | `corepack yarn check:bilingual-docs` | `*.i18n.yaml` に記録された Git blob ハッシュが対応するドキュメントと一致するかを検証 |
 | `corepack yarn check:vendored-runtime` | `vendor/dsh-runtime/` が `upstream.json` と一致するかを検証 |
 | `corepack yarn market:prepare` / `market:check` | `market:prepare` は `dshmarket` を npm の `latest` に移動します（変更対象は 2 つのデスクトップ workspace の `resolutions` / 依存関係と `yarn.lock` のみ）。`market:check` はすべてのビルドが実行するオフラインの整合性チェックで、ネットワークに接続するのは `--latest` を付けたときだけです |
@@ -232,7 +257,7 @@ corepack yarn dev:beta     # Beta ワークスペース
 - ルートの `build`、`dev:*`、`dist:*` は最初に `corepack yarn market:check` を実行します。これはコミット済みの `dshmarket` のバージョン、lockfile、互換性パッチが一致しているかをオフラインで検証し、ネットワークにも接続せず manifest も書き換えません。pin を移動する場合は、人が `corepack yarn market:prepare` を実行し、バージョン、lockfile、パッチをまとめてコミットする必要があります。
 - `nonead-dsh-desktop` と `dsh-plugin-desktop-beta` は**2 つの独立したワークスペース**です。共通の変更は両方に反映しつつ、それぞれが宣言している差異を保つ必要があります。リリース前に `corepack yarn check` と両ワークスペースそれぞれの check を実行してください。
 - `README*.md` や `CHANGELOG*.md` をいずれかの言語で編集した後は、対応する `*.i18n.yaml` の Git blob ハッシュを更新してください（`git hash-object` で取得します）。更新しないと `check:bilingual-docs` が失敗します。
-- `corepack yarn check:layout` は上流チェックアウトを必要としません。完全な headless 環境ではそのまま実行するか、`typecheck` / `test` / 各ワークスペースの `check` でビジネスコードを検証してください。
+- `corepack yarn check:layout` には初期化済みのサブモジュールが必要です。完全な headless 環境でビジネスコードだけを検証する場合は、`typecheck` / `test` / 各ワークスペースの `check` を個別に実行してください。
 - **CI はレビュー対象のコードに実行内容を決めさせてはいけません**：`changes` ジョブは `scripts/` を **PR のベース**側に復元してから分類器とドキュメント / マーケットのゲートを実行します（ドキュメントは作業ツリーから取得）。`workflow_dispatch` にはベースがないため、警告を出したうえで head 側のコピーにフォールバックします。CI は実行時に `dsh-plugin-desktop-beta/package.json` を書き換えるのではなく、`corepack yarn check:ci`（= ローカルの `check` から `verify:aa` を除いたもの）を実行します。
 - **バージョンの一致もゲートの一部です**：`scripts/verify-layout.mjs` は両ワークスペースの `version` が `CHANGELOG.md` の最新の `## <バージョン> — <日付>` 見出しと等しいことを要求するため、リリース時にどちらかを直し忘れると失敗します。
 
@@ -271,7 +296,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 - デスクトップアプリのパッケージング（Electron メインプロセス、ウィンドウ、トレイ、メニュー、マテリアル）
 - ローカル Host サービスの起動、停止、復旧、クラッシュ時のフォールバック
 - プロファイルとパッチ層、初回セットアップウィザード、ブラウザー / LAN アクセスの制御
-- プラグインマーケットとブランドスキンの同梱配布
+- ブランドスキンをインストーラーに同梱し、プラグインはプラグインマーケットからインストール
 - Windows / macOS / Linux のビルド、署名、リリースフロー、および自動アップデート
 
 コマンドラインから DeepSeek Harness を使いたいだけの場合や、そのコア開発に参加したい場合は、上流のリポジトリを直接ご覧ください。
@@ -284,21 +309,20 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
-| `2.3.7` | 2026-12-06 | ランタイムを DSH `0.2.3-alpha.4`（`da0d9842`）へ更新（434 パッケージを再 vendored、14 個の新規パッケージ、25 個のパッチ系列を新ビルドで再適用）。`billion-context` 0.1.219、`dshmarket` 1.86.1。設計文書・FAQ・README・9 言語マニュアルの版を alpha.4 に同期 |
-| `2.3.6` | 2026-12-06 | 同梱プラグイン構成を再編：自動記憶を階層蒸留記憶 `dsh-prime-memory` 0.31.1 に置き換え、読み上げ `dsh-plugin-tts` 0.11.0 と音声・動画処理 `dsh-ffmpeg` 0.7.23 を追加、プロジェクト記憶とサブエージェント委譲のピンを削除。10 個のプラグインを npm 最新へ更新し、マニュアルのプラグイン章を新構成に合わせて再構成 |
-| `2.3.5` | 2026-11-30 | ランタイムを DSH `0.2.3-alpha.3` へ（`841f76d3`、420 パッケージ再 vendored、25 の新規パッケージ、tool-executor-native/ptc/tool-office を削除）。メインウィンドウの白画面自動復旧と起動診断を追加。同梱プラグイン 26 個（`dsh-genui` を外し `dsh-remotion` 0.13.7）。`dshmarket` 1.85.1。両アーキテクチャの単一ファイルインストーラー／アンインストーラーを 8 言語で提供。インターフェースのリソース欠落時はダークな失敗ページを表示し、Windows 10 では GPU 合成を無効化して背面でも描画を続け、起動画面の文言はインターフェースの言語に従う |
-| `2.3.3` | 2026-11-25 | ランタイムを DSH `0.2.3-alpha.2` へ（`4b399c39`）。cordis ファミリーを `4.2.0-alpha.1` へ、親プロセス資格情報ハンドシェイクを新プロトコルに。同梱プラグイン 27 個（12 個更新）。`dshmarket` 1.83.3 |
-| `2.3.1` | 2026-11-24 | ランタイムを DSH `0.2.3-alpha.1` へ（`d98f5d685`、398 パッケージ再 vendored、24 パッチ再適用）。デスクトップ認証を親プロセスのランダム資格情報 + `desktop-auth` IPC に変更。同梱プラグイン 27 個（18 個更新）。アーキテクチャ別の単一ファイルインストーラー |
-| `2.2.14` | 2026-11-19 | ランタイムを DSH `0.2.2-rc.5` へ（375 パッケージ再 vendored、24 パッチ再適用）。Agents Anywhere ブリッジを rc.5 peer で再パッケージ。同梱プラグイン 27 個（`dsh-context` 0.86.0）、`dshmarket` 1.73.21 |
-| `2.2.12` | 2026-11-14 | ランタイムを DSH `0.2.2-rc.3` へ更新（375 パッケージを再 vendored、24 個のパッチを再適用）。Agents Anywhere ブリッジは 2.2.0 へ上がり peer も rc.3 に一致。同梱プラグインはすべて npm latest と突き合わせて 13 個更新。`dshmarket` は 1.73.19 |
-| `2.2.10` | 2026-11-12 | ランタイムを DSH `0.2.2-rc.2` へ更新（374 パッケージを再 vendored、24 個のパッチを再適用）。agent-team の正式化と peer 依存の変更に追従し、Agents Anywhere ブリッジは Profile の例外指定で引き続き利用可能。同梱プラグインは 27 個 |
-| `2.2.9` | 2026-11-10 | ランタイムを DSH `0.2.2-rc.1` へ更新（373 パッケージを再 vendored、24 個のパッチを再適用）。同梱プラグインを 35 個に拡充し、オンボーディングはカテゴリ別に紹介して作者に謝辞を表示。Agents Anywhere ブリッジを 2.1.0 に更新 |
-| `2.1.15` | 2026-10-22 | アップデートカード / トレイ / ネイティブダイアログでのリリースノート表示、バージョンのスキップ、インストール失敗時の再試行とスナップショットへのロールバック。ウィンドウ位置の記憶、`.env` のレイヤリング、`dsh-desktop://` ディープリンク、自動起動。マーケットの非画像メディアプレビューと名前指定インストール。`dshmarket` `1.66.45` |
+| `2.3.8` | 2026-12-06 | ランタイムを DSH `0.2.3-alpha.4`（上流 `da0d9842`、436 パッケージ）へ更新し、25 個のデスクトップ用パッチを行単位で再適用して前方適用検証を実施。`cordis`、`schemastery` と cordis プラグイン群を alpha.3 に上げてカーネルが宣言する範囲に合わせ、同梱の `dshmarket` を 1.86.1 へ更新してパッチを新しいマニフェスト文脈へ移行。AA ブリッジは alpha.4 の peers 向けに `r19879698` として再構築。インストール後に Agent プリセットが `agent-preset/invalid` で失敗する問題を修正し、実行時クロージャの重複コピーをダイジェストで重複排除、アーカイブビューは物理コピーへフォールバック |
+| `2.3.6` | 2026-11-30 | ランタイムを DSH `0.2.3-alpha.3`（上流 `841f76d3c5`、420 パッケージ）へ更新し、24 個のデスクトップ補丁をリベースして双方向検証。`dshmarket` を 1.85.1 に更新して更新文脈を移行。AA ブリッジを alpha.3 の peer で `ra5308528` として再ビルド。初回インストール（`.dsh` 無し）でアプリウィンドウが空のまま残る問題を修正：空の文書は一度再読み込みし、それでも空なら Recovery へ。プラットフォームログイン監視は `attempt` 欠落で `TypeError` にならない。あわせてウィザードの「内蔵プラグイン」ページ、同梱プラグインのディレクトリと 4 つのマニフェストスクリプトを削除し、プラグインはプラグインマーケットから導入する形にした 。初回インストール時の白画面修正も本版に統合：セットアップウィザードの body への portal、メインウィンドウ初回描画の濃色下地とブランド起動ページ、起動時エラーの早期報告、120 秒の起動期限と `boot-trace` 診断；画面リソースが欠落している場合は暗い失敗ページを表示し、Windows 10 では GPU 合成を無効にして遮蔽時も描画を続け、起動画面の文言は表示言語に従います |
+| `2.3.4` | 2026-11-26 | ランタイムを DSH `0.2.3-alpha.2`（上流 `4b399c39a6`、398 パッケージ）へ更新し、24 個のデスクトップパッチを行単位で再ベース。Node.js の下限を 24.22.3 に引き上げ、同梱 `dshmarket` を 1.84.1 へ更新、AA ブリッジを alpha.2 の peers で再ビルド |
+| `2.3.2` | 2026-11-24 | ランタイムを DSH `0.2.3-alpha.1`（上流 `d98f5d6851`、398 パッケージ）へ更新し、24 個のデスクトップパッチを再ベース、シェルは IPC 資格情報の引き渡しへ移行。同梱 `dshmarket` を 1.80.1 へ更新し、AA ブリッジを新しい peers で再ビルド |
+| `2.2.11` | 2026-11-12 | ランタイムを DSH `0.2.2-rc.2`（上流 `ddac96760b`、374 パッケージ）へ更新し、24 個のデスクトップパッチを再適用、上流の空白圧縮を無効化。同梱マーケット `dshmarket` を 1.73.17 に更新。AA ブリッジに正確なバージョン例外を追加 |
+| `2.2.8` | 2026-11-04 | ランタイムを DSH `0.2.2-rc.1`（上流 `66491b05`）へ更新し、同梱ランタイムを再パック（373 パッケージ）。同梱マーケット `dshmarket` を 1.73.10 に更新し、24 個のデスクトップ向けパッチを改名して再適用 |
+| `2.2.7` | 2026-11-03 | ランタイムを DSH `0.2.2-alpha.3`（上流 `05b1cae8`）へ更新し、同梱マーケット `dshmarket` を 1.73.9 に、24 個のデスクトップ向けパッチを新しいビルド成果物に合わせて再生成しました |
+| `2.2.6` | 2026-11-02 | 安定性とゲートの保守：長時間稼働後のライフサイクル証跡が停止する問題、npm/pnpm のグローバル bin で起動器が無言終了する問題、プライベートファイルとデータ操作ロックの inode 未検証、工場出荷状態への復元でデータディレクトリが失われる問題、LAN 確認ダイアログのフォーカス管理不足、マーケットのページ上限とスキーマ不一致を修正。リリース pin・8 言語のバージョン一致・第三者表明の一致という 3 つのゲートを追加 |
 | `2.2.3` | 2026-10-29 | デスクトップシェルが 8 言語（中・英・日・西・仏・独・露・伯葡）に完全ローカライズ：5 言語分のシェル辞書と 6 言語分の設定ページ辞書を追加し、補間を含むダイアログはテンプレートによる参照に変更、クライアントのロケール名前空間とネイティブメニューも同じ 8 言語に追随 |
 | `2.2.2` | 2026-10-28 | ランタイムを DSH `0.2.2-alpha.2` に移動（370 パッケージを再 vendored、24 個のバージョンパッチとマーケットパッチをリベース）、dshmarket を 1.73.1 に移動、Agents Anywhere bridge を新しい peer 範囲に合わせて再ビルド |
 | `2.1.18` | 2026-10-24 | ランタイムを DSH `0.2.2-alpha.2` に移動（344 パッケージを再 vendored、24 個のパッチをリベース）、Agents Anywhere bridge をソースからビルドし connector パッチをリベース、Windows ARM64 の実験的ビルドを追加、アップデートカードの文言と進捗表示の位置を修正。2.1.17 のレビュー修正バッチを含む |
 | `2.1.17` | 2026-10-24 | レビュー修正バッチ：復旧アシスタントの更新競合、チェックポイントの inode 再確認と単一スロットへの縮退、設定のアトミック書き込み、アップデート失敗経路の解放、プラグイン状態と staging のクリーンアップ、トレイダイアログの所有権、マーケットのページングとスキン宣言、CI ゲートの修正 |
 | `2.1.16` | 2026-10-22 | セキュリティとゲートの修正：CI ゲートが PR ベース側のスクリプトで実行、Electron fuses の厳格化（`NODE_OPTIONS`/`--inspect` を無効化、安定シェルは `app.asar` からのみ読み込み。`runAsNode` は Host/CLI/pnpm shim が必要とするため維持し、レイアウト由来のアサーションで固定）、レンダラー認証情報を専用パイプで注入、Web ゲートをフェイルクローズに変更、ディープリンクのアクション許可リスト、base64url の秘密マスク。安定シェルの `asarUnpack` と `files[].from` の結合はプレフィックス導出のテストで固定（既存の pattern が正しいことを実測で確認）、安定シェルのパッケージング CI を追加、`verify-layout` がバージョン一致を強制 |
+| `2.1.15` | 2026-10-22 | アップデートカード / トレイ / ネイティブダイアログでのリリースノート表示、バージョンのスキップ、インストール失敗時の再試行とスナップショットへのロールバック。ウィンドウ位置の記憶、`.env` のレイヤリング、`dsh-desktop://` ディープリンク、自動起動。マーケットの非画像メディアプレビューと名前指定インストール。`dshmarket` `1.66.45` |
 | `2.1.13` | 2026-10-21 | ランタイムを DSH `0.2.1-rc.2` に切り替え、`dshmarket` `1.66.44`、AA bridge `39b82d4`、新しい boot ワードマークと onboarding の API Key 取得ガイド、キュー溢れ時に AA イベントを破棄してクラッシュしないよう修正 |
 
 <a id="limits"></a>
@@ -314,11 +338,11 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 <a id="community"></a>
 
-## 交流グループ
+## コミュニティ
 
-<img src="docs/assets/qq-group.jpg" width="260" alt="QQ 交流グループの QR コード">
+QQ グループ：**902640851**。以下の QR コードをスキャンして参加できます。
 
-QR コードをスキャンして QQ グループ（902640851）に参加し、他のユーザーや開発者と使い方の情報交換や不具合の報告ができます。
+![Nonead DeepSeek コミュニティ QQ グループの QR コード](docs/assets/qq-group.jpg)
 
 <a id="links"></a>
 
@@ -352,4 +376,3 @@ Copyright © 2026 **Nonead Corporation**。本プロジェクトは [MIT License
 > 本プロジェクトは完全に無料のオープンソースです。本ソフトウェアが有償で販売されているのを見かけても、取引をお断りください。
 
 > Nonead DSH Desktop は独立したコミュニティプロジェクトであり、DeepSeek との間に系列・提携・ライセンス・推薦の関係はありません。
-

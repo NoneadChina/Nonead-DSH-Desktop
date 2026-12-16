@@ -1,105 +1,63 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { awaitHostStart, HostStartTimeoutError, type HostStartTiming } from '../src/host-start-watchdog.ts'
+import { afterEach, expect, it, vi } from 'vitest'
+import { awaitHostStart, type HostStartTiming } from '../src/host-start-watchdog.ts'
 
-const START = 1_700_000_000_000
+/**
+ * The old code rejected a Host start at 60s flat. Mounting a Profile has no upper bound - one
+ * user's log has the same Profile starting in 2.4s and in 44.7s - so these cases pin the rule that
+ * replaced it: a start is failed for going silent, not for being slow.
+ */
 
-function timing(overrides: Partial<HostStartTiming> = {}): HostStartTiming {
-  return { slowMs: 60_000, stallMs: 90_000, ceilingMs: 300_000, pollMs: 1_000, ...overrides }
-}
+const timing = (overrides: Partial<HostStartTiming> = {}): HostStartTiming =>
+  ({ slowMs: 1_000, stallMs: 500, ceilingMs: 10_000, pollIntervalMs: 100, ...overrides })
 
-beforeEach(() => {
+afterEach(() => { vi.useRealTimers() })
+
+it('lets a slow start finish while the child keeps reporting progress', async () => {
   vi.useFakeTimers()
-  vi.setSystemTime(START)
+  let activity = Date.now()
+  const progress = setInterval(() => { activity = Date.now() }, 200)
+  const ready = new Promise<string>(resolve => { setTimeout(() => resolve('http://127.0.0.1:3968'), 3_000) })
+  const onSlow = vi.fn()
+  const start = awaitHostStart(ready, { lastActivity: () => activity, onSlow, timing: timing() })
+  await vi.advanceTimersByTimeAsync(3_000)
+  await expect(start).resolves.toBe('http://127.0.0.1:3968')
+  // Past the slow mark it is a diagnosis only: recorded once, and the start still completed.
+  expect(onSlow).toHaveBeenCalledTimes(1)
+  expect(onSlow.mock.calls[0]?.[0] ?? 0).toBeGreaterThanOrEqual(1_000)
+  clearInterval(progress)
 })
 
-afterEach(() => {
-  vi.useRealTimers()
+it('fails a start that goes silent once it is already slow', async () => {
+  vi.useFakeTimers()
+  const activity = Date.now()
+  const start = awaitHostStart(new Promise<string>(() => {}), { lastActivity: () => activity, timing: timing() })
+  const rejected = expect(start).rejects.toThrow('Host startup stalled for 1s without progress')
+  await vi.advanceTimersByTimeAsync(2_000)
+  await rejected
 })
 
-describe('awaitHostStart', () => {
-  it('accepts a slow start that keeps reporting progress and reports slowness once', async () => {
-    const state = { at: START }
-    let resolveStart!: (value: 'ready') => void
-    const start = new Promise<'ready'>(resolve => { resolveStart = resolve })
-    const onSlow = vi.fn()
-    const pending = awaitHostStart(start, { timing: timing(), startedAt: START, lastActivity: () => state.at, onSlow })
+it('fails a start that never ends even while it keeps talking', async () => {
+  vi.useFakeTimers()
+  let activity = Date.now()
+  const progress = setInterval(() => { activity = Date.now() }, 100)
+  const start = awaitHostStart(new Promise<string>(() => {}),
+    { lastActivity: () => activity, timing: timing({ ceilingMs: 2_000, stallMs: 10_000 }) })
+  const rejected = expect(start).rejects.toThrow('Host startup exceeded 2s')
+  await vi.advanceTimersByTimeAsync(2_100)
+  await rejected
+  clearInterval(progress)
+})
 
-    for (let elapsed = 20_000; elapsed <= 120_000; elapsed += 20_000) {
-      await vi.advanceTimersByTimeAsync(20_000)
-      state.at = START + elapsed
-    }
+it('reports the child failure immediately instead of waiting for a deadline', async () => {
+  const start = awaitHostStart(Promise.reject(new Error('dsh desktop host exited with 1')),
+    { lastActivity: () => Date.now(), timing: timing() })
+  await expect(start).rejects.toThrow('dsh desktop host exited with 1')
+})
 
-    expect(onSlow).toHaveBeenCalledTimes(1)
-    expect(onSlow.mock.calls[0]?.[0]).toMatchObject({ elapsedMs: 60_000 })
-    resolveStart('ready')
-    await expect(pending).resolves.toBe('ready')
-  })
-
-  it('fails a start that goes silent after the slow mark', async () => {
-    const state = { at: START }
-    const settled = awaitHostStart(new Promise<void>(() => {}),
-      { timing: timing(), startedAt: START, lastActivity: () => state.at })
-      .then(() => undefined, (reason: unknown) => reason)
-
-    await vi.advanceTimersByTimeAsync(150_000)
-    const error = await settled
-    expect(error).toBeInstanceOf(HostStartTimeoutError)
-    expect(error).toMatchObject({ code: 'HOST_START_STALLED' })
-    expect((error as Error).message).toBe('Host startup stalled for 90s without progress')
-  })
-
-  it('fails a start that never becomes ready after the ceiling even while alive', async () => {
-    const settled = awaitHostStart(new Promise<void>(() => {}),
-      { timing: timing(), startedAt: START, lastActivity: () => Date.now() })
-      .then(() => undefined, (reason: unknown) => reason)
-
-    await vi.advanceTimersByTimeAsync(300_000)
-    const error = await settled
-    expect(error).toMatchObject({ code: 'HOST_START_CEILING' })
-    expect((error as Error).message).toBe('Host startup exceeded 300s without reaching ready')
-  })
-
-  it('passes a Host failure through instead of waiting for a timeout', async () => {
-    const failure = new Error('dsh desktop host exited with 1')
-    const pending = awaitHostStart(Promise.reject(failure), { timing: timing(), startedAt: START, lastActivity: () => START })
-
-    await expect(pending).rejects.toBe(failure)
-    await vi.advanceTimersByTimeAsync(400_000)
-  })
-
-  it('keeps a late Host rejection from becoming an unhandled rejection', async () => {
-    const unhandled: unknown[] = []
-    const onUnhandled = (reason: unknown): void => { unhandled.push(reason) }
-    process.on('unhandledRejection', onUnhandled)
-    try {
-      let rejectStart!: (error: Error) => void
-      const start = new Promise<void>((_resolve, reject) => { rejectStart = reject })
-      const pending = awaitHostStart(start, { timing: timing(), startedAt: START, lastActivity: () => START })
-      const settled = pending.then(() => undefined, (reason: unknown) => reason)
-
-      await vi.advanceTimersByTimeAsync(90_000)
-      expect(await settled).toMatchObject({ code: 'HOST_START_STALLED' })
-      rejectStart(new Error('dsh desktop host exited with 1'))
-      await vi.advanceTimersByTimeAsync(0)
-      await new Promise(resolve => { process.nextTick(resolve) })
-      expect(unhandled).toEqual([])
-    } finally {
-      process.off('unhandledRejection', onUnhandled)
-    }
-  })
-
-  it('accepts readiness observed at the slow boundary', async () => {
-    const state = { at: START }
-    let resolveStart!: (value: 'ready') => void
-    const start = new Promise<'ready'>(resolve => { resolveStart = resolve })
-    const onSlow = vi.fn()
-    const pending = awaitHostStart(start,
-      { timing: timing({ pollMs: 5_000 }), startedAt: START, lastActivity: () => state.at, onSlow })
-
-    await vi.advanceTimersByTimeAsync(60_000)
-    state.at = START + 60_000
-    resolveStart('ready')
-    await expect(pending).resolves.toBe('ready')
-    expect(onSlow).toHaveBeenCalledTimes(1)
-  })
+it('resolves without the slow record when the child is ready before the mark', async () => {
+  const onSlow = vi.fn()
+  const start = awaitHostStart(Promise.resolve('http://127.0.0.1:3968'),
+    { lastActivity: () => Date.now(), onSlow, timing: timing() })
+  await expect(start).resolves.toBe('http://127.0.0.1:3968')
+  expect(onSlow).not.toHaveBeenCalled()
 })

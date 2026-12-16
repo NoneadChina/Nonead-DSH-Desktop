@@ -102,6 +102,12 @@ const DIRECTORY_PICKER_ROW_ID = 'directory-picker'
 const AUTO_PICKER_PACKAGE = '@deepseek-ai/dsh-host-directory-picker-auto'
 const BROWSE_PICKER_BACKEND = '@deepseek-ai/dsh-host-directory-picker-browse'
 const BROWSE_PICKER_SURFACE = '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+// dsh 0.2.3-alpha.4 mounts both picking surfaces in every browser. Desktop
+// supplies its own patched browse surface, so upstream's rows would mount the
+// same client twice, and the native surface is unusable in the desktop shell.
+const UPSTREAM_BROWSE_PICKER_SURFACE_ROW_ID = 'ui-directory-picker-browse'
+const UPSTREAM_NATIVE_PICKER_SURFACE_ROW_ID = 'ui-directory-picker-native'
+const NATIVE_PICKER_SURFACE = '@deepseek-ai/dsh-client-ui-directory-picker-native'
 const PWSH_SANDBOX_ROW_ID = 'pwsh-sandbox'
 const UPSTREAM_PWSH_SANDBOX_PACKAGE = '@deepseek-ai/dsh-pwsh-sandbox'
 const DESKTOP_WINDOWS_PWSH_SANDBOX_ROW_ID = 'desktop-windows-pwsh-sandbox'
@@ -1604,6 +1610,20 @@ export function prepareDesktopProfile(
         ],
       },
     )
+    if (rows.has(UPSTREAM_BROWSE_PICKER_SURFACE_ROW_ID)) {
+      patches.push({
+        id: UPSTREAM_BROWSE_PICKER_SURFACE_ROW_ID,
+        name: BROWSE_PICKER_SURFACE,
+        disabled: true,
+      })
+    }
+    if (rows.has(UPSTREAM_NATIVE_PICKER_SURFACE_ROW_ID)) {
+      patches.push({
+        id: UPSTREAM_NATIVE_PICKER_SURFACE_ROW_ID,
+        name: NATIVE_PICKER_SURFACE,
+        disabled: true,
+      })
+    }
     const pwshSandbox = rows.get(PWSH_SANDBOX_ROW_ID)
     if (pwshSandbox?.name === UPSTREAM_PWSH_SANDBOX_PACKAGE
       && !rowDisabledOnPlatform(pwshSandbox, platform)) {

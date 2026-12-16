@@ -1,7 +1,7 @@
 diff --git a/lib/types-DXWX0PXB.js b/lib/types-DXWX0PXB.js
 --- a/lib/types-DXWX0PXB.js
 +++ b/lib/types-DXWX0PXB.js
-@@ -590,7 +590,53 @@
+@@ -590,6 +590,52 @@ function hasForeignGrant(oldAcl, sidPtr) {
  * @param worldSidPtr - the Everyone SID the ambient-delete deny names.
  */
  function grantWrite(api, path, sidPtr, lowLabelSidPtr, worldSidPtr) {
@@ -33,7 +33,7 @@ diff --git a/lib/types-DXWX0PXB.js b/lib/types-DXWX0PXB.js
 +* @param path - the directory whose owner gains WRITE_OWNER.
 +*/
 +function grantOwnerWriteOwner(api, path) {
- 	withPathLock(api, path, () => {
++	withPathLock(api, path, () => {
 +		const ownerSlot = allocPtrSlot();
 +		const groupSlot = allocPtrSlot();
 +		const daclSlot = allocPtrSlot();
@@ -51,7 +51,6 @@ diff --git a/lib/types-DXWX0PXB.js b/lib/types-DXWX0PXB.js
 +	});
 +}
 +function grantWriteOnce(api, path, sidPtr, lowLabelSidPtr, worldSidPtr) {
-+	withPathLock(api, path, () => {
+ 	withPathLock(api, path, () => {
  		const { oldAcl, labelAcl, descriptor } = readCurrentSecurity(api, path);
  		if (oldAcl !== null && labelAcl !== null && hasExactGrant(oldAcl, sidPtr) && hasExactDeny(oldAcl, worldSidPtr) && hasExactLabel(labelAcl, lowLabelSidPtr)) {
- 			if (descriptor !== null) {

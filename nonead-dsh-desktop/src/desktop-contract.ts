@@ -13,19 +13,10 @@ export type DesktopNotification =
   | { outcome: 'schedule-completed' | 'schedule-failed' }
 export type NotificationOutcome = DesktopNotification['outcome']
 export type DesktopSettingsPage = 'general' | 'permissions'
-/**
- * Where startup stopped before it failed, as shown by the recovery surface. The labels live in
- * the shared recovery copy; this shell only decides which stage its own failure belonged to.
- */
+/** Startup stages shared with the recovery assistant's labels. */
 export type DesktopFailureStage =
-  | 'electron-ready'
-  | 'shell-environment'
-  | 'runtime-bootstrap'
-  | 'profile-selection'
-  | 'profile-composition'
-  | 'host-boot'
-  | 'renderer-startup'
-  | 'health-commit'
+  | 'electron-ready' | 'shell-environment' | 'runtime-bootstrap' | 'profile-selection'
+  | 'profile-composition' | 'host-boot' | 'renderer-startup' | 'health-commit'
 
 export interface DesktopPreferences {
   closeToTray: boolean
@@ -74,13 +65,12 @@ export interface DesktopState {
   phase: 'starting' | 'ready' | 'error' | 'recovery'
   busy: boolean
   failure: string
-  /** The startup stage `failure` belongs to; recovery shows it instead of assuming the Host. */
+  /** Startup phase that failed; the recovery page maps it to the "startup stopped at" label. */
   failureStage?: DesktopFailureStage
   safeMode: boolean
   /** The selected Profile needs Desktop setup in the running official client. */
   onboarding?: boolean
   /** Initial saved choice for setup; live state belongs to pluginManager. */
-  onboardingComputerUse?: boolean
   /** Plugins the installer carries; the setup wizard lists these and completion installs them. */
   bundledPlugins?: readonly BundledPlugin[]
   /** Why `bundledPlugins` came back empty, when a manifest was present but unusable. */

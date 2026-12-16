@@ -2,8 +2,6 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { registerPluginControls } from '../src/client/plugin-controls.tsx'
 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
   Button: 'button', PluginArtworkDefault: 'svg', Switch: 'input', StateDot: 'span',
@@ -41,7 +39,7 @@ function fixture() {
         return [hookState[index], (value: unknown) => { hookState[index] = value }]
       },
       useEffect() {}, useId: () => 'description', useRef: () => ({ current: null }),
-      // alpha.4 的官方页面用 useCallback/useMemo 包住处理函数，这里按直通实现。
+      /** 0.2.3-alpha.4 的官方页面用 useCallback/useMemo 缓存回调，测试里按直通实现即可。 */
       useCallback: (callback: unknown) => callback, useMemo: (factory: () => unknown) => factory(),
     }
     if (id === 'react-dom') return {}
@@ -90,8 +88,8 @@ function fixture() {
     return noop()
   }
   apply!(ctx)
-  const remote = { name: '@agents-anywhere/dsh-bridge-next', enabled: true, installed: false, optional: true, official: true,
-    version: '0.1.0', description: 'Remote connection', rows: [{ entryId: undefined as string | undefined, rowId: 'bridge', moduleName: 'bridge', enabled: true, phase: 'active' }] }
+  const remote = { name: '@example/community-bundle', enabled: true, installed: false, optional: true, official: true,
+    version: '0.1.0', description: 'Community bundle', rows: [{ entryId: undefined as string | undefined, rowId: 'bundle', moduleName: 'bundle', enabled: true, phase: 'active' }] }
   const official = { ...remote, name: 'official-team', rows: [] }
   const state = { status: 'ready', packages: [official, remote], busy: [] as string[], notice: null, highlight: null, confirm: null,
     // 0.2.2-alpha.2 起的卡片从 state.versions 读每包的可更新版本。
@@ -182,8 +180,8 @@ it('preserves ordinary official cards and their navigation when no overview entr
   expect(groups(list)).toEqual(['basic', 'extensions'])
   expect(cardCount(list)).toBe(3)
   const card = nodes(list).find(node => typeof node.type === 'function' && node.type.name === 'PackageCard' && node.props.pkg.name === 'official-team')!
-  // 卡片的点击区在 CardHead 上：它才带 pkg 去调页面的 openPackage（alpha.4 起 openPackage 收 pkg 参数）。
-  component(render(card), 'CardHead')!.props.onOpen()
+  /** 0.2.3-alpha.4 的 PackageCard 把 pkg 交给 onOpen(pkg)，不再是零参回调。 */
+  card.props.onOpen(card.props.pkg)
   expect(component(app.page(), 'PackageDetail')?.props.pkg.name).toBe('official-team')
 })
 
@@ -204,19 +202,8 @@ it('places keyed bundle actions before the native switch without sharing the car
   expect(nodes(openButton).some(node => node.props.name === 'plugins.bundle.actions')).toBe(false)
 })
 
-it('keeps an official optional bundle in the extensions group with its artwork, badge, native switches and component details under Next composition', () => {
+it('keeps an official optional bundle in the extensions group with its artwork, badge, native switches and component details', () => {
   const app = fixture()
-  const ctx = {
-    inject: (_services: unknown, callback: (context: unknown) => void) => { callback(ctx) },
-    slots: {
-      inject: (_name: string, callback: () => unknown) => { callback() },
-      register: (options: { name: string; key?: string }) => {
-        if (options.name === 'plugins.bundle.hidden') app.ledger.hiddenBundles.add(options.key!)
-        return () => {}
-      },
-    },
-  }
-  registerPluginControls(ctx as unknown as Context)
   const name = '@deepseek-ai/dsh-experimental-inspector-profile'
   const { meta } = JSON.parse(readFileSync(createRequire(import.meta.url).resolve(`${name}/locale/zh.json`), 'utf8'))
   const inspector = { ...app.remote, name, enabled: false, meta: { ...meta, icon: '/inspector/icon.svg' },
@@ -246,7 +233,7 @@ it('keeps an official optional bundle in the extensions group with its artwork, 
   inspector.enabled = true
   const activeHead = component(render(findCard()), 'CardHead')!
   expect(switchOf(component(activeHead.props.end, 'EnableSwitch')!).props.checked).toBe(true)
-  component(render(findCard()), 'CardHead')!.props.onOpen()
+  card.props.onOpen(card.props.pkg)
   const detail = render(component(app.page(), 'PackageDetail')!)
   expect(component(detail, 'RowsSection')?.props.rows).toEqual(inspector.rows)
   const top = component(detail, 'DetailTop')!

@@ -1,5 +1,5 @@
 /** Next-owned profile state. Recovery works without importing any user plugin. */
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync, unlinkSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,6 @@ import { atomicJson, atomicText, isLinkedPath, linkedPathTarget, readPrivateFile
 import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.ts'
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
-import { computerUsePatch } from './profile-computer-use.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
@@ -22,31 +21,28 @@ const NEXT_BUNDLE_PATCH = fileURLToPath(new URL('../cordis.patch.yml', import.me
 export const AA_PACKAGE = '@agents-anywhere/dsh-bridge-next'
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
 export const DSH_MARKET_PACKAGE = 'dshmarket'
-/** Legacy shell shape, now projected from the standard Profile bundle selection. */
-export interface Features {
-  remoteControl: boolean
-  market: boolean
-  dshMarket?: boolean
-  /**
-   * Which market the wizard chose, including "none": the two booleans above
-   * cannot tell "the user skipped the market" apart from "dsh-market", so
-   * reopening the wizard used to flip a skipped choice to dsh-market.
-   */
-  marketChoice?: 'none' | 'community' | 'dsh'
-}
-export interface OnboardingChoices { features: Features; computerUse: boolean }
-export const DEFAULT_FEATURES: Readonly<Features> = { remoteControl: false, market: false }
+/** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
+export const CUA_BUNDLE_PACKAGE = '@deepseek-ai/dsh-cua-bundle'
+/**
+ * The desktop remote-control switch. Plugin markets are managed on the Plugins
+ * page now, but early feature records still carry the removed market fields;
+ * `parseFeatures` tolerates and ignores them when reading old Profiles.
+ */
+export interface Features { remoteControl: boolean }
+export interface OnboardingChoices { features: Features }
+export const DEFAULT_FEATURES: Readonly<Features> = { remoteControl: false }
 
 interface ProfileManifest {
   dsh: {
     desktopNextPlugins?: number
     /**
      * Scheduled Tasks migration step: 1 carried 0.1.7 Web-row choices onto the
-     * rc.2 optional bundle, 2 retired that bundle once upstream removed it.
+     * rc.2 optional bundle, 2 retired that bundle once upstream removed it, 3
+     * removed the desktop-era Computer Use bundle now built into the kernel.
      */
     desktopNextScheduleBundle?: number
     desktopNextOnboarding?: { version: number; outcome: 'completed' | 'skipped'; accountPending?: boolean }
-    /** Which market the wizard chose, including "none"; mirrors `Features.marketChoice`. */
+    /** Which market the wizard chose in the removed desktop selector; legacy records only. */
     desktopNextMarket?: 'none' | 'community' | 'dsh'
     /** Names recovery removed from `profile.bundles`; a UI ledger, never a policy. */
     desktopNextDeselectedBundles?: string[]
@@ -56,15 +52,9 @@ interface ProfileManifest {
 }
 
 function applyFeatures(manifest: ProfileManifest, features: Features): void {
-  const optional = [AA_PACKAGE, COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE]
-  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => !optional.includes(name)),
-    ...(features.market ? [COMMUNITY_MARKET_PACKAGE] : []), ...(features.dshMarket ? [DSH_MARKET_PACKAGE] : []),
+  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => name !== AA_PACKAGE),
     ...(features.remoteControl ? [AA_PACKAGE] : [])]
   manifest.dsh.desktopNextPlugins = 1
-  // Only record a choice we can trust: 'both false' means no choice yet (a fresh
-  // setup must still default to dsh-market), and 'both true' cannot happen.
-  if (features.marketChoice !== undefined) manifest.dsh.desktopNextMarket = features.marketChoice
-  else if (Boolean(features.market) !== Boolean(features.dshMarket)) manifest.dsh.desktopNextMarket = features.market ? 'community' : 'dsh'
 }
 
 export function profileName(value: unknown): string {
@@ -78,14 +68,12 @@ export function profileName(value: unknown): string {
 export function parseFeatures(value: unknown): Features {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('Invalid Next features')
   const features = value as Record<string, unknown>
-  if (typeof features.remoteControl !== 'boolean' || typeof features.market !== 'boolean'
-    || (features.dshMarket !== undefined && typeof features.dshMarket !== 'boolean')
+  // `market`, `dshMarket` and `marketChoice` were dropped with the desktop market
+  // selector. They are still accepted here solely so old feature files parse; they
+  // never affect the Profile's bundles.
+  if (typeof features.remoteControl !== 'boolean'
     || Object.keys(features).some(key => !['remoteControl', 'market', 'dshMarket', 'marketChoice'].includes(key))) throw new Error('Invalid Next features')
-  const marketChoice = features.marketChoice
-  if (marketChoice !== undefined && marketChoice !== 'none' && marketChoice !== 'community' && marketChoice !== 'dsh') throw new Error('Invalid Next features')
-  return { remoteControl: features.remoteControl, market: features.market,
-    ...(features.dshMarket !== undefined ? { dshMarket: features.dshMarket } : {}),
-    ...(marketChoice === undefined ? {} : { marketChoice }) }
+  return { remoteControl: features.remoteControl }
 }
 
 /**
@@ -182,10 +170,7 @@ export class NextProfiles {
   features(name: string): Features {
     const manifest = this.manifest(name)
     if (manifest.dsh.desktopNextPlugins === 1 || !manifest.dsh.profile.bundles.includes('nonead-dsh-desktop')) {
-      const bundles = manifest.dsh.profile.bundles
-      return { remoteControl: bundles.includes(AA_PACKAGE), market: bundles.includes(COMMUNITY_MARKET_PACKAGE),
-        ...(bundles.includes(DSH_MARKET_PACKAGE) ? { dshMarket: true } : {}),
-        ...(manifest.dsh.desktopNextMarket === undefined ? {} : { marketChoice: manifest.dsh.desktopNextMarket }) }
+      return { remoteControl: manifest.dsh.profile.bundles.includes(AA_PACKAGE) }
     }
     const text = readPrivateFileWithLegacy(this.directory(name), 'nonead-dsh-desktop.features.json', LEGACY.features)
     return text === undefined ? { ...DEFAULT_FEATURES } : parseFeatures(JSON.parse(text))
@@ -219,52 +204,31 @@ export class NextProfiles {
       atomicJson(join(dir, 'package.json'), manifest)
     })
   }
-  /** Read the saved native-provider choice without importing any user plugin. */
-  computerUseEnabled(name: string): boolean {
-    return computerUsePatch(readPrivateFile(join(this.directory(name), 'cordis.patch.yml')) ?? '[]\n').enabled
-  }
   /** Save choices before completion. Skip preserves both bundles and the user's patch verbatim. */
   finishOnboarding(name: string, value?: unknown): void {
     const dir = this.directory(name)
     withProfileWriteLock(dir, () => this.writeOnboarding(name, dir, value))
   }
   /**
-   * Unlocked: the caller holds the Profile writer lock, so the manifest read,
-   * the patch read and the two-file commit cannot interleave with another writer.
+   * Unlocked: the caller holds the Profile writer lock, so the manifest read and
+   * the commit cannot interleave with another writer.
    */
   private writeOnboarding(name: string, dir: string, value?: unknown): void {
     const manifest = this.manifest(name)
-    const patchPath = join(dir, 'cordis.patch.yml')
-    let originalPatch: string | undefined
-    let nextPatch: string | undefined
     if (value !== undefined) {
       if (!value || typeof value !== 'object' || Array.isArray(value)
-        || Object.keys(value).some(key => !['features', 'computerUse'].includes(key))) throw new Error('Invalid onboarding choices')
+        || Object.keys(value).some(key => key !== 'features')) throw new Error('Invalid onboarding choices')
       const choices = value as Record<string, unknown>
       const features = parseFeatures(choices.features)
-      if (features.market && features.dshMarket) throw new Error('Select only one plugin market')
-      if (typeof choices.computerUse !== 'boolean') throw new Error('Invalid Computer Use choice')
-      originalPatch = readPrivateFile(patchPath)
-      nextPatch = computerUsePatch(originalPatch ?? '[]\n', choices.computerUse).text
       applyFeatures(manifest, features)
     }
     manifest.dsh.desktopNextOnboarding = { version: 1, outcome: value === undefined ? 'skipped' : 'completed',
       ...(value === undefined ? {} : { accountPending: true }) }
-    const patchChanged = nextPatch !== undefined && nextPatch !== originalPatch
-    if (patchChanged && nextPatch !== undefined) atomicText(patchPath, nextPatch)
-    try {
-      // Completion is the final write: a failed/interrupted save must never start the Host.
-      atomicJson(join(dir, 'package.json'), manifest)
-      syncAgentsAnywhereExemption(dir, manifest)
-    } catch (error) {
-      if (patchChanged) {
-        if (originalPatch === undefined) unlinkSync(patchPath)
-        else atomicText(patchPath, originalPatch)
-      }
-      throw error
-    }
+    // Completion is the final write: a failed/interrupted save must never start the Host.
+    atomicJson(join(dir, 'package.json'), manifest)
+    syncAgentsAnywhereExemption(dir, manifest)
   }
-  /** Once per Profile, preserve the old choices without overriding future plugin-manager edits. */
+  /** Once per Profile, preserve the old remote-control choice without touching markets. */
   migrateFeatures(name: string): void {
     const dir = this.directory(name)
     withProfileWriteLock(dir, () => this.writeMigrateFeatures(name))
@@ -273,7 +237,7 @@ export class NextProfiles {
   private writeMigrateFeatures(name: string): void {
     const manifest = this.manifest(name)
     if (manifest.dsh.desktopNextPlugins === 1) return
-    this.writeFeatures(name, { ...this.features(name), dshMarket: manifest.dsh.profile.bundles.includes(DSH_MARKET_PACKAGE) })
+    this.writeFeatures(name, this.features(name))
   }
   /**
    * Once per Profile: upstream retired the Scheduled Tasks bundle and the Web
@@ -284,21 +248,21 @@ export class NextProfiles {
    */
   private writeMigrateSchedule(name: string): void {
     const manifest = this.manifest(name)
-    if (manifest.dsh.desktopNextScheduleBundle === 2) return
+    if (manifest.dsh.desktopNextScheduleBundle === 3) return
     const patchPath = join(this.directory(name), 'cordis.patch.yml')
     let patch: string | undefined
     // A malformed patch is left for recovery to handle; retry on the next start.
     try { patch = retiredSchedulePatch(readPrivateFile(patchPath) ?? '[]\n') } catch { return }
     // Upstream keeps the retired list in `@deepseek-ai/dsh-official-bundles`; following it
     // means a bundle retired in a later DSH release is dropped here without another edit.
-    const bundles = manifest.dsh.profile.bundles.filter(bundle => !RETIRED_BUNDLES.has(bundle))
+    const bundles = manifest.dsh.profile.bundles.filter(bundle => !RETIRED_BUNDLES.has(bundle) && bundle !== CUA_BUNDLE_PACKAGE)
     if (patch !== undefined || bundles.length !== manifest.dsh.profile.bundles.length) {
       new NextRecovery(this).backup(name, 'before-schedule-bundle-retirement')
     }
     // Patch first: both steps are idempotent, so an interrupted run simply repeats.
     if (patch !== undefined) atomicText(patchPath, patch)
     manifest.dsh.profile.bundles = bundles
-    manifest.dsh.desktopNextScheduleBundle = 2
+    manifest.dsh.desktopNextScheduleBundle = 3
     atomicJson(join(this.directory(name), 'package.json'), manifest)
     syncAgentsAnywhereExemption(this.directory(name), manifest)
   }
@@ -325,7 +289,7 @@ export class NextProfiles {
       atomicJson(join(dir, 'package.json'), manifest)
       atomicText(join(dir, 'cordis.patch.yml'), '[]\n')
       // Already inside the writer lock taken above, so write through the unlocked helper.
-      this.writeFeatures(name, { remoteControl: false, market: false })
+      this.writeFeatures(name, { remoteControl: false })
       return readPrivateFile(join(backup, 'cordis.patch.yml')) === undefined ? undefined : join(backup, 'cordis.patch.yml')
     })
   }
@@ -405,9 +369,9 @@ function agentsAnywhereOverlay(projectDir: string, home: string, installAnchor: 
 }
 
 /**
- * rc.2 refuses to load a bundle whose declared DSH peers exclude the running runtime. The AA
- * bridge still declares rc.1 peers, so the Profile grants the exact-version exemption the
- * runtime documents, and withdraws it when the bundle leaves the selection.
+ * Refuse-to-load compatibility exemption for the AA bridge: the Profile grants the
+ * running runtime version when the bridge is selected and withdraws it when the
+ * bundle leaves the selection.
  * @param profileDir - Profile directory holding `compatibility.json`.
  * @param manifest - Profile manifest that already reflects the requested bundles.
  */

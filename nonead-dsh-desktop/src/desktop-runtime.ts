@@ -4,12 +4,11 @@ import { mkdtempSync } from 'node:fs'
 import { cleanupDisposableTree } from '../../dsh-plugin-desktop-beta/src/disposable-tree.ts'
 import { join } from 'node:path'
 import { DesktopBackendController } from './backend-controller.ts'
-import { awaitHostStart } from './host-start-watchdog.ts'
 import { DesktopHostFatalError, DesktopHostProcess, type DesktopPlatformLoginRequest } from './host-process.ts'
+import { awaitHostStart } from './host-start-watchdog.ts'
 import { DesktopPreferenceStore, parsePreferences } from './desktop-preferences.ts'
 import { DEFAULT_FEATURES, NextProfiles } from './profiles.ts'
 import { DEFAULT_PREFERENCES, DEFAULT_PROFILE, SAFE_MODE_PREFERENCES, type DesktopBrowserLinks, type DesktopFailureStage, type DesktopPreferences, type DesktopState, type DesktopNotification } from './desktop-contract.ts'
-import type { BundledPlugin } from './preinstall-plugins.ts'
 import { DesktopDiagnostics } from './diagnostics.ts'
 import { withEnvFiles, type EnvLayer } from './env-file.ts'
 import { NextRecovery } from './recovery.ts'
@@ -20,6 +19,7 @@ import { DesktopLanHttpsRuntime } from './lan-https-runtime.ts'
 import type { DesktopLanHttpsCertificate } from './lan-https-certificate.ts'
 import type { DesktopPermission, DesktopPermissionAction, DesktopPermissionSnapshot } from './permissions.ts'
 import { SYSTEM_PROXY_ENV, type DesktopSystemProxyProbe } from './system-proxy.ts'
+import type { BundledPlugin } from './preinstall-plugins.ts'
 
 interface RuntimeOptions {
   home: string
@@ -64,9 +64,10 @@ export class NextDesktopRuntime {
   busy = false
   closing = false
   failure = ''
-  /** Which startup stage produced `failure`; recovery names it instead of guessing the Host. */
   failureStage: DesktopFailureStage = 'host-boot'
   startup: Promise<void> = Promise.resolve()
+  /** Live bundled-plugin install progress, read by the setup wizard's progress bar. */
+  bundledPluginProgress: { done: number; total: number; current?: string } | undefined
   /** Main-process transport only; never copied into a DesktopState. */
   auth: { url: string; browserUrl?: string | undefined; cookie: string; token: string; injections: readonly unknown[] } | undefined
   lan: DesktopLanHttpsRuntime | undefined
@@ -107,9 +108,9 @@ export class NextDesktopRuntime {
 
   report(error: unknown, stage: DesktopFailureStage = 'host-boot'): void {
     if (this.closing) return
-    this.failure = maskSecrets(error instanceof Error ? error.message : String(error))
     this.failureStage = stage
-    this.diagnostics.record({ source: 'desktop', event: 'runtime.failed', level: 'error', error })
+    this.failure = maskSecrets(error instanceof Error ? error.message : String(error))
+    this.diagnostics.record({ source: 'desktop', event: 'runtime.failed', level: 'error', fields: { stage }, error })
     this.options.onFailure()
     this.options.onChange()
   }
@@ -228,9 +229,6 @@ export class NextDesktopRuntime {
     }
   }
 
-  /** Live bundled-plugin install progress, read by the setup wizard's progress bar. */
-  bundledPluginProgress: { done: number; total: number; current?: string } | undefined
-
   state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'features' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs' | 'bundledPlugins' | 'bundledPluginIssue'> {
     let features = { ...DEFAULT_FEATURES }
     let profiles: string[] = []
@@ -240,8 +238,7 @@ export class NextDesktopRuntime {
     if (!this.safeMode) try { features = this.profiles.features(this.selected) } catch (error) { failure ||= maskSecrets(String(error)) }
     try { const saved = this.recovery.latest(this.selected); if (saved) checkpoint = { created: saved.created } } catch { /* Recovery remains usable without backups. */ }
     return { selected: this.selected, profiles, unavailableProfiles: profiles.filter(name => !this.profiles.selectable(name)), features, preferences: { ...this.preferences }, phase: this.recoveryMode ? 'recovery' : !this.auth && failure ? 'error' : this.backend.state.phase,
-      busy: this.busy, failure, safeMode: this.safeMode, home: this.options.home,
-      failureStage: this.failureStage,
+      busy: this.busy, failure, failureStage: this.failureStage, safeMode: this.safeMode, home: this.options.home,
       browserUrl: this.auth && this.preferences.browserAccess && !this.safeMode ? new URL(this.auth.url).origin : null,
       lan: this.lan?.snapshot() ?? null, checkpoint, logs: this.diagnostics.snapshot(),
       bundledPlugins: this.options.bundledPlugins ?? [],
@@ -328,17 +325,15 @@ export class NextDesktopRuntime {
       start: async (): Promise<void> => {
         const started = this.diagnostics.operation('desktop', 'host.start', { profile, safeMode: this.safeMode })
         try {
-          // Plugin resolution and mounting are unbounded work: a fixed wall clock
-          // killed Hosts that were still starting. Fail only after the Host stops
-          // reporting activity, and report a merely slow start without failing it.
-          const startedAt = Date.now()
+          // Elapsed time cannot decide this start: mounting the Profile is unbounded work and the
+          // same Profile has ranged from 2.4s to 44.7s on one machine. Silence decides instead, so
+          // a boot that is merely slow is allowed to finish and reaches `ready` below.
           const ready = await awaitHostStart(host.start(), {
-            startedAt,
             lastActivity: () => host.lastActivity(),
-            onSlow: () => {
-              const now = Date.now()
+            onSlow: elapsedMs => {
               this.diagnostics.record({ source: 'desktop', event: 'host.start.slow', level: 'warn',
-                fields: { elapsedMs: now - startedAt, lastActivityAgeMs: now - host.lastActivity() } })
+                fields: { profile, safeMode: this.safeMode, elapsedMs, lastActivityAgeMs: Date.now() - host.lastActivity() } })
+              this.diagnostics.append(`Host start passed ${String(Math.round(elapsedMs / 1000))}s; waiting for progress instead of failing`, 'warn')
             },
           })
           const url = new URL(ready.url)

@@ -1,7 +1,7 @@
 diff --git a/lib/index.js b/lib/index.js
 --- a/lib/index.js
 +++ b/lib/index.js
-@@ -24,7 +24,13 @@
+@@ -24,7 +24,13 @@ const RETAINED_OTHER_COOKIES = 16;
  const COOKIE_PAYLOAD_VERSION = 1;
  const STORED_SECRET_VERSION = 1;
  const BASE64URL_PATTERN = /^[A-Za-z0-9_-]*$/;
@@ -16,7 +16,7 @@ diff --git a/lib/index.js b/lib/index.js
  function isRecord(value) {
  	return typeof value === "object" && value !== null && !Array.isArray(value);
  }
-@@ -521,4 +527,13 @@
+@@ -521,4 +527,13 @@ async function apply(ctx, config) {
  	});
  }
  //#endregion
@@ -34,7 +34,7 @@ diff --git a/lib/index.js b/lib/index.js
 diff --git a/lib/types/index.d.ts b/lib/types/index.d.ts
 --- a/lib/types/index.d.ts
 +++ b/lib/types/index.d.ts
-@@ -18,4 +18,12 @@
+@@ -18,4 +18,12 @@ export declare const Config: z<Config>;
   * @param config - validated browser and API cookie lifetime.
   */
  export declare function apply(ctx: Context, config: Config): Promise<void>;

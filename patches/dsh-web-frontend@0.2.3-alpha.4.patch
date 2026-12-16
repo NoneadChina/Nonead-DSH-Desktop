@@ -1,7 +1,7 @@
 diff --git a/dist/assets/index-DhwETCdw.js b/dist/assets/index-DhwETCdw.js
 --- a/dist/assets/index-DhwETCdw.js
 +++ b/dist/assets/index-DhwETCdw.js
-@@ -89,5 +89,5 @@
+@@ -89,5 +89,5 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
  ${c.join(`
  `)}`)}const a=o.map(({name:c,reason:u})=>`${c}: ${u}`);r(`web boot: warning: ${String(o.length)} ${Dl(o.length)} did not activate
  ${a.join(`

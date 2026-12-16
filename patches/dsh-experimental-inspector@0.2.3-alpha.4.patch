@@ -1,7 +1,7 @@
 diff --git a/lib/devtools/chunks/legacy-dM_vujv7.js b/lib/devtools/chunks/legacy-dM_vujv7.js
 --- a/lib/devtools/chunks/legacy-dM_vujv7.js
 +++ b/lib/devtools/chunks/legacy-dM_vujv7.js
-@@ -867,7 +867,9 @@
+@@ -867,7 +867,9 @@ var Wn = function(e, t, n, r, i) {
  	setWhitelistedShortcuts(e) {}
  	setEyeDropperActive(e) {}
  	showCertificateViewer(e) {}

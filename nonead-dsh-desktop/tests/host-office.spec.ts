@@ -7,6 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import { PersistedSessionDataService } from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SkillRegistry from '@deepseek-ai/dsh-skill'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
@@ -33,6 +34,10 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     await ctx.plugin(Loader)
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
+    // 0.3 projects session state from the `sessionData` service, so a concrete provider must be
+    // live before the projection registry mounts. The persisted provider keeps events in memory
+    // while no session persistence backend is mounted, which is what this fixture needs.
+    await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)

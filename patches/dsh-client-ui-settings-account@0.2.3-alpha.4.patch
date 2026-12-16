@@ -20,7 +20,7 @@ diff --git a/lib/types/client/index.d.ts b/lib/types/client/index.d.ts
  export type { AccountSectionInjected, AccountSectionProps } from './AccountSection.tsx';
  export type { AccountMenuProps } from './AccountMenu.tsx';
  export type { AccountSnapshot } from './AccountSection.tsx';
-@@ -19,6 +20,27 @@
+@@ -19,6 +20,27 @@ declare module '@deepseek-ai/cordis' {
          };
      }
  }

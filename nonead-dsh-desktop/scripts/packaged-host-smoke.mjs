@@ -25,11 +25,9 @@ const runtime = new NextDesktopRuntime({ root, home, primaryRuntime: join(dirnam
 try {
   runtime.initialize()
   runtime.profiles.ensure('desktop')
-  // The Community Market bundle loads from the archive; remote control stays off because the
-  // bridge shares its state directory with the user's other editions; the native computer-use
-  // provider loads its library from the unpacked platform package when the Host activates it.
-  runtime.profiles.finishOnboarding('desktop', { features: { market: true, remoteControl: false }, computerUse: true })
-  if (!runtime.profiles.computerUseEnabled('desktop')) throw new Error('The smoke profile did not enable the native computer-use provider')
+  // Computer Use is no longer a Desktop onboarding choice: the rc.3 kernel mounts it in the
+  // Web profile itself, so finishing setup only records the desktop features.
+  runtime.profiles.finishOnboarding('desktop', { features: { remoteControl: false } })
   // The badge skill bundle is off by default; enabled, the Host loads its provider from the unpacked copy through the resolver.
   const manifestPath = join(runtime.profiles.directory('desktop'), 'package.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))

@@ -93,7 +93,10 @@ async function stop() { await host.stop(true); host = undefined }
 try {
   const dir = manager.ensure('desktop')
   writeFileSync(join(dir, 'pnpm-workspace.yaml'), `storeDir: ${JSON.stringify(join(home, 'store'))}\n`)
-  manager.setFeatures('desktop', { remoteControl: true, market: true, dshMarket: true })
+  const seedPath = join(dir, 'package.json')
+  const seed = JSON.parse(readFileSync(seedPath, 'utf8'))
+  seed.dsh.profile.bundles.push('dsh-community-market')
+  writeFileSync(seedPath, JSON.stringify(seed))
   // Install only a local empty fixture. No catalog, registry or user profile is changed.
   const fixture = join(home, 'fixture-plugin')
   mkdirSync(fixture)
@@ -112,8 +115,6 @@ try {
   const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
   assert.ok(manifest.dsh.profile.bundles.includes('fixture-next-plugin'), 'Official plugin operations must activate the bundle')
   let { origin, cookie } = await boot('desktop')
-  assert.ok(existsSync(join(home, '.agents-anywhere', 'dsh-bridge-next')),
-    'AA must resolve its default shared state inside the smoke user home')
   const rpc = async (method, args = {}) => {
     const rpcId = crypto.randomUUID()
     const response = await hostFetch(`${origin}/api/pluginManager/${method}`, {
@@ -159,7 +160,7 @@ try {
   // the official overview must not offer the old opt-in bundle any more.
   assert.equal(availableBundles.some(row => row.name === '@deepseek-ai/dsh-experimental-agent-team-profile'), false,
     'Official Plugins overview must not offer the retired @deepseek-ai/dsh-experimental-agent-team-profile')
-  const packages = ['dsh-community-market', 'dshmarket', '@agents-anywhere/dsh-bridge-next']
+  const packages = ['dsh-community-market', 'dshmarket']
   for (const name of packages) {
     const bundle = (await rpc('listBundles')).find(row => row.name === name)
     assert.ok(bundle, JSON.stringify(bundle))
@@ -171,27 +172,10 @@ try {
     assert.equal((await rpc('listBundles')).find(row => row.name === name)?.enabled, false)
     await rpc('setBundleEnabled', { name, enabled: true })
   }
-  await rpc('setBundleEnabled', { name: packages[2], enabled: false })
-  await stop()
-  ;({ origin, cookie } = await boot('desktop'))
-  assert.deepEqual(manager.features('desktop'), { market: false, remoteControl: false, dshMarket: true })
-  assert.equal((await rpc('listPlugins')).some(row => row.moduleName === packages[2] && row.enabled), false)
-  await rpc('setBundleEnabled', { name: packages[2], enabled: true })
-  for (const name of packages.slice(1)) {
-    const row = (await rpc('listPlugins')).find(row => row.moduleName === name)
-    assert.equal(row?.fiberPhase, 'active', JSON.stringify(row))
-    assert.equal(row?.enabled, true, JSON.stringify(row))
-  }
-  const aaRow = (await rpc('listPlugins')).find(row => row.moduleName === packages[2])
-  const disabledRow = await rpc('setPluginEnabled', { id: aaRow.entryId, enabled: false })
-  assert.equal(disabledRow.application, 'applied', JSON.stringify(disabledRow))
-  assert.equal((await rpc('listPlugins')).find(row => row.moduleName === packages[2])?.enabled, false)
-  const enabledRow = await rpc('setPluginEnabled', { id: aaRow.entryId, enabled: true })
-  assert.equal(enabledRow.application, 'applied', JSON.stringify(enabledRow))
   const selectedMarket = await rpc('setBundleEnabled', { name: packages[0], enabled: true })
   assert.equal(selectedMarket.application, 'applied', JSON.stringify(selectedMarket))
-  assert.deepEqual(manager.features('desktop'), { market: true, remoteControl: true })
-  assert.equal((await rpc('listPlugins')).some(row => row.moduleName === packages[1] && row.enabled), false)
+  assert.equal((await rpc('listBundles')).find(row => row.name === packages[1])?.enabled, false,
+    'Selecting one exclusive market must deselect the other')
   const denied = await hostFetch(`${origin}/api/community-market/state`)
   assert.equal(denied.status, 401)
   const state = await hostFetch(`${origin}/api/community-market/state`, { headers: { cookie } })
@@ -215,7 +199,8 @@ try {
   }
   // Probe the real dshmarket update gate without updating or fetching a package.
   await rpc('setBundleEnabled', { name: packages[1], enabled: true })
-  assert.deepEqual(manager.features('desktop'), { market: false, remoteControl: true, dshMarket: true })
+  assert.equal((await rpc('listBundles')).find(row => row.name === packages[0])?.enabled, false,
+    'Selecting one exclusive market must deselect the other')
   for (const originHeader of [undefined, 'dsh-app://app']) {
     const request = new Request('dsh-app://app/dsh-market/update', {
       method: 'POST', body: JSON.stringify({ name: 'fixture-not-installed' }),
@@ -279,7 +264,6 @@ try {
   const html = await page.text()
   assert.ok(html.includes('dsh-community-market'), 'Market client must appear in the boot manifest')
   assert.ok(html.includes('"id":"nonead-dsh-desktop"'), 'Next window controls must be a client boot entry')
-  assert.ok(html.includes('@agents-anywhere/dsh-bridge-next'), 'AA client must appear in the boot manifest')
   assert.equal(html.includes('"id":"dshmarket"'), false, 'The other market client must be unloaded')
   const installedAgain = await rpc('installBundle', { spec: fixture })
   assert.equal(installedAgain.application, 'applied', JSON.stringify(installedAgain))
@@ -329,7 +313,6 @@ try {
   await stop()
   writeFileSync(join(dir, 'cordis.patch.yml'), ': broken: [yaml')
   await manager.recover('desktop')
-  assert.deepEqual(manager.features('desktop'), { remoteControl: false, market: false })
   const recovered = await boot('desktop')
   const recoveredPage = await hostFetch(`${recovered.origin}/`, { headers: { cookie: recovered.cookie } })
   assert.equal(recoveredPage.status, 200)
@@ -339,7 +322,8 @@ try {
   assert.ok(recoveredHtml.includes('"id":"nonead-dsh-desktop"'), 'Recovery must retain basic window controls')
   await stop()
   manager.create('work')
-  assert.deepEqual(manager.features('work'), { remoteControl: false, market: false }, 'New Profiles must leave markets off')
+  assert.equal(JSON.parse(readFileSync(join(manager.directory('work'), 'package.json'), 'utf8')).dsh.profile.bundles.some(name => packages.includes(name)), false,
+    'New Profiles must leave markets off')
   manager.select('work')
   const switched = await boot(manager.active)
   ;({ origin, cookie } = switched)
@@ -354,33 +338,7 @@ try {
   assert.equal(switchedState.status, 200)
   await switchedState.body?.cancel()
   await stop()
-  if (process.argv.includes('--computer-use')) {
-    manager.create('computer-use')
-    manager.finishOnboarding('computer-use', { features: { remoteControl: false, market: false }, computerUse: true })
-    assert.equal(manager.onboardingRequired('computer-use'), false)
-    const enabled = await boot('computer-use')
-    const rpcId = crypto.randomUUID()
-    const response = await hostFetch(`${enabled.origin}/api/pluginManager/listPlugins`, {
-      method: 'POST', headers: { cookie: enabled.cookie, origin: enabled.origin, 'content-type': 'application/json' },
-      body: JSON.stringify({ type: 'client-request', rpcId, method: 'pluginManager/listPlugins', payload: { args: {} } }),
-    })
-    assert.equal(response.status, 200)
-    const reply = await response.json()
-    assert.equal(reply.rpcId, rpcId)
-    assert.equal(reply.result.ok, true, JSON.stringify(reply))
-    const provider = reply.result.value.find(row => row.moduleName === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native')
-    assert.equal(provider?.enabled, true)
-    assert.equal(provider?.fiberPhase, 'active', JSON.stringify(provider))
-    // Onboarding writes a normal Profile row; official settings must remain authoritative.
-    ;({ origin, cookie } = enabled)
-    const disabled = await rpc('setPluginEnabled', { id: provider.entryId, enabled: false })
-    assert.equal(disabled.application, 'applied', JSON.stringify(disabled))
-    assert.equal((await rpc('listPlugins')).find(row => row.entryId === provider.entryId)?.enabled, false)
-    assert.equal(manager.computerUseEnabled('computer-use'), false)
-    await stop()
-    console.log('Onboarding Cua native provider activation and teardown passed without capturing screens, sending input or prompting for OS permissions.')
-  }
-  console.log(`Next Host smoke passed (${process.argv.includes('--electron') ? 'Electron Node mode' : 'Node'}): authenticated 0.2.1-alpha.2 Web, exclusive market selection and independent AA persisted, official row toggles, dshmarket offline install and cross-market toggle and removal through the official manager, official install/remove with a freshly published locked dependency, native dshmarket update origin gate, graceful shutdown, recovery boot and profile switch.`)
+  console.log(`Next Host smoke passed (${process.argv.includes('--electron') ? 'Electron Node mode' : 'Node'}): authenticated 0.2.1-alpha.2 Web, exclusive market selection persisted, official row toggles, dshmarket offline install and cross-market toggle and removal through the official manager, official install/remove with a freshly published locked dependency, native dshmarket update origin gate, graceful shutdown, recovery boot and profile switch.`)
 } finally {
   await runner?.dispose()
   await host?.stop()

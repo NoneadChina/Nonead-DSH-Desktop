@@ -2,7 +2,7 @@
 
 [English documentation](README.en.md)
 
-这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.3.7**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
+这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.2.6**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
 
 ## 按目标阅读
 
@@ -32,14 +32,14 @@
 | [Market 目录提供方合同](../dsh-community-market/docs/catalog-provider-contract.zh.md) | 面向实现团队的 Schema、query 参数、多来源和适配器规范 |
 | [Desktop service 参考](../dsh-plugin-desktop-beta/docs/plugin-services.md) | `desktopProfiles`、`desktopPnpm` 的稳定 contract 和 TypeScript 示例 |
 | [Beta 包级参考](../dsh-plugin-desktop-beta/README.md) | Beta 工作区（`dsh-plugin-desktop-beta`）的构建、运行、发布和已知限制 |
-| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及 Agents Anywhere bridge 和 Community Market 适配 |
+| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及 Community Market 适配 |
 | [品牌皮肤插件](../dsh-nonead-client-skin/README.md) | 随安装包分发的 `dsh-nonead-client-skin`：由 Profile 组合为每个 Profile 默认加载 |
 | [实测证据存档](evidence/) | 发布与安装行为的日期化实测记录（Windows 安装器升级、NSIS A/B 方法），是历史证据，不随版本更新 |
 
 ## 文档命名与双语约定
 
 - 本目录的成对文档是 `X.md`（中文）与 `X.en.md`（英文），两侧内容等价，改动必须成对进行。
-- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 114 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
+- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 126 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
 - 仓库根的 `README.md` 是中文、`README.en.md` 是英文；子包的口径相反（`README.md` 英文、`README.zh.md` 中文），引用时按目录判断。
 
 ## README 文件怎么分工
@@ -53,7 +53,7 @@
 
 `dsh-plugin-desktop-beta/README.md` 与 `dsh-plugin-desktop-beta/README.zh.md` 是 npm 包随包发布的包级参考，比根 README 更技术化；`nonead-dsh-desktop/README.md`（英文）与 `nonead-dsh-desktop/README.zh.md`（中文）介绍 Nonead DSH Desktop 工作区；`dsh-plugin-desktop-beta/docs/` 是稳定 API 合同，不是营销页；`.agents/notes/implemented/` 是日期化的维护者决策记录，适合追溯取舍，不替代用户文档。
 
-`deepseek-harness/` 是可选的本地上游源码目录（普通目录，不随仓库分发）：运行时已 vendored，活动通道为 `beta`，当前 pin 为 DSH `0.2.3-alpha.4`（`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.3-alpha.4/`；另一个通道 `stable` 当前记录同一条运行时线（`0.2.3-alpha.4`，`841f76d3`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该目录，只有 `corepack yarn upstream:*`（重新构建运行时）需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
+`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`，当前 pin 为 DSH `0.2.2-rc.5`（`9c2670d3bce5275e0d1610272958121af87787bb`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.2-rc.5/`；另一个通道 `stable` 记录为 DSH `0.2.0-rc.2`（`639ed015`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
 
 ## 状态约定
 
@@ -61,6 +61,6 @@
 
 - 窗口有三种模式：`compatibility`（兼容模式，在 Desktop 独立窗口框架里运行未修改的上游默认 Web 客户端）、`extended`（扩展模式，额外安装 Desktop 自己的 layout/sidebar surface，并在倒 L 布局里承载官方 occupant）、`advanced`（保留独立 root registration 与紧凑的内部 caption）。历史配置里的其他取值都按 `compatibility` 处理。
 - 原生材质按平台能力提供：macOS/Linux 接受 `off`/`transparent`，Windows 只接受 `off`（历史 `acrylic`/`mica` 一律读作 `off`）。
-- 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，可在 Profile 的 bundles 中选择，并与 `dsh-market` 互斥。
-- 手机远程控制（Agents Anywhere bridge）随包分发，但仍按可选能力对待：它是桥接通道，不代表当前安装包已经提供完整的远程控制产品入口。
+- 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，与 `dshmarket` 一起在 Profile 的 bundles 中由官方插件页管理，且两者互斥。
+- 远程控制由桌面端随包分发的 Agents Anywhere 桥接（`@agents-anywhere/dsh-bridge-next`）提供。
 - 具体的实现缺口（`Resources/runtime` 解释器树未纳入封印、`runtime.json` 的 `payloadDigest` 只写不校验、Windows 安装包尚无密码学校验、Linux 不自动下载安装包等）集中写在[架构说明的"已知限制"](architecture.md#已知限制)与[更新日志的"已知问题"](../CHANGELOG.md#已知问题)里。

@@ -7,11 +7,6 @@
       # Relative to this patch file: the loader rewrites it to a file URL, so the
       # capability bundle resolves from the installer (app.asar) as well as a checkout.
       name: ./lib/extensions.js
-    - id: computer-use
-      name: '@deepseek-ai/dsh-computer-use'
-    - id: computer-use-cua-driver-native
-      name: '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native'
-      disabled: true
 # Upstream mounts its Desktop product analytics for every Profile named
 # `desktop` and reports to DeepSeek's collector by default. DSH Desktop does
 # not take part in that collection. Its exporter also requires the upstream

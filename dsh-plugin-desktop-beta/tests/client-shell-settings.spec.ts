@@ -52,6 +52,8 @@ function loadShellSettings(): { apply(ctx: object): void } {
     window: { __ModuleLoader__: { load({ factory }: { factory(require: (name: string) => unknown): typeof plugin }) {
       plugin = factory(name => {
         if (name === 'react/jsx-runtime') return jsxRuntime
+        /** 0.2.3-alpha.4 的设置页工厂直接用 react.useCallback 缓存回调。 */
+        if (name === 'react') return { useCallback: (callback: unknown) => callback }
         if (name === '@deepseek-ai/dsh-client-ui-primitives' || name === '@deepseek-ai/dsh-client-ui-primitives/client') return primitives
         throw new Error(`unexpected shell settings import: ${name}`)
       })

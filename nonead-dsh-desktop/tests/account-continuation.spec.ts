@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { registerDesktopOnboarding } from '../../dsh-plugin-desktop-beta/src/client/onboarding.tsx'
+import { noneadOpenSourceUrl, registerDesktopOnboarding } from '../../dsh-plugin-desktop-beta/src/client/onboarding.tsx'
 
 const hooks = vi.hoisted(() => ({ values: [] as unknown[], setters: [] as ReturnType<typeof vi.fn>[], effects: [] as (() => unknown)[] }))
 // Vitest aliases these shared peers to Next's installed copies.
@@ -15,7 +15,7 @@ vi.mock('react', async importOriginal => ({
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({ Button: 'button', Toast: 'official-toast' }))
 afterEach(() => { vi.unstubAllGlobals() })
 
-function fixture(signedIn: boolean, required = false, failDismiss = false, overrides = {}) {
+function fixture(signedIn: boolean, required = false, failDismiss = false, overrides = {}, activeLocale = 'zh') {
   const snapshot = { profile: 'work', required, accountPending: !required, edition: 'desktop', restartPending: false, input: { platform: 'darwin' }, ...overrides }
   hooks.values = [snapshot, '', 0, false]; hooks.setters = []; hooks.effects = []
   const bridge = {
@@ -25,14 +25,14 @@ function fixture(signedIn: boolean, required = false, failDismiss = false, overr
   }
   vi.stubGlobal('window', { dshDesktopSetup: bridge })
   let Component: (props: any) => any = () => null
-  const ctx = { slots: {
+  const ctx = { locale: { getLocale: () => ({ active: activeLocale }) }, slots: {
     inject: (_name: string, callback: () => void) => callback(),
     register: (_options: unknown, component: typeof Component) => { Component = component },
   } }
   const content = vi.fn((..._args: any[]) => 'Original wizard')
   registerDesktopOnboarding(ctx as any, content)
   const openLogin = vi.fn(), renderNext = vi.fn(), renderLoading = vi.fn(() => 'Loading')
-  const props = { bridge, content, zh: true, accountStatus: signedIn ? 'credential-stored' : 'signed-out',
+  const props = { bridge, content, locale: activeLocale, zh: activeLocale.startsWith('zh'), accountStatus: signedIn ? 'credential-stored' : 'signed-out',
     openLogin, renderNext, renderLoading, renderNavigation: vi.fn(), renderSurface: (value: unknown) => value }
   const result = Component(props)
   const renderWithSnapshot = (value: unknown) => {
@@ -135,4 +135,25 @@ it('dismisses the official toast without restarting or discarding saved settings
   expect(hooks.setters[0]).toHaveBeenCalledWith(null)
   expect(view.bridge.applyPending).not.toHaveBeenCalled()
   expect(view.bridge.finish).not.toHaveBeenCalled()
+})
+
+it('passes the active non-Chinese Desktop shell locale to the wizard content', () => {
+  const view = fixture(false, true, false, {}, 'ja')
+  expect(view.content).toHaveBeenCalledWith(expect.objectContaining({ profile: 'work' }), 'ja', expect.any(Function), expect.any(Function))
+})
+
+it.each([
+  ['zh', 'https://www.nonead.com/dsh/open-source.html'],
+  ['zh-CN', 'https://www.nonead.com/dsh/open-source.html'],
+  ['en', 'https://www.nonead.com/dsh/open-source_en.html'],
+  ['ja', 'https://www.nonead.com/dsh/open-source_ja.html'],
+  ['es', 'https://www.nonead.com/dsh/open-source_es.html'],
+  ['fr', 'https://www.nonead.com/dsh/open-source_fr.html'],
+  ['de', 'https://www.nonead.com/dsh/open-source_de.html'],
+  ['ru', 'https://www.nonead.com/dsh/open-source_ru.html'],
+  ['pt', 'https://www.nonead.com/dsh/open-source_pt.html'],
+  ['ko', 'https://www.nonead.com/dsh/open-source_ko.html'],
+  ['unknown', 'https://www.nonead.com/dsh/open-source_en.html'],
+])('links the completed Desktop setup page to the %s open-source page', (locale, expected) => {
+  expect(noneadOpenSourceUrl(locale)).toBe(expected)
 })

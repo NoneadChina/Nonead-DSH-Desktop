@@ -1,7 +1,7 @@
 diff --git a/lib/bin-W6I3O0EG.js b/lib/bin-W6I3O0EG.js
 --- a/lib/bin-W6I3O0EG.js
 +++ b/lib/bin-W6I3O0EG.js
-@@ -108,7 +108,7 @@
+@@ -108,7 +108,7 @@ function parseDshArgs(argv, version, manageDesktopProfile = false) {
  		}
  		const profile = options.profile;
  		if (profile === "") program.error("error: --profile needs a name");
@@ -13,7 +13,7 @@ diff --git a/lib/bin-W6I3O0EG.js b/lib/bin-W6I3O0EG.js
 diff --git a/lib/profile-boot-CNviJeja.js b/lib/profile-boot-CNviJeja.js
 --- a/lib/profile-boot-CNviJeja.js
 +++ b/lib/profile-boot-CNviJeja.js
-@@ -303,6 +303,7 @@
+@@ -303,6 +303,7 @@ async function runProfile(options) {
  		const profileContext = {
  			name: options.profile,
  			...options.packageManager === void 0 ? {} : { packageManager: options.packageManager },
@@ -24,7 +24,7 @@ diff --git a/lib/profile-boot-CNviJeja.js b/lib/profile-boot-CNviJeja.js
 diff --git a/lib/types/profile-boot.d.ts b/lib/types/profile-boot.d.ts
 --- a/lib/types/profile-boot.d.ts
 +++ b/lib/types/profile-boot.d.ts
-@@ -65,6 +65,8 @@
+@@ -65,6 +65,8 @@ export interface ResolvedProfileRuntime {
      profile: Profile;
      /** Absolute package.json path of the application's dsh installation. */
      installAnchor: string;

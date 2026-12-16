@@ -1,5 +1,6 @@
 /** Materialize the Next payload independently of Electron Builder, then seal it. */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -76,6 +77,47 @@ function installedPackage(installedModules: string, name: string): { source: str
   return { source, version: readManifest(source).version ?? '' }
 }
 
+/** Digests compared so far, keyed by the pair of directories. */
+const comparedTrees = new Map<string, boolean>()
+
+/**
+ * Digest one package over the files it publishes: entry names and contents, without the
+ * `node_modules` directories the closure places separately.
+ * @param directory - Package directory.
+ * @returns Digest of the package's own files.
+ */
+function treeDigest(directory: string): string {
+  const digest = createHash('sha256')
+  const walk = (current: string, prefix: string): void => {
+    for (const name of readdirSync(current).sort()) {
+      if (name === 'node_modules') continue
+      const path = join(current, name)
+      const entry = prefix === '' ? name : `${prefix}/${name}`
+      const stat = lstatSync(path)
+      if (stat.isDirectory()) walk(path, entry)
+      else if (stat.isSymbolicLink()) digest.update(`link ${entry} ${readlinkSync(path)}\n`)
+      else if (stat.isFile()) digest.update(`file ${entry} ${createHash('sha256').update(readFileSync(path)).digest('hex')}\n`)
+    }
+  }
+  walk(directory, '')
+  return digest.digest('hex')
+}
+
+/**
+ * Whether a package installed in a nested `node_modules` repeats a hoisted one byte for byte.
+ * @param nested - Package directory inside another package's `node_modules`.
+ * @param hoisted - Package directory at the payload root of the closure.
+ * @returns True when both directories hold the same entries with the same contents.
+ */
+function repeatsHoistedCopy(nested: string, hoisted: string): boolean {
+  const key = `${nested}\0${hoisted}`
+  const known = comparedTrees.get(key)
+  if (known !== undefined) return known
+  const same = treeDigest(nested) === treeDigest(hoisted)
+  comparedTrees.set(key, same)
+  return same
+}
+
 /**
  * Collect the production closure of the application manifest: dependencies, required peers and
  * installed optional dependencies, each resolved from its dependent as Node will resolve it.
@@ -117,6 +159,14 @@ export function collectProductionClosure(desktopRoot: string): ClosurePackage[] 
       }
       let source = realpathSync.native(installed)
       let destination = installedPlacement(source)
+      if (destination !== undefined && destination.includes(`/node_modules/`)) {
+        // The installed tree can hold a byte-identical second copy of a hoisted package, nested
+        // under the package that depends on it. Shipping both would leave two physical locations
+        // for one module graph, and a single physical location is what the runtime's resolvers
+        // assume; keep the hoisted copy and let resolution fall through to it.
+        const hoisted = installedPackage(installedModules, name)
+        if (hoisted !== undefined && hoisted.source !== source && repeatsHoistedCopy(source, hoisted.source)) continue
+      }
       if (destination === undefined) {
         const version = readManifest(source).version ?? ''
         const hoisted = placed.get(name) ?? installedPackage(installedModules, name)

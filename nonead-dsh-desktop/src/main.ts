@@ -14,7 +14,6 @@ import { DesktopWindowStateStore, trackWindowState, visibleWindowBounds, type De
 import { readOpenAtLogin, writeOpenAtLogin } from './login-item.ts'
 import { deepLinkFromArgv, isSupportedDeepLinkAction, parseDeepLink, registerDeepLinkProtocol, type DesktopDeepLink } from './deep-link.ts'
 import { NEXT_PACKAGE, parseFeatures, profileName } from './profiles.ts'
-import { installBundledPlugins, readBundledPlugins, type InstalledBundledPlugins } from './preinstall-plugins.ts'
 import { APP_URL, IPC, SHELL_URL } from './ipc.ts'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { preferredDesktopLocale, resolveDesktopLocale } from './menu-locale.ts'
@@ -36,6 +35,7 @@ import { applyDesktopPackageAgePolicy } from './pnpm-policy.ts'
 import { auxiliaryWindowChromeOptions, auxiliaryWindowHasCustomFrame } from '../../dsh-plugin-desktop-beta/src/auxiliary-window-options.ts'
 import { cleanupDisposableTree } from '../../dsh-plugin-desktop-beta/src/disposable-tree.ts'
 import { installEditingContextMenu } from '../../dsh-plugin-desktop-beta/src/context-menu.ts'
+import { installBundledPlugins, readBundledPlugins, type InstalledBundledPlugins } from './preinstall-plugins.ts'
 import { atomicJson, privateDirectory } from './private-files.ts'
 import { windowMaterial } from './window-material.ts'
 import { ONBOARDING_ARGUMENT, RECOVERY_ARGUMENT, SAFE_ARGUMENT, relaunchApp, relaunchArguments } from './relaunch.ts'
@@ -140,7 +140,6 @@ let pendingSettings: DesktopSettingsPage | undefined
 let quitting = false
 let onboarding = false
 let onboardingSurfaceActive = false
-let onboardingComputerUse = false
 let relaunch: string[] | undefined
 /** Link waiting for the application or the page to become ready; one request at a time. */
 let pendingDeepLink: DesktopDeepLink | undefined
@@ -180,7 +179,8 @@ const hostEnvFiles: EnvLayer[] = [
 ]
 const runtime = new NextDesktopRuntime({
   home, root, primaryRuntime, executable: process.execPath, addresses: () => [...desktopLanAddresses()], systemProxy: () => systemProxy,
-  envFiles: hostEnvFiles, bundledPlugins,
+  envFiles: hostEnvFiles,
+  bundledPlugins,
   ...(bundledBundle.issue === undefined ? {} : { bundledPluginIssue: bundledBundle.issue }),
   ...(safeModeRequested ? { stateHome: electronData } : {}),
   certificate: async addresses => {
@@ -227,10 +227,7 @@ const runtime = new NextDesktopRuntime({
   },
 })
 /**
- * Install the plugins this build ships into the selected Profile.
- *
- * Runs after the setup choices are saved and before the Host starts, so the first start
- * already sees them. Every failure is reported to the Desktop log instead of thrown: the
+ * Install the plugins shipped with this application into the selected Profile. The setup
  * wizard is finished at this point and a plugin problem must not block the first launch.
  */
 async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins | undefined> {
@@ -247,16 +244,12 @@ async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins |
       profileDir: runtime.profiles.directory(runtime.selected),
       homeDir: home,
       cwd: root,
-      onProgress: (message, progress) => {
-        runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug')
-        if (progress !== undefined) runtime.bundledPluginProgress = progress
-      },
+      onProgress: (message) => { runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug') },
     })
     runtime.diagnostics.append(`bundled plugins installed: ${String(report.installed.length)}/${String(manifest.count)}`)
     for (const failure of report.failed) {
       runtime.diagnostics.append(`bundled plugin not installed: ${failure.name}: ${failure.error}`, 'warn')
     }
-    runtime.bundledPluginProgress = undefined
     return report
   } catch (error) {
     runtime.diagnostics.append(`bundled plugin installation failed: ${error instanceof Error ? error.message : String(error)}`, 'warn')
@@ -315,7 +308,7 @@ function state(): DesktopState {
     recovery = { bundles: [], checkpoints: [], profileDirectory: join(home, 'profiles', runtime.selected),
       usingDefaultDirectory: home === defaultHome, error: String(error), diagnosticsFile, notice: recoveryNotice }
   }
-  return { ...runtime.state(), recovery, onboarding, ...(onboarding ? { onboardingComputerUse } : {}), platform: process.platform, version, updates: updates.snapshot(),
+  return { ...runtime.state(), recovery, onboarding, platform: process.platform, version, updates: updates.snapshot(),
     openAtLogin: readOpenAtLogin(app), trayAvailable: native.available, notificationsAvailable: Notification.isSupported() }
 }
 function run(value: DesktopCommand): void { void command(value, 'native').catch(error => runtime.report(error)) }
@@ -583,7 +576,7 @@ function openMain(): void {
   mainWindow.webContents.on('did-fail-load', (_event, code, message, _url, isMain) => {
     if (isMain && code !== -3 && !quitting && mainWindow === owner && !owner.isDestroyed()) runtime.report(new Error(message), 'renderer-startup')
   })
-  void loadMainDocument(owner).catch(error => runtime.report(error, 'renderer-startup'))
+  void loadMainDocument(owner).catch(error => runtime.report(error))
   watchMainDocument(owner)
   watchBootDiagnostics(owner)
   watchBlankSurface(owner)
@@ -711,7 +704,6 @@ function watchMainDocument(owner: BrowserWindow): void {
       if (probe === undefined || probe === null) return { readable: false }
       return {
         readable: true,
-        mounted: probe.mounted === true,
         readyState: probe.readyState ?? 'unknown',
         bodyElements: probe.bodyElements ?? -1,
         rootFound: probe.rootFound === true,
@@ -730,18 +722,20 @@ function watchMainDocument(owner: BrowserWindow): void {
   const fail = async (event: 'load-stalled' | 'blank-document'): Promise<void> => {
     if (!alive()) return
     clearDeadline()
-    const attempt = ++attempts
     const details = await capture()
     if (!alive()) return
-    // The client paints asynchronously: a document that finished rendering by the time the
-    // watchdog looked is healthy. A slow paint must not cost a reload, and a load event that
-    // arrived late must never hand a working window to recovery.
-    if (details.readable === true && details.readyState === 'complete' && details.mounted === true) {
+    // A forwarded route can keep a response open long after React mounted (the Host owns those
+    // responses), so `did-finish-load` may never fire for a window the user is already using.
+    // Treat a stalled load that painted its client as settled instead of clearing the cache and,
+    // on the next attempt, replacing a working window with the recovery assistant.
+    if (event === 'load-stalled' && details.readable === true && details.readyState === 'complete'
+      && details.rootFound === true && Number(details.rootElements) > 0 && Number(details.rootTextLength) > 0) {
       finished = true
       diagnostics.record({ source: 'renderer', event: 'load-settled-late', level: 'info',
-        fields: { attempt, elapsedMs: Date.now() - startedAt, trigger: event, url: webContents.getURL(), ...details } })
+        fields: { elapsedMs: Date.now() - startedAt, url: webContents.getURL(), ...details } })
       return
     }
+    const attempt = ++attempts
     diagnostics.record({ source: 'renderer', event, level: 'error',
       fields: { attempt, elapsedMs: Date.now() - startedAt, finished, url: webContents.getURL(), ...details } })
     if (attempt === 1) {
@@ -855,7 +849,7 @@ function watchBootDiagnostics(owner: BrowserWindow): void {
         if (probe === undefined || probe.rootChildren > 0) { stop(); return }
         diagnostics.record({ source: 'desktop', event: 'boot-deadline', level: 'error',
           fields: { elapsedMs: Date.now() - startedAt, readyState: probe.readyState, rootChildren: probe.rootChildren, splashVisible: probe.splashVisible } })
-    runtime.report(new Error(t('应用窗口在启动期限内没有显示任何内容', 'The application window did not display anything before the boot deadline')), 'renderer-startup')
+        runtime.report(new Error(t('应用窗口在启动期限内没有显示任何内容', 'The application window did not display anything before the boot deadline')), 'renderer-startup')
         stop()
       })()
     }, mainDocumentTiming.bootDeadlineMs)
@@ -1076,20 +1070,20 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       let bundledReport: InstalledBundledPlugins | undefined
       await runtime.restart(async () => {
         runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete'
-          ? { features: input.features, computerUse: input.computerUse } : undefined)
+          ? { features: input.features } : undefined)
         onboarding = false
         // Only a completed wizard installs the bundled plugins; skipping it leaves the
         // Profile exactly as the user found it.
         if (type === 'onboarding-complete') bundledReport = await installBundledProfilePlugins()
       })
       await reloadMain()
-      // A silent failure here looks exactly like "the installer had no plugins", so report it.
       if (bundledReport !== undefined && bundledReport.failed.length > 0) {
         const detail = bundledReport.failed.map(failure => `${failure.name}\n  ${failure.error}`).join('\n\n').slice(0, 3000)
         void dialog.showMessageBox({
           type: 'warning',
-          title: '部分内置插件未安装',
-          message: `已安装 ${String(bundledReport.installed.length)} 个，失败 ${String(bundledReport.failed.length)} 个`,
+          title: t('部分内置插件未安装', 'Some bundled plugins were not installed'),
+          message: t(`已安装 ${String(bundledReport.installed.length)} 个，失败 ${String(bundledReport.failed.length)} 个`,
+            `${String(bundledReport.installed.length)} installed, ${String(bundledReport.failed.length)} failed`),
           detail,
         })
       }
@@ -1192,7 +1186,7 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
     if (type === 'rollback' && !runtime.recovery.latest(next)) throw new Error(t('尚无成功启动的配置备份。', 'No successful-start configuration is available.'))
     const messages: Record<string, string> = {
       switch: t('切换到 Profile「{next}」并重启应用？', 'Switch to Profile “{next}” and restart the application?', { next }),
-      recover: t('备份并修复当前 Profile？将禁用第三方插件、远控和市场。', 'Back up and repair this Profile? Third-party plugins, remote control and Market will be disabled.'),
+      recover: t('备份并修复当前 Profile？将禁用第三方插件和远程控制。', 'Back up and repair this Profile? Third-party plugins and remote control will be disabled.'),
       'repair-global': t('备份并停用全局补丁？这会影响所有 Next Profile。', 'Back up and disable the global patch? This affects every Next Profile.'),
       rollback: t('恢复最近成功启动的 Profile 配置？当前配置会先备份。', 'Restore the last successful-start Profile configuration? The current configuration will be backed up first.'),
       'safe-mode': t('在独立的临时环境中进入安全模式？原有数据和配置会保留。', 'Enter safe mode in a separate temporary environment? Existing data and configuration are preserved.'),
@@ -1215,6 +1209,17 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       app.quit()
       return
     }
+    if (type === 'features') {
+      // Desktop settings changes (for example the Remote control switch) alter
+      // which bundles the next Host boot loads. Restarting only the in-process
+      // Host leaves the existing renderer reconnecting to a previous session;
+      // use the same graceful desktop relaunch as the other settings actions.
+      if (!features) throw new Error('Invalid Next command')
+      runtime.profiles.setFeatures(next, features)
+      relaunch = relaunchArguments(process.argv.slice(1), false, false)
+      app.quit()
+      return
+    }
     // Recovery actions can always bypass first-run setup to repair or inspect a Profile.
     onboarding = false
     await recoveryStopping
@@ -1222,7 +1227,6 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       if (type === 'recover') await runtime.profiles.recover(next)
       if (type === 'rollback') await restoreCheckpoint()
       if (type === 'repair-global') runtime.recovery.repairGlobalPatch()
-      if (features) runtime.profiles.setFeatures(next, features)
     }
     if (runtime.safeMode) {
       await runtime.backend.stop()
@@ -1446,7 +1450,6 @@ async function main(): Promise<void> {
       // must still show where to start, and a failed exchange later reports the real error.
       const required = onboarding
       let accountPending = false
-      let computerUse = false
       let input = { appVersion: version, profileName: runtime.selected, platform: process.platform,
         mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback',
         market: 'disabled' as 'disabled' | 'community-market' | 'dsh-market', aaEnabled: false,
@@ -1454,12 +1457,11 @@ async function main(): Promise<void> {
       try {
         const features = runtime.profiles.features(runtime.selected)
         accountPending = !onboarding && runtime.profiles.accountSetupPending(runtime.selected)
-        computerUse = runtime.profiles.computerUseEnabled(runtime.selected)
-        input = { ...input, market: features.market ? 'community-market' : features.dshMarket ? 'dsh-market' : 'disabled', aaEnabled: features.remoteControl }
+        input = { ...input, aaEnabled: features.remoteControl }
       } catch (error) {
         runtime.diagnostics.append(`Onboarding settings unavailable: ${String(error)}`, 'warn')
       }
-      return { required, edition: 'next', profile: runtime.selected, accountPending, computerUse, input,
+      return { required, edition: 'next', profile: runtime.selected, accountPending, input,
         ...(runtime.recoveryMode ? { recovery: String(startupFailure ?? 'Recovery mode') } : {}) }
     }
     if (value.action === 'dismiss-account') {
@@ -1470,10 +1472,8 @@ async function main(): Promise<void> {
     if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Setup is unavailable')
     if (value.selection === undefined) return command({ type: 'onboarding-skip', profile: value.profile })
     const choice = value.selection as Record<string, unknown>
-    if (!choice || typeof choice !== 'object' || !['disabled', 'community-market', 'dsh-market'].includes(String(choice.market))
-      || typeof choice.aaEnabled !== 'boolean' || typeof choice.computerUse !== 'boolean') throw new Error('Invalid setup choices')
-    return command({ type: 'onboarding-complete', profile: value.profile, computerUse: choice.computerUse,
-      features: { market: choice.market === 'community-market', dshMarket: choice.market === 'dsh-market', remoteControl: choice.aaEnabled } })
+    if (!choice || typeof choice !== 'object' || typeof choice.aaEnabled !== 'boolean') throw new Error('Invalid setup choices')
+    return command({ type: 'onboarding-complete', profile: value.profile, features: { remoteControl: choice.aaEnabled } })
   })
   ipcMain.handle(IPC.settingsTake, event => {
     assertSender(event, mainWindow, APP_URL)
@@ -1580,7 +1580,6 @@ async function main(): Promise<void> {
     try {
       runtime.profiles.ensure(runtime.selected)
       onboarding = process.argv.includes(ONBOARDING_ARGUMENT) || runtime.profiles.onboardingRequired(runtime.selected)
-      if (onboarding) onboardingComputerUse = runtime.profiles.computerUseEnabled(runtime.selected)
     } catch (error) {
       // Keep the first-run wizard reachable: when the completion marker cannot be read,
       // treating the launch as never onboarded is what the user can act on.

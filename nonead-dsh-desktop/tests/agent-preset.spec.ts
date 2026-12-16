@@ -65,6 +65,19 @@ it('preserves a nested runtime directory when locating the unpacked package', ()
   expect(f.require(`${AGENT_PRESET_PACKAGE}/package.json`)).toMatchObject({ path: realpathSync(dirname(join(f.unpacked, manifest))) })
 })
 
+it('answers a byte-identical copy nested under another package with its own unpacked mirror', () => {
+  const f = fixture()
+  const nested = join(f.runtime, 'node_modules', '@deepseek-ai', 'dsh', 'node_modules', ...AGENT_PRESET_PACKAGE.split('/'))
+  const mirrored = join(f.unpacked, 'node_modules', '@deepseek-ai', 'dsh', 'node_modules', ...AGENT_PRESET_PACKAGE.split('/'))
+  for (const base of [nested, mirrored]) {
+    mkdirSync(join(base, 'lib'), { recursive: true })
+    writeFileSync(join(base, 'package.json'), JSON.stringify({ name: AGENT_PRESET_PACKAGE, main: 'lib/index.js', path: realpathSync(base) }))
+    writeFileSync(join(base, 'lib', 'index.js'), 'module.exports = { entry: __dirname }\n')
+  }
+  expect(createRequire(join(nested, 'lib', 'index.js'))(`${AGENT_PRESET_PACKAGE}/package.json`))
+    .toMatchObject({ path: realpathSync(mirrored) })
+})
+
 it('rejects a manifest resolved elsewhere inside the archive and leaves external packages alone', () => {
   const f = fixture({ runtimeName: 'dsh' })
   const other = join(f.root, 'app.asar', 'other', manifest)
