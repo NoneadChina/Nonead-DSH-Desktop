@@ -13,7 +13,7 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
-## 3.0.4 — 2026-12-17
+## 3.0.3 — 2026-12-17
 
 Una versión de seguimiento del kernel que lleva el shell de escritorio y los componentes incluidos a rc.3:
 
@@ -24,7 +24,7 @@ Una versión de seguimiento del kernel que lleva el shell de escritorio y los co
 - Complementos empaquetados: todos los complementos preinstalados de `plugin/` se actualizan a su última versión y se validan con `0.3.0-rc.3`.
 - Agents Anywhere: el puente se reconstruye para los peers de rc.3 como `2.2.0-desktop.caa12e7a2c181.r943e2da9`; el escritorio estable incluye el mismo puente; la ventana de control remoto elimina los botones «Unirse al grupo beta» y «Estrella en GitHub» y renueva su aspecto.
 - Agents Anywhere (seguimiento): el escritorio también incluye el paquete opcional `@agents-anywhere/dsh-agent-bridge` 1.2.1; los perfiles del puente anterior reciben automáticamente el nuevo puente al cargarse; al completar el asistente inicial se escriben silenciosamente los valores predeterminados que habilitan `dshmarket` y `ui-cua`.
-- Correcciones: se corrige la página de plugins en blanco de 3.0.4 y se añade una comprobación de regresión de alias del cliente; se corrige la configuración del asistente de Computer Use que no se desempaquetaba en el instalador; los paquetes excluyen los binarios de plataforma de Claude Agent SDK y declaran las dependencias peer del SDK de MCP.
+- Correcciones: se corrige la página de plugins en blanco y se añade una comprobación de regresión de alias del cliente; se corrige la configuración del asistente de Computer Use que no se desempaquetaba en el instalador; los paquetes excluyen los binarios de plataforma de Claude Agent SDK y declaran las dependencias peer del SDK de MCP.
 - Computer Use: CUA ahora viene íntegramente en el kernel rc.3 (añadido por el `cua.patch.yml` de web-app). El escritorio ya no inyecta `@deepseek-ai/dsh-cua-bundle` ni guarda `computerUseEnabled`, y limpia las entradas antiguas del perfil al cargar; la página del asistente de Computer Use es solo informativa, sin interruptor.
 - Mercado de complementos y asistente inicial: se elimina el selector de mercado del escritorio; la página del mercado en el asistente solo presenta `dshmarket` y no ofrece botones de activar/omitir; «Acceder a NONEAD» abre la página `open-source[_xx].html` correspondiente en los 8 idiomas de la interfaz; todos los textos del asistente están localizados en 8 idiomas.
 - Ajustes de escritorio: el título pasa a «Ajustes de Nonead DSH Desktop» y el interruptor de control remoto se traslada a la página de ajustes de escritorio.

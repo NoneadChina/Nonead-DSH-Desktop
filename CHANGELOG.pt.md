@@ -13,7 +13,7 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) e no log de commits.
 
-## 3.0.4 — 2026-12-17
+## 3.0.3 — 2026-12-17
 
 Uma versão de acompanhamento do kernel que leva o shell de desktop e os componentes incluídos ao rc.3:
 
@@ -24,7 +24,7 @@ Uma versão de acompanhamento do kernel que leva o shell de desktop e os compone
 - Plugins incluídos: todos os plugins pré-instalados de `plugin/` são atualizados para a versão mais recente e validados com `0.3.0-rc.3`.
 - Agents Anywhere: a ponte é reconstruída para os peers do rc.3 como `2.2.0-desktop.caa12e7a2c181.r943e2da9`; o desktop estável inclui a mesma ponte; a janela de controle remoto remove os botões "Entrar no grupo beta" e "Estrela no GitHub" e recebe visual renovado.
 - Agents Anywhere (continuação): o desktop também inclui o pacote opcional `@agents-anywhere/dsh-agent-bridge` 1.2.1; perfis da ponte antiga recebem automaticamente a nova ponte ao carregar; ao concluir o assistente inicial, os padrões que habilitam `dshmarket` e `ui-cua` são gravados silenciosamente.
-- Correções: corrige a página de plugins em branco da versão 3.0.4 e adiciona uma verificação de regressão de aliases do cliente; corrige a configuração do assistente Computer Use que não era extraída no instalador; os pacotes excluem binários de plataforma do Claude Agent SDK e declaram as dependências peer do SDK do MCP.
+- Correções: corrige a página de plugins em branco e adiciona uma verificação de regressão de aliases do cliente; corrige a configuração do assistente Computer Use que não era extraída no instalador; os pacotes excluem binários de plataforma do Claude Agent SDK e declaram as dependências peer do SDK do MCP.
 - Computer Use: o CUA agora vem inteiramente no kernel rc.3 (adicionado pelo `cua.patch.yml` do web-app). O desktop não injeta mais `@deepseek-ai/dsh-cua-bundle` nem armazena `computerUseEnabled`, e limpa as entradas antigas do perfil ao carregar; a página Computer Use do assistente é apenas informativa, sem interruptor.
 - Loja de plugins e assistente inicial: o seletor de loja do desktop é removido; a página da loja no assistente apenas apresenta o `dshmarket` e não oferece botões de ativar/pular; "Acessar a NONEAD" abre a página `open-source[_xx].html` correspondente nos 8 idiomas da interface; todos os textos do assistente são traduzidos em 8 idiomas.
 - Configurações do desktop: o título passa a "Configurações do Nonead DSH Desktop" e o interruptor de controle remoto vai para a página de configurações do desktop.

@@ -13,7 +13,7 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
-## 3.0.4 — 2026-12-17
+## 3.0.3 — 2026-12-17
 
 A kernel follow-up release that moves the desktop shell and bundled components to rc.3:
 
@@ -24,7 +24,7 @@ A kernel follow-up release that moves the desktop shell and bundled components t
 - Bundled plugins: every preinstalled plugin in `plugin/` is refreshed to its latest release and validated against `0.3.0-rc.3`.
 - Agents Anywhere: the bridge is rebuilt for the rc.3 peers as `2.2.0-desktop.caa12e7a2c181.r943e2da9`; the stable desktop ships the same bridge; the remote-control popup drops the "Join beta group" and "Star on GitHub" buttons and gets a refreshed look.
 - Agents Anywhere (follow-up): the desktop also bundles the optional `@agents-anywhere/dsh-agent-bridge` 1.2.1; legacy bridge profiles get the new bridge attached automatically on load; completing onboarding silently writes the default-enabled configuration for `dshmarket` and `ui-cua`.
-- Fixes: fixes the blank plugin page in 3.0.4 and adds a client-alias regression check; fixes the unpacked Computer Use helper configuration in the installer; packaged builds exclude Claude Agent SDK platform binaries and declare the MCP SDK peer dependencies.
+- Fixes: fixes the blank plugin page and adds a client-alias regression check; fixes the unpacked Computer Use helper configuration in the installer; packaged builds exclude Claude Agent SDK platform binaries and declare the MCP SDK peer dependencies.
 - Computer Use: CUA now ships entirely inside the rc.3 kernel (added by web-app's `cua.patch.yml`). The desktop no longer injects `@deepseek-ai/dsh-cua-bundle` or stores `computerUseEnabled`, and cleans the old profile entries on load; the Computer Use page in the setup wizard is introductory only, with no switch.
 - Plugin market and first-run wizard: the desktop market toggle is removed; the wizard's plugin-market page only introduces `dshmarket` and offers no enable/skip buttons; "Access NONEAD" opens the matching `open-source[_xx].html` page for each of the 8 UI languages; all wizard copy is localised in 8 languages.
 - Desktop settings: the page title becomes "Nonead DSH Desktop settings", and the remote-control switch moves to the Desktop settings page.

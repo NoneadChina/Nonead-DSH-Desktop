@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>3.0.4</code> · DSH 运行时 <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  产品版本 <code>3.0.3</code> · DSH 运行时 <code>0.3.0-rc.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `3.0.4`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `3.0.3`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.3.0-rc.3`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
@@ -309,7 +309,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `3.0.4` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 5 页支持 8 种语言，安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |
+| `3.0.3` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 5 页支持 8 种语言，安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |
 | `2.3.8` | 2026-12-06 | 运行时升级到 DSH `0.2.3-alpha.4`（上游 `da0d9842`，436 个包），25 个桌面定制补丁逐行重定基并通过正向应用校验；`cordis`、`schemastery` 与 cordis 插件家族升到 alpha.3 对齐内核声明的区间；随包市场 `dshmarket` 升到 1.86.1 并迁到新清单上下文；AA 桥按 alpha.4 的 peers 重建为 `r19879698`；修复安装后新建会话时 Agent 预设报 `agent-preset/invalid` 的问题——运行时闭包里内容相同的重复包按摘要去重，归档视图改回退到物理副本 |
 | `2.3.6` | 2026-11-30 | 运行时升级到 DSH `0.2.3-alpha.3`（上游 `841f76d3c5`，420 个包），24 个桌面定制补丁逐行重定基并双向校验；随包市场 `dshmarket` 升到 1.85.1 并迁移更新上下文；AA 桥按 alpha.3 的 peers 重建为 `ra5308528`；修复首次安装（无 `.dsh`）时应用窗口可能停在空白页的问题：空白文档自动重载一次，仍空白则进入恢复模式；平台登录监视器不再因缺失 `attempt` 抛 `TypeError`；并移除向导的「内置插件」安装页、随包插件目录与 4 个插件清单脚本，插件统一从插件市场安装；并把首次安装的白屏修复并入本版：设置向导重新 portal 到 body、主窗口首帧绘制深色底与品牌启动页、引导错误提前上报、启动期限与 `boot-trace` 诊断；界面资源缺失时改显示深色失败页、Windows 10 关闭 GPU 合成并保持遮挡时绘制、启动页文案跟随界面语言 |
 | `2.3.4` | 2026-11-26 | 运行时升级到 DSH `0.2.3-alpha.2`（上游 `4b399c39a6`，398 个包），24 个桌面定制补丁在新内核上逐行重定基；Node.js 下限提高到 24.22.3；随包市场 `dshmarket` 升到 1.84.1；AA 桥按 alpha.2 的 peers 重建 |

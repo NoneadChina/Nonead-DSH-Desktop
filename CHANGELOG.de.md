@@ -13,7 +13,7 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
-## 3.0.4 — 2026-12-17
+## 3.0.3 — 2026-12-17
 
 Eine Kernel-Folgeversion, die die Desktop-Shell und die mitgelieferten Komponenten auf rc.3 hebt:
 
@@ -24,7 +24,7 @@ Eine Kernel-Folgeversion, die die Desktop-Shell und die mitgelieferten Komponent
 - Mitgelieferte Plugins: alle vorinstallierten Plugins in `plugin/` werden auf ihre neueste Version aktualisiert und gegen `0.3.0-rc.3` validiert.
 - Agents Anywhere: die Brücke wird für die rc.3-Peers als `2.2.0-desktop.caa12e7a2c181.r943e2da9` neu gebaut; der stabile Desktop liefert dieselbe Brücke mit; im Fernsteuerungs-Dialog entfallen die Schaltflächen „Beta-Gruppe beitreten“ und „Stern auf GitHub“, und das Erscheinungsbild wird aufgefrischt.
 - Agents Anywhere (Nachfolge): Der Desktop enthält zusätzlich das optionale Paket `@agents-anywhere/dsh-agent-bridge` 1.2.1; Profile der alten Brücke erhalten die neue Brücke beim Laden automatisch; nach Abschluss des ersten Assistenten werden die standardmäßig aktivierten Einstellungen für `dshmarket` und `ui-cua` still geschrieben.
-- Fehlerbehebungen: Die leere Plugins-Seite in 3.0.4 wurde behoben und eine Regressionprüfung für Client-Aliase ergänzt; die nicht entpackte Computer-Use-Hilfskonfiguration im Installer wurde korrigiert; Pakete schließen Plattform-Binärdateien des Claude Agent SDK aus und deklarieren die Peer-Abhängigkeiten des MCP-SDK.
+- Fehlerbehebungen: Die leere Plugins-Seite wurde behoben und eine Regressionprüfung für Client-Aliase ergänzt; die nicht entpackte Computer-Use-Hilfskonfiguration im Installer wurde korrigiert; Pakete schließen Plattform-Binärdateien des Claude Agent SDK aus und deklarieren die Peer-Abhängigkeiten des MCP-SDK.
 - Computer Use: CUA steckt jetzt vollständig im rc.3-Kernel (über `cua.patch.yml` der Web-App). Der Desktop spritzt kein `@deepseek-ai/dsh-cua-bundle` mehr ein und speichert kein `computerUseEnabled`; alte Profil-Einträge werden beim Laden bereinigt. Die Computer-Use-Seite im Assistenten ist nur noch eine Einführung ohne Schalter.
 - Plugin-Markt und Erststart-Assistent: Der Markt-Umschalter im Desktop entfällt; die Marktseite des Assistenten stellt nur `dshmarket` vor und bietet keine Aktivieren/Überspringen-Schaltflächen; „NONEAD aufrufen“ öffnet in den 8 Oberflächensprachen die passende Seite `open-source[_xx].html`; alle Assistententexte sind in 8 Sprachen lokalisiert.
 - Desktop-Einstellungen: Die Überschrift lautet nun „Nonead DSH Desktop-Einstellungen“, und der Fernsteuerungsschalter zieht auf die Seite „Desktop-Einstellungen“ um.

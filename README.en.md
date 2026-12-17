@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.4</code> · DSH runtime <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  Product <code>3.0.3</code> · DSH runtime <code>0.3.0-rc.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,7 +80,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.4` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.3` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.3.0-rc.3`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
@@ -309,7 +309,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| `3.0.4` | 2026-12-17 | Runtime raised to DSH `0.3.0-rc.3` (upstream `181d6850`, 444 packages); all 26 desktop patches rebased and validated; `dshmarket` moves to 1.88.3; preinstalled plugins updated and validated; AA bridge `r943e2da9`; Computer Use now ships in the kernel; desktop market toggle and old entries removed; the five-page wizard is localised in 8 languages; installer/uninstaller process closing and 8-language selection fixed; also bundles the optional AA Bridge `1.2.1`, onboarding default-enables `dshmarket` and `ui-cua`, and fixes the blank plugin page and CUA helper unpack |
+| `3.0.3` | 2026-12-17 | Runtime raised to DSH `0.3.0-rc.3` (upstream `181d6850`, 444 packages); all 26 desktop patches rebased and validated; `dshmarket` moves to 1.88.3; preinstalled plugins updated and validated; AA bridge `r943e2da9`; Computer Use now ships in the kernel; desktop market toggle and old entries removed; the five-page wizard is localised in 8 languages; installer/uninstaller process closing and 8-language selection fixed; also bundles the optional AA Bridge `1.2.1`, onboarding default-enables `dshmarket` and `ui-cua`, and fixes the blank plugin page and CUA helper unpack |
 | `2.3.8` | 2026-12-06 | Runtime raised to DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 packages); all 25 desktop patches rebased line by line and forward-checked; `cordis`, `schemastery` and the cordis plugin family move to alpha.3 to match the kernel ranges; bundled `dshmarket` raised to 1.86.1 with its patch migrated to the new manifest context; the AA bridge is rebuilt for alpha.4 peers as `r19879698`; fixed agent presets reporting `agent-preset/invalid` after installation — duplicate runtime-closure copies are deduplicated by digest and archive views fall back to the physical copy |
 | `2.3.6` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (upstream `841f76d3c5`, 420 packages) with all 24 desktop patches rebased and verified both ways; bundled `dshmarket` raised to 1.85.1 with its update context migrated; AA bridge rebuilt for the alpha.3 peers as `ra5308528`; fixes a blank application window on a first install (no `.dsh`): a blank document reloads once and then goes to Recovery, and the platform-login watcher no longer stops on a missing `attempt`; the wizard’s built-in plugin page and the bundled plugin directory (with four manifest scripts) are removed, so plugins now come from the plugin market ; the first-install blank-window fixes are folded in: the setup wizard portals to the body again, the main window paints its dark first frame with the branded boot page, bootstrap errors reach the main process early, and a 120-second boot deadline with `boot-trace` diagnostics ships alongside; a missing interface now shows a dark failure page, Windows 10 disables GPU compositing and keeps painting while occluded, and the splash copy follows the interface language |
 | `2.3.4` | 2026-11-26 | Runtime raised to DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 packages) and all 24 desktop patches rebased line by line; Node.js floor raised to 24.22.3; bundled `dshmarket` raised to 1.84.1; AA bridge rebuilt for the alpha.2 peers |

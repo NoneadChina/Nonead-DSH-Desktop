@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produkt <code>3.0.4</code> · DSH-Laufzeit <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  Produkt <code>3.0.3</code> · DSH-Laufzeit <code>0.3.0-rc.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Mit einem Klick herunterladen, sofort einsatzbereit.</a></h3>
@@ -80,7 +80,7 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 
 | Punkt | Wert |
 | --- | --- |
-| Produktversion | `3.0.4` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
+| Produktversion | `3.0.3` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
 | Workspace des Stable-Kanals | `nonead-dsh-desktop` (Root-Skripte mit Suffix `:stable`) |
 | Workspace des Beta-Kanals | `dsh-plugin-desktop-beta` (Root-Skripte mit Suffix `:beta`) |
 | DSH-Laufzeit | `0.3.0-rc.3`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
@@ -309,7 +309,7 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 
 | Version | Datum | Highlights |
 | --- | --- | --- |
-| `3.0.4` | 2026-12-17 | Laufzeit auf DSH `0.3.0-rc.3` (Upstream `181d6850`, 444 Pakete) gehoben; alle 26 Desktop-Patches rebasiert und geprüft; `dshmarket` auf 1.88.3; vorinstallierte Plugins aktualisiert und validiert; AA-Brücke `r943e2da9`; Computer Use kommt aus dem Kernel; Markt-Umschalter und alte Desktop-Einträge entfernt; der 5-seitige Assistent ist in 8 Sprachen lokalisiert; Prozessbeendigung und 8-Sprachen-Auswahl von Installer/Deinstaller korrigiert; enthält zusätzlich die optionale AA-Brücke `1.2.1`, aktiviert beim ersten Assistenten standardmäßig `dshmarket` und `ui-cua` und behebt die leere Plugins-Seite sowie das Entpacken der CUA-Hilfskonfiguration |
+| `3.0.3` | 2026-12-17 | Laufzeit auf DSH `0.3.0-rc.3` (Upstream `181d6850`, 444 Pakete) gehoben; alle 26 Desktop-Patches rebasiert und geprüft; `dshmarket` auf 1.88.3; vorinstallierte Plugins aktualisiert und validiert; AA-Brücke `r943e2da9`; Computer Use kommt aus dem Kernel; Markt-Umschalter und alte Desktop-Einträge entfernt; der 5-seitige Assistent ist in 8 Sprachen lokalisiert; Prozessbeendigung und 8-Sprachen-Auswahl von Installer/Deinstaller korrigiert; enthält zusätzlich die optionale AA-Brücke `1.2.1`, aktiviert beim ersten Assistenten standardmäßig `dshmarket` und `ui-cua` und behebt die leere Plugins-Seite sowie das Entpacken der CUA-Hilfskonfiguration |
 | `2.3.8` | 2026-12-06 | Laufzeit auf DSH `0.2.3-alpha.4` angehoben (Upstream `da0d9842`, 436 Pakete); alle 25 Desktop-Patches zeilenweise neu aufgesetzt und vorwärts geprüft; `cordis`, `schemastery` und die cordis-Plugin-Familie auf alpha.3 gebracht, passend zu den vom Kern erklärten Bereichen; mitgeliefertes `dshmarket` auf 1.86.1 mit auf den neuen Manifest-Kontext migriertem Patch; AA-Brücke für alpha.4-Peers als `r19879698` neu gebaut; Agent-Presets melden nach der Installation nicht mehr `agent-preset/invalid` — doppelte Kopien der Laufzeit-Closure werden nach Digest entdoppelt, Archiv-Ansichten fallen auf die physische Kopie zurück |
 | `2.3.6` | 2026-11-30 | Laufzeit auf DSH `0.2.3-alpha.3` gehoben (Upstream `841f76d3c5`, 420 Pakete), alle 24 Desktop-Patches rebased und in beide Richtungen geprüft; `dshmarket` auf 1.85.1 mit migriertem Update-Kontext; AA-Brücke für die alpha.3-Peers als `ra5308528` neu gebaut; behebt das leere Anwendungsfenster bei der Erstinstallation (ohne `.dsh`): ein leeres Dokument wird einmal neu geladen und wechselt dann in die Wiederherstellung; der Anmeldewächter bricht nicht mehr bei fehlendem `attempt` ab; außerdem entfallen die Seite „Integrierte Plugins“ im Assistenten, das Verzeichnis mitgelieferter Plugins und vier Manifest-Skripte – Plugins kommen jetzt aus dem Plugin-Marktplatz ; die Blank-Screen-Korrekturen der Erstinstallation sind enthalten: der Einrichtungsassistent hängt wieder per Portal am Body, das Hauptfenster zeichnet sein dunkles erstes Bild mit der Marken-Startseite, Bootstrap-Fehler erreichen den Hauptprozess früher, und eine Startfrist von 120 s samt `boot-trace`-Diagnose kommt mit; fehlt die Oberfläche, erscheint eine dunkle Fehlerseite, Windows 10 schaltet die GPU-Komposition ab und zeichnet auch verdeckt weiter, und der Starttext folgt der Oberflächensprache |
 | `2.3.4` | 2026-11-26 | Runtime auf DSH `0.2.3-alpha.2` angehoben (Upstream `4b399c39a6`, 398 Pakete) und alle 24 Desktop-Patches zeilenweise neu aufgesetzt; Node.js-Untergrenze auf 24.22.3 erhöht; mitgeliefertes `dshmarket` auf 1.84.1; AA-Brücke für die alpha.2-Peers neu gebaut |

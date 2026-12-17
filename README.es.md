@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Producto <code>3.0.4</code> · runtime de DSH <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  Producto <code>3.0.3</code> · runtime de DSH <code>0.3.0-rc.3</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Descarga con un clic, listo para usar.</a></h3>
@@ -80,7 +80,7 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 
 | Elemento | Valor |
 | --- | --- |
-| Versión del producto | `3.0.4` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
+| Versión del producto | `3.0.3` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
 | Espacio de trabajo del canal estable | `nonead-dsh-desktop` (los scripts de la raíz usan el sufijo `:stable`) |
 | Espacio de trabajo del canal Beta | `dsh-plugin-desktop-beta` (los scripts de la raíz usan el sufijo `:beta`) |
 | Runtime de DSH | `0.3.0-rc.3`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
@@ -309,7 +309,7 @@ El historial completo está en el [registro de cambios](CHANGELOG.es.md) ([中�
 
 | Versión | Fecha | Aspectos destacados |
 | --- | --- | --- |
-| `3.0.4` | 2026-12-17 | Runtime actualizado a DSH `0.3.0-rc.3` (upstream `181d6850`, 444 paquetes); los 26 parches de escritorio rebasados y validados; `dshmarket` pasa a 1.88.3; plugins preinstalados actualizados y validados; puente AA `r943e2da9`; Computer Use pasa al kernel; se eliminan el selector de mercado y las entradas antiguas; el asistente de 5 páginas se localiza en 8 idiomas; se corrigen el cierre de procesos y la selección de 8 idiomas del instalador/desinstalador; además incluye el puente AA opcional `1.2.1`, el asistente inicial habilita `dshmarket` y `ui-cua` por defecto y corrige la página de plugins en blanco y la extracción de la configuración del asistente CUA |
+| `3.0.3` | 2026-12-17 | Runtime actualizado a DSH `0.3.0-rc.3` (upstream `181d6850`, 444 paquetes); los 26 parches de escritorio rebasados y validados; `dshmarket` pasa a 1.88.3; plugins preinstalados actualizados y validados; puente AA `r943e2da9`; Computer Use pasa al kernel; se eliminan el selector de mercado y las entradas antiguas; el asistente de 5 páginas se localiza en 8 idiomas; se corrigen el cierre de procesos y la selección de 8 idiomas del instalador/desinstalador; además incluye el puente AA opcional `1.2.1`, el asistente inicial habilita `dshmarket` y `ui-cua` por defecto y corrige la página de plugins en blanco y la extracción de la configuración del asistente CUA |
 | `2.3.8` | 2026-12-06 | Runtime elevado a DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 paquetes); los 25 parches de escritorio se rebasan línea por línea y se validan hacia delante; `cordis`, `schemastery` y la familia de plugins de cordis pasan a alpha.3 para coincidir con los rangos del núcleo; `dshmarket` empaquetado sube a 1.86.1 con el parche migrado al nuevo contexto de manifiesto; el puente AA se reconstruye para los peers de alpha.4 como `r19879698`; se corrige que los presets de agente informaran `agent-preset/invalid` tras la instalación — las copias duplicadas del cierre de ejecución se deduplican por digest y las vistas de archivo recurren a la copia física |
 | `2.3.6` | 2026-11-30 | Runtime elevado a DSH `0.2.3-alpha.3` (origen `841f76d3c5`, 420 paquetes) con los 24 parches rebasados y verificados en ambos sentidos; `dshmarket` sube a 1.85.1 con su contexto de actualización migrado; puente AA reconstruido para los peers de alpha.3 como `ra5308528`; corrige la ventana vacía en la primera instalación (sin `.dsh`): el documento vacío se recarga una vez y luego pasa a Recuperación, y el vigilante de inicio de sesión ya no falla por un `attempt` ausente, y se eliminan la página de plugins integrados del asistente, el directorio de plugins incluidos y cuatro scripts de manifiesto; los plugins ahora se instalan desde el mercado ; las correcciones del primer arranque se integran en esta versión: el asistente vuelve al portal del body, la ventana principal pinta su primer fotograma oscuro con la página de arranque de marca, los errores de arranque llegan antes al proceso principal y se añade un plazo de 120 s con diagnósticos `boot-trace`; si falta la interfaz se muestra una página de error oscura, Windows 10 desactiva la composición GPU y sigue dibujando aunque esté oculta, y el texto de inicio sigue el idioma |
 | `2.3.4` | 2026-11-26 | Runtime actualizado a DSH `0.2.3-alpha.2` (upstream `4b399c39a6`, 398 paquetes) con los 24 parches de escritorio rebasados línea por línea; requisito de Node.js subido a 24.22.3; `dshmarket` incluido sube a 1.84.1; puente AA reconstruido para los peers de alpha.2 |
