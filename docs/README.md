@@ -53,7 +53,7 @@
 
 `dsh-plugin-desktop-beta/README.md` 与 `dsh-plugin-desktop-beta/README.zh.md` 是 npm 包随包发布的包级参考，比根 README 更技术化；`nonead-dsh-desktop/README.md`（英文）与 `nonead-dsh-desktop/README.zh.md`（中文）介绍 Nonead DSH Desktop 工作区；`dsh-plugin-desktop-beta/docs/` 是稳定 API 合同，不是营销页；`.agents/notes/implemented/` 是日期化的维护者决策记录，适合追溯取舍，不替代用户文档。
 
-`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`，当前 pin 为 DSH `0.2.2-rc.5`（`9c2670d3bce5275e0d1610272958121af87787bb`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.2-rc.5/`；另一个通道 `stable` 记录为 DSH `0.2.0-rc.2`（`639ed015`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
+`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`；当前 `beta` 与 `stable` 都固定为 DSH `0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`），并共享 `vendor/dsh-runtime/0.3.0-rc.3/` 的随附运行时。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
 
 ## 状态约定
 
@@ -62,5 +62,5 @@
 - 窗口有三种模式：`compatibility`（兼容模式，在 Desktop 独立窗口框架里运行未修改的上游默认 Web 客户端）、`extended`（扩展模式，额外安装 Desktop 自己的 layout/sidebar surface，并在倒 L 布局里承载官方 occupant）、`advanced`（保留独立 root registration 与紧凑的内部 caption）。历史配置里的其他取值都按 `compatibility` 处理。
 - 原生材质按平台能力提供：macOS/Linux 接受 `off`/`transparent`，Windows 只接受 `off`（历史 `acrylic`/`mica` 一律读作 `off`）。
 - 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，与 `dshmarket` 一起在 Profile 的 bundles 中由官方插件页管理，且两者互斥。
-- 远程控制由桌面端随包分发的 Agents Anywhere 桥接（`@agents-anywhere/dsh-bridge-next`）提供。
+- 远程控制由桌面端随包分发的 Agents Anywhere 桥接（`@agents-anywhere/dsh-bridge-next`）提供，并同时集成可选的 `@agents-anywhere/dsh-agent-bridge` 1.2.1。
 - 具体的实现缺口（`Resources/runtime` 解释器树未纳入封印、`runtime.json` 的 `payloadDigest` 只写不校验、Windows 安装包尚无密码学校验、Linux 不自动下载安装包等）集中写在[架构说明的"已知限制"](architecture.md#已知限制)与[更新日志的"已知问题"](../CHANGELOG.md#已知问题)里。

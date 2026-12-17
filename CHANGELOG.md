@@ -21,7 +21,14 @@
 - 工具链：`@deepseek-ai/cordis` 升到 4.2.1、`@deepseek-ai/schemastery` 升到 3.20.1，cordis 插件家族（`-loader`、`-include`、`-group`、`-timer`）升到 1.2.1 / 1.3.1，tarball 仍由 `vendor/cordis/` 提供并逐个校验 integrity。
 - 补丁：26 个桌面定制补丁全部重定基到 `@0.3.0-rc.3` 并通过正向应用校验；其中 25 个脚本化重放，1 个按新产物手工端口（插件管理器的 `renderComponents` 参数与 rc.3 新增的插槽声明）。
 - 随包市场：`dshmarket` 升到 1.88.3，桌面补丁沿用并通过。
-- Agents Anywhere：Beta 通道的桥按 rc.3 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r943e2da9`；稳定端携带同一桥，设置与首次引导行为不变。
+- 预装插件：`plugin/` 中的全部预装插件刷新到最新版本，并在 `0.3.0-rc.3` 上完成适配验证。
+- Agents Anywhere：桥按 rc.3 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r943e2da9`；稳定端携带同一桥；远程控制弹窗删除“加入内测交流群”和“去 GitHub 点 Star”按钮并重新美化样式。
+- Agents Anywhere（后续）：桌面同时集成可选的 `@agents-anywhere/dsh-agent-bridge` 1.2.1；旧桥 Profile 加载时会自动补挂新桥；首次引导完成时静默写入 `dshmarket` 与 `ui-cua` 的默认启用配置。
+- 修复：修复 3.0.4 插件页空白并补充客户端别名回归检查；修复安装包中自动电脑操作辅助程序配置未解包的问题；打包排除 Claude Agent SDK 平台二进制并补齐 MCP SDK peer 依赖。
+- Computer Use：rc.3 内核自带 CUA（由 web-app 的 `cua.patch.yml` 引入），桌面不再注入 `@deepseek-ai/dsh-cua-bundle` 或保存 `computerUseEnabled`，旧 Profile 中的相关条目在加载时自动清理；设置向导的自动电脑操作页改为纯介绍，不含启用开关。
+- 插件市场与首次引导：删除桌面端的市场切换控件；向导插件市场页只介绍 `dshmarket`，不再提供“启用/暂不开启”按钮；“访问 NONEAD”按 8 种界面语言打开对应的 `open-source[_xx].html` 页面；全部向导文案支持 8 种语言。
+- 桌面设置：页面标题改为“Nonead DSH Desktop 设置”，远程控制开关移至“桌面设置”页。
+- 安装包：安装/卸载前按进程名关闭运行中的程序（32 位检测可识别 64 位 Electron 进程），修正卸载器因 `Un.exe` 名称跳过关闭的分支，`taskkill` 兜底去掉不会展开的 `%USERNAME%` 过滤；“关不掉程序”的 4 个提示键补齐 8 种语言（无前缀键回退英语）；语言选择按 Windows 主语言 ID 匹配 8 种语言，并在 UAC 内层与卸载器继承，判定不出时才弹选择框（静默安装/卸载回退英语）。
 
 ## 3.0.2 — 2026-12-14
 
@@ -31,10 +38,8 @@
 - 工具链：`@deepseek-ai/cordis` 升到 4.2.0、`@deepseek-ai/schemastery` 升到 3.20.0，cordis 插件家族（`-loader`、`-include`、`-group`、`-timer`）升到 1.2.0 / 1.3.0 稳定版，tarball 由 `vendor/cordis/` 提供并逐个校验 integrity，不再需要 alpha 选择器。
 - 补丁：25 个桌面定制补丁全部重定基到 `@0.3.0-rc.1` 并通过正向应用校验；其中 23 个脚本化重放，2 个按新产物手工端口（宽表滚动条常显规则、inspector 的 chunk 重挂）。
 - 随包市场：`dshmarket` 升到 1.88.1，补丁补回「把宿主内置的市场版本交给更新检查」的调用点，空 Profile 与未装市场的 Profile 都能看到市场更新。
-- Agents Anywhere：Beta 通道的桥按 rc.1 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r0c34cb43`；稳定端同样携带该桥，并在桌面设置的「远程控制」分组与首次引导的远程控制页提供启用开关（默认关闭），状态目录与 Beta 共享。
+- Agents Anywhere：桥按 rc.1 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.r0c34cb43`。
 - Computer Use：桌面不再自带 CUA driver，改为内核的 Profile 开关（`@deepseek-ai/dsh-cua-bundle`，Windows 走 `dsh-cua-windows`、macOS 走 `dsh-cua-macos`）；桌面只负责在 `dsh.profile.bundles` 里增删这一项，用户自己的 `cordis.patch.yml` 不参与。
-- 插件市场：桌面端不再提供市场切换开关与远程控制卡片，Community Market 与 dshmarket 两个随包市场统一在官方插件页管理；旧的功能开关文件仅作为远程控制选择的只读兼容保留，市场字段不再读取。
-- 首次引导：五页保留欢迎、插件市场、远程控制、Computer Use、恢复说明；仅远程控制页提供「启用远程控制」开关，其余页面为纯介绍，完成时保存远程控制与 Computer Use 选择。
 
 ## 2.3.8 — 2026-12-06
 

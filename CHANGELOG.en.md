@@ -21,7 +21,14 @@ A kernel follow-up release that moves the desktop shell and bundled components t
 - Toolchain: `@deepseek-ai/cordis` moves to 4.2.1 and `@deepseek-ai/schemastery` to 3.20.1, while the cordis plugin family (`-loader`, `-include`, `-group`, `-timer`) moves to 1.2.1 / 1.3.1; their tarballs still come from `vendor/cordis/` with per-package integrity checks.
 - Patches: all 26 desktop patches are rebased onto `@0.3.0-rc.3` and forward-checked; 25 replay from the script and 1 is ported by hand against the new artifacts (the plugin manager's `renderComponents` argument and rc.3's new slot declarations).
 - Bundled market: `dshmarket` moves to 1.88.3; the desktop patch carries over and passes.
-- Agents Anywhere: the Beta channel's bridge is rebuilt for the rc.3 peers as `2.2.0-desktop.caa12e7a2c181.r943e2da9`; the stable desktop ships the same bridge, with settings and first-run setup unchanged.
+- Bundled plugins: every preinstalled plugin in `plugin/` is refreshed to its latest release and validated against `0.3.0-rc.3`.
+- Agents Anywhere: the bridge is rebuilt for the rc.3 peers as `2.2.0-desktop.caa12e7a2c181.r943e2da9`; the stable desktop ships the same bridge; the remote-control popup drops the "Join beta group" and "Star on GitHub" buttons and gets a refreshed look.
+- Agents Anywhere (follow-up): the desktop also bundles the optional `@agents-anywhere/dsh-agent-bridge` 1.2.1; legacy bridge profiles get the new bridge attached automatically on load; completing onboarding silently writes the default-enabled configuration for `dshmarket` and `ui-cua`.
+- Fixes: fixes the blank plugin page in 3.0.4 and adds a client-alias regression check; fixes the unpacked Computer Use helper configuration in the installer; packaged builds exclude Claude Agent SDK platform binaries and declare the MCP SDK peer dependencies.
+- Computer Use: CUA now ships entirely inside the rc.3 kernel (added by web-app's `cua.patch.yml`). The desktop no longer injects `@deepseek-ai/dsh-cua-bundle` or stores `computerUseEnabled`, and cleans the old profile entries on load; the Computer Use page in the setup wizard is introductory only, with no switch.
+- Plugin market and first-run wizard: the desktop market toggle is removed; the wizard's plugin-market page only introduces `dshmarket` and offers no enable/skip buttons; "Access NONEAD" opens the matching `open-source[_xx].html` page for each of the 8 UI languages; all wizard copy is localised in 8 languages.
+- Desktop settings: the page title becomes "Nonead DSH Desktop settings", and the remote-control switch moves to the Desktop settings page.
+- Installer: closes running instances by process name (32-bit detection now sees 64-bit Electron processes), fixes the uninstaller branch that skipped closing because the uninstaller is named `Un.exe`, and removes the unexpanded `%USERNAME%` filter from the `taskkill` fallback; the 4 "cannot close the app" keys ship in all 8 languages (unprefixed key falls back to English); language selection matches Windows primary language IDs, is inherited by the UAC inner instance and uninstaller, and only prompts when unresolved (silent install/uninstall falls back to English).
 
 ## 3.0.2 — 2026-12-14
 
@@ -31,10 +38,8 @@ A major kernel follow-up release; the desktop shell and bundled components move 
 - Toolchain: `@deepseek-ai/cordis` moves to 4.2.0 and `@deepseek-ai/schemastery` to 3.20.0, while the cordis plugin family (`-loader`, `-include`, `-group`, `-timer`) settles on the stable 1.2.0 / 1.3.0 releases; their tarballs come from `vendor/cordis/` with per-package integrity checks, so the alpha selectors are gone.
 - Patches: all 25 desktop patches are rebased onto `@0.3.0-rc.1` and forward-checked; 23 replay from the script and 2 are ported by hand against the new artifacts (the always-visible wide-table scrollbar rules and the inspector chunk re-attachment).
 - Bundled market: `dshmarket` moves to 1.88.1 and its patch restores the call site that hands the host-provided market version to the update check, so both empty and market-less profiles still see market updates.
-- Agents Anywhere: the Beta channel’s bridge is rebuilt for the rc.1 peers as `2.2.0-desktop.caa12e7a2c181.r0c34cb43`; the stable desktop ships the same bridge and exposes an enable switch (off by default) in Desktop settings → Remote control and on the wizard’s remote control page, sharing its state directory with Beta.
+- Agents Anywhere: the bridge is rebuilt for the rc.1 peers as `2.2.0-desktop.caa12e7a2c181.r0c34cb43`.
 - Computer Use: the desktop no longer ships a CUA driver of its own and instead toggles the kernel bundle (`@deepseek-ai/dsh-cua-bundle`, which picks `dsh-cua-windows` on Windows and `dsh-cua-macos` on macOS); the shell only adds or removes that entry in `dsh.profile.bundles`, and the user's own `cordis.patch.yml` is never part of the decision.
-- Plugin market: the desktop no longer offers a market switcher or remote-control cards. Community Market and dshmarket remain bundled optional plugins managed on the official Plugins page; the legacy feature-switch file is kept only as a read-only compatibility source for the remote-control choice, and its market fields are no longer read.
-- First-run setup: the five pages stay welcome, plugin market, remote control, Computer Use, and recovery guidance. Only the remote control page carries the Enable remote control switch; the others are introductions, and finishing saves the remote control and Computer Use choices.
 
 ## 2.3.8 — 2026-12-06
 
