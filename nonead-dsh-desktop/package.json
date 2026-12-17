@@ -520,6 +520,7 @@
       "**/node_modules/@agents-anywhere/dsh-bridge-next/lib/bundled-connector/**/*",
       "**/node_modules/@deepseek-ai/dsh-agent-preset/**/*",
       "**/node_modules/@deepseek-ai/dsh-skill-badge/**/*",
+      "**/node_modules/@deepseek-ai/dsh-cua-windows/native/**/*",
       "**/node_modules/pnpm/**/*",
       ".desktop-build/payload/scripts/node-bin/**/*",
       ".desktop-build/payload/assets/**/*",

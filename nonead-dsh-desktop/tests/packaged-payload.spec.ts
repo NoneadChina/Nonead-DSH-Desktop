@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { createPackageWithOptions } from '@electron/asar'
 import { afterEach, expect, it } from 'vitest'
 import { archivedPayload, auditNextPayload, nextPackagingTarget, nextPayloadRelease, universalMergeRewrite, UPDATER_MANIFEST_SHIM_MAX_BYTES, verifyArchiveAgainstPrepared, verifyNextPayload, verifyNextRuntime, verifyUpdaterManifestShim } from '../scripts/packaged-payload.ts'
-import { DESKTOP_RUNTIME_FILE, physicalPayload, readDesktopRuntime, sealPayload } from '../src/runtime-tree.ts'
+import { DESKTOP_RUNTIME_FILE, physicalPayload, readDesktopRuntime, sealPayload, type PayloadSource } from '../src/runtime-tree.ts'
 import { completeApplication, FIXTURE_RELEASE, FIXTURE_SHARED, writeApplication, writePackage } from './runtime-fixture.ts'
 
 const roots: string[] = []
@@ -56,6 +56,18 @@ it('describes the architectures each release target carries', () => {
   expect(nextPackagingTarget('linux', 'x64')).toEqual({ platform: 'linux', archs: ['arm64', 'x64'] })
 })
 
+it('requires the Windows CUA helper runtime files beside the archive', () => {
+  const directory = 'node_modules/@deepseek-ai/dsh-cua-windows/native/bin/win-x64'
+  const file = (name: string, unpacked: boolean) => ({
+    path: `${directory}/${name}`, unpacked, executable: false, read: () => Buffer.from('<configuration/>\n'),
+  })
+  const payload = (entries: readonly ReturnType<typeof file>[]): PayloadSource => ({ list: () => entries, entry: () => undefined })
+  expect(auditNextPayload(payload([file('dsh-cua-windows.exe.config', false)]), target)).toEqual([
+    `${directory}/dsh-cua-windows.exe.config: must be unpacked beside app.asar`,
+  ])
+  expect(auditNextPayload(payload([file('dsh-cua-windows.exe', true), file('dsh-cua-windows.exe.config', true)]), target)).toEqual([])
+})
+
 // @electron/asar 3.4.1 matches `unpack` globs against absolute paths, which on Windows use
   // backslashes that minimatch never matches, so the unpacked sibling cannot be reproduced there.
   it.skipIf(process.platform === 'win32')('reads archive entries from their offsets, unpacked entries from the physical sibling and the embedded descriptor', async () => {
@@ -99,6 +111,8 @@ it('describes the architectures each release target carries', () => {
     writeFileSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-agent-preset', 'skills', 'agent-experience', 'SKILL.md'), '---\nname: agent-experience\n---\n')
     mkdirSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-skill-badge', 'assets'), { recursive: true })
     writeFileSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-skill-badge', 'assets', 'dsh-badge.png'), 'png\n')
+    mkdirSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-cua-windows', 'native', 'bin', 'win-x64'), { recursive: true })
+    writeFileSync(join(app, 'node_modules', '@deepseek-ai', 'dsh-cua-windows', 'native', 'bin', 'win-x64', 'dsh-cua-windows.exe.config'), '<configuration/>\n')
   })
   const source = archivedPayload(resources)
   try {
@@ -106,6 +120,7 @@ it('describes the architectures each release target carries', () => {
       '.nonead-dsh-desktop: outside the declared application files',
       'README.md: outside the declared application files',
       'node_modules/@deepseek-ai/dsh-agent-preset/skills/agent-experience/SKILL.md: must be unpacked beside app.asar',
+      'node_modules/@deepseek-ai/dsh-cua-windows/native/bin/win-x64/dsh-cua-windows.exe.config: must be unpacked beside app.asar',
       'node_modules/@deepseek-ai/dsh-skill-badge/assets/dsh-badge.png: must be unpacked beside app.asar',
       'node_modules/@deepseek-ai/dsh/index.js.map: source map must not be packaged',
       'node_modules/native-pkg/helper: native code is packed inside app.asar',

@@ -178,6 +178,9 @@ const REQUIRED_UNPACKED = [
   // The badge skill announces its `assets/` directory to the model as where to take `dsh-badge.png` from; shells and
   // the Host's filesystem service read no archive, and the Host resolves the package to this copy.
   /^node_modules\/@deepseek-ai\/dsh-skill-badge\//u,
+  // The Windows CUA helper is a .NET Framework executable launched as its own process; the CLR probes the
+  // `.exe.config` binding redirects next to the executable by physical path, which app.asar does not provide.
+  /^node_modules\/@deepseek-ai\/dsh-cua-windows\/native\//u,
   // The Office CLI and its direct dependencies run under the bundled standalone Node, which reads no archive;
   // beforePack unpacks the complete closure, and these guard its roots.
   /^node_modules\/@deepseek-ai\/libreoffice-kit\//u, /^node_modules\/(?:fflate|fontkit|koffi|saxes)\//u,
