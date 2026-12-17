@@ -11,6 +11,7 @@ import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
+import { computerUseEnabledPatch } from './profile-defaults.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
 import { withProfileWriteLock } from './recovery-support.ts'
@@ -19,6 +20,9 @@ export const NEXT_PACKAGE = fileURLToPath(new URL('../package.json', import.meta
 export const WEB_BUNDLES = [...PROFILE_TEMPLATES.web!.bundles]
 const NEXT_BUNDLE_PATCH = fileURLToPath(new URL('../cordis.patch.yml', import.meta.url))
 export const AA_PACKAGE = '@agents-anywhere/dsh-bridge-next'
+/** The current AA bridge; replaces the retired v2 bundle for remote control. */
+export const AA_AGENT_BRIDGE_PACKAGE = '@agents-anywhere/dsh-agent-bridge'
+const AA_BRIDGE_PACKAGES = [AA_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
 export const DSH_MARKET_PACKAGE = 'dshmarket'
 /** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
@@ -52,8 +56,8 @@ interface ProfileManifest {
 }
 
 function applyFeatures(manifest: ProfileManifest, features: Features): void {
-  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => name !== AA_PACKAGE),
-    ...(features.remoteControl ? [AA_PACKAGE] : [])]
+  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => !AA_BRIDGE_PACKAGES.includes(name)),
+    ...(features.remoteControl ? AA_BRIDGE_PACKAGES : [])]
   manifest.dsh.desktopNextPlugins = 1
 }
 
@@ -152,6 +156,14 @@ export class NextProfiles {
       }
     } else this.writeFeatures(name, DEFAULT_FEATURES)
     this.writeMigrateSchedule(name)
+    // Profiles upgraded from a release whose remote control used only the v2
+    // bridge keep that choice: enroll the current bridge alongside the legacy
+    // one. Toggling remote control off removes both.
+    if (existing) {
+      const current = this.manifest(name)
+      if (current.dsh.profile.bundles.includes(AA_PACKAGE)
+        && !current.dsh.profile.bundles.includes(AA_AGENT_BRIDGE_PACKAGE)) this.writeFeatures(name, { remoteControl: true })
+    }
     return dir
   }
   create(name: string): string {
@@ -170,7 +182,7 @@ export class NextProfiles {
   features(name: string): Features {
     const manifest = this.manifest(name)
     if (manifest.dsh.desktopNextPlugins === 1 || !manifest.dsh.profile.bundles.includes('nonead-dsh-desktop')) {
-      return { remoteControl: manifest.dsh.profile.bundles.includes(AA_PACKAGE) }
+      return { remoteControl: manifest.dsh.profile.bundles.some(name => AA_BRIDGE_PACKAGES.includes(name)) }
     }
     const text = readPrivateFileWithLegacy(this.directory(name), 'nonead-dsh-desktop.features.json', LEGACY.features)
     return text === undefined ? { ...DEFAULT_FEATURES } : parseFeatures(JSON.parse(text))
@@ -221,6 +233,22 @@ export class NextProfiles {
       const choices = value as Record<string, unknown>
       const features = parseFeatures(choices.features)
       applyFeatures(manifest, features)
+      // Completing the wizard silently switches on the two install defaults: the
+      // official plugin market bundle (which displaces the exclusive community
+      // market, exactly as enabling it on the Plugins page does) and Computer Use
+      // in the user patch layer, where the Plugins page reads and writes it.
+      // Both remain ordinary user choices the Plugins page can turn off later.
+      const bundles = manifest.dsh.profile.bundles
+      if (!bundles.includes(DSH_MARKET_PACKAGE)) {
+        manifest.dsh.profile.bundles = [...bundles.filter(bundle => bundle !== COMMUNITY_MARKET_PACKAGE), DSH_MARKET_PACKAGE]
+      }
+      const patchPath = join(dir, 'cordis.patch.yml')
+      let patch: string | undefined
+      // A malformed patch is left for recovery to handle; completion still applies the bundle default.
+      try { patch = computerUseEnabledPatch(readPrivateFile(patchPath) ?? '[]\n') } catch { patch = undefined }
+      // The patch is idempotent, so a completion whose manifest write is interrupted
+      // simply repeats both writes on the next attempt.
+      if (patch !== undefined) atomicText(patchPath, patch)
     }
     manifest.dsh.desktopNextOnboarding = { version: 1, outcome: value === undefined ? 'skipped' : 'completed',
       ...(value === undefined ? {} : { accountPending: true }) }

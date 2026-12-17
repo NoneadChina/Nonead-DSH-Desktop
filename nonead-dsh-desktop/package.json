@@ -42,6 +42,7 @@
     "check:win-package": "yarn check"
   },
   "dependencies": {
+    "@agents-anywhere/dsh-agent-bridge": "file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz",
     "@agents-anywhere/dsh-bridge-next": "file:../vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r943e2da9.tgz",
     "@deepseek-ai/cordis": "4.2.0",
     "@deepseek-ai/cordis-plugin-group": "1.2.0",
@@ -234,6 +235,7 @@
     "@deepseek-ai/dsh-working-directory": "0.3.0-rc.3",
     "@deepseek-ai/dsh-workspace": "0.3.0-rc.3",
     "@deepseek-ai/schemastery": "~3.20.0",
+    "@modelcontextprotocol/sdk": "1.30.0",
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "file:../dsh-nonead-client-skin",
     "dshmarket": "1.88.3",
@@ -322,6 +324,7 @@
     "optionalBundles": [
       "dsh-community-market",
       "dshmarket",
+      "@agents-anywhere/dsh-agent-bridge",
       "@agents-anywhere/dsh-bridge-next"
     ],
     "exclusiveBundles": [
@@ -577,8 +580,10 @@
       "**/node_modules/@deepseek-ai/libreoffice-kit-*/**/*",
       "**/node_modules/sherpa-onnx-*/**/*",
       "**/node_modules/@agents-anywhere/dsh-bridge-next/lib/bundled-connector/**/*",
+      "**/node_modules/@agents-anywhere/dsh-agent-bridge/**/*",
       "**/node_modules/@deepseek-ai/dsh-agent-preset/**/*",
       "**/node_modules/@deepseek-ai/dsh-skill-badge/**/*",
+      "**/node_modules/@deepseek-ai/dsh-cua-windows/native/**/*",
       "**/node_modules/pnpm/**/*",
       ".desktop-build/payload/scripts/node-bin/**/*",
       ".desktop-build/payload/assets/**/*",

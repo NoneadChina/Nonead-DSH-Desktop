@@ -82,6 +82,7 @@ patches/*@0.2.1-rc.2.patch
 vendor/agents-anywhere/*.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r97f2390e.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r19879698.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data
 # (may carry credentials), build caches, and inspection output.

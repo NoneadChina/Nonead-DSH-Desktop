@@ -45,6 +45,12 @@ export function nextRuntimeFileExclusion(path: string, target: NextPackagingTarg
     if (name === '@deepseek-ai/libreoffice-kit-wasm' && !OFFICE_NATIVE_PLATFORMS.has(target.platform)) return undefined
     return 'LibreOffice other platform'
   }
+  // Claude Agent SDK's platform packages each embed a ~400 MiB native CLI. The Agent Bridge
+  // resolves a user-installed `claude` executable instead (see its connector.js), so desktop
+  // payloads omit every platform binary and keep only the SDK's JavaScript package.
+  if (name.startsWith('@anthropic-ai/claude-agent-sdk-')) {
+    return 'Claude Agent SDK platform binary'
+  }
   if (name === 'fs-ext' && /^build\/(?:Release|Debug)\/(?:obj(?:\/|$)|fs_ext\.(?:exp|lib|pdb|iobj|ipdb)$)/u.test(entry)) {
     return 'fs-ext compiler output'
   }

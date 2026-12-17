@@ -285,6 +285,7 @@ export async function preparePayload(options: PreparePayloadOptions): Promise<De
   const mainManifest = await transformMain(join(output, 'package.json'))
   if (mainManifest != null) writeFileSync(join(output, 'package.json'), mainManifest)
   const closure = collectProductionClosure(desktopRoot)
+    .filter(pkg => nextRuntimeFileExclusion(`${pkg.destination}/package.json`, target) === undefined)
   const modules = join(output, 'node_modules')
   for (const pkg of closure) copyPackage(pkg, modules, target)
   log(`Materialized ${String(closure.length)} packages for ${target.platform} ${target.archs.join('/')}`)

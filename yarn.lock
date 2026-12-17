@@ -14,6 +14,31 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@agents-anywhere/dsh-agent-bridge@file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz::locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop":
+  version: 1.2.1
+  resolution: "@agents-anywhere/dsh-agent-bridge@file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz#../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz::hash=6d2311&locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop"
+  dependencies:
+    "@agentclientprotocol/sdk": "npm:1.4.0"
+    "@anthropic-ai/claude-agent-sdk": "npm:0.3.336"
+    "@xterm/addon-serialize": "npm:^0.14.0"
+    "@xterm/headless": "npm:^6.0.0"
+    meshcall: "npm:^0.5.0"
+    ws: "npm:^8.18.0"
+    zod: "npm:^4.1.0"
+  peerDependencies:
+    "@deepseek-ai/cordis": ">=4.0.4 || >=4.2.0-0"
+    "@deepseek-ai/dsh-client-connection": ">=0.2.2-rc.1 || >=0.2.3-0 || >=0.3.0-0"
+    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 || >=0.2.3-0 || >=0.3.0-0"
+    "@deepseek-ai/dsh-mcp-client": ">=0.2.2-rc.1 || >=0.2.3-0 || >=0.3.0-0"
+    "@deepseek-ai/dsh-scope": ">=0.2.2-rc.1 || >=0.2.3-0 || >=0.3.0-0"
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 || >=0.2.3-0 || >=0.3.0-0"
+    "@deepseek-ai/schemastery": ">=3.18.4 || >=3.20.0-0"
+  bin:
+    dsh-agent-bridge: ./lib/stdio.js
+  checksum: 10c0/670de26082469cb5986f6076ae5a0aad852580f214ca7143b422fcc5e4b7f61661b53d3d632cd5123675f97a8af77f33a5c3f09c337b3b353b5a95da88fdda0e
+  languageName: node
+  linkType: hard
+
 "@agents-anywhere/dsh-bridge-next@file:vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r943e2da9.tgz::locator=deepseek-harness-desktop%40workspace%3A.":
   version: 2.2.0-desktop.caa12e7a2c181.r943e2da9
   resolution: "@agents-anywhere/dsh-bridge-next@file:vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r943e2da9.tgz#vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r943e2da9.tgz::hash=268340&locator=deepseek-harness-desktop%40workspace%3A."
@@ -51,6 +76,99 @@ __metadata:
     "@deepseek-ai/schemastery": ~3.18.4 || ~3.19.0
     react: ^18.3.1
   checksum: 10c0/73d9c5e0033945ad456d3d1414c462523aeb73635937bd2b75e3e79fa00c1af96aaf1d3109d0ea2c2f48c4e6c965754d2bd3e4f59a6ca6bdb7de60fd8e8645b6
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-darwin-arm64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-darwin-arm64@npm:0.3.336"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-darwin-x64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-darwin-x64@npm:0.3.336"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-linux-arm64-musl@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-linux-arm64-musl@npm:0.3.336"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-linux-arm64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-linux-arm64@npm:0.3.336"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-linux-x64-musl@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-linux-x64-musl@npm:0.3.336"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-linux-x64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-linux-x64@npm:0.3.336"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-win32-arm64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-win32-arm64@npm:0.3.336"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk-win32-x64@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk-win32-x64@npm:0.3.336"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@anthropic-ai/claude-agent-sdk@npm:0.3.336":
+  version: 0.3.336
+  resolution: "@anthropic-ai/claude-agent-sdk@npm:0.3.336"
+  dependencies:
+    "@anthropic-ai/claude-agent-sdk-darwin-arm64": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-darwin-x64": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-linux-arm64": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-linux-arm64-musl": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-linux-x64": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-linux-x64-musl": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-win32-arm64": "npm:0.3.336"
+    "@anthropic-ai/claude-agent-sdk-win32-x64": "npm:0.3.336"
+  peerDependencies:
+    "@anthropic-ai/sdk": ">=0.93.0"
+    "@modelcontextprotocol/sdk": ^1.29.0
+    zod: ^4.0.0
+  dependenciesMeta:
+    "@anthropic-ai/claude-agent-sdk-darwin-arm64":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-darwin-x64":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-linux-arm64":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-linux-arm64-musl":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-linux-x64":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-linux-x64-musl":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-win32-arm64":
+      optional: true
+    "@anthropic-ai/claude-agent-sdk-win32-x64":
+      optional: true
+  checksum: 10c0/833c2b8d700030c4e8db663321e0966048b073ac90979e51d44904f073b4b948fbf41934e0146384c215348ca11e5930965be91e98572ee68dda9274b1a05b0e
   languageName: node
   linkType: hard
 
@@ -2495,7 +2613,7 @@ __metadata:
 
 "@deepseek-ai/dsh-client-ui-plugin-manager@patch:@deepseek-ai/dsh-client-ui-plugin-manager@file%3Avendor/dsh-runtime/0.3.0-rc.3/deepseek-ai-dsh-client-ui-plugin-manager-0.3.0-rc.3.tgz#./patches/dsh-client-ui-plugin-manager@0.3.0-rc.3.patch::locator=deepseek-harness-desktop%40workspace%3A.":
   version: 0.3.0-rc.3
-  resolution: "@deepseek-ai/dsh-client-ui-plugin-manager@patch:@deepseek-ai/dsh-client-ui-plugin-manager@file%3Avendor/dsh-runtime/0.3.0-rc.3/deepseek-ai-dsh-client-ui-plugin-manager-0.3.0-rc.3.tgz%23vendor/dsh-runtime/0.3.0-rc.3/deepseek-ai-dsh-client-ui-plugin-manager-0.3.0-rc.3.tgz%3A%3Ahash=fb0627&locator=deepseek-harness-desktop%2540workspace%253A.#./patches/dsh-client-ui-plugin-manager@0.3.0-rc.3.patch::version=0.3.0-rc.3&hash=1a518d&locator=deepseek-harness-desktop%40workspace%3A."
+  resolution: "@deepseek-ai/dsh-client-ui-plugin-manager@patch:@deepseek-ai/dsh-client-ui-plugin-manager@file%3Avendor/dsh-runtime/0.3.0-rc.3/deepseek-ai-dsh-client-ui-plugin-manager-0.3.0-rc.3.tgz%23vendor/dsh-runtime/0.3.0-rc.3/deepseek-ai-dsh-client-ui-plugin-manager-0.3.0-rc.3.tgz%3A%3Ahash=fb0627&locator=deepseek-harness-desktop%2540workspace%253A.#./patches/dsh-client-ui-plugin-manager@0.3.0-rc.3.patch::version=0.3.0-rc.3&hash=4b6ebe&locator=deepseek-harness-desktop%40workspace%3A."
   dependencies:
     "@deepseek-ai/dsh-timeout": "npm:0.3.0-rc.3"
     "@deepseek-ai/dsh-typert-protocol": "npm:0.3.0-rc.3"
@@ -2503,7 +2621,7 @@ __metadata:
     zod: "npm:4.6.6"
   peerDependencies:
     "@deepseek-ai/cordis": ~4.2.1
-  checksum: 10c0/f2ddb4669f81153388b4c393768bd4a25abaf448a9455feccd3e5c807da69a3247531f94b9c6627aaa4130ff693f75f0b58a83d303d38d76e6852e90032af6d1
+  checksum: 10c0/0dfff9261fefb91f5f84475fa472f9abf6cec9dac85909ae63cae8e887c1d43d910c55cd41f7cf9fd263227b8ff5277f922b8ffbd934671a005114e0982e2a58
   languageName: node
   linkType: hard
 
@@ -9240,7 +9358,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@modelcontextprotocol/sdk@npm:^1.26.0":
+"@modelcontextprotocol/sdk@npm:1.30.0, @modelcontextprotocol/sdk@npm:^1.26.0":
   version: 1.30.0
   resolution: "@modelcontextprotocol/sdk@npm:1.30.0"
   dependencies:
@@ -15563,9 +15681,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-darwin-arm64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-darwin-arm64@npm:0.5.1"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
 "meshcall-router-darwin-x64@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-darwin-x64@npm:0.3.0"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"meshcall-router-darwin-x64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-darwin-x64@npm:0.5.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
@@ -15577,9 +15709,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-freebsd-arm64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-freebsd-arm64@npm:0.5.1"
+  conditions: os=freebsd & cpu=arm64
+  languageName: node
+  linkType: hard
+
 "meshcall-router-freebsd-x64@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-freebsd-x64@npm:0.3.0"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"meshcall-router-freebsd-x64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-freebsd-x64@npm:0.5.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
@@ -15591,9 +15737,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-linux-arm64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-arm64@npm:0.5.1"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
 "meshcall-router-linux-arm@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-linux-arm@npm:0.3.0"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"meshcall-router-linux-arm@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-arm@npm:0.5.1"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
@@ -15605,9 +15765,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-linux-ia32@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-ia32@npm:0.5.1"
+  conditions: os=linux & cpu=ia32
+  languageName: node
+  linkType: hard
+
 "meshcall-router-linux-ppc64@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-linux-ppc64@npm:0.3.0"
+  conditions: os=linux & cpu=ppc64
+  languageName: node
+  linkType: hard
+
+"meshcall-router-linux-ppc64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-ppc64@npm:0.5.1"
   conditions: os=linux & cpu=ppc64
   languageName: node
   linkType: hard
@@ -15619,9 +15793,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-linux-riscv64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-riscv64@npm:0.5.1"
+  conditions: os=linux & cpu=riscv64
+  languageName: node
+  linkType: hard
+
 "meshcall-router-linux-s390x@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-linux-s390x@npm:0.3.0"
+  conditions: os=linux & cpu=s390x
+  languageName: node
+  linkType: hard
+
+"meshcall-router-linux-s390x@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-s390x@npm:0.5.1"
   conditions: os=linux & cpu=s390x
   languageName: node
   linkType: hard
@@ -15633,9 +15821,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-linux-x64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-linux-x64@npm:0.5.1"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
 "meshcall-router-win32-arm64@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-win32-arm64@npm:0.3.0"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"meshcall-router-win32-arm64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-win32-arm64@npm:0.5.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -15647,9 +15849,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meshcall-router-win32-ia32@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-win32-ia32@npm:0.5.1"
+  conditions: os=win32 & cpu=ia32
+  languageName: node
+  linkType: hard
+
 "meshcall-router-win32-x64@npm:0.3.0":
   version: 0.3.0
   resolution: "meshcall-router-win32-x64@npm:0.3.0"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"meshcall-router-win32-x64@npm:0.5.1":
+  version: 0.5.1
+  resolution: "meshcall-router-win32-x64@npm:0.5.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -15713,6 +15929,68 @@ __metadata:
   bin:
     meshcall: dist/src/launcher.js
   checksum: 10c0/c744bfbcd579aa5365ff9da40c8696d872b64d90b659424909e42df50bc66ecf8cf6cf153053551f7ffa93f37eb6830fa2cb8da1caa2fc4dbab5b635834f4f41
+  languageName: node
+  linkType: hard
+
+"meshcall@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "meshcall@npm:0.5.1"
+  dependencies:
+    ajv: "npm:^8"
+    ajv-formats: "npm:^3"
+    meshcall-router-darwin-arm64: "npm:0.5.1"
+    meshcall-router-darwin-x64: "npm:0.5.1"
+    meshcall-router-freebsd-arm64: "npm:0.5.1"
+    meshcall-router-freebsd-x64: "npm:0.5.1"
+    meshcall-router-linux-arm: "npm:0.5.1"
+    meshcall-router-linux-arm64: "npm:0.5.1"
+    meshcall-router-linux-ia32: "npm:0.5.1"
+    meshcall-router-linux-ppc64: "npm:0.5.1"
+    meshcall-router-linux-riscv64: "npm:0.5.1"
+    meshcall-router-linux-s390x: "npm:0.5.1"
+    meshcall-router-linux-x64: "npm:0.5.1"
+    meshcall-router-win32-arm64: "npm:0.5.1"
+    meshcall-router-win32-ia32: "npm:0.5.1"
+    meshcall-router-win32-x64: "npm:0.5.1"
+    ws: "npm:^8.21.3"
+    zod: "npm:^4"
+  peerDependencies:
+    "@opentelemetry/api": ^1.4.0
+  dependenciesMeta:
+    meshcall-router-darwin-arm64:
+      optional: true
+    meshcall-router-darwin-x64:
+      optional: true
+    meshcall-router-freebsd-arm64:
+      optional: true
+    meshcall-router-freebsd-x64:
+      optional: true
+    meshcall-router-linux-arm:
+      optional: true
+    meshcall-router-linux-arm64:
+      optional: true
+    meshcall-router-linux-ia32:
+      optional: true
+    meshcall-router-linux-ppc64:
+      optional: true
+    meshcall-router-linux-riscv64:
+      optional: true
+    meshcall-router-linux-s390x:
+      optional: true
+    meshcall-router-linux-x64:
+      optional: true
+    meshcall-router-win32-arm64:
+      optional: true
+    meshcall-router-win32-ia32:
+      optional: true
+    meshcall-router-win32-x64:
+      optional: true
+  peerDependenciesMeta:
+    "@opentelemetry/api":
+      optional: true
+  bin:
+    meshcall: dist/src/launcher.js
+  checksum: 10c0/12675d32e215f57fb2647f9a897788ece22f140a7d60e0859559c54da333654285d827667414c726d69b9dba3fc11016507b8e55d46579d47634f2c0d855b3b1
   languageName: node
   linkType: hard
 
@@ -16656,6 +16934,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "nonead-dsh-desktop@workspace:nonead-dsh-desktop"
   dependencies:
+    "@agents-anywhere/dsh-agent-bridge": "file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz"
     "@agents-anywhere/dsh-bridge-next": "file:../vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r943e2da9.tgz"
     "@base-ui/react": "npm:^1.7.0"
     "@deepseek-ai/cordis": "npm:4.2.0"
@@ -16854,6 +17133,7 @@ __metadata:
     "@deepseek-ai/dsh-workspace": "npm:0.3.0-rc.3"
     "@deepseek-ai/schemastery": "npm:~3.20.0"
     "@fontsource-variable/inter": "npm:^5.3.0"
+    "@modelcontextprotocol/sdk": "npm:1.30.0"
     "@shikijs/langs": "npm:^4.3.1"
     "@tailwindcss/vite": "npm:^4"
     "@types/node": "npm:^22.20.0"
@@ -19895,6 +20175,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ws@npm:^8.18.0":
+  version: 8.23.3
+  resolution: "ws@npm:8.23.3"
+  peerDependencies:
+    bufferutil: ^4.0.1
+    utf-8-validate: ">=5.0.2"
+  peerDependenciesMeta:
+    bufferutil:
+      optional: true
+    utf-8-validate:
+      optional: true
+  checksum: 10c0/ca3dae11b6a6d2f053b094c5bf3d5ecf870b6ffb871229a0e7222a52859e0e6fc67724e45c357ada3dc8a08bddcee85b38d7551be56df28516926adb4a6e1d75
+  languageName: node
+  linkType: hard
+
 "ws@npm:^8.18.3, ws@npm:^8.21.3":
   version: 8.22.0
   resolution: "ws@npm:8.22.0"
@@ -20139,7 +20434,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^4":
+"zod@npm:^4, zod@npm:^4.1.0":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
