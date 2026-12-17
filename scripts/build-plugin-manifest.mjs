@@ -8,7 +8,7 @@
  * The member is decoded in-process rather than through `tar`: Windows ships bsdtar, which
  * parses `-O` after the member name as another member name instead of stdout.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 
@@ -170,6 +170,7 @@ const DESCRIPTION_EN = {
   'dsh-prime-memory': 'Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.',
   '@memef1f1y/dsh-plugin-tts': 'Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.',
   'dsh-ffmpeg': 'Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.',
+  'dsh-nonead-ursim': 'UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware.',
 }
 
 const plugins = []
@@ -252,7 +253,9 @@ if (process.exitCode === undefined) {
       console.log(`plugin/manifest.json: 与 ${plugins.length} 个归档一致（${SCHEMA}）`)
     }
   } else {
-    writeFileSync(manifestPath, rendered)
+    const temporary = `${manifestPath}.tmp`
+    writeFileSync(temporary, rendered)
+    renameSync(temporary, manifestPath)
     console.log(`plugin/manifest.json: ${plugins.length} 个插件（${SCHEMA}）`)
     for (const plugin of plugins) console.log(`  ${plugin.category.padEnd(11)} ${plugin.name.padEnd(44)} ${plugin.version.padEnd(20)} ${plugin.file}`)
   }

@@ -1,11 +1,65 @@
 /** Profile defaults recorded silently when the onboarding wizard completes. */
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { isMap, isSeq, parseDocument } from 'yaml'
+import { atomicJson } from './private-files.ts'
 
 /** The Computer Use row mounted by the Web composition, and the module it names. */
 export const COMPUTER_USE_ROW = 'ui-cua'
 export const COMPUTER_USE_MODULE = '@deepseek-ai/dsh-cua'
+/** Experimental bundles switched on when the onboarding wizard completes. */
+export const ONBOARDING_EXPERIMENTAL_BUNDLES: readonly string[] = [
+  '@deepseek-ai/dsh-experimental-voice-input-bundle',
+  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
+  '@deepseek-ai/dsh-experimental-auto-review',
+  '@deepseek-ai/dsh-experimental-forge-bundle',
+  '@deepseek-ai/dsh-client-ui-connectors',
+  '@deepseek-ai/dsh-experimental-inspector-profile',
+  '@deepseek-ai/dsh-timeline',
+  '@deepseek-ai/dsh-experimental-terminal-bundle',
+  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
+  '@deepseek-ai/dsh-experimental-session-titles-bundle',
+  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
+  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@deepseek-ai/dsh-session-auto-resume',
+]
+/** The cost-meter setting named "Icon layout" in Settings → Cost → Display. */
+export const ONBOARDING_COST_METER_SIDEBAR_STYLE = 'icons'
 // Same comment-preserving dialect as the official profile manager; !!js is never evaluated here.
 const YAML_OPTIONS = { customTags: [{ tag: 'tag:yaml.org,2002:js', resolve: (value: string) => value }] }
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+/** Add the onboarding default bundles once, preserving the Profile's existing order and choices. */
+export function applyOnboardingExperimentalBundles(bundles: readonly string[]): string[] {
+  const present = new Set(bundles)
+  return [...bundles, ...ONBOARDING_EXPERIMENTAL_BUNDLES.filter(name => !present.has(name))]
+}
+
+/**
+ * Record the icon sidebar layout in the cost-meter ledger owned by its plugin.
+ * The ledger is shared by every Profile under DSH_HOME; keep all fields and only
+ * flip the one setting. A missing ledger is created in the shape the plugin reads;
+ * a malformed or future-version file is left untouched for the plugin to recover.
+ */
+export function applyOnboardingCostMeterLayout(home: string): void {
+  const path = join(home, 'storages', 'cost-meter', 'ledger.json')
+  let ledger: Record<string, unknown> = { version: 1, config: {}, days: {}, migrations: [] }
+  if (existsSync(path)) {
+    let parsed: unknown
+    try { parsed = JSON.parse(readFileSync(path, 'utf8')) } catch (error) {
+      if (error instanceof SyntaxError) return
+      throw error
+    }
+    if (!isRecord(parsed) || parsed.version !== 1) return
+    ledger = parsed
+  }
+  const config = isRecord(ledger.config) ? ledger.config : {}
+  if (config.sidebarStyle === ONBOARDING_COST_METER_SIDEBAR_STYLE) return
+  atomicJson(path, { ...ledger, config: { ...config, sidebarStyle: ONBOARDING_COST_METER_SIDEBAR_STYLE } })
+}
 
 /**
  * Switch Computer Use on in the Profile's user patch layer, which is where the

@@ -11,7 +11,7 @@ import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
-import { computerUseEnabledPatch } from './profile-defaults.ts'
+import { applyOnboardingCostMeterLayout, applyOnboardingExperimentalBundles, computerUseEnabledPatch } from './profile-defaults.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
 import { withProfileWriteLock } from './recovery-support.ts'
@@ -242,6 +242,8 @@ export class NextProfiles {
       if (!bundles.includes(DSH_MARKET_PACKAGE)) {
         manifest.dsh.profile.bundles = [...bundles.filter(bundle => bundle !== COMMUNITY_MARKET_PACKAGE), DSH_MARKET_PACKAGE]
       }
+      manifest.dsh.profile.bundles = applyOnboardingExperimentalBundles(manifest.dsh.profile.bundles)
+      applyOnboardingCostMeterLayout(this.home)
       const patchPath = join(dir, 'cordis.patch.yml')
       let patch: string | undefined
       // A malformed patch is left for recovery to handle; completion still applies the bundle default.

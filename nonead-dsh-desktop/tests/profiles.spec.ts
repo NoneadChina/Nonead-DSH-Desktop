@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { composeEntries, loadOverlayPatches, loadProfileDirectory } from '@deepseek-ai/dsh-app-boot'
 import { OPTIONAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
 import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
+import { ONBOARDING_COST_METER_SIDEBAR_STYLE, ONBOARDING_EXPERIMENTAL_BUNDLES } from '../src/profile-defaults.ts'
 import * as privateFiles from '../src/private-files.ts'
 import * as linkProjections from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 
@@ -223,6 +224,65 @@ it('appends the Computer Use default once while keeping a hand-written patch int
   // Completion cannot be repeated: a second finish would be a fresh write, never a duplicate override.
   manager.finishOnboarding('desktop', { features: { remoteControl: true } })
   expect(readFileSync(patchPath, 'utf8').match(/name: "@deepseek-ai\/dsh-cua"/g)).toHaveLength(1)
+})
+
+it('switches on the onboarding experimental bundles and icon cost-meter layout on completion', () => {
+  const manager = profiles()
+  const dir = manager.ensure('desktop')
+  const ledger = join(manager.home, 'storages', 'cost-meter', 'ledger.json')
+  mkdirSync(dirname(ledger), { recursive: true })
+  writeFileSync(ledger, JSON.stringify({
+    version: 1,
+    config: { sidebarStyle: 'standard', currency: 'USD' },
+    days: { kept: 1 },
+    custom: true,
+  }))
+
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+
+  const bundles = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
+  expect(bundles).toEqual(expect.arrayContaining([...ONBOARDING_EXPERIMENTAL_BUNDLES]))
+  expect(new Set(bundles).size).toBe(bundles.length)
+  expect(JSON.parse(readFileSync(ledger, 'utf8'))).toEqual({
+    version: 1,
+    config: { sidebarStyle: ONBOARDING_COST_METER_SIDEBAR_STYLE, currency: 'USD' },
+    days: { kept: 1 },
+    custom: true,
+  })
+
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  const repeated = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
+  expect(repeated.filter((name: string) => ONBOARDING_EXPERIMENTAL_BUNDLES.includes(name)))
+    .toHaveLength(ONBOARDING_EXPERIMENTAL_BUNDLES.length)
+})
+
+it('creates the cost-meter icon layout on completion but leaves skipped onboarding untouched', () => {
+  const skipped = profiles()
+  const skippedDir = skipped.ensure('desktop')
+  skipped.finishOnboarding('desktop')
+  expect(existsSync(join(skipped.home, 'storages', 'cost-meter', 'ledger.json'))).toBe(false)
+  expect(JSON.parse(readFileSync(join(skippedDir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+
+  const manager = profiles()
+  manager.ensure('desktop')
+  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  expect(JSON.parse(readFileSync(join(manager.home, 'storages', 'cost-meter', 'ledger.json'), 'utf8'))).toMatchObject({
+    version: 1,
+    config: { sidebarStyle: ONBOARDING_COST_METER_SIDEBAR_STYLE },
+    days: {},
+  })
+})
+
+it('completes onboarding without overwriting a cost-meter ledger it cannot understand', () => {
+  const manager = profiles()
+  const dir = manager.ensure('desktop')
+  const ledger = join(manager.home, 'storages', 'cost-meter', 'ledger.json')
+  mkdirSync(dirname(ledger), { recursive: true })
+  writeFileSync(ledger, '{broken')
+
+  expect(() => manager.finishOnboarding('desktop', { features: { remoteControl: false } })).not.toThrow()
+  expect(readFileSync(ledger, 'utf8')).toBe('{broken')
+  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.desktopNextOnboarding.outcome).toBe('completed')
 })
 
 it('enrolls the current AA bridge when upgrading a profile that only enabled the v2 bridge', () => {

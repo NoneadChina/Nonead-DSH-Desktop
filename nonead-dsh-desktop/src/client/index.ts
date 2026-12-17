@@ -60,6 +60,10 @@ export function apply(ctx: Context): void {
     bridge: {
       command: async command => {
         if (command.type === 'onboarding-skip') return finish(snapshot.profile)
+        if (command.type === 'onboarding-install-bundled' || command.type === 'onboarding-skip-bundled') {
+          if (window.desktopNext === undefined) throw new Error('Desktop bridge unavailable')
+          return await window.desktopNext.command(command)
+        }
         if (command.type !== 'onboarding-complete') throw new Error('Unexpected onboarding command')
         const { appVersion: _version, profileName: _profile, platform: _platform, ...selection } = snapshot.input
         await finish(snapshot.profile, {

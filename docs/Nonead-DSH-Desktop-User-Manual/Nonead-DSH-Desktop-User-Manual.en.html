@@ -83,7 +83,7 @@
       <ul>
         <li><strong>1 · What this is</strong> — three layers; everyday use touches only the top one.</li>
         <li><strong>2 · Installation</strong> — which package for each platform, and how to install it.</li>
-        <li><strong>3 · First launch</strong> — the five-step wizard, and "closing the window is not quitting".</li>
+        <li><strong>3 · First launch</strong> — the six-step wizard, and "closing the window is not quitting".</li>
         <li><strong>4 · Main interface at a glance</strong> — what each of the four areas handles.</li>
         <li><strong>5 · Your first conversation</strong> — how to state a request clearly.</li>
         <li><strong>6 · Tray menu</strong> — every system-level entry point lives here.</li>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point; the Remote control page offers a switch to enable remote control, while the plugin market and Computer Use pages are introductions with no other interactive choices.</p>
+      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will first see a six-step wizard: Welcome, Plugin market, Remote control, Computer Use, Preinstalled plugins, and Recovery. The Remote control page offers a switch to enable remote control; the Preinstalled plugins page installs the 27 bundled plugins inside the wizard with progress and a per-plugin introduction, and Skip advances to Recovery without installing. Completing the wizard also sets the sidebar layout to Icons in Settings → Cost → Display and enables 13 experimental plugins by default; you can change these settings later.</p>
 
       <table>
         <thead>
@@ -168,9 +168,10 @@
           <tr><td>2 Plugin market</td><td>Introduces the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
           <tr><td>3 Remote control</td><td>Introduces Agents Anywhere phone connection and lets you turn remote control on or off right here</td><td>Decide whether to enable it, then click "Continue"</td></tr>
           <tr><td>4 Computer Use</td><td>Introduces Computer Use desktop control and its permissions (reading screenshots needs an image-capable model)</td><td>Click "Continue"</td></tr>
-          <tr><td>5 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
+          <tr><td>5 Preinstalled plugins</td><td>Installs the 27 bundled plugins in the wizard with progress and a per-plugin introduction; Skip goes to Recovery without installing</td><td>Click "Install plugins"</td></tr>
+          <tr><td>6 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
-        <caption>Table 2　The five pages of the first-launch wizard.</caption>
+        <caption>Table 2　The six pages of the first-launch wizard.</caption>
       </table>
 
       <p>When the wizard finishes you land in the main interface. <strong>Closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
@@ -319,15 +320,15 @@
       <h2>9. Plugins: what ships and how to install them</h2>
 
       <h3>9.1 What ships in the box</h3>
-      <p>The installer <strong>pre-installs no third-party plugin at all</strong>. The default Profile created on first launch loads only two official base components:</p>
+      <p>The installer ships 27 bundled plugins in <code>plugin/</code> (including the URSim simulation plugin). They are installed on the Preinstalled plugins page of the first-start wizard; skipping that page leaves them uninstalled, and you can install them later from the Plugins page. The default Profile loads the following two official base components:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — the Host kernel: sessions, tools, file access, model connections.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — the web interface you see.</li>
       </ul>
-      <p>In other words, a fresh install gives you a clean desktop app that can hold a conversation, read and write files and run commands; the plugin marketplace, expert teams, voice input, the task board, the code graph and so on <strong>are all yours to install</strong>. That is deliberate: what gets installed is your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
+      <p>In other words, a fresh install gives you a desktop app that can hold a conversation, read and write files and run commands; the 27 bundled plugins add the plugin marketplace, expert teams, voice input, the task board, the code graph and more when installed from the wizard's Preinstalled plugins page, and each can be enabled or disabled later. What gets installed remains your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
 
       <div class="callout">
-        An earlier edition of this manual carried a list of "the 35 plugins installed on this machine". That was a record taken from one particular machine, not the shipped state, and it has been removed. To see what is on your machine, use the methods below.
+        The bundled plugins are those listed in <code>plugin/manifest.json</code> of the installer: 27 packages, including the URSim simulation plugin. To see what is on your machine, use the methods below.
       </div>
 
       <h3>9.2 Three ways to install</h3>
@@ -551,7 +552,7 @@
     <section class="flow-block">
       <h2>Acknowledgements</h2>
       <p>This product is built on the upstream DeepSeek Harness and on the open-source community: Electron, Node.js, pnpm, Python, and the Cordis plugin system with its official bundle ecosystem. Thanks to the upstream maintainers and to everyone who contributed.</p>
-      <p>Third-party plugin authors ship their information with their own plugins; you can find it on the plugins page or in a marketplace listing. This manual no longer lists individual versions and authors, because that reflects your installation choices rather than the state the product ships in.</p>
+      <p>Third-party plugin authors ship their information with their own plugins; you can find it on the plugins page or in a marketplace listing. This manual does not list individual versions and authors: the bundled plugin set is listed in <code>plugin/manifest.json</code>, while what is installed on your machine depends on your choices during setup.</p>
       <p class="small">The manual is updated with each release. If something does not match the version you are running, please open an issue on GitHub or GitCode.</p>
     </section>
 

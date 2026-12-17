@@ -83,7 +83,7 @@
       <ul>
         <li><strong>1 · Was ist das</strong> – drei Schichten; im Alltag berühren Sie nur die oberste.</li>
         <li><strong>2 · Installation</strong> – welches Paket für welche Plattform, und wie es installiert wird.</li>
-        <li><strong>3 · Der erste Start</strong> – der Assistent in fünf Schritten und „Schließen ist nicht Beenden“.</li>
+        <li><strong>3 · Der erste Start</strong> – der Assistent in sechs Schritten und „Schließen ist nicht Beenden“.</li>
         <li><strong>4 · Die Hauptoberfläche</strong> – was die vier Bereiche jeweils steuern.</li>
         <li><strong>5 · Die erste Unterhaltung</strong> – wie Sie Ihre Anforderung klar formulieren.</li>
         <li><strong>6 · Das Tray-Menü</strong> – hier liegen alle systemweiten Zugänge.</li>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit fünf Schritten; Sie können jederzeit „Setup überspringen“ wählen. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seiten Plugin-Markt und Computer Use sind reine Einführungen ohne weitere interaktive Optionen.</p>
+      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computer Use, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 27 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt und 13 experimentelle Plugins werden standardmäßig aktiviert; beides lässt sich später ändern.</p>
 
       <table>
         <thead>
@@ -168,9 +168,10 @@
           <tr><td>2 Plugin-Markt</td><td>Stellt die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
           <tr><td>3 Fernsteuerung</td><td>Stellt die Agents-Anywhere-Handyverbindung vor; hier lässt sich die Fernsteuerung direkt ein- oder ausschalten</td><td>Entscheiden, ob aktiviert, dann „Weiter“ klicken</td></tr>
           <tr><td>4 Computer Use</td><td>Stellt die Computer-Use-Desktopsteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
-          <tr><td>5 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
+          <tr><td>5 Vorinstallierte Plugins</td><td>Installiert die 27 mitgelieferten Plugins im Assistenten mit Fortschritt und Vorstellung je Plugin; „Überspringen“ führt zur Wiederherstellung</td><td>„Plugins installieren“ klicken</td></tr>
+          <tr><td>6 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
-        <caption>Tabelle 2　Die fünf Seiten des Assistenten beim ersten Start.</caption>
+        <caption>Tabelle 2　Die sechs Seiten des Assistenten beim ersten Start.</caption>
       </table>
 
       <p>Danach öffnet sich die Hauptoberfläche. <strong>Das Fenster zu schließen bedeutet nicht, die Anwendung zu beenden</strong>: Standardmäßig wandert es nur ins Tray, Hintergrunddienst und laufende Aufgaben arbeiten weiter. Zum echten Beenden im Tray-Menü „Beenden“ wählen.</p>
@@ -320,15 +321,15 @@
       <h2>9. Plugins: Auslieferungszustand und Installation</h2>
 
       <h3>9.1 Was ab Werk enthalten ist</h3>
-      <p>Das Installationspaket <strong>enthält keine Drittanbieter-Plugins</strong>. Das beim ersten Start angelegte Standardprofil lädt nur zwei offizielle Grundkomponenten:</p>
+      <p>Das Installationspaket liefert 27 mitgelieferte Plugins in <code>plugin/</code> mit (einschließlich des URSim-Simulationsplugins). Sie werden auf der Seite „Vorinstallierte Plugins“ des ersten Einrichtungsassistenten installiert; wenn Sie diese Seite überspringen, werden sie nicht automatisch installiert, und Sie können sie später auf der Plugins-Seite installieren. Das beim ersten Start angelegte Standardprofil lädt die folgenden zwei offiziellen Grundkomponenten:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> – der Host-Kern: Sitzungen, Werkzeuge, Dateizugriff, Modellanbindung.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> – die Web-Oberfläche, die Sie sehen.</li>
       </ul>
-      <p>Nach der Installation erhalten Sie also eine saubere Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und vieles mehr <strong>müssen Sie selbst installieren</strong>. Das ist Absicht: Sie entscheiden, was hineinkommt, und bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
+      <p>Anders gesagt: Nach der Installation erhalten Sie eine Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; die 27 mitgelieferten Plugins ergänzen – sofern sie auf der Assistentenseite „Vorinstallierte Plugins“ installiert wurden – Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und mehr, und jedes lässt sich später aktivieren oder deaktivieren. Was installiert wird, bleibt Ihre Entscheidung; bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
 
       <div class="callout">
-        Eine frühere Fassung dieses Handbuchs enthielt eine Liste der „35 auf diesem Rechner installierten Plugins“. Das war eine Messung auf einem bestimmten Rechner, nicht der Auslieferungszustand, und ist gestrichen. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
+        Die mitgelieferten Plugins sind in <code>plugin/manifest.json</code> des Installationspakets aufgeführt: 27 Pakete, einschließlich des URSim-Simulationsplugins. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
       </div>
 
       <h3>9.2 Drei Installationswege</h3>
@@ -552,7 +553,7 @@
     <section class="flow-block">
       <h2>Danksagung</h2>
       <p>Dieses Produkt steht auf den Schultern von DeepSeek Harness und der Open-Source-Community: Electron, Node.js, pnpm, Python sowie dem Cordis-Plugin-System und dem offiziellen Bundle-Ökosystem. Dank an die Maintainer des Upstreams und alle Beitragenden.</p>
-      <p>Die Angaben zu den Autorinnen und Autoren von Drittanbieter-Plugins werden mit dem jeweiligen Plugin ausgeliefert und sind auf der Plugin-Seite oder in den Details des Plugin-Markts zu finden; dieses Handbuch listet keine konkreten Versionen und Namen mehr auf, denn das gehört zu Ihrer Installationsentscheidung und nicht zum Auslieferungszustand des Produkts.</p>
+      <p>Die Angaben zu den Autorinnen und Autoren von Drittanbieter-Plugins werden mit dem jeweiligen Plugin ausgeliefert und sind auf der Plugin-Seite oder in den Details des Plugin-Markts zu finden; dieses Handbuch listet keine konkreten Versionen und Namen auf: Die mitgelieferte Plugin-Auswahl steht in <code>plugin/manifest.json</code>, während die auf Ihrem Rechner installierten Plugins von Ihrer Auswahl im Assistenten abhängen.</p>
       <p class="small">Das Handbuch wird mit der Version aktualisiert. Wer Abweichungen zur aktuellen Version findet, meldet sie gern als Issue über GitHub / GitCode.</p>
 
     </section>

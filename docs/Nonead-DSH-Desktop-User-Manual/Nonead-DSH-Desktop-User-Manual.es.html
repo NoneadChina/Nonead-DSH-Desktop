@@ -83,7 +83,7 @@
       <ul>
         <li><strong>1 · Qué es esto</strong> — tres capas; en el día a día solo tocas la de arriba.</li>
         <li><strong>2 · Instalación</strong> — qué paquete corresponde a cada plataforma y cómo se instala.</li>
-        <li><strong>3 · Primera apertura</strong> — el asistente de cinco pasos y por qué «cerrar» no es «salir».</li>
+        <li><strong>3 · Primera apertura</strong> — el asistente de seis pasos y por qué «cerrar» no es «salir».</li>
         <li><strong>4 · La interfaz principal</strong> — qué gestiona cada una de las cuatro zonas.</li>
         <li><strong>5 · La primera conversación</strong> — cómo pedir las cosas con claridad.</li>
         <li><strong>6 · El menú de la bandeja</strong> — aquí están todos los accesos de nivel de sistema.</li>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. Primera apertura</h2>
-      <p>El primer arranque prepara automáticamente una configuración por defecto (un Profile llamado <code>desktop</code>) y arranca el servicio de interfaz en local. Verás primero un asistente de cinco pasos; puedes elegir «Omitir la configuración» en cualquier momento. La página «Control remoto» ofrece un interruptor para activar el control remoto; las páginas de mercado de plugins y Computer Use son introducciones sin más opciones interactivas.</p>
+      <p>El primer arranque prepara automáticamente una configuración por defecto (un Profile llamado <code>desktop</code>) y arranca el servicio de interfaz en local. Verás primero un asistente de seis pasos: bienvenida, mercado de plugins, control remoto, Computer Use, plugins preinstalados y recuperación. La página «Control remoto» ofrece un interruptor para activar el control remoto; la página «Plugins preinstalados» instala los 27 plugins incluidos dentro del asistente, con progreso e introducción de cada plugin, y «Omitir» avanza a recuperación sin instalar. Al completarlo, la barra lateral se ajusta a Iconos (Configuración → Coste → Pantalla) y se activan 13 plugins experimentales por defecto; estos ajustes se pueden cambiar más tarde.</p>
 
       <table>
         <thead>
@@ -168,9 +168,10 @@
           <tr><td>2 Mercado de complementos</td><td>Presenta los dos mercados incluidos, DSH Community Market y dshmarket</td><td>Pulsa «Continuar»</td></tr>
           <tr><td>3 Control remoto</td><td>Presenta la conexión por móvil de Agents Anywhere y aquí mismo se puede activar o desactivar el control remoto</td><td>Decide si lo activas y pulsa «Continuar»</td></tr>
           <tr><td>4 Computer Use</td><td>Presenta el control de escritorio Computer Use y sus permisos (leer capturas exige un modelo con entrada de imágenes)</td><td>Pulsa «Continuar»</td></tr>
-          <tr><td>5 Recuperación</td><td>Cómo entrar en el asistente de recuperación cuando un Profile no arranca</td><td>Nada que hacer ahora; está en el menú de la bandeja</td></tr>
+          <tr><td>5 Plugins preinstalados</td><td>Instala los 27 plugins incluidos en el asistente, con progreso y presentación de cada plugin; Omitir lleva a recuperación sin instalar</td><td>Pulsa «Instalar plugins»</td></tr>
+          <tr><td>6 Recuperación</td><td>Cómo entrar en el asistente de recuperación cuando un Profile no arranca</td><td>Nada que hacer ahora; está en el menú de la bandeja</td></tr>
         </tbody>
-        <caption>Tabla 2　Las cinco páginas del asistente de primer arranque.</caption>
+        <caption>Tabla 2　Las seis páginas del asistente de primer arranque.</caption>
       </table>
 
       <p>Al terminar el asistente entras en la interfaz principal. <strong>Cerrar la ventana no es salir de la aplicación</strong>: por defecto solo se recoge en la bandeja, mientras el servicio en segundo plano y las tareas en curso siguen funcionando. Para salir de verdad, usa «Salir» en el menú de la bandeja.</p>
@@ -319,15 +320,15 @@
       <h2>9. Complementos: qué viene de fábrica y cómo se instala</h2>
 
       <h3>9.1 Qué trae de fábrica</h3>
-      <p>El instalador <strong>no incluye ningún complemento de terceros</strong>. El Profile por defecto que se crea en el primer arranque solo carga dos componentes base oficiales:</p>
+      <p>El instalador incluye 27 plugins empaquetados en <code>plugin/</code> (incluido el plugin de simulación URSim). Se instalan en la página «Plugins preinstalados» del asistente de primer arranque; si omites esa página, no se instalan automáticamente y puedes instalarlos más tarde desde la página de plugins. El Profile por defecto creado en el primer arranque carga los dos componentes base oficiales siguientes:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — el núcleo del Host: sesiones, herramientas, acceso a archivos y conexión con los modelos.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — la interfaz web que ves.</li>
       </ul>
-      <p>Dicho de otro modo: recién instalado tienes una aplicación de escritorio limpia, capaz de conversar, leer y escribir archivos y ejecutar comandos; el mercado de plugins, los equipos de agentes, la entrada de voz, el tablero de tareas, el grafo de código y todo lo demás <strong>lo instalas tú</strong>. Es una decisión deliberada: tú decides qué entra, y cuando algo falla es fácil acotarlo a «lo último que instalé».</p>
+      <p>Dicho de otro modo: recién instalado tienes una aplicación de escritorio capaz de conversar, leer y escribir archivos y ejecutar comandos; los 27 plugins incluidos añaden el mercado de plugins, los equipos de expertos, la entrada de voz, el tablero de tareas, el grafo de código y mucho más cuando se instalan desde la página «Plugins preinstalados» del asistente, y cada uno se puede activar o desactivar más tarde. Lo que se instala sigue siendo decisión tuya, y cuando algo falla es fácil acotarlo a «lo último que instalé».</p>
 
       <div class="callout">
-        Una versión anterior de este manual incluía una lista de «35 complementos instalados en este equipo». Era la medición de una máquina concreta, no el estado de fábrica, y se ha retirado. Para ver qué tienes instalado, usa el método que sigue.
+        Los complementos incluidos se enumeran en <code>plugin/manifest.json</code> del instalador: 27 paquetes, incluido el complemento de simulación URSim. Para ver qué tienes instalado, usa el método que sigue.
       </div>
 
       <h3>9.2 Tres vías de instalación</h3>
@@ -554,7 +555,7 @@
     <section class="flow-block">
       <h2>Agradecimientos</h2>
       <p>Este producto se apoya en el DeepSeek Harness de origen y en la comunidad de código abierto: Electron, Node.js, pnpm, Python y el sistema de complementos Cordis con su ecosistema de bundles oficiales. Gracias a los responsables del proyecto original y a todas las personas que contribuyen.</p>
-      <p>Los datos de autoría de los complementos de terceros viajan con cada complemento y se consultan en la página de Complementos o en la ficha de cada uno en el mercado; este manual ya no enumera versiones y autores uno por uno, porque eso depende de lo que instales tú y no del estado de fábrica del producto.</p>
+      <p>Los datos de autoría de los complementos de terceros viajan con cada complemento y se consultan en la página de Complementos o en la ficha de cada uno en el mercado; este manual no enumera versiones y autores individuales: el conjunto de complementos incluidos figura en <code>plugin/manifest.json</code>, mientras que lo instalado en tu equipo depende de tus elecciones en el asistente.</p>
       <p class="small">El manual se actualiza con cada versión. Si encuentras algo que no coincide con la versión actual, abre un issue en GitHub / GitCode.</p>
 
     </section>

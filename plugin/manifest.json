@@ -1,6 +1,6 @@
 {
   "schema": "nonead-dsh-desktop/plugin-bundle/v4",
-  "count": 26,
+  "count": 27,
   "plugins": [
     {
       "name": "@linxin666/dsh-client-ui-git-graph",
@@ -13,8 +13,8 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.28",
-      "file": "linxin666-dsh-client-ui-task-board-0.4.28.tgz",
+      "version": "0.4.29",
+      "file": "linxin666-dsh-client-ui-task-board-0.4.29.tgz",
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
@@ -31,8 +31,8 @@
     },
     {
       "name": "@michengai/dsh-agency-agents",
-      "version": "1.4.9",
-      "file": "michengai-dsh-agency-agents-1.4.9.tgz",
+      "version": "1.5.0",
+      "file": "michengai-dsh-agency-agents-1.5.0.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
@@ -40,8 +40,8 @@
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.9.1",
-      "file": "michengai-dsh-archive-manager-1.9.1.tgz",
+      "version": "1.10.1",
+      "file": "michengai-dsh-archive-manager-1.10.1.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
@@ -58,8 +58,8 @@
     },
     {
       "name": "@michengai/dsh-skills-manager",
-      "version": "1.5.16",
-      "file": "michengai-dsh-skills-manager-1.5.16.tgz",
+      "version": "1.5.18",
+      "file": "michengai-dsh-skills-manager-1.5.18.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "技能管理：统一加载并安全管理本机 Agent 技能，支持从 GitHub 安装、预览更新与备份回退。适合把散落的技能收拢到一处维护。",
@@ -121,8 +121,8 @@
     },
     {
       "name": "dsh-context",
-      "version": "0.96.0",
-      "file": "dsh-context-0.96.0.tgz",
+      "version": "0.97.0",
+      "file": "dsh-context-0.97.0.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
@@ -130,8 +130,8 @@
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.118",
-      "file": "dsh-cost-meter-1.9.118.tgz",
+      "version": "1.9.120",
+      "file": "dsh-cost-meter-1.9.120.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查 16 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
@@ -184,8 +184,8 @@
     },
     {
       "name": "dsh-mcp-connector",
-      "version": "0.2.130",
-      "file": "dsh-mcp-connector-0.2.130.tgz",
+      "version": "0.2.131",
+      "file": "dsh-mcp-connector-0.2.131.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
@@ -193,8 +193,8 @@
     },
     {
       "name": "dsh-nonead-prompt-recall",
-      "version": "0.8.14",
-      "file": "dsh-nonead-prompt-recall-0.8.14.tgz",
+      "version": "0.8.15",
+      "file": "dsh-nonead-prompt-recall-0.8.15.tgz",
       "category": "integration",
       "author": "拓德科技",
       "description": "输入历史：空输入框按 ↑ 召回上一条指令，再按 ↑ 往前翻、↓ 往回走，按工作区保存且重启不丢。模型选择器旁还有改写按钮，可在保留 @ 引用的前提下优化草稿。",
@@ -202,12 +202,21 @@
     },
     {
       "name": "dsh-nonead-prompt-rewind",
-      "version": "0.6.9",
-      "file": "dsh-nonead-prompt-rewind-0.6.9.tgz",
+      "version": "0.6.10",
+      "file": "dsh-nonead-prompt-rewind-0.6.10.tgz",
       "category": "integration",
       "author": "拓德科技",
       "description": "对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。",
       "descriptionEn": "In-window conversation rewind with workspace file restore"
+    },
+    {
+      "name": "dsh-nonead-ursim",
+      "version": "0.3.24",
+      "file": "dsh-nonead-ursim-0.3.24.tgz",
+      "category": "robot",
+      "author": "拓德科技",
+      "description": "UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机。适合先把轨迹与逻辑跑通，再上真机执行。",
+      "descriptionEn": "UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware."
     },
     {
       "name": "dsh-ppt-master",

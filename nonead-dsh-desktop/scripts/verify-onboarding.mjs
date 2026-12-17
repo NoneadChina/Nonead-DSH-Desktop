@@ -1,7 +1,7 @@
 /** Exercise Desktop continuation in the actual official frontend and Loader, in a temporary home. */
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -18,6 +18,13 @@ const RENDERER_ACCESS_HEADER = 'x-dsh-desktop-renderer'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
 const webRoot = dirname(require.resolve('@deepseek-ai/dsh-web-frontend/dist/index.html'))
+const bundledPluginManifest = JSON.parse(readFileSync(join(root, '..', 'plugin', 'manifest.json'), 'utf8'))
+const bundledPlugins = bundledPluginManifest.plugins.map(plugin => ({
+  name: plugin.name, version: plugin.version, category: plugin.category, author: plugin.author,
+  description: plugin.description, descriptionEn: plugin.descriptionEn,
+}))
+const bundledCategories = new Set(bundledPlugins.map(plugin => plugin.category))
+let bundledProgress
 const home = mkdtempSync(join(tmpdir(), 'dsh-official-onboarding-'))
 const profiles = new NextProfiles(home)
 profiles.ensure('desktop')
@@ -37,6 +44,7 @@ const screenshots = join(root, '.nonead-dsh-desktop/verification')
 mkdirSync(screenshots, { recursive: true })
 let browser, page
 let required = true, accountPending = false, rejectDismiss = true, rejectSave = false, rejectRead = true
+let holdInstall = false, releaseInstall, rejectInstall = false, installRequests = 0, skippedBundled = 0
 const finishes = [], errors = []
 const selection = { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false,
   networkExposure: 'loopback', market: 'disabled',
@@ -62,9 +70,19 @@ try {
     return { required, accountPending, edition: 'next', profile: 'desktop',
       input: { ...selection, appVersion: '2.0.14-next', platform: 'darwin', profileName: 'desktop' } }
   })
-  await context.exposeFunction('__finishSetup', (profile, value) => {
+  await context.exposeFunction('__finishSetup', async (profile, value) => {
     if (rejectSave) { rejectSave = false; throw new Error('Fixture: could not save Profile') }
-    finishes.push({ profile, selection: value }); required = false; accountPending = value !== undefined
+    finishes.push({ profile, selection: value })
+    required = false; accountPending = value !== undefined
+  })
+  await context.exposeFunction('__desktopState', () => ({ bundledPlugins, bundledPluginProgress: bundledProgress }))
+  await context.exposeFunction('__desktopCommand', async command => {
+    if (command?.type === 'onboarding-skip-bundled') { skippedBundled += 1; return }
+    if (command?.type !== 'onboarding-install-bundled') throw new Error(`Fixture: unexpected desktop command ${String(command?.type)}`)
+    installRequests += 1
+    if (rejectInstall) { rejectInstall = false; throw new Error('Fixture: bundled install failed') }
+    if (holdInstall) await new Promise(resolve => { releaseInstall = resolve })
+    return { installed: bundledPlugins.map(plugin => plugin.name), failed: [] }
   })
   await context.exposeFunction('__dismissAccount', profile => {
     assert.equal(profile, 'desktop')
@@ -75,6 +93,7 @@ try {
     globalThis.dshDesktop = { protocolVersion: 1 }
     globalThis.dshDesktopBoot = { ready: () => globalThis.__boot(), failed: message => globalThis.__bootFailed(message) }
     globalThis.dshDesktopSetup = { read: () => globalThis.__readSetup(), finish: (profile, value) => globalThis.__finishSetup(profile, value), dismissAccount: profile => globalThis.__dismissAccount(profile) }
+    globalThis.desktopNext = { state: () => globalThis.__desktopState(), command: command => globalThis.__desktopCommand(command) }
   })
   page = await context.newPage(); page.setDefaultTimeout(20_000)
   page.on('pageerror', error => errors.push(error.stack ?? error.message))
@@ -157,6 +176,7 @@ try {
   assert.ok(backBounds.y >= mainBounds.y + mainBounds.height, 'Official Back navigation belongs below the content')
   await surface.locator('[data-page="1"]').waitFor()
   assert.match(await surface.locator('h1').innerText(), /用插件/)
+  assert.match(await surface.locator('.next-onboarding-market-title').innerText(), /插件市场 · 逛一逛，点一下，装好。/)
   assert.equal(await surface.locator('[role="switch"], [role="radio"]').count(), 0, 'The market page is an introduction with no choices')
   await page.screenshot({ path: join(screenshots, 'onboarding-official-market-macos.png') })
   await next()
@@ -178,23 +198,30 @@ try {
   assert.equal(await surface.locator('.next-onboarding-computer-list li').count(), 3, 'The Computer Use page lists the three kernel capabilities')
   assert.equal(await surface.locator('figure.next-onboarding-computer').count(), 1, 'The Computer Use page keeps its illustration')
   await page.screenshot({ path: join(screenshots, 'onboarding-official-computer-use.png') })
-  // The wizard has five pages (welcome, market, remote control, Computer Use, recovery), so
-  // advance until the final page offers to finish instead of assuming one more step.
-  // The footer animates while the page transitions, so drive it through the DOM: an actionability
-  // check can time out on a button that is mid-transition even though it is clickable.
-  for (let step = 0; step < 8; step += 1) {
-    const state = await page.evaluate(() => {
-      const scope = document.querySelector('[data-desktop-onboarding="desktop-extension"]')
-      const buttons = [...(scope?.querySelectorAll('button') ?? [])]
-      const label = item => (item.textContent ?? '').trim()
-      const finish = buttons.some(item => ['完成并开始', 'Finish and start'].includes(label(item)))
-      const next = buttons.find(item => ['下一步', 'Continue'].includes(label(item)))
-      if (!finish && next && !next.disabled) next.click()
-      return { finish, clicked: !finish && next !== undefined }
-    })
-    if (state.finish) break
-    await page.waitForTimeout(400)
-  }
+  await next()
+  await surface.locator('[data-page="4"]').waitFor()
+  assert.match(await surface.locator('h1').innerText(), /这些插件/)
+  assert.equal(await surface.locator('.next-onboarding-recovery-title small').innerText(), String(bundledPlugins.length), 'The bundled page carries the shipped plugin count')
+  assert.equal(await surface.locator('.next-onboarding-categories li').count(), bundledCategories.size, 'The bundled page lists the categories actually shipped')
+  assert.match(await surface.locator('.next-onboarding-categories').innerText(), /7/, 'The workspace category count comes from the manifest')
+  await settleAnimations()
+  await page.screenshot({ path: join(screenshots, 'onboarding-official-bundled.png') })
+  rejectInstall = true
+  await press(['安装插件', 'Install plugins'])
+  await surface.getByRole('alert').filter({ hasText: 'bundled install failed' }).waitFor()
+  assert.equal(await surface.locator('[data-page]').getAttribute('data-page'), '4', 'A failed bundled install stays on the bundled page')
+  bundledProgress = { done: 3, total: bundledPlugins.length, current: bundledPlugins[2].name }
+  holdInstall = true
+  await press(['安装插件', 'Install plugins'])
+  await surface.locator('.next-onboarding-installing').waitFor()
+  await surface.locator('.next-onboarding-installing-name').filter({ hasText: bundledPlugins[2].name }).waitFor()
+  assert.equal(await surface.locator('.next-onboarding-installing-count').innerText(), `3/${bundledPlugins.length}`)
+  await page.screenshot({ path: join(screenshots, 'onboarding-official-installing.png') })
+  holdInstall = false
+  releaseInstall?.()
+  await surface.locator('[data-page="5"]').waitFor()
+  assert.equal(installRequests, 2, 'A failed bundled install can be retried')
+  assert.match(await surface.locator('h1').innerText(), /遇到问题/)
   await settleAnimations()
   await page.screenshot({ path: join(screenshots, 'onboarding-official-recovery.png') })
   rejectSave = true
@@ -225,7 +252,22 @@ try {
   await surface.getByRole('button', { name: '暂时跳过', exact: true }).click()
   await surface.waitFor({ state: 'hidden' })
   assert.equal(accountPending, false)
-  assert.equal(await page.locator('#root').evaluate(element => element.inert), false)
+  await page.waitForFunction(() => document.getElementById('root')?.inert === false)
+  const installRequestsBeforeSkip = installRequests
+  required = true
+  await open()
+  for (let step = 0; step < 4; step += 1) await next()
+  await surface.locator('[data-page="4"]').waitFor()
+  await skip()
+  await surface.locator('[data-page="5"]').waitFor()
+  assert.match(await surface.locator('h1').innerText(), /遇到问题/)
+  assert.equal(installRequests, installRequestsBeforeSkip, 'Skipping the bundled page must not install plugins')
+  assert.equal(finishes.length, 1, 'Skipping a wizard page does not finish onboarding')
+  await page.waitForTimeout(300)
+  assert.equal(skippedBundled, 1, 'Skipping the bundled page tells the host to cancel a pending install')
+  await skip()
+  await surface.waitFor({ state: 'hidden' })
+  assert.equal(finishes.at(-1).selection, undefined)
   required = true
   await open(); await next()
   await page.setViewportSize({ width: 680, height: 560 })
@@ -238,8 +280,9 @@ try {
   await next(); await skip()
   await surface.waitFor({ state: 'hidden' })
   assert.equal(finishes.at(-1).selection, undefined)
+  assert.equal(skippedBundled, 1)
   assert.deepEqual(errors, [])
-  console.log(`Original Next onboarding passed inside the official surface: independent native eligibility, official progress ${officialPending ? 'unfinished' : 'completed'}, state-read and save retries, five pages, remote control switch defaulting off and saved on finish, artwork, back navigation, skip, completion, inert cleanup, and no repeat.`)
+  console.log(`Original Next onboarding passed inside the official surface: independent native eligibility, official progress ${officialPending ? 'unfinished' : 'completed'}, state-read and save retries, six pages, bundled plugin categories, in-page install progress, install retry, recovery after install, bundled skip without install, remote control switch defaulting off and saved on finish, artwork, back navigation, completion, inert cleanup, and no repeat.`)
 } catch (error) {
   console.error(errors)
   if (page) { console.error(await page.locator('body').innerText()); await page.screenshot({ path: join(screenshots, 'onboarding-failure.png') }).catch(() => {}) }

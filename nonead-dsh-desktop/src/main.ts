@@ -135,11 +135,17 @@ let recoveryNotice: NonNullable<DesktopState['recovery']>['notice']
 /** The startup failure that forced recovery mode, if any. */
 let startupFailure: unknown = earlyStartupFailure
 let recoveryStopping: Promise<void> | undefined
-let recoveryRequest: Promise<void> | undefined
+let recoveryRequest: Promise<unknown> | undefined
 let pendingSettings: DesktopSettingsPage | undefined
 let quitting = false
 let onboarding = false
 let onboardingSurfaceActive = false
+interface BundledPluginInstall {
+  readonly profile: string
+  readonly controller: AbortController
+  done: Promise<InstalledBundledPlugins | undefined>
+}
+let bundledPluginInstall: BundledPluginInstall | undefined
 let relaunch: string[] | undefined
 /** Link waiting for the application or the page to become ready; one request at a time. */
 let pendingDeepLink: DesktopDeepLink | undefined
@@ -230,12 +236,13 @@ const runtime = new NextDesktopRuntime({
  * Install the plugins shipped with this application into the selected Profile. The setup
  * wizard is finished at this point and a plugin problem must not block the first launch.
  */
-async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins | undefined> {
+async function installBundledProfilePlugins(signal?: AbortSignal): Promise<InstalledBundledPlugins | undefined> {
   const manifest = readBundledPlugins(join(bundledPluginsDir, 'manifest.json'))
   if (manifest.count === 0) {
     runtime.diagnostics.append(`bundled plugins: ${manifest.issue ?? 'none shipped'}`, 'warn')
     return undefined
   }
+  runtime.bundledPluginProgress = undefined
   try {
     const report = await installBundledPlugins({
       pluginDir: bundledPluginsDir,
@@ -244,7 +251,11 @@ async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins |
       profileDir: runtime.profiles.directory(runtime.selected),
       homeDir: home,
       cwd: root,
-      onProgress: (message) => { runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug') },
+      ...(signal === undefined ? {} : { signal }),
+      onProgress: (message, progress) => {
+        runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug')
+        if (progress !== undefined) runtime.bundledPluginProgress = progress
+      },
     })
     runtime.diagnostics.append(`bundled plugins installed: ${String(report.installed.length)}/${String(manifest.count)}`)
     for (const failure of report.failed) {
@@ -252,8 +263,10 @@ async function installBundledProfilePlugins(): Promise<InstalledBundledPlugins |
     }
     return report
   } catch (error) {
-    runtime.diagnostics.append(`bundled plugin installation failed: ${error instanceof Error ? error.message : String(error)}`, 'warn')
+    runtime.diagnostics.append(`bundled plugin installation ${signal?.aborted === true ? 'cancelled' : 'failed'}: ${error instanceof Error ? error.message : String(error)}`, 'warn')
     return undefined
+  } finally {
+    runtime.bundledPluginProgress = undefined
   }
 }
 const platformLogin = new PlatformLoginWindow({
@@ -996,7 +1009,7 @@ async function showShellMessage(message: string): Promise<void> {
   await (owner === undefined ? dialog.showMessageBox(options) : dialog.showMessageBox(owner, options))
 }
 
-async function command(value: unknown, source: 'app' | 'shell' | 'native' = 'app'): Promise<void> {
+async function command(value: unknown, source: 'app' | 'shell' | 'native' = 'app'): Promise<unknown> {
   if (!value || typeof value !== 'object' || !('type' in value)) throw new Error('Invalid Next command')
   const input = value as Record<string, unknown>
   const type = input.type
@@ -1014,12 +1027,16 @@ async function command(value: unknown, source: 'app' | 'shell' | 'native' = 'app
   return loggedCommand(input, type, source)
 }
 
-async function loggedCommand(input: Record<string, unknown>, type: string, source: 'app' | 'shell' | 'native'): Promise<void> {
+async function loggedCommand(input: Record<string, unknown>, type: string, source: 'app' | 'shell' | 'native'): Promise<unknown> {
   const end = runtime.diagnostics.operation('electron.commands', type, { caller: source }, true)
-  try { await performCommand(input, type, source); end() } catch (error) { end(error); throw error }
+  try {
+    const result = await performCommand(input, type, source)
+    end()
+    return result
+  } catch (error) { end(error); throw error }
 }
 
-async function performCommand(input: Record<string, unknown>, type: string, source: 'app' | 'shell' | 'native'): Promise<void> {
+async function performCommand(input: Record<string, unknown>, type: string, source: 'app' | 'shell' | 'native'): Promise<unknown> {
   if (type === 'controls') {
     if (input.page !== undefined && (typeof input.page !== 'string' || !['general', 'profiles', 'create-profile', 'tools', 'recovery', 'permissions'].includes(input.page))) throw new Error('Invalid controls page')
     openControls(input.page as Parameters<typeof openControls>[0]); return
@@ -1062,31 +1079,53 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
     }
     return
   }
+  if (type === 'onboarding-skip-bundled') {
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    const install = bundledPluginInstall
+    if (install !== undefined) {
+      install.controller.abort()
+      await install.done.catch(() => {})
+    }
+    return
+  }
+  if (type === 'onboarding-install-bundled') {
+    if (runtime.busy || quitting) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    if (bundledPluginInstall !== undefined) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
+    const controller = new AbortController()
+    const install: BundledPluginInstall = { profile: runtime.selected, controller, done: Promise.resolve(undefined) }
+    bundledPluginInstall = install
+    runtime.busy = true; native.refresh()
+    install.done = (async () => {
+      try {
+        return await installBundledProfilePlugins(controller.signal)
+      } finally {
+        if (bundledPluginInstall === install) bundledPluginInstall = undefined
+        runtime.busy = false; native.refresh()
+      }
+    })()
+    return await install.done
+  }
+  if (type === 'onboarding-complete' || type === 'onboarding-skip') {
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    let install = bundledPluginInstall
+    while (install !== undefined) {
+      install.controller.abort()
+      await install.done.catch(() => {})
+      install = bundledPluginInstall
+    }
+  }
   if (runtime.busy || quitting) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
   runtime.busy = true; native.refresh()
   try {
     if (type === 'onboarding-complete' || type === 'onboarding-skip') {
       if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
-      let bundledReport: InstalledBundledPlugins | undefined
       await runtime.restart(async () => {
         runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete'
           ? { features: input.features } : undefined)
         onboarding = false
-        // Only a completed wizard installs the bundled plugins; skipping it leaves the
-        // Profile exactly as the user found it.
-        if (type === 'onboarding-complete') bundledReport = await installBundledProfilePlugins()
       })
       await reloadMain()
-      if (bundledReport !== undefined && bundledReport.failed.length > 0) {
-        const detail = bundledReport.failed.map(failure => `${failure.name}\n  ${failure.error}`).join('\n\n').slice(0, 3000)
-        void dialog.showMessageBox({
-          type: 'warning',
-          title: t('部分内置插件未安装', 'Some bundled plugins were not installed'),
-          message: t(`已安装 ${String(bundledReport.installed.length)} 个，失败 ${String(bundledReport.failed.length)} 个`,
-            `${String(bundledReport.installed.length)} installed, ${String(bundledReport.failed.length)} failed`),
-          detail,
-        })
-      }
       return
     }
     if (type === 'restart-onboarding') {

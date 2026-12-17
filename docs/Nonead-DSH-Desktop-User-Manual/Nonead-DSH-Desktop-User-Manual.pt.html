@@ -83,7 +83,7 @@
       <ul>
         <li><strong>Um · O que é isto</strong> — três camadas; no dia a dia você só toca na de cima.</li>
         <li><strong>Dois · Instalação</strong> — qual pacote pegar em cada plataforma e como instalar.</li>
-        <li><strong>Três · Primeira abertura</strong> — o assistente de cinco passos e o fato de «fechar não é sair».</li>
+        <li><strong>Três · Primeira abertura</strong> — o assistente de seis passos e o fato de «fechar não é sair».</li>
         <li><strong>Quatro · Visão geral da tela principal</strong> — o que cada uma das quatro áreas controla.</li>
         <li><strong>Cinco · Primeira conversa</strong> — como dizer o pedido com clareza.</li>
         <li><strong>Seis · Menu da bandeja</strong> — as entradas de nível de sistema ficam todas aqui.</li>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>Três, a primeira abertura</h2>
-      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de cinco passos; pode escolher «Pular configuração» a qualquer momento. As páginas de mercado de plugins, conexão remota e Computer Use são introduções sem opções interativas.</p>
+      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de seis passos: boas-vindas, mercado de plugins, conexão remota, Computer Use, plugins pré-instalados e recuperação. A página de conexão remota oferece o controle para ativá-la; a página de plugins pré-instalados instala os 27 plugins incluídos dentro do assistente, com progresso e apresentação de cada plugin, e Pular avança para a recuperação sem instalar. Ao concluir, o layout da barra lateral é definido como Ícones em Configurações → Custo → Exibição e 13 plugins experimentais são ativados por padrão; essas opções podem ser alteradas depois.</p>
 
       <table>
         <thead>
@@ -168,9 +168,10 @@
           <tr><td>2 Mercado de plug-ins</td><td>Apresenta os dois mercados incluídos, DSH Community Market e dshmarket</td><td>Clique em «Continuar»</td></tr>
           <tr><td>3 Conexão remota</td><td>Apresenta a «Conexão remota» integrada do kernel para continuar a conversa pelo celular, tablet ou outro computador</td><td>Clique em «Continuar»</td></tr>
           <tr><td>4 Computer Use</td><td>Apresenta o controle de desktop Computer Use e as permissões (ler capturas exige um modelo com entrada de imagens)</td><td>Clique em «Continuar»</td></tr>
-          <tr><td>5 Recuperação</td><td>Como entrar no assistente de recuperação quando um Profile não inicia</td><td>Nada a fazer agora; fica no menu da bandeja</td></tr>
+          <tr><td>5 Plugins pré-instalados</td><td>Instala os 27 plugins incluídos no assistente, com progresso e apresentação de cada plugin; Pular avança para a recuperação sem instalar</td><td>Clique em «Instalar plugins»</td></tr>
+          <tr><td>6 Recuperação</td><td>Como entrar no assistente de recuperação quando um Profile não inicia</td><td>Nada a fazer agora; fica no menu da bandeja</td></tr>
         </tbody>
-        <caption>Tabela 2　As cinco páginas do assistente de primeira execução.</caption>
+        <caption>Tabela 2　As seis páginas do assistente de primeira execução.</caption>
       </table>
 
       <p>Ao concluir o assistente você entra na tela principal. <strong>Fechar a janela não é sair do aplicativo</strong>: por padrão, fechar apenas recolhe a janela para a bandeja, e o serviço em segundo plano e as tarefas em andamento continuam rodando; para sair de verdade, use «Sair» no menu da bandeja.</p>
@@ -319,15 +320,15 @@
       <h2>Nove, plugins: estado de fábrica e como instalar</h2>
 
       <h3>9.1 O que vem de fábrica</h3>
-      <p>O pacote de instalação <strong>não vem com nenhum plugin de terceiros</strong>. O Profile padrão criado no primeiro início carrega apenas dois componentes oficiais de base:</p>
+      <p>O pacote de instalação inclui 27 plugins empacotados em <code>plugin/</code> (incluindo o plugin de simulação URSim). Eles são instalados na página «Plugins pré-instalados» do assistente de primeira execução; se você pular essa página, eles não serão instalados automaticamente e poderão ser instalados depois na página de plugins. O Profile padrão criado no primeiro início carrega os dois componentes oficiais de base a seguir:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — o núcleo do Host: sessões, ferramentas, acesso a arquivos e conexão com modelos.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — a interface web que você vê.</li>
       </ul>
-      <p>Ou seja, logo depois de instalar você tem um aplicativo desktop limpo, que conversa, lê e escreve arquivos e executa comandos; mercado de plugins, equipes de especialistas, entrada de voz, quadro de tarefas, grafo de código e companhia <strong>precisam ser instalados por você</strong>. Isso é intencional: o que instalar é decisão sua, e quando algo dá errado fica fácil apontar «o último que instalei».</p>
+      <p>Ou seja, logo depois de instalar você tem um aplicativo desktop que conversa, lê e escreve arquivos e executa comandos; os 27 plugins incluídos acrescentam mercado de plugins, equipes de especialistas, entrada de voz, quadro de tarefas, grafo de código e mais quando instalados pela página «Plugins pré-instalados» do assistente, e cada um pode ser ativado ou desativado depois. O que instalar continua sendo decisão sua, e quando algo dá errado fica fácil apontar «o último que instalei».</p>
 
       <div class="callout">
-        A versão anterior deste manual trazia uma lista de «35 plugins instalados nesta máquina». Era o registro de uma máquina específica, não o estado de fábrica, e foi removida. Para ver o que está instalado na sua, use o método abaixo.
+        Os plugins incluídos são os listados em <code>plugin/manifest.json</code> do instalador: 27 pacotes, incluindo o plugin de simulação URSim. Para ver o que está instalado na sua, use o método abaixo.
       </div>
 
       <h3>9.2 Os três caminhos de instalação</h3>
@@ -551,7 +552,7 @@
     <section class="flow-block acknowledgement">
       <h2>Agradecimentos</h2>
       <p>Este produto é construído sobre o upstream DeepSeek Harness e a comunidade de código aberto: Electron, Node.js, pnpm, Python, além do sistema de plugins Cordis e do ecossistema de bundles oficiais. Agradecemos aos mantenedores do upstream e a todos os contribuidores.</p>
-      <p>As informações dos autores de plugins de terceiros acompanham cada plugin e podem ser vistas na página de plug-ins ou nos detalhes do mercado de plugins; este manual não lista mais versões e autores um por um, porque isso faz parte da sua escolha de instalação e não do estado de fábrica do produto.</p>
+      <p>As informações dos autores de plugins de terceiros acompanham cada plugin e podem ser vistas na página de plugins ou nos detalhes do mercado de plugins; este manual não lista versões e autores individuais: o conjunto de plugins incluídos está em <code>plugin/manifest.json</code>, enquanto o que está instalado na sua máquina depende das suas escolhas no assistente.</p>
       <p class="small">O manual é atualizado junto com as versões. Se encontrar algo que não corresponde à versão atual, abra um issue no GitHub / GitCode.</p>
     </section>
 

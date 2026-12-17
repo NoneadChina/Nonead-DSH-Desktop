@@ -156,8 +156,10 @@ async function addPlugins(options: InstallBundledPluginsOptions, specs: readonly
     env: { ELECTRON_RUN_AS_NODE: '1' },
     outputBytes: 64 * 1024,
     lockWaitMs: 300_000,
-    // A single plugin must never hang the wizard: bound each add, then report it as failed.
-    signal: options.signal ?? AbortSignal.timeout(180_000),
+    // A single plugin must never hang the wizard; an explicit cancellation still wins.
+    signal: options.signal === undefined
+      ? AbortSignal.timeout(180_000)
+      : AbortSignal.any([options.signal, AbortSignal.timeout(180_000)]),
     onOutput: (text) => {
       chunks.push(text)
       const tail = text.trim()
@@ -240,6 +242,7 @@ export async function installBundledPlugins(options: InstallBundledPluginsOption
         failed.push({ name: entry.name, error: single.output || `exit ${String(single.exitCode)} but the Profile was not updated` })
       }
     } catch (error) {
+      if (options.signal?.aborted === true) throw error
       failed.push({ name: entry.name, error: error instanceof Error ? error.message : String(error) })
     }
     options.onProgress?.(`${entry.name} handled`, { done: index + 1, total: entries.length, current: entry.name })

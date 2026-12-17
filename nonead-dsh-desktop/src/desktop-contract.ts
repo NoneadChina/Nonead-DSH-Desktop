@@ -112,6 +112,8 @@ export type DesktopCommand =
   | { type: 'recovery-action'; action: string; id?: string }
   | ({ type: 'onboarding-complete'; profile: string } & OnboardingChoices)
   | { type: 'onboarding-skip'; profile: string }
+  | { type: 'onboarding-install-bundled'; profile: string }
+  | { type: 'onboarding-skip-bundled'; profile: string }
   | { type: 'open-browser-url' | 'copy-browser-url'; url: string }
   | { type: 'create' | 'switch' | 'delete'; name: string }
   | { type: 'features'; features: Features }
@@ -131,7 +133,7 @@ export interface DesktopBridge {
   onDeepLink?(listener: (link: DesktopDeepLink) => void): () => void
   state(): Promise<DesktopState>
   browserLinks(): Promise<DesktopBrowserLinks>
-  command(command: DesktopCommand): Promise<void>
+  command(command: DesktopCommand): Promise<unknown>
 }
 
 declare global { interface Window { desktopNext?: DesktopBridge } }
