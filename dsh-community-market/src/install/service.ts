@@ -43,6 +43,7 @@ const DESKTOP_BUILT_IN_BUNDLES = new Set([
   ...BLOCKED_PRODUCT_PACKAGES,
   'dshmarket',
   '@agents-anywhere/dsh-bridge-next',
+  '@agents-anywhere/dsh-agent-bridge',
 ])
 /** DeepSeek's own packages are official plugins whatever the manager's catalog flags say. */
 const OFFICIAL_SCOPE = '@deepseek-ai/'

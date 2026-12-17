@@ -105,6 +105,10 @@ it('retains native prebuilds and Office engines for every architecture of a univ
   expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-darwin-x64/program/soffice', universal)).toBeUndefined()
   expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-win32-x64/bin/libreoffice-kit.exe', universal)).toBe('LibreOffice other platform')
   expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit/lib/cli.js', universal)).toBeUndefined()
+  expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk-win32-x64/package.json', universal)).toBe('Claude Agent SDK platform binary')
+  expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk-darwin-arm64/package.json', universal)).toBe('Claude Agent SDK platform binary')
+  expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk-darwin-x64/package.json', universal)).toBe('Claude Agent SDK platform binary')
+  expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk/package.json', universal)).toBeUndefined()
 })
 
 it('keeps every other platform file and unrecognized asset', () => {

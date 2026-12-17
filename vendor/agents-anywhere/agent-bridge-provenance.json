@@ -1,0 +1,10 @@
+{
+  "name": "@agents-anywhere/dsh-agent-bridge",
+  "version": "1.2.1",
+  "source": "https://registry.npmjs.org/@agents-anywhere/dsh-agent-bridge/-/dsh-agent-bridge-1.2.1.tgz",
+  "repository": "https://github.com/anywhere-labs/dsh-agent-bridge.git",
+  "artifact": "agents-anywhere-dsh-agent-bridge-1.2.1.tgz",
+  "sha256": "3be6e2817268902bd4c5da9e3a5ba1640d51651e988318156f16e15997f98f4d",
+  "integrity": "sha512-bSMRTx7wSUr5VH5imPtH3ihc7NzXuM2EHcERsugLtL4h1iB01ZNoHiZU21pZ4D92mCJL2PSpirchsZzKjuKdkw==",
+  "pinnedReason": "Vendored verbatim from npm (npm pack @agents-anywhere/dsh-agent-bridge@1.2.1) so AA v3 Connector has a stable Agents Anywhere bridge alongside the pinned AA v2 bridge-next package."
+}
