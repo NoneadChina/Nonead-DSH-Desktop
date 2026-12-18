@@ -840,7 +840,7 @@ it('installs bundled plugins from the wizard page and can cancel them when the p
 
     const installing = command(sender, { type: 'onboarding-install-bundled', profile: 'desktop' })
     await vi.waitFor(() => expect(install).toHaveBeenCalledOnce())
-    expect(install.mock.calls[0]![0].manifest.count).toBe(27)
+    expect(install.mock.calls[0]![0].manifest.count).toBe(25)
     progress?.('installing', { done: 2, total: 26, current: '@example/plugin' })
     await vi.waitFor(() => expect(readState().bundledPluginProgress).toEqual({ done: 2, total: 26, current: '@example/plugin' }))
     expect(readState().busy).toBe(true)

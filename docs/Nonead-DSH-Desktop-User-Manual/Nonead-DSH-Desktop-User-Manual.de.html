@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computer Use, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 27 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt und 13 experimentelle Plugins werden standardmäßig aktiviert; beides lässt sich später ändern.</p>
+      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computer Use, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 25 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt und 13 experimentelle Plugins werden standardmäßig aktiviert; beides lässt sich später ändern.</p>
 
       <table>
         <thead>
@@ -168,7 +168,7 @@
           <tr><td>2 Plugin-Markt</td><td>Stellt die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
           <tr><td>3 Fernsteuerung</td><td>Stellt die Agents-Anywhere-Handyverbindung vor; hier lässt sich die Fernsteuerung direkt ein- oder ausschalten</td><td>Entscheiden, ob aktiviert, dann „Weiter“ klicken</td></tr>
           <tr><td>4 Computer Use</td><td>Stellt die Computer-Use-Desktopsteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
-          <tr><td>5 Vorinstallierte Plugins</td><td>Installiert die 27 mitgelieferten Plugins im Assistenten mit Fortschritt und Vorstellung je Plugin; „Überspringen“ führt zur Wiederherstellung</td><td>„Plugins installieren“ klicken</td></tr>
+          <tr><td>5 Vorinstallierte Plugins</td><td>Installiert die 25 mitgelieferten Plugins im Assistenten mit Fortschritt und Vorstellung je Plugin; „Überspringen“ führt zur Wiederherstellung</td><td>„Plugins installieren“ klicken</td></tr>
           <tr><td>6 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
         <caption>Tabelle 2　Die sechs Seiten des Assistenten beim ersten Start.</caption>
@@ -321,15 +321,15 @@
       <h2>9. Plugins: Auslieferungszustand und Installation</h2>
 
       <h3>9.1 Was ab Werk enthalten ist</h3>
-      <p>Das Installationspaket liefert 27 mitgelieferte Plugins in <code>plugin/</code> mit (einschließlich des URSim-Simulationsplugins). Sie werden auf der Seite „Vorinstallierte Plugins“ des ersten Einrichtungsassistenten installiert; wenn Sie diese Seite überspringen, werden sie nicht automatisch installiert, und Sie können sie später auf der Plugins-Seite installieren. Das beim ersten Start angelegte Standardprofil lädt die folgenden zwei offiziellen Grundkomponenten:</p>
+      <p>Das Installationspaket liefert 25 mitgelieferte Plugins in <code>plugin/</code> mit (einschließlich des URSim-Simulationsplugins). Sie werden auf der Seite „Vorinstallierte Plugins“ des ersten Einrichtungsassistenten installiert; wenn Sie diese Seite überspringen, werden sie nicht automatisch installiert, und Sie können sie später auf der Plugins-Seite installieren. Das beim ersten Start angelegte Standardprofil lädt die folgenden zwei offiziellen Grundkomponenten:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> – der Host-Kern: Sitzungen, Werkzeuge, Dateizugriff, Modellanbindung.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> – die Web-Oberfläche, die Sie sehen.</li>
       </ul>
-      <p>Anders gesagt: Nach der Installation erhalten Sie eine Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; die 27 mitgelieferten Plugins ergänzen – sofern sie auf der Assistentenseite „Vorinstallierte Plugins“ installiert wurden – Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und mehr, und jedes lässt sich später aktivieren oder deaktivieren. Was installiert wird, bleibt Ihre Entscheidung; bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
+      <p>Anders gesagt: Nach der Installation erhalten Sie eine Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; die 25 mitgelieferten Plugins ergänzen – sofern sie auf der Assistentenseite „Vorinstallierte Plugins“ installiert wurden – Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und mehr, und jedes lässt sich später aktivieren oder deaktivieren. Was installiert wird, bleibt Ihre Entscheidung; bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
 
       <div class="callout">
-        Die mitgelieferten Plugins sind in <code>plugin/manifest.json</code> des Installationspakets aufgeführt: 27 Pakete, einschließlich des URSim-Simulationsplugins. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
+        Die mitgelieferten Plugins sind in <code>plugin/manifest.json</code> des Installationspakets aufgeführt: 25 Pakete, einschließlich des URSim-Simulationsplugins. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
       </div>
 
       <h3>9.2 Drei Installationswege</h3>

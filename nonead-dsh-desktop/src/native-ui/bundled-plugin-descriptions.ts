@@ -194,16 +194,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Навыки GitHub-процессов: семантика GitHub-процессов в стиле OpenAI Codex адаптирована к нескольким провайдерам DSH, механизмам одобрения и загрузке навыков по требованию — для аккуратной работы с issue, PR и Actions.',
     pt: 'Habilidades de fluxo de trabalho do GitHub: adapta a semântica do fluxo GitHub do OpenAI Codex aos vários provedores, mecanismos de aprovação e carregamento de habilidades sob demanda do DSH; para lidar com issues, PRs e Actions com mais rigor.',
   },
-  'dsh-markitdown': {
-    zh: '文档转 Markdown：调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址统一转成模型可读的 Markdown。适合在读取任何非文本文件之前先转换。',
-    en: 'Document to Markdown: calls Microsoft MarkItDown to turn PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB or a URL into model-readable Markdown; convert before reading any non-text file.',
-    ja: '文書を Markdown へ：Microsoft MarkItDown を呼び出し、PDF、Word、Excel、PowerPoint、HTML、CSV、EPUB、URL をモデルが読める Markdown に変換。テキスト以外のファイルを読む前に使うと効果的です。',
-    es: 'Documentos a Markdown: llama a Microsoft MarkItDown para convertir PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB o una URL en Markdown legible por el modelo; convierte antes de leer cualquier archivo no textual.',
-    fr: 'Documents vers Markdown : appelle Microsoft MarkItDown pour convertir PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB ou URL en Markdown lisible par le modèle — à utiliser avant toute lecture de fichier non texte.',
-    de: 'Dokumente zu Markdown: ruft Microsoft MarkItDown auf und macht aus PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB oder URL für das Modell lesbares Markdown – vor dem Lesen jeder Nicht-Textdatei einsetzen.',
-    ru: 'Документы в Markdown: вызывает Microsoft MarkItDown и превращает PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB или URL в читаемый моделью Markdown — удобно перед чтением любых нетекстовых файлов.',
-    pt: 'Documentos para Markdown: chama o Microsoft MarkItDown para converter PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB ou uma URL em Markdown legível pelo modelo; converta antes de ler qualquer arquivo não textual.',
-  },
   'dsh-mcp-connector': {
     zh: 'MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。',
     en: 'MCP connector: a marketplace of hundreds of connectors with unified authorization, cross-connection tool search and connection troubleshooting; supports OAuth, API keys and HTTP/stdio — for connecting enterprise data.',
@@ -213,16 +203,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     de: 'MCP-Connector: Marktplatz mit Hunderten von Konnektoren, einheitlicher Autorisierung, toolübergreifender Suche und Fehlerdiagnose; unterstützt OAuth, API-Schlüssel und HTTP/stdio – für Unternehmensdaten.',
     ru: 'Коннектор MCP: маркетплейс сотен коннекторов с единой авторизацией, поиском инструментов по всем подключениям и диагностикой соединений; поддерживает OAuth, ключи API и HTTP/stdio — для корпоративных данных.',
     pt: 'Conector MCP: marketplace com centenas de conectores, autorização unificada, busca de ferramentas entre conexões e diagnóstico de problemas; suporta OAuth, chaves de API e HTTP/stdio — para conectar dados corporativos.',
-  },
-  'dsh-nonead-prompt-recall': {
-    zh: '输入历史：空输入框按 ↑ 召回上一条指令，再按 ↑ 往前翻、↓ 往回走，按工作区保存且重启不丢。模型选择器旁还有改写按钮，可在保留 @ 引用的前提下优化草稿。',
-    en: 'Composer history: press ↑ in an empty input to recall the previous prompt, ↑ again for older ones and ↓ to walk back; saved per workspace and preserved across restarts. A sparkle button next to the model selector rewrites the draft while keeping @ references.',
-    ja: '入力履歴：空の入力欄で ↑ を押すと前の指示を呼び出し、さらに ↑ で過去へ、↓ で戻れます。ワークスペースごとに保存され再起動後も保持。モデル選択の横の書き換えボタンで、@ 参照を保ったまま下書きを磨けます。',
-    es: 'Historial de entrada: pulsa ↑ en el campo vacío para recuperar la instrucción anterior; ↑ de nuevo para ir más atrás y ↓ para retroceder; se guarda por espacio de trabajo y sobrevive a reinicios. Un botón junto al selector de modelo reescribe el borrador conservando las referencias @.',
-    fr: 'Historique de saisie : appuyez sur ↑ dans un champ vide pour rappeler l’instruction précédente, ↑ encore pour remonter, ↓ pour revenir ; conservé par espace de travail et après redémarrage. Un bouton près du sélecteur de modèle réécrit le brouillon en conservant les références @.',
-    de: 'Eingabeverlauf: Mit ↑ im leeren Feld rufen Sie die letzte Anweisung ab, mit ↑ weiter zurück und mit ↓ wieder vor. Pro Arbeitsbereich gespeichert und nach Neustarts erhalten. Eine Schaltfläche neben der Modellauswahl formuliert den Entwurf neu, @-Referenzen bleiben erhalten.',
-    ru: 'История ввода: нажмите ↑ в пустом поле, чтобы вызвать предыдущую команду, ещё ↑ — чтобы листать назад, ↓ — вперёд; сохраняется по рабочим пространствам и переживает перезапуск. Кнопка рядом с выбором модели переписывает черновик, сохраняя ссылки @.',
-    pt: 'Histórico de entrada: pressione ↑ no campo vazio para recuperar a instrução anterior, ↑ novamente para ir mais atrás e ↓ para voltar; salvo por área de trabalho e mantido após reiniciar. Um botão ao lado do seletor de modelo reescreve o rascunho preservando referências @.',
   },
   'dsh-nonead-prompt-rewind': {
     zh: '对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。',

@@ -156,7 +156,7 @@
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de six étapes s'affiche d'abord : accueil, marché des plugins, contrôle à distance, Computer Use, plugins préinstallés et récupération. La page « Contrôle à distance » propose un interrupteur pour activer le contrôle à distance ; la page « Plugins préinstallés » installe les 27 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin, et « Passer » mène à la récupération sans installer. À la fin, la mise en page de la barre latérale est réglée sur Icônes (Paramètres → Coût → Affichage) et 13 plugins expérimentaux sont activés par défaut ; ces réglages restent modifiables.</p>
+      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de six étapes s'affiche d'abord : accueil, marché des plugins, contrôle à distance, Computer Use, plugins préinstallés et récupération. La page « Contrôle à distance » propose un interrupteur pour activer le contrôle à distance ; la page « Plugins préinstallés » installe les 25 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin, et « Passer » mène à la récupération sans installer. À la fin, la mise en page de la barre latérale est réglée sur Icônes (Paramètres → Coût → Affichage) et 13 plugins expérimentaux sont activés par défaut ; ces réglages restent modifiables.</p>
 
       <table>
         <thead>
@@ -167,7 +167,7 @@
           <tr><td>2 Place de marché</td><td>Présente les deux marchés fournis, DSH Community Market et dshmarket</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>3 Contrôle à distance</td><td>Présente la connexion par téléphone Agents Anywhere et permet d'activer ou de désactiver le contrôle à distance ici même</td><td>Choisissez de l'activer ou non, puis cliquez sur « Continuer »</td></tr>
           <tr><td>4 Computer Use</td><td>Présente le contrôle du bureau Computer Use et ses autorisations (lire une capture exige un modèle acceptant les images)</td><td>Cliquez sur « Continuer »</td></tr>
-          <tr><td>5 Plugins préinstallés</td><td>Installe les 27 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin ; Passer mène à la récupération sans installer</td><td>Cliquez sur « Installer les plugins »</td></tr>
+          <tr><td>5 Plugins préinstallés</td><td>Installe les 25 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin ; Passer mène à la récupération sans installer</td><td>Cliquez sur « Installer les plugins »</td></tr>
           <tr><td>6 Récupération</td><td>Comment ouvrir l'assistant de récupération quand un Profile ne démarre pas</td><td>Rien à faire maintenant ; accessible depuis le menu de la barre d'état</td></tr>
         </tbody>
         <caption>Tableau 2　Les six pages de l'assistant au premier démarrage.</caption>
@@ -320,15 +320,15 @@
       <h2>9. Plugins : état d'usine et méthode d'installation</h2>
 
       <h3>9.1 Ce qui est livré d'usine</h3>
-      <p>L'installeur fournit 27 plugins embarqués dans <code>plugin/</code> (dont le plugin de simulation URSim). Ils s'installent dans la page « Plugins préinstallés » de l'assistant de premier démarrage ; si vous passez cette page, ils ne sont pas installés automatiquement et vous pouvez les installer plus tard depuis la page des plugins. Le profil par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
+      <p>L'installeur fournit 25 plugins embarqués dans <code>plugin/</code> (dont le plugin de simulation URSim). Ils s'installent dans la page « Plugins préinstallés » de l'assistant de premier démarrage ; si vous passez cette page, ils ne sont pas installés automatiquement et vous pouvez les installer plus tard depuis la page des plugins. Le profil par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — le cœur du Host : sessions, outils, accès aux fichiers, connexion aux modèles.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — l'interface web que vous voyez.</li>
       </ul>
-      <p>Autrement dit, juste après l'installation vous obtenez une application de bureau capable de dialoguer, de lire et écrire des fichiers et d'exécuter des commandes ; les 27 plugins embarqués ajoutent le marché des plugins, les équipes d'experts, la saisie vocale, le tableau des tâches, le graphe de code et davantage lorsqu'ils sont installés depuis la page « Plugins préinstallés » de l'assistant, et chacun peut être activé ou désactivé plus tard. Ce qui est installé reste votre décision, et en cas de problème il est facile de remonter au « dernier installé ».</p>
+      <p>Autrement dit, juste après l'installation vous obtenez une application de bureau capable de dialoguer, de lire et écrire des fichiers et d'exécuter des commandes ; les 25 plugins embarqués ajoutent le marché des plugins, les équipes d'experts, la saisie vocale, le tableau des tâches, le graphe de code et davantage lorsqu'ils sont installés depuis la page « Plugins préinstallés » de l'assistant, et chacun peut être activé ou désactivé plus tard. Ce qui est installé reste votre décision, et en cas de problème il est facile de remonter au « dernier installé ».</p>
 
       <div class="callout">
-        Les plugins embarqués sont ceux listés dans <code>plugin/manifest.json</code> de l'installeur : 27 paquets, dont le plugin de simulation URSim. Pour savoir ce qui est installé chez vous, utilisez la méthode ci-dessous.
+        Les plugins embarqués sont ceux listés dans <code>plugin/manifest.json</code> de l'installeur : 25 paquets, dont le plugin de simulation URSim. Pour savoir ce qui est installé chez vous, utilisez la méthode ci-dessous.
       </div>
 
       <h3>9.2 Trois voies d'installation</h3>

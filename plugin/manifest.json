@@ -1,6 +1,6 @@
 {
   "schema": "nonead-dsh-desktop/plugin-bundle/v4",
-  "count": 27,
+  "count": 25,
   "plugins": [
     {
       "name": "@linxin666/dsh-client-ui-git-graph",
@@ -174,15 +174,6 @@
       "descriptionEn": "GitHub workflow skills for DeepSeek Harness, adapted from OpenAI Codex GitHub workflow semantics."
     },
     {
-      "name": "dsh-markitdown",
-      "version": "0.2.2",
-      "file": "dsh-markitdown-0.2.2.tgz",
-      "category": "docs",
-      "author": "社区贡献者",
-      "description": "文档转 Markdown：调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址统一转成模型可读的 Markdown。适合在读取任何非文本文件之前先转换，让模型能真正读懂内容。",
-      "descriptionEn": "Microsoft MarkItDown as a DeepSeek Harness tool: convert PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB, or a URL into Markdown the model can read."
-    },
-    {
       "name": "dsh-mcp-connector",
       "version": "0.2.131",
       "file": "dsh-mcp-connector-0.2.131.tgz",
@@ -190,15 +181,6 @@
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
       "descriptionEn": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio."
-    },
-    {
-      "name": "dsh-nonead-prompt-recall",
-      "version": "0.8.15",
-      "file": "dsh-nonead-prompt-recall-0.8.15.tgz",
-      "category": "integration",
-      "author": "拓德科技",
-      "description": "输入历史：空输入框按 ↑ 召回上一条指令，再按 ↑ 往前翻、↓ 往回走，按工作区保存且重启不丢。模型选择器旁还有改写按钮，可在保留 @ 引用的前提下优化草稿。",
-      "descriptionEn": "Composer history for DeepSeek Harness: press ↑ in an empty input box to recall the previous prompt, ↑ again for older ones, ↓ to walk back; stored per workspace and survives restarts. Since 0.8.0 a sparkle button next to the model selector rewrites the draft with the current model while keeping @ references intact."
     },
     {
       "name": "dsh-nonead-prompt-rewind",

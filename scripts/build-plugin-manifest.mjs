@@ -69,7 +69,6 @@ const CATEGORY_BY_NAME = {
   'dsh-office-tools': 'docs',
   'dsh-excel-chat': 'docs',
   'dsh-univer-office': 'docs',
-  'dsh-markitdown': 'docs',
   'dsh-image-gen': 'docs',
   'dsh-remotion': 'docs',
   'dsh-ffmpeg': 'docs',
@@ -82,7 +81,6 @@ const CATEGORY_BY_NAME = {
   // 连接与自动化
   'dsh-mcp-connector': 'integration',
   'dsh-config-manager': 'integration',
-  'dsh-nonead-prompt-recall': 'integration',
   'dsh-nonead-prompt-rewind': 'integration',
 }
 
@@ -136,9 +134,7 @@ const DESCRIPTION_ZH = {
   'dsh-find-plugins': '插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。',
   'dsh-github-skills': 'GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。',
   'dsh-image-gen': '图片生成：在 DSH 里用说话的方式画图，支持 Gemini、OpenAI、Seedream、DashScope 与本地 ComfyUI 等渠道，也支持订阅账号免 Key 使用。适合出配图、改图或批量生成素材。',
-  'dsh-markitdown': '文档转 Markdown：调用微软 MarkItDown，把 PDF、Word、Excel、PPT、HTML、CSV、EPUB 或网址统一转成模型可读的 Markdown。适合在读取任何非文本文件之前先转换，让模型能真正读懂内容。',
   'dsh-mcp-connector': 'MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。',
-  'dsh-nonead-prompt-recall': '输入历史：空输入框按 ↑ 召回上一条指令，再按 ↑ 往前翻、↓ 往回走，按工作区保存且重启不丢。模型选择器旁还有改写按钮，可在保留 @ 引用的前提下优化草稿。',
   'dsh-nonead-prompt-rewind': '对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。',
   'dsh-nonead-universal-robots': 'UR 机械臂控制：用自然语言直接驱动 Universal Robots 协作臂，支持读取位姿、关节运动、画图与 I/O 等操作。适合不写脚本就完成示教与调试。',
   'dsh-nonead-ursim': 'UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机。适合先把轨迹与逻辑跑通，再上真机执行。',

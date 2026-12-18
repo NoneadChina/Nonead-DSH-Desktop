@@ -23,7 +23,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Thanks for using the Nonead-DSH-Desktop AI product from Tuode Technology. After setup you can install the plugins you need from the plugin market; our plugins: dsh-nonead-universal-robots & dsh-nonead-ursim.',
     accountUnavailable: 'Account status is unavailable. You can sign in later from the account menu.',
     visitNonead: 'Visit NONEAD',
-    notNow: 'Not now',
+    notNow: 'Start exploring',
   },
   zh: {
     retry: '重试',
@@ -34,7 +34,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: '感谢你使用拓德科技的 Nonead-DSH-Desktop AI 产品。设置完成后你可以到插件市场安装需要的插件，我们的插件产品：dsh-nonead-universal-robots & dsh-nonead-ursim。',
     accountUnavailable: '暂时无法读取登录状态，可以稍后在账号菜单中登录。',
     visitNonead: '访问 NONEAD',
-    notNow: '暂时跳过',
+    notNow: '开始求索',
   },
   ja: {
     retry: '再試行',
@@ -45,7 +45,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: '拓徳科技の Nonead-DSH-Desktop AI 製品をご利用いただきありがとうございます。セットアップ後、プラグインマーケットから必要なプラグインをインストールできます。当社のプラグイン：dsh-nonead-universal-robots & dsh-nonead-ursim。',
     accountUnavailable: '現在ログイン状態を取得できません。後でアカウントメニューからログインできます。',
     visitNonead: 'NONEAD を訪れる',
-    notNow: '今はしない',
+    notNow: '探索を始める',
   },
   es: {
     retry: 'Reintentar',
@@ -56,7 +56,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Gracias por usar el producto de IA Nonead-DSH-Desktop de Tuode Technology. Después de la configuración puedes instalar los plugins que necesites desde el mercado de plugins; nuestros plugins: dsh-nonead-universal-robots y dsh-nonead-ursim.',
     accountUnavailable: 'El estado de la cuenta no está disponible. Puedes iniciar sesión más tarde desde el menú de la cuenta.',
     visitNonead: 'Visitar NONEAD',
-    notNow: 'Ahora no',
+    notNow: 'Empezar a explorar',
   },
   fr: {
     retry: 'Réessayer',
@@ -67,7 +67,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Merci d’utiliser le produit d’IA Nonead-DSH-Desktop de Tuode Technology. Une fois la configuration terminée, vous pouvez installer les plugins nécessaires depuis la place de marché ; nos plugins : dsh-nonead-universal-robots et dsh-nonead-ursim.',
     accountUnavailable: 'L’état du compte est indisponible. Vous pourrez vous connecter plus tard depuis le menu du compte.',
     visitNonead: 'Visiter NONEAD',
-    notNow: 'Pas maintenant',
+    notNow: 'Commencer l’exploration',
   },
   de: {
     retry: 'Erneut versuchen',
@@ -78,7 +78,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Vielen Dank, dass Sie das KI-Produkt Nonead-DSH-Desktop von Tuode Technology verwenden. Nach der Einrichtung können Sie im Plugin-Markt die benötigten Plugins installieren; unsere Plugins: dsh-nonead-universal-robots & dsh-nonead-ursim.',
     accountUnavailable: 'Der Kontostatus ist nicht verfügbar. Sie können sich später über das Kontomenü anmelden.',
     visitNonead: 'NONEAD besuchen',
-    notNow: 'Nicht jetzt',
+    notNow: 'Jetzt erkunden',
   },
   ru: {
     retry: 'Повторить',
@@ -89,7 +89,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Спасибо за использование ИИ-продукта Nonead-DSH-Desktop от Tuode Technology. После настройки вы можете установить нужные плагины в магазине плагинов; наши плагины: dsh-nonead-universal-robots и dsh-nonead-ursim.',
     accountUnavailable: 'Состояние учётной записи недоступно. Вы сможете войти позже из меню учётной записи.',
     visitNonead: 'Открыть NONEAD',
-    notNow: 'Не сейчас',
+    notNow: 'Начать исследование',
   },
   pt: {
     retry: 'Tentar novamente',
@@ -100,7 +100,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: 'Obrigado por usar o produto de IA Nonead-DSH-Desktop da Tuode Technology. Após a configuração, você pode instalar os plugins de que precisa no mercado de plugins; nossos plugins: dsh-nonead-universal-robots e dsh-nonead-ursim.',
     accountUnavailable: 'O status da conta não está disponível. Você pode entrar depois pelo menu da conta.',
     visitNonead: 'Visitar NONEAD',
-    notNow: 'Agora não',
+    notNow: 'Começar a explorar',
   },
 }
 
