@@ -36,14 +36,14 @@
           适用版本 3.0.5（DSH 运行时 0.3.0-rc.4）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓德科技（NONEAD）出品 · 2026 年 12 月<br>
-          出厂不含第三方插件 · 按需安装（见第九节）
+          预装 25 个精选插件 · 在首次向导中按需安装（见第九节）
         </div>
       </div>
       <div class="cover-foot">
         <div class="doc-nav">
           <span class="nav-label">项目</span>
           <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
+          <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">官网</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">下载</a>
           <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>三、第一次打开</h2>
-      <p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到六步向导：欢迎、插件市场、远程控制、Computer Use、预装插件和恢复模式。「远程控制」页提供启用远程控制的开关；「预装插件」页在向导内安装随包提供的 25 个插件，显示进度与逐个插件介绍，点「跳过」不会安装并直接进入恢复模式。完成向导时还会将「设置 → 费用 → 显示」的侧栏布局设为「图标」，并默认开启 13 个实验性插件；这些设置之后都可以更改。</p>
+      <p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到六步向导：欢迎、插件市场、远程控制、自动电脑操作、预装插件和恢复模式。「远程控制」页提供启用远程控制的开关；「预装插件」页在向导内安装随包提供的 25 个插件，显示进度与逐个插件介绍，点「跳过」不会安装并直接进入恢复模式。完成向导时还会将「设置 → 费用 → 显示」的侧栏布局设为「图标」，默认开启 13 个实验性插件和 Computer Use，并把 dshmarket 设为默认市场；这些设置之后都可以更改。</p>
 
       <table>
         <thead>
@@ -167,7 +167,7 @@
           <tr><td>1 欢迎</td><td>欢迎使用，并介绍向导将涵盖的内容</td><td>点「下一步」</td></tr>
           <tr><td>2 插件市场</td><td>介绍随包提供的 DSH Community Market 与 dshmarket 两个市场</td><td>点「下一步」</td></tr>
           <tr><td>3 远程控制</td><td>介绍 Agents Anywhere 手机连接，并可在这里直接开启或关闭远程控制</td><td>决定是否启用后点「下一步」</td></tr>
-          <tr><td>4 Computer Use</td><td>介绍 Computer Use 桌面控制与权限说明（看懂截图需要支持图片输入的模型）</td><td>点「下一步」</td></tr>
+          <tr><td>4 自动电脑操作</td><td>介绍核心 dsh 自带的自动电脑操作与权限说明（看懂截图需要支持图片输入的模型）</td><td>点「下一步」</td></tr>
           <tr><td>5 预装插件</td><td>在向导内安装随包的 25 个插件，显示进度和逐个插件介绍；点「跳过」不会安装并直接进入恢复模式</td><td>点「安装插件」</td></tr>
           <tr><td>6 恢复模式</td><td>说明 Profile 无法启动时如何进入恢复助手</td><td>了解即可，出问题时可从托盘菜单进入</td></tr>
         </tbody>
@@ -255,6 +255,7 @@
           <tr><td>应用更新</td><td>当前版本、检查更新、下载并安装；安装会重启应用，正在跑的任务会中断</td><td>立即</td></tr>
           <tr><td>启动</td><td>登录时自动启动</td><td>立即</td></tr>
           <tr><td>后台运行</td><td>关闭窗口后仍保持运行，从托盘重新打开</td><td>立即</td></tr>
+          <tr><td>远程控制</td><td>启用或关闭远程控制；开启后可通过 Agents Anywhere 在手机、平板或其他电脑上继续对话</td><td>立即，会重启工作环境</td></tr>
           <tr><td>桌面工具</td><td>设置向导、打开数据 / Profile / 日志目录、开发者工具、日志级别、开发者日志、打开恢复助手</td><td>立即</td></tr>
         </tbody>
         <caption>表 5　桌面设置页的分区。</caption>
@@ -350,11 +351,11 @@
         <li><strong>管已装的</strong>：在「已安装插件」里启用、停用、卸载、检查更新，也能看到每个插件的版本、来源与运行状态。</li>
       </ul>
 
-      <p>有一部分插件是<strong>随 DSH 一起提供的</strong>：它们显示为「插件已随 DSH 提供 · 无需下载，启用即可使用」，点启用就生效；当它比当前 DSH 版本旧时会出现「更新」。属于这一类的有专家团、语音输入、插件市场、自动审查、终端、会话搜索、会话标题、徽章技能、Ralph、思维链翻译、Inspector、LiveShare、Forge、工作树工具、个性化推荐等。体积或依赖较重、默认不装的（Claude Code 子代理、Codex 子代理、Computer Use 桌面控制）同样从插件页按需启用。</p>
+      <p>有一部分插件是<strong>随 DSH 一起提供的</strong>：它们显示为「插件已随 DSH 提供 · 无需下载，启用即可使用」，点启用就生效；当它比当前 DSH 版本旧时会出现「更新」。属于这一类的有专家团、语音输入、插件市场、自动审查、终端、会话搜索、会话标题、徽章技能、Ralph、思维链翻译、Inspector、LiveShare、Forge、工作树工具、个性化推荐、Computer Use 桌面控制等（其中 Computer Use 会在完成首次向导时默认开启）。体积或依赖较重、默认不装的（Claude Code 子代理、Codex 子代理）同样从插件页按需启用。</p>
 
       <p>随 DSH 内置的基础组件（<code>dsh-base</code>、<code>dsh-web-app</code> 这类）不出现在插件页的可管理列表里——它们随应用提供，无需安装，也不单独管理。</p>
 
-      <p><strong>插件市场</strong>当前有两个可选：<code>dsh-community-market</code>（内置的开放市场，支持自定义数据源）与 <code>dsh-market</code>（社区热门市场，数据来自 awesome-dsh-plugin）。两者一次只能启用一个，均在官方插件页管理。</p>
+      <p><strong>插件市场</strong>当前有两个可选：<code>dsh-community-market</code>（内置的开放市场，支持自定义数据源）与 <code>dshmarket</code>（社区热门市场，数据来自 awesome-dsh-plugin）。两者一次只能启用一个，均在官方插件页管理。</p>
 
       <p><strong>终端里的三条命令</strong>（不带 <code>--profile</code> 时作用于当前激活的 Profile）：</p>
       <table>
@@ -545,7 +546,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>：安装、构建、开发环境。</li>
         <li><code>docs/</code>：架构说明、发布流程、插件开发指南。</li>
-        <li>同目录 <code>Nonead-DSH-Desktop-User-Manual.en.md</code> 与八个语言的 HTML 版：内容对应，便于对照。</li>
+        <li>同目录的九种语言 HTML 版（中文、English、Deutsch、Español、Français、日本語、한국어、Português、Русский）：内容对应，便于对照。</li>
       </ul>
     </section>
 

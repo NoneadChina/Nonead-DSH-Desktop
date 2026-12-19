@@ -36,14 +36,14 @@
           Versão aplicável 3.0.5 (runtime DSH 0.3.0-rc.4)<br>
           Compatível com Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           NONEAD · dezembro de 2026<br>
-          Não inclui plugins de terceiros de fábrica · instale sob demanda (ver seção nove)
+          Inclui 25 plugins selecionados · instale-os conforme necessário no assistente de primeira execução (ver secção 9)
         </div>
       </div>
       <div class="cover-foot">
         <div class="doc-nav">
           <span class="nav-label">Projeto</span>
           <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
+          <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Baixar</a>
           <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>Três, a primeira abertura</h2>
-      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de seis passos: boas-vindas, mercado de plugins, conexão remota, Computer Use, plugins pré-instalados e recuperação. A página de conexão remota oferece o controle para ativá-la; a página de plugins pré-instalados instala os 25 plugins incluídos dentro do assistente, com progresso e apresentação de cada plugin, e Pular avança para a recuperação sem instalar. Ao concluir, o layout da barra lateral é definido como Ícones em Configurações → Custo → Exibição e 13 plugins experimentais são ativados por padrão; essas opções podem ser alteradas depois.</p>
+      <p>Na primeira inicialização uma configuração padrão é preparada automaticamente (um Profile chamado <code>desktop</code>) e o serviço de interface sobe localmente. Você verá primeiro um assistente de seis passos: boas-vindas, mercado de plugins, conexão remota, uso do computador, plugins pré-instalados e recuperação. A página de conexão remota oferece o controle para ativá-la; a página de plugins pré-instalados instala os 25 plugins incluídos dentro do assistente, com progresso e apresentação de cada plugin, e Pular avança para a recuperação sem instalar. Ao concluir, o layout da barra lateral é definido como Ícones em Configurações → Custo → Exibição, 13 plugins experimentais e o uso do computador são ativados por padrão, e dshmarket passa a ser o mercado padrão; essas opções podem ser alteradas depois.</p>
 
       <table>
         <thead>
@@ -167,7 +167,7 @@
           <tr><td>1 Boas-vindas</td><td>Boas-vindas e o que o assistente apresenta</td><td>Clique em «Continuar»</td></tr>
           <tr><td>2 Mercado de plug-ins</td><td>Apresenta os dois mercados incluídos, DSH Community Market e dshmarket</td><td>Clique em «Continuar»</td></tr>
           <tr><td>3 Conexão remota</td><td>Apresenta a «Conexão remota» integrada do kernel para continuar a conversa pelo celular, tablet ou outro computador</td><td>Clique em «Continuar»</td></tr>
-          <tr><td>4 Computer Use</td><td>Apresenta o controle de desktop Computer Use e as permissões (ler capturas exige um modelo com entrada de imagens)</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>4 Uso do computador</td><td>Apresenta o uso do computador integrado no núcleo do dsh e as permissões (ler capturas exige um modelo com entrada de imagens)</td><td>Clique em «Continuar»</td></tr>
           <tr><td>5 Plugins pré-instalados</td><td>Instala os 25 plugins incluídos no assistente, com progresso e apresentação de cada plugin; Pular avança para a recuperação sem instalar</td><td>Clique em «Instalar plugins»</td></tr>
           <tr><td>6 Recuperação</td><td>Como entrar no assistente de recuperação quando um Profile não inicia</td><td>Nada a fazer agora; fica no menu da bandeja</td></tr>
         </tbody>
@@ -255,6 +255,7 @@
           <tr><td>Atualizações da aplicação</td><td>Versão atual, verificar atualizações, transferir e instalar; instalar reinicia a aplicação e interrompe tarefas em curso</td><td>Imediato</td></tr>
           <tr><td>Arranque</td><td>Abrir ao iniciar sessão</td><td>Imediato</td></tr>
           <tr><td>Segundo plano</td><td>Continua a correr depois de fechar a janela; reabre-se pela bandeja</td><td>Imediato</td></tr>
+          <tr><td>Controle remoto</td><td>Ativar ou desativar o controle remoto; quando ativado, continue as conversas no celular, tablet ou outro computador através do Agents Anywhere</td><td>Imediato; reinicia o ambiente de trabalho</td></tr>
           <tr><td>Ferramentas do desktop</td><td>Assistente de configuração, abrir as pastas de dados / Profile / registos, ferramentas de programador, nível de registo, registo de programador, abrir o assistente de recuperação</td><td>Imediato</td></tr>
         </tbody>
         <caption>Tabela 5　As zonas da página de configurações do desktop.</caption>
@@ -350,11 +351,11 @@
         <li><strong>Gerenciar os já instalados</strong>: em «Plug-ins instalados» você ativa, desativa, desinstala e verifica atualizações, e vê a versão, a origem e o estado de execução de cada plugin.</li>
       </ul>
 
-      <p>Uma parte dos plugins <strong>é fornecida junto com o DSH</strong>: eles aparecem como «Este plug-in é fornecido com DSH · Habilite-o sem baixar outra cópia», e basta ativar; quando a versão deles é mais antiga que o DSH atual, aparece «Atualizar». Entram nessa categoria: equipes de especialistas, entrada de voz, mercado de plugins, revisão automática, terminal, busca de sessões, títulos de sessão, skills de emblema, Ralph, tradução de cadeia de pensamento, Inspector, LiveShare, Forge, ferramentas de worktree e recomendações personalizadas. Os mais pesados ou com dependências grandes, que não vêm ativados por padrão (subagente Claude Code, subagente Codex, controle de desktop Computer Use), também são ativados na página de plug-ins quando você precisar.</p>
+      <p>Uma parte dos plugins <strong>é fornecida junto com o DSH</strong>: eles aparecem como «Este plug-in é fornecido com DSH · Habilite-o sem baixar outra cópia», e basta ativar; quando a versão deles é mais antiga que o DSH atual, aparece «Atualizar». Entram nessa categoria: equipes de especialistas, entrada de voz, mercado de plugins, revisão automática, terminal, busca de sessões, títulos de sessão, skills de emblema, Ralph, tradução de cadeia de pensamento, Inspector, LiveShare, Forge, ferramentas de worktree, recomendações personalizadas e o controle de desktop Computer Use (o Computer Use é ativado por padrão ao concluir o assistente de primeira execução). Os mais pesados ou com dependências grandes, que não vêm ativados por padrão (subagente Claude Code, subagente Codex), também são ativados na página de plug-ins quando você precisar.</p>
 
       <p>Os componentes básicos que acompanham o DSH (como <code>dsh-base</code> e <code>dsh-web-app</code>) não aparecem na lista gerenciável da página de plug-ins: vêm com o aplicativo, não precisam ser instalados e não são gerenciados individualmente.</p>
 
-      <p><strong>O mercado de plugins</strong> tem hoje duas opções: <code>dsh-community-market</code> (o mercado aberto embutido, com suporte a fontes de dados personalizadas) e <code>dsh-market</code> (o mercado popular da comunidade, com dados do awesome-dsh-plugin). Só é possível ativar um por vez, e ambos são geridos na página oficial de Plug-ins.</p>
+      <p><strong>O mercado de plugins</strong> tem hoje duas opções: <code>dsh-community-market</code> (o mercado aberto embutido, com suporte a fontes de dados personalizadas) e <code>dshmarket</code> (o mercado popular da comunidade, com dados do awesome-dsh-plugin). Só é possível ativar um por vez, e ambos são geridos na página oficial de Plug-ins.</p>
 
       <p><strong>Os três comandos do terminal</strong> (sem <code>--profile</code>, valem para o Profile ativo):</p>
       <table>
@@ -545,7 +546,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: instalação, build e ambiente de desenvolvimento.</li>
         <li><code>docs/</code>: arquitetura, processo de publicação e guia de desenvolvimento de plugins.</li>
-        <li>No mesmo diretório, <code>Nonead-DSH-Desktop-User-Manual.en.md</code> e as versões HTML em oito idiomas: o conteúdo corresponde, o que facilita comparar.</li>
+        <li>No mesmo diretório, as versões HTML em nove idiomas (chinês, inglês, alemão, espanhol, francês, japonês, coreano, português e russo): o conteúdo corresponde, o que facilita comparar.</li>
       </ul>
     </section>
 

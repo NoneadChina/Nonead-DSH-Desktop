@@ -36,14 +36,14 @@
           Applies to 3.0.5 (DSH runtime 0.3.0-rc.4)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
-          Ships without third-party plugins · install them as needed (see Section 9)
+          Includes 25 curated plugins · install them in the first-run wizard as needed (see Section 9)
         </div>
       </div>
       <div class="cover-foot">
         <div class="doc-nav">
           <span class="nav-label">Project</span>
           <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
+          <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
           <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will first see a six-step wizard: Welcome, Plugin market, Remote control, Computer Use, Preinstalled plugins, and Recovery. The Remote control page offers a switch to enable remote control; the Preinstalled plugins page installs the 25 bundled plugins inside the wizard with progress and a per-plugin introduction, and Skip advances to Recovery without installing. Completing the wizard also sets the sidebar layout to Icons in Settings → Cost → Display and enables 13 experimental plugins by default; you can change these settings later.</p>
+      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will first see a six-step wizard: Welcome, Plugin market, Remote control, Computer use, Preinstalled plugins, and Recovery. The Remote control page offers a switch to enable remote control; the Preinstalled plugins page installs the 25 bundled plugins inside the wizard with progress and a per-plugin introduction, and Skip advances to Recovery without installing. Completing the wizard also sets the sidebar layout to Icons in Settings → Cost → Display, enables 13 experimental plugins and Computer use by default, and makes dshmarket the default marketplace; you can change these settings later.</p>
 
       <table>
         <thead>
@@ -167,7 +167,7 @@
           <tr><td>1 Welcome</td><td>A welcome and what the wizard covers</td><td>Click "Continue"</td></tr>
           <tr><td>2 Plugin market</td><td>Introduces the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
           <tr><td>3 Remote control</td><td>Introduces Agents Anywhere phone connection and lets you turn remote control on or off right here</td><td>Decide whether to enable it, then click "Continue"</td></tr>
-          <tr><td>4 Computer Use</td><td>Introduces Computer Use desktop control and its permissions (reading screenshots needs an image-capable model)</td><td>Click "Continue"</td></tr>
+          <tr><td>4 Computer use</td><td>Introduces the Computer use capability built into core dsh and its permissions (reading screenshots needs an image-capable model)</td><td>Click "Continue"</td></tr>
           <tr><td>5 Preinstalled plugins</td><td>Installs the 25 bundled plugins in the wizard with progress and a per-plugin introduction; Skip goes to Recovery without installing</td><td>Click "Install plugins"</td></tr>
           <tr><td>6 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
@@ -255,6 +255,7 @@
           <tr><td>App updates</td><td>Current version, check for updates, download and install; installing restarts the app and interrupts running tasks</td><td>Immediate</td></tr>
           <tr><td>Startup</td><td>Open at login</td><td>Immediate</td></tr>
           <tr><td>Background operation</td><td>Keep running after the window is closed; reopen from the tray</td><td>Immediate</td></tr>
+          <tr><td>Remote control</td><td>Enable or disable remote control; when on, continue conversations on your phone, tablet, or another computer through Agents Anywhere</td><td>Immediate; restarts the work environment</td></tr>
           <tr><td>Desktop tools</td><td>Setup wizard, open the data / Profile / log directories, Developer Tools, log level, developer logging, open recovery assistant</td><td>Immediate</td></tr>
         </tbody>
         <caption>Table 5　The sections of the desktop settings page.</caption>
@@ -350,11 +351,11 @@
         <li><strong>Manage what is installed</strong>: under "Installed plugins", enable, disable, uninstall and check for updates, and see each plugin's version, source and runtime status.</li>
       </ul>
 
-      <p>Some plugins are <strong>shipped together with DSH</strong>: they show "This plugin ships with DSH" — "Enable it without downloading another copy", and enabling one is all it takes. When such a plugin is older than the current DSH version, an "Update" action appears. This group includes expert teams, voice input, the plugin marketplace, automatic review, the terminal, session search, session titles, badge skills, Ralph, chain-of-thought translation, Inspector, LiveShare, Forge, worktree tools and personalised recommendations. The heavier ones that are not installed by default (the Claude Code subagent, the Codex subagent, Computer Use desktop control) are enabled from the same page when you need them.</p>
+      <p>Some plugins are <strong>shipped together with DSH</strong>: they show "This plugin ships with DSH" — "Enable it without downloading another copy", and enabling one is all it takes. When such a plugin is older than the current DSH version, an "Update" action appears. This group includes expert teams, voice input, the plugin marketplace, automatic review, the terminal, session search, session titles, badge skills, Ralph, chain-of-thought translation, Inspector, LiveShare, Forge, worktree tools, personalised recommendations and Computer Use desktop control (Computer Use is enabled by default when you complete the first-run wizard). The heavier ones that are not installed by default (the Claude Code subagent and the Codex subagent) are enabled from the same page when you need them.</p>
 
       <p>Base components bundled with DSH (such as <code>dsh-base</code> and <code>dsh-web-app</code>) do not appear in the manageable list on the plugins page — they ship with the app, need no install, and are not managed individually.</p>
 
-      <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dsh-market</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one can be enabled at a time, and both are managed on the official Plugins page.</p>
+      <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dshmarket</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one can be enabled at a time, and both are managed on the official Plugins page.</p>
 
       <p><strong>Three commands in the terminal</strong> (without <code>--profile</code> they act on the currently active Profile):</p>
       <table>
@@ -545,7 +546,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: installation, building, the development environment.</li>
         <li><code>docs/</code>: architecture notes, the release process, the plugin development guide.</li>
-        <li><code>Nonead-DSH-Desktop-User-Manual.en.md</code> in the same directory, plus the HTML editions in eight languages: the same content, useful for cross-checking.</li>
+        <li>HTML editions in nine languages in the same directory (Chinese, English, Deutsch, Español, Français, 日本語, 한국어, Português, Русский): the same content, useful for cross-checking.</li>
       </ul>
     </section>
 

@@ -36,14 +36,14 @@
           Für Version 3.0.5 (DSH-Laufzeit 0.3.0-rc.4)<br>
           Unterstützt Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Ein Produkt von NONEAD · Dezember 2026<br>
-          Ab Werk ohne Drittanbieter-Plugins · Installation nach Bedarf (siehe Abschnitt neun)
+          Enthält 25 ausgewählte Plugins · Installation nach Bedarf im ersten Einrichtungsassistenten (siehe Abschnitt 9)
         </div>
       </div>
       <div class="cover-foot">
         <div class="doc-nav">
           <span class="nav-label">Projekt</span>
           <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
+          <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
           <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
@@ -157,7 +157,7 @@
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computer Use, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 25 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt und 13 experimentelle Plugins werden standardmäßig aktiviert; beides lässt sich später ändern.</p>
+      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computersteuerung, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 25 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt, 13 experimentelle Plugins und Computersteuerung werden standardmäßig aktiviert und dshmarket wird als Standardmarkt eingerichtet; all das lässt sich später ändern.</p>
 
       <table>
         <thead>
@@ -167,7 +167,7 @@
           <tr><td>1 Willkommen</td><td>Willkommen und was der Assistent vorstellt</td><td>„Weiter“ klicken</td></tr>
           <tr><td>2 Plugin-Markt</td><td>Stellt die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
           <tr><td>3 Fernsteuerung</td><td>Stellt die Agents-Anywhere-Handyverbindung vor; hier lässt sich die Fernsteuerung direkt ein- oder ausschalten</td><td>Entscheiden, ob aktiviert, dann „Weiter“ klicken</td></tr>
-          <tr><td>4 Computer Use</td><td>Stellt die Computer-Use-Desktopsteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
+          <tr><td>4 Computersteuerung</td><td>Stellt die in den dsh-Kern integrierte Computersteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
           <tr><td>5 Vorinstallierte Plugins</td><td>Installiert die 25 mitgelieferten Plugins im Assistenten mit Fortschritt und Vorstellung je Plugin; „Überspringen“ führt zur Wiederherstellung</td><td>„Plugins installieren“ klicken</td></tr>
           <tr><td>6 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
         </tbody>
@@ -255,6 +255,7 @@
           <tr><td>App-Updates</td><td>Aktuelle Version, nach Updates suchen, herunterladen und installieren; die Installation startet die App neu und unterbricht laufende Aufgaben</td><td>Sofort</td></tr>
           <tr><td>Start</td><td>Beim Anmelden automatisch starten</td><td>Sofort</td></tr>
           <tr><td>Hintergrundbetrieb</td><td>Nach dem Schließen des Fensters weiterlaufen; über das Tray wieder öffnen</td><td>Sofort</td></tr>
+          <tr><td>Fernsteuerung</td><td>Fernsteuerung ein- oder ausschalten; wenn aktiv, Gespräche über Agents Anywhere auf Smartphone, Tablet oder einem anderen Computer fortsetzen</td><td>Sofort; startet die Arbeitsumgebung neu</td></tr>
           <tr><td>Desktop-Werkzeuge</td><td>Einrichtungsassistent, Daten-/Profil-/Protokollverzeichnis öffnen, Entwicklertools, Protokollstufe, Entwicklerprotokoll, Wiederherstellungsassistent öffnen</td><td>Sofort</td></tr>
         </tbody>
         <caption>Tab. 5　Die Bereiche der Desktop-Einstellungsseite.</caption>
@@ -351,11 +352,11 @@
         <li><strong>Installierte verwalten</strong>: Unter „Installierte Plugins“ aktivieren, deaktivieren, deinstallieren und nach Updates sehen; außerdem Version, Quelle und Laufzustand jedes Plugins.</li>
       </ul>
 
-      <p>Ein Teil der Plugins ist <strong>mit DSH zusammen ausgeliefert</strong>: Sie erscheinen als „Dieses Plugin wird mit DSH geliefert“ mit dem Hinweis, dass kein weiterer Download nötig ist und Aktivieren genügt; ist es älter als die aktuelle DSH-Version, erscheint „Update verfügbar“. Dazu gehören unter anderem Expertenteams, Spracheingabe, Plugin-Markt, automatische Prüfung, Terminal, Sitzungssuche, Sitzungstitel, Badge-Skills, Ralph, Übersetzung der Gedankenkette, Inspector, LiveShare, Forge, Werkzeuge für Arbeitsbäume und personalisierte Empfehlungen. Auch die schwereren, standardmäßig nicht installierten (Claude-Code-Subagent, Codex-Subagent, Computer-Use-Desktopsteuerung) werden auf der Plugin-Seite nach Bedarf aktiviert.</p>
+      <p>Ein Teil der Plugins ist <strong>mit DSH zusammen ausgeliefert</strong>: Sie erscheinen als „Dieses Plugin wird mit DSH geliefert“ mit dem Hinweis, dass kein weiterer Download nötig ist und Aktivieren genügt; ist es älter als die aktuelle DSH-Version, erscheint „Update verfügbar“. Dazu gehören unter anderem Expertenteams, Spracheingabe, Plugin-Markt, automatische Prüfung, Terminal, Sitzungssuche, Sitzungstitel, Badge-Skills, Ralph, Übersetzung der Gedankenkette, Inspector, LiveShare, Forge, Werkzeuge für Arbeitsbäume, personalisierte Empfehlungen und die Computer-Use-Desktopsteuerung (Computer Use wird beim Abschluss des ersten Einrichtungsassistenten standardmäßig aktiviert). Auch die schwereren, standardmäßig nicht installierten (Claude-Code-Subagent, Codex-Subagent) werden auf der Plugin-Seite nach Bedarf aktiviert.</p>
 
       <p>Mit DSH gelieferte Basisbausteine (etwa <code>dsh-base</code> und <code>dsh-web-app</code>) erscheinen nicht in der verwaltbaren Liste der Plugin-Seite – sie gehören zur App, müssen nicht installiert und nicht einzeln verwaltet werden.</p>
 
-      <p><strong>Für den Plugin-Markt stehen derzeit zwei zur Wahl:</strong> <code>dsh-community-market</code> (der eingebaute offene Markt, eigene Datenquellen möglich) und <code>dsh-market</code> (der beliebte Community-Markt, Daten von awesome-dsh-plugin). Es lässt sich immer nur einer aktivieren; beide werden auf der offiziellen Plugin-Seite verwaltet.</p>
+      <p><strong>Für den Plugin-Markt stehen derzeit zwei zur Wahl:</strong> <code>dsh-community-market</code> (der eingebaute offene Markt, eigene Datenquellen möglich) und <code>dshmarket</code> (der beliebte Community-Markt, Daten von awesome-dsh-plugin). Es lässt sich immer nur einer aktivieren; beide werden auf der offiziellen Plugin-Seite verwaltet.</p>
 
       <p><strong>Drei Befehle im Terminal</strong> (ohne <code>--profile</code> wirken sie auf das gerade aktive Profil):</p>
       <table>
@@ -546,7 +547,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: Installation, Build, Entwicklungsumgebung.</li>
         <li><code>docs/</code>: Architektur, Release-Ablauf, Anleitung zur Plugin-Entwicklung.</li>
-        <li>Im selben Verzeichnis <code>Nonead-DSH-Desktop-User-Manual.en.md</code> und die HTML-Fassungen in acht Sprachen: inhaltlich gleich, gut zum Vergleich.</li>
+        <li>Im selben Verzeichnis die HTML-Fassungen in neun Sprachen (Chinesisch, Englisch, Deutsch, Spanisch, Französisch, Japanisch, Koreanisch, Portugiesisch, Russisch): inhaltlich gleich, gut zum Vergleich.</li>
       </ul>
     </section>
 

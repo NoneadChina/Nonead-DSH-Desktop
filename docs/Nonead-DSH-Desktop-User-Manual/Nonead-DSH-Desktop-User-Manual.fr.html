@@ -36,14 +36,14 @@
           Version applicable 3.0.5 (runtime DSH 0.3.0-rc.4)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 pris en charge<br>
           Édité par Tuode Technology (NONEAD) · décembre 2026<br>
-          Aucun plugin tiers fourni · installez-les selon vos besoins (voir section 9)
+          Comprend 25 plugins sélectionnés · installez-les selon vos besoins dans l'assistant de première utilisation (voir section 9)
         </div>
       </div>
       <div class="cover-foot">
         <div class="doc-nav">
           <span class="nav-label">Projet</span>
           <a href="https://github.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://gitcode.com/NoneadChina/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
+          <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site web</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Télécharger</a>
           <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
@@ -156,7 +156,7 @@
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de six étapes s'affiche d'abord : accueil, marché des plugins, contrôle à distance, Computer Use, plugins préinstallés et récupération. La page « Contrôle à distance » propose un interrupteur pour activer le contrôle à distance ; la page « Plugins préinstallés » installe les 25 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin, et « Passer » mène à la récupération sans installer. À la fin, la mise en page de la barre latérale est réglée sur Icônes (Paramètres → Coût → Affichage) et 13 plugins expérimentaux sont activés par défaut ; ces réglages restent modifiables.</p>
+      <p>Au premier démarrage, une configuration par défaut est créée automatiquement (un Profile nommé <code>desktop</code>) et le service d'interface démarre en local. Un assistant de six étapes s'affiche d'abord : accueil, marché des plugins, contrôle à distance, contrôle de l’ordinateur, plugins préinstallés et récupération. La page « Contrôle à distance » propose un interrupteur pour activer le contrôle à distance ; la page « Plugins préinstallés » installe les 25 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin, et « Passer » mène à la récupération sans installer. À la fin, la mise en page de la barre latérale est réglée sur Icônes (Paramètres → Coût → Affichage), 13 plugins expérimentaux et le contrôle de l’ordinateur sont activés par défaut, et dshmarket devient le marché par défaut ; ces réglages restent modifiables.</p>
 
       <table>
         <thead>
@@ -166,7 +166,7 @@
           <tr><td>1 Bienvenue</td><td>Bienvenue et ce que présente l'assistant</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>2 Place de marché</td><td>Présente les deux marchés fournis, DSH Community Market et dshmarket</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>3 Contrôle à distance</td><td>Présente la connexion par téléphone Agents Anywhere et permet d'activer ou de désactiver le contrôle à distance ici même</td><td>Choisissez de l'activer ou non, puis cliquez sur « Continuer »</td></tr>
-          <tr><td>4 Computer Use</td><td>Présente le contrôle du bureau Computer Use et ses autorisations (lire une capture exige un modèle acceptant les images)</td><td>Cliquez sur « Continuer »</td></tr>
+          <tr><td>4 Contrôle de l’ordinateur</td><td>Présente le contrôle de l’ordinateur intégré au cœur de dsh et ses autorisations (lire une capture exige un modèle acceptant les images)</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>5 Plugins préinstallés</td><td>Installe les 25 plugins fournis dans l'assistant, avec progression et présentation de chaque plugin ; Passer mène à la récupération sans installer</td><td>Cliquez sur « Installer les plugins »</td></tr>
           <tr><td>6 Récupération</td><td>Comment ouvrir l'assistant de récupération quand un Profile ne démarre pas</td><td>Rien à faire maintenant ; accessible depuis le menu de la barre d'état</td></tr>
         </tbody>
@@ -254,6 +254,7 @@
           <tr><td>Mises à jour de l'application</td><td>Version actuelle, vérification, téléchargement et installation ; installer redémarre l'application et interrompt les tâches en cours</td><td>Immédiat</td></tr>
           <tr><td>Démarrage</td><td>Lancer à l'ouverture de session</td><td>Immédiat</td></tr>
           <tr><td>Fonctionnement en arrière-plan</td><td>Continuer après la fermeture de la fenêtre ; rouvrir depuis le plateau</td><td>Immédiat</td></tr>
+          <tr><td>Contrôle à distance</td><td>Activer ou désactiver le contrôle à distance ; une fois activé, poursuivez les conversations depuis un téléphone, une tablette ou un autre ordinateur via Agents Anywhere</td><td>Immédiat ; redémarre l'environnement de travail</td></tr>
           <tr><td>Outils du bureau</td><td>Assistant de configuration, ouvrir les répertoires données / Profile / journaux, outils de développement, niveau de journalisation, journal de développement, ouvrir l'assistant de récupération</td><td>Immédiat</td></tr>
         </tbody>
         <caption>Tableau 5 Les sections de la page des réglages du bureau.</caption>
@@ -350,11 +351,11 @@
         <li><strong>Gérer ce qui est installé</strong> : dans « Plugins installés », activer, désactiver, désinstaller, vérifier les mises à jour, et consulter pour chaque plugin sa version, sa source et son état d'exécution.</li>
       </ul>
 
-      <p>Certains plugins sont <strong>livrés avec DSH</strong> : ils affichent « Ce plugin est livré avec DSH · Activez-le sans télécharger une autre copie », et l'activation suffit ; lorsqu'ils sont plus anciens que la version de DSH en cours, une « Mise à jour » apparaît. Entrent dans cette catégorie les équipes d'experts, la saisie vocale, le marché des plugins, la revue automatique, le terminal, la recherche de sessions, les titres de session, les compétences-badges, Ralph, la traduction de chaîne de pensée, Inspector, LiveShare, Forge, les outils de worktree et les recommandations personnalisées. Ceux qui sont volumineux ou lourds en dépendances et ne sont pas installés par défaut (sous-agent Claude Code, sous-agent Codex, contrôle du bureau Computer Use) s'activent de la même façon, à la demande, depuis la page des plugins.</p>
+      <p>Certains plugins sont <strong>livrés avec DSH</strong> : ils affichent « Ce plugin est livré avec DSH · Activez-le sans télécharger une autre copie », et l'activation suffit ; lorsqu'ils sont plus anciens que la version de DSH en cours, une « Mise à jour » apparaît. Entrent dans cette catégorie les équipes d'experts, la saisie vocale, le marché des plugins, la revue automatique, le terminal, la recherche de sessions, les titres de session, les compétences-badges, Ralph, la traduction de chaîne de pensée, Inspector, LiveShare, Forge, les outils de worktree, les recommandations personnalisées et le contrôle du bureau Computer Use (Computer Use est activé par défaut à la fin du premier assistant). Ceux qui sont volumineux ou lourds en dépendances et ne sont pas installés par défaut (sous-agent Claude Code, sous-agent Codex) s'activent de la même façon, à la demande, depuis la page des plugins.</p>
 
       <p>Les composants de base fournis avec DSH (comme <code>dsh-base</code> et <code>dsh-web-app</code>) n'apparaissent pas dans la liste gérable de la page Plugins : ils font partie de l'application, ne s'installent pas et ne se gèrent pas séparément.</p>
 
-      <p><strong>Le marché des plugins</strong> compte actuellement deux options : <code>dsh-community-market</code> (le marché ouvert intégré, qui accepte des sources de données personnalisées) et <code>dsh-market</code> (le marché des projets populaires de la communauté, alimenté par awesome-dsh-plugin). Un seul peut être actif à la fois, et les deux se gèrent sur la page officielle des plugins.</p>
+      <p><strong>Le marché des plugins</strong> compte actuellement deux options : <code>dsh-community-market</code> (le marché ouvert intégré, qui accepte des sources de données personnalisées) et <code>dshmarket</code> (le marché des projets populaires de la communauté, alimenté par awesome-dsh-plugin). Un seul peut être actif à la fois, et les deux se gèrent sur la page officielle des plugins.</p>
 
       <p><strong>Les trois commandes du terminal</strong> (sans <code>--profile</code>, elles s'appliquent au profil actif) :</p>
       <table>
@@ -546,7 +547,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code> : installation, build, environnement de développement.</li>
         <li><code>docs/</code> : architecture, processus de publication, guide de développement de plugins.</li>
-        <li>Dans le même répertoire, <code>Nonead-DSH-Desktop-User-Manual.en.md</code> et les versions HTML en huit langues : contenu correspondant, pratique pour comparer.</li>
+        <li>Dans le même répertoire, les versions HTML en neuf langues (chinois, anglais, allemand, espagnol, français, japonais, coréen, portugais, russe) : contenu correspondant, pratique pour comparer.</li>
       </ul>
     </section>
 
