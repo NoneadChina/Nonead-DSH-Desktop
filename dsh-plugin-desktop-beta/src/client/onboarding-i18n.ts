@@ -34,7 +34,7 @@ const COPY: Record<'zh' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt', Onboar
     thanks: '感谢你使用拓德科技的 Nonead-DSH-Desktop AI 产品。设置完成后你可以到插件市场安装需要的插件，我们的插件产品：dsh-nonead-universal-robots & dsh-nonead-ursim。',
     accountUnavailable: '暂时无法读取登录状态，可以稍后在账号菜单中登录。',
     visitNonead: '访问 NONEAD',
-    notNow: '暂时跳过',
+    notNow: '开始求索',
   },
   ja: {
     retry: '再試行',

@@ -13,6 +13,16 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
 
+## 3.0.6 — 2026-12-19
+
+Version de suivi du noyau avec le shell de bureau et les composants intégrés synchronisés sur rc.4 :
+
+- Runtime : DSH mis à jour vers `0.3.0-rc.4` (amont `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) ; les dépendances `@deepseek-ai/dsh*` des deux espaces de travail de bureau, `upstream-reference.json` et les résolutions racine sont synchronisés sur cette version.
+- Correctifs : les 26 correctifs de bureau sont rebasés sur `@0.3.0-rc.4`, régénérés et vérifiés.
+- Agents Anywhere : le pont est reconstruit depuis l'amont `c331148fa022776c21f89ee3368240889a2a8d87` en `2.2.0-desktop.cc331148fa022.rc8cd0f3c`, avec la prise en charge de l'API de projections DSH 0.3.x et les personnalisations de bureau conservées.
+- Configuration initiale : le bouton Passer de la dernière page est renommé en 「开始求索」 en chinois, et la fin de l'assistant active par défaut 13 greffons expérimentaux (saisie vocale, index de greffons personnalisé, revue automatique, worktrees, connecteurs, outils de développement, chronologie, terminal persistant, traduction de la réflexion, titres de session, compétence de badge DSH, aperçu Office et reprise automatique de session).
+- Version : les deux paquets de bureau passent à 3.0.6.
+
 ## 3.0.4 — 2026-12-17
 
 Une version de suivi du noyau qui amène le shell de bureau et les composants embarqués à rc.3 :

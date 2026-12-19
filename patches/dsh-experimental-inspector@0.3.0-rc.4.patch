@@ -1,0 +1,15 @@
+diff --git a/lib/devtools/chunks/legacy-sovixZ-7.js b/lib/devtools/chunks/legacy-sovixZ-7.js
+index 90e7d30..ecfd3c8 100644
+--- a/lib/devtools/chunks/legacy-sovixZ-7.js
++++ b/lib/devtools/chunks/legacy-sovixZ-7.js
+@@ -867,7 +867,9 @@ var Wn = function(e, t, n, r, i) {
+ 	setWhitelistedShortcuts(e) {}
+ 	setEyeDropperActive(e) {}
+ 	showCertificateViewer(e) {}
+-	reattach(e) {}
++	// Standalone Inspector has no native DevTools embedder to reattach.
++	// Complete the public callback so Reload DevTools can reload its iframe.
++	reattach(e) { e(); }
+ 	readyForTest() {}
+ 	connectionReady() {}
+ 	setOpenNewWindowForPopups(e) {}

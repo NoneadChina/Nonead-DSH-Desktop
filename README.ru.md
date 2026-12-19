@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.3-4B32C3" alt="DSH runtime 0.3.0-rc.3">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.4-4B32C3" alt="DSH runtime 0.3.0-rc.4">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Версия продукта <code>3.0.4</code> · среда выполнения DSH <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  Версия продукта <code>3.0.6</code> · среда выполнения DSH <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Скачайте в один клик — готово к работе.</a></h3>
@@ -80,11 +80,11 @@ Nonead DSH Desktop объединяет локальный Web UI, службу 
 
 | Пункт | Значение |
 | --- | --- |
-| Версия продукта | `3.0.4` (`nonead-dsh-desktop` и `dsh-plugin-desktop-beta` синхронно) |
+| Версия продукта | `3.0.6` (`nonead-dsh-desktop` и `dsh-plugin-desktop-beta` синхронно) |
 | Рабочее пространство стабильного канала | `nonead-dsh-desktop` (корневые скрипты с суффиксом `:stable`) |
 | Рабочее пространство бета-канала | `dsh-plugin-desktop-beta` (корневые скрипты с суффиксом `:beta`) |
-| Среда выполнения DSH | `0.3.0-rc.3`, все зависимости `@deepseek-ai/dsh*` закреплены точно, среда выполнения хранится в репозитории (vendored) |
-| Vendored-среда выполнения | `vendor/dsh-runtime/0.3.0-rc.3/` (сохраняются каталоги и нескольких прошлых версий) |
+| Среда выполнения DSH | `0.3.0-rc.4`, все зависимости `@deepseek-ai/dsh*` закреплены точно, среда выполнения хранится в репозитории (vendored) |
+| Vendored-среда выполнения | `vendor/dsh-runtime/0.3.0-rc.4/` (сохраняются каталоги и нескольких прошлых версий) |
 | Пин апстрима | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` в `upstream.json`, продублирован в `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / упаковщик | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` с патчем) |
 | Node / Yarn | Node `^24.22.3` или `>=26.13.1`; Yarn `4.18.0` через Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ Nonead DSH Desktop объединяет локальный Web UI, службу 
 | Мост удалённого управления | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (коммит апстрима `aa12e7a`) |
 | Фирменная тема оформления | `dsh-nonead-client-skin` (поставляется в установщике, подключается для каждого профиля) |
 
-`upstream.json` фиксирует две линии среды выполнения: `stable` соответствует апстриму `0.3.0-rc.3`, `beta` — `0.3.0-rc.3`. В установщик попадает та линия, которую рабочее пространство закрепляет точно, — сейчас оба настольных рабочих пространства закреплены на `0.3.0-rc.3`. **Названия каналов описывают линии среды выполнения, а не канал выпуска, к которому обращается рабочее пространство.**
+`upstream.json` фиксирует две линии среды выполнения: `stable` соответствует апстриму `0.3.0-rc.4`, `beta` — `0.3.0-rc.4`. В установщик попадает та линия, которую рабочее пространство закрепляет точно, — сейчас оба настольных рабочих пространства закреплены на `0.3.0-rc.4`. **Названия каналов описывают линии среды выполнения, а не канал выпуска, к которому обращается рабочее пространство.**
 
 <a id="download"></a>
 

@@ -28,6 +28,29 @@ export const DSH_MARKET_PACKAGE = 'dshmarket'
 /** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
 export const CUA_BUNDLE_PACKAGE = '@deepseek-ai/dsh-cua-bundle'
 /**
+ * Optional bundles the desktop wizard switches on when onboarding completes.
+ * The order mirrors the order the options are named in the wizard copy: voice
+ * input, custom plugin index, automatic review, change requests and worktrees,
+ * connectors, developer tools, timeline, persistent terminal, thinking-process
+ * translation, conversation-updated titles, DSH badge skill, Office read-only
+ * preview, and session resume.
+ */
+export const ONBOARDING_ENABLED_BUNDLES = [
+  '@deepseek-ai/dsh-experimental-voice-input-bundle',
+  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
+  '@deepseek-ai/dsh-experimental-auto-review',
+  '@deepseek-ai/dsh-experimental-forge-bundle',
+  '@deepseek-ai/dsh-client-ui-connectors',
+  '@deepseek-ai/dsh-experimental-inspector-profile',
+  '@deepseek-ai/dsh-timeline',
+  '@deepseek-ai/dsh-experimental-terminal-bundle',
+  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
+  '@deepseek-ai/dsh-experimental-session-titles-bundle',
+  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
+  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@deepseek-ai/dsh-session-auto-resume',
+] as const
+/**
  * The desktop remote-control switch. Plugin markets are managed on the Plugins
  * page now, but early feature records still carry the removed market fields;
  * `parseFeatures` tolerates and ignores them when reading old Profiles.
@@ -233,14 +256,18 @@ export class NextProfiles {
       const choices = value as Record<string, unknown>
       const features = parseFeatures(choices.features)
       applyFeatures(manifest, features)
-      // Completing the wizard silently switches on the two install defaults: the
+      // Completing the wizard silently switches on the install defaults: the
       // official plugin market bundle (which displaces the exclusive community
-      // market, exactly as enabling it on the Plugins page does) and Computer Use
-      // in the user patch layer, where the Plugins page reads and writes it.
-      // Both remain ordinary user choices the Plugins page can turn off later.
+      // market, exactly as enabling it on the Plugins page does), the optional
+      // experimental bundles the wizard names, and Computer Use in the user patch
+      // layer, where the Plugins page reads and writes it. All remain ordinary
+      // user choices the Plugins page can turn off later.
       const bundles = manifest.dsh.profile.bundles
       if (!bundles.includes(DSH_MARKET_PACKAGE)) {
         manifest.dsh.profile.bundles = [...bundles.filter(bundle => bundle !== COMMUNITY_MARKET_PACKAGE), DSH_MARKET_PACKAGE]
+      }
+      for (const bundle of ONBOARDING_ENABLED_BUNDLES) {
+        if (!manifest.dsh.profile.bundles.includes(bundle)) manifest.dsh.profile.bundles.push(bundle)
       }
       const patchPath = join(dir, 'cordis.patch.yml')
       let patch: string | undefined

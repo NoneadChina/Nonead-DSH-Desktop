@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 import { composeEntries, loadOverlayPatches, loadProfileDirectory } from '@deepseek-ai/dsh-app-boot'
 import { OPTIONAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
+import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, ONBOARDING_ENABLED_BUNDLES, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
 import * as privateFiles from '../src/private-files.ts'
 import * as linkProjections from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 
@@ -197,6 +197,10 @@ it('completes onboarding with Computer Use and the official plugin market switch
   expect(after.dsh.profile.bundles).not.toContain(COMMUNITY_MARKET_PACKAGE)
   expect(after.dsh.profile.bundles).not.toContain(AA_PACKAGE)
   expect(after.dsh.profile.bundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
+  expect(ONBOARDING_ENABLED_BUNDLES).toHaveLength(13)
+  for (const bundle of ONBOARDING_ENABLED_BUNDLES) expect(OPTIONAL_BUNDLES).toContain(bundle)
+  expect(after.dsh.profile.bundles).toEqual(expect.arrayContaining([...ONBOARDING_ENABLED_BUNDLES]))
+  expect(new Set(after.dsh.profile.bundles).size).toBe(after.dsh.profile.bundles.length)
   const saved = readFileSync(patchPath, 'utf8')
   expect(saved).toContain('# mine')
   expect(saved).toContain('enabled: true # user turned it off earlier')

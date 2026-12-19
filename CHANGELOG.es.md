@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 3.0.6 — 2026-12-19
+
+Versión de seguimiento del kernel con el shell de escritorio y los componentes incluidos sincronizados con rc.4:
+
+- Entorno: DSH actualizado a `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`); las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo de escritorio, `upstream-reference.json` y las resoluciones raíz se sincronizan con esta versión.
+- Parches: los 26 parches de escritorio se rebasan a `@0.3.0-rc.4`, se regeneran y se verifican.
+- Agents Anywhere: el puente se reconstruye desde upstream `c331148fa022776c21f89ee3368240889a2a8d87` como `2.2.0-desktop.cc331148fa022.rc8cd0f3c`, con soporte para la API de proyecciones de DSH 0.3.x y las personalizaciones de escritorio conservadas.
+- Configuración inicial: el botón de omitir de la página final se renombra a 「开始求索」 en chino, y al completar la configuración se habilitan por defecto 13 complementos experimentales (entrada de voz, índice de complementos personalizado, revisión automática, worktrees, conectores, herramientas de desarrollador, cronología, terminal persistente, traducción del razonamiento, títulos de sesión, habilidad de insignia DSH, vista previa de Office y reanudación automática de sesiones).
+- Versión: ambos paquetes de escritorio pasan a 3.0.6.
+
 ## 3.0.4 — 2026-12-17
 
 Una versión de seguimiento del kernel que lleva el shell de escritorio y los componentes incluidos a rc.3:
