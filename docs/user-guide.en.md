@@ -4,9 +4,9 @@ This guide is for people who install and use Nonead DSH Desktop. It covers insta
 
 ## Installation and first launch
 
-Download the macOS or Windows installer from the product download page. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.4`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
+Download the macOS or Windows installer from the product download page (Windows also offers an experimental ARM64 build; Linux users can use the x64 AppImage and Debian packages built by CI). The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.4`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
 
-The first launch prepares the default profile and starts the official DSH Web surface locally. The first-run wizard walks through welcome, plugin market, remote control, Computer Use, and recovery mode; the Remote control page provides a switch to enable remote control, and the other pages are introductions without interactive choices. When a tray is available, closing the window only hides it by default; quit from the tray menu instead.
+The first launch prepares the default profile and starts the official DSH Web surface locally. The first-run wizard walks through welcome, plugin market, remote control, Computer Use, and recovery mode; the Remote control page provides a switch to enable remote control, and the other pages are introductions without interactive choices. Choosing "Finish and start" enables by default the `dshmarket` plugin market (replacing `dsh-community-market` in the original profile), Computer Use, and 13 official experimental plugins: Voice Input, Custom Plugin Index, Automatic Approval Review, Change Requests and Worktrees, Connectors, Developer Tools, Timeline, Persistent Terminal, Chain-of-Thought Machine Translation, Conversation-Updating Titles, DSH Badge Skill, Office Read-Only Preview, and Session Auto-Resume; if you skip setup, these defaults are not enabled. When the wizard finishes, the "Desktop setup is complete" page offers "Visit NONEAD" and "Not now" (localized in each language) — the latter enters the main interface without visiting. When a tray is available, closing the window only hides it by default; quit from the tray menu instead.
 
 ## Launching with a folder (Beta)
 
@@ -74,7 +74,7 @@ dsh plugin --profile desktop update
 
 In the terminal opened from the tray, `dsh plugin` commands without `--profile` target the active profile; an explicit `--profile <name>` always wins. Restart the application after plugin changes so the new bundle enters the Loader composition.
 
-The bundled DSH Community Market lets you browse and install plugins; it is mutually exclusive with `dsh-market` in the same profile's bundles, and both markets are managed on the official Plugins page. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition. The market can preview non-image media (video, for example) and install a plugin directly by name; market data and install records follow the profile.
+The bundled plugin markets are `dshmarket` and DSH Community Market (`dsh-community-market`); they are mutually exclusive in the same profile's bundles, both are managed on the official Plugins page, and `dshmarket` is enabled by default after the first-run wizard. The brand skin plugin `dsh-nonead-client-skin` ships inside the installer and is loaded by default for every profile through profile composition. The markets can preview non-image media (video, for example) and install a plugin directly by name; market data and install records follow the profile.
 
 ## Opening the terminal
 

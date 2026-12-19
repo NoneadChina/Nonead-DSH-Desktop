@@ -3,7 +3,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264653">
   <title>Руководство пользователя Nonead DSH Desktop</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.ru.css">
 </head>
@@ -36,7 +37,7 @@
           Для версии 3.0.6 (среда выполнения DSH 0.3.0-rc.4)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (экспериментально)<br>
           Производится NONEAD (Tuode Technology) · декабрь 2026<br>
-          Сторонние плагины не входят в комплект · устанавливаются по необходимости (см. раздел 9)
+          Официальные базовые компоненты и дополнительные инструменты · включайте только нужное (см. раздел 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -157,7 +158,7 @@
 
     <section class="flow-block">
       <h2>3. Первый запуск</h2>
-      <p>При первом запуске автоматически создаётся конфигурация по умолчанию (Profile с именем <code>desktop</code>) и локально поднимается служба интерфейса. Сначала появится мастер из пяти шагов; в любой момент можно выбрать «Пропустить настройку». На странице «Удалённое управление» есть переключатель для включения удалённого управления; страницы магазина плагинов и Computer Use — только введение без других интерактивных элементов.</p>
+<p>При первом запуске автоматически готовится конфигурация по умолчанию (Profile с именем <code>desktop</code>) и локально запускается служба интерфейса. Сначала появится мастер из пяти шагов, и вы в любой момент можете выбрать «Пропустить настройку»; на странице «Удалённое управление» есть переключатель для включения удалённого управления, остальные страницы — только знакомство без других элементов выбора. <strong>Нажатие «Готово и начать»</strong> применяет рекомендуемые значения по умолчанию: включается визуальный магазин плагинов <code>dshmarket</code> (вместо встроенного <code>dsh-community-market</code>), включается Computer Use (автоматизация управления компьютером) в слое патчей Profile, а также 13 официальных экспериментальных плагинов — голосовой ввод, пользовательский индекс плагинов, автоматическая проверка, запросы на изменения и рабочие деревья, коннекторы, инструменты разработчика, временная шкала, постоянный терминал, перевод цепочки рассуждений, заголовки, обновляемые по диалогу, навыки значков DSH, просмотр Office только для чтения и автопродолжение сеансов. Затем перед основным интерфейсом появляется страница «Настройка рабочего стола завершена»: «Открыть NONEAD» открывает сайт DeepSeek для получения API-ключа, «Не сейчас» пропускает настройку учётных данных и переходит в основной интерфейс. Если выбрать «Пропустить настройку», эти значения по умолчанию не включаются и остаётся чистая базовая конфигурация.</p>
 
       <table>
         <thead>
@@ -165,15 +166,15 @@
         </thead>
         <tbody>
           <tr><td>1 Приветствие</td><td>Приветствие и что расскажет мастер</td><td>Нажмите «Далее»</td></tr>
-          <tr><td>2 Магазин плагинов</td><td>Знакомит с двумя встроенными магазинами — DSH Community Market и dshmarket</td><td>Нажмите «Далее»</td></tr>
+          <tr><td>2 Магазин плагинов</td><td>Знакомит с поставляемым визуальным магазином плагинов <code>dshmarket</code>: после включения на странице «Плагины» откройте его на вкладке «Магазин плагинов», чтобы просматривать более 12 000 плагинов сообщества, искать плагины с помощью <code>/find-plugin</code> и управлять обновлениями, избранным и резервными копиями</td><td>Нажмите «Далее»</td></tr>
           <tr><td>3 Удалённое управление</td><td>Знакомит с подключением телефона через Agents Anywhere и позволяет прямо здесь включить или выключить удалённое управление</td><td>Решите, включать ли, затем нажмите «Далее»</td></tr>
-          <tr><td>4 Computer Use</td><td>Знакомит с управлением рабочим столом Computer Use и его разрешениями (для понимания снимков нужна модель с поддержкой изображений)</td><td>Нажмите «Далее»</td></tr>
+          <tr><td>4 Computer Use</td><td>Знакомит со встроенным в ядро Computer Use (автоматизация управления компьютером): понимать экран, управлять приложениями и сохранять контроль; для чтения снимков нужна модель с поддержкой изображений</td><td>Нажмите «Далее»</td></tr>
           <tr><td>5 Восстановление</td><td>Как открыть помощник восстановления, если Profile не запускается</td><td>Сейчас делать ничего не нужно; доступно из меню в трее</td></tr>
         </tbody>
         <caption>Таблица 2　Пять страниц мастера первого запуска.</caption>
       </table>
 
-      <p>После мастера открывается главное окно. <strong>Закрыть окно — не значит выйти из приложения</strong>: по умолчанию окно лишь сворачивается в трей, фоновый сервис и запущенные задачи продолжают работать. Чтобы действительно выйти, используйте «Выйти» в меню трея.</p>
+<p>Основной интерфейс запускается только после завершения или пропуска мастера. При завершении перед основным интерфейсом появляется страница «Настройка рабочего стола завершена»; <strong>закрытие окна не означает выход из приложения</strong>: по умолчанию окно лишь сворачивается в трей, а фоновая служба и выполняемые задачи продолжают работать. Для настоящего выхода выберите «Выход» в меню трея.</p>
     </section>
 
     <section class="flow-block">
@@ -254,6 +255,7 @@
           <tr><td>Обновления приложения</td><td>Текущая версия, проверка обновлений, загрузка и установка; установка перезапускает приложение и прерывает текущие задачи</td><td>Сразу</td></tr>
           <tr><td>Запуск</td><td>Запускать при входе в систему</td><td>Сразу</td></tr>
           <tr><td>Фоновая работа</td><td>Продолжать работу после закрытия окна; открывать снова из трея</td><td>Сразу</td></tr>
+<tr><td>Удалённое управление</td><td>Переключатель «Включить удалённое управление»: продолжайте диалоги с телефона, планшета или другого компьютера через Agents Anywhere; после включения в боковой панели над разделом «Настройки» появляется пункт «Удалённое управление»</td><td>Для применения изменения требуется перезапуск рабочей среды</td></tr>
           <tr><td>Настольные инструменты</td><td>Мастер настройки, открыть каталоги данных / профиля / журналов, инструменты разработчика, уровень журналирования, журнал разработчика, открыть ассистент восстановления</td><td>Сразу</td></tr>
         </tbody>
         <caption>Табл. 5　Секции страницы настольных настроек.</caption>
@@ -319,16 +321,12 @@
       <h2>9. Плагины: что поставляется и как установить</h2>
 
       <h3>9.1 Что входит в комплект</h3>
-      <p>Установщик <strong>не содержит сторонних плагинов</strong>. Профиль по умолчанию, создаваемый при первом запуске, загружает только два официальных базовых компонента:</p>
+<p>Установочный пакет включает официальную среду выполнения DSH и фирменную тему <code>dsh-nonead-client-skin</code>, а также поставляет визуальный магазин плагинов <code>dshmarket</code>, встроенный магазин <code>dsh-community-market</code>, мост Agents Anywhere (удалённое управление) и официальные экспериментальные плагины; при этом он <strong>не содержит предустановленных сторонних плагинов сообщества</strong>. Создаваемый при первом запуске Profile по умолчанию начинается с официальных базовых компонентов и загружает только два bundle:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — ядро Host: сессии, инструменты, доступ к файлам, подключение моделей.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — веб-интерфейс, который вы видите.</li>
       </ul>
-      <p>То есть сразу после установки вы получаете чистое настольное приложение: диалог, чтение и запись файлов, выполнение команд. Магазин плагинов, экспертные команды, голосовой ввод, доска задач, граф кода и всё остальное <strong>нужно установить самому</strong>. Это сделано намеренно: состав определяете вы, а при проблеме легко найти «тот, что поставили последним».</p>
-
-      <div class="callout">
-        В прежней версии руководства был список плагинов, снятый с одной конкретной машины; это не комплектация, и список удалён. Что установлено у вас, смотрите способами ниже.
-      </div>
+<p>Иными словами, сразу после установки вы получаете чистое настольное приложение, которое умеет вести диалог, читать и записывать файлы и выполнять команды. При завершении первого мастера приложение автоматически включает <code>dshmarket</code>, Computer Use (автоматизация управления компьютером) и 13 официальных экспериментальных плагинов (голосовой ввод, пользовательский индекс плагинов, автоматическая проверка, запросы на изменения и рабочие деревья, коннекторы, инструменты разработчика, временная шкала, постоянный терминал, перевод цепочки рассуждений, заголовки, обновляемые по диалогу, навыки значков DSH, просмотр Office только для чтения, автопродолжение сеансов); остальные официальные возможности (например, команды экспертов и Ralph) и сторонние плагины сообщества вы по-прежнему включаете и устанавливаете на странице «Плагины» или в магазине плагинов. Если пропустить мастер, эти настройки по умолчанию не включаются.</p>
 
       <h3>9.2 Три способа установки</h3>
       <table>
@@ -337,7 +335,7 @@
         </thead>
         <tbody>
           <tr><td>Страница плагинов</td><td>официальные и сторонние плагины</td><td>слева «Плагины» → «Добавить плагин» → «Установите сторонний плагин», укажите имя npm-пакета, адрес Git-репозитория или локальный каталог</td></tr>
-          <tr><td>Магазин плагинов</td><td>Сторонние плагины сообщества</td><td>Включите один из магазинов на официальной странице плагинов, затем ищите и устанавливайте в нём</td></tr>
+          <tr><td>Магазин плагинов</td><td>Сторонние плагины сообщества</td><td>Включается по умолчанию после мастера; ищите и устанавливайте на вкладке «Магазин плагинов» официальной страницы «Плагины»</td></tr>
           <tr><td>Терминал DSH</td><td>сторонние плагины с известным именем пакета, пакетные операции</td><td>трей → «Открыть терминал DSH», выполните <code>dsh plugin add &lt;пакет&gt;</code></td></tr>
         </tbody>
         <caption>Табл. 6　Три способа установки.</caption>
@@ -349,11 +347,11 @@
         <li><strong>Управление установленным</strong>: в «Установленные плагины» можно включать, отключать, удалять и обновлять плагины, видеть версию, источник и состояние каждого.</li>
       </ul>
 
-      <p>Часть плагинов <strong>поставляется вместе с DSH</strong>: для них показывается «Этот плагин поставляется с DSH. Включите его, не загружая другую копию.» — достаточно включить; если версия старше текущей версии DSH, появляется «Обновить». Сюда относятся экспертные команды, голосовой ввод, магазин плагинов, автоматическая проверка, терминал, поиск по сессиям, заголовки сессий, навыки-бейджи, Ralph, перевод цепочки рассуждений, Inspector, LiveShare, Forge, инструменты worktree, персональные рекомендации и другие. Тяжёлые по размеру или зависимостям и потому не устанавливаемые по умолчанию (подагенты Claude Code, подагенты Codex, управление рабочим столом Computer Use) также включаются на странице плагинов по мере необходимости.</p>
+<p>Часть плагинов <strong>поставляется вместе с DSH</strong>: для них показывается «Этот плагин поставляется с DSH. Включите его, не загружая другую копию.» — достаточно включить; если версия старше текущей версии DSH, появляется «Обновить». К этой группе относятся команды экспертов, голосовой ввод, магазин плагинов, автоматическая проверка, терминал, поиск сеансов, заголовки сеансов, навыки значков, Ralph, перевод цепочки рассуждений, Inspector, LiveShare, Forge, инструменты рабочих деревьев, персональные рекомендации, временная шкала, просмотр Office только для чтения, коннекторы и автопродолжение сеансов. Computer Use (автоматизация управления компьютером) встроен в ядро и включается автоматически при завершении мастера; более тяжёлые компоненты, такие как субагент Claude Code и субагент Codex, по-прежнему устанавливаются по запросу со страницы «Плагины».</p>
 
       <p>Базовые компоненты, поставляемые вместе с DSH (например, <code>dsh-base</code> и <code>dsh-web-app</code>), не отображаются в управляемом списке на странице плагинов: они входят в приложение, не требуют установки и не управляются отдельно.</p>
 
-      <p><strong>Магазин плагинов</strong> сейчас предлагает два варианта: <code>dsh-community-market</code> (встроенный открытый магазин с поддержкой собственных источников данных) и <code>dsh-market</code> (популярный магазин сообщества на данных awesome-dsh-plugin). Одновременно можно включить только один; оба управляются на официальной странице плагинов.</p>
+<p><strong>Магазин плагинов</strong> сейчас предлагает два варианта: <code>dsh-community-market</code> (встроенный открытый магазин с поддержкой собственных источников данных) и <code>dshmarket</code> (популярный магазин сообщества на данных awesome-dsh-plugin, закреплённый в комплекте на версии 1.88.3). Одновременно можно включить только один; оба управляются на официальной странице «Плагины». При завершении мастера по умолчанию выбирается <code>dshmarket</code>, а <code>dsh-community-market</code> отключается.</p>
 
       <p><strong>Три команды в терминале</strong> (без <code>--profile</code> действуют на активный профиль):</p>
       <table>
@@ -532,7 +530,7 @@
         </thead>
         <tbody>
           <tr><td>Данные приложения (профили, настройки, сессии, плагины)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>Сама программа</td><td>в Windows по умолчанию <code>D:\Software\Nonead DSH Desktop</code> (каталог можно изменить при установке); в macOS — «Программы»; в Linux — место, где лежит AppImage</td></tr>
+          <tr><td>Сама программа</td><td>в Windows по умолчанию <code>C:\Program Files\Nonead DSH Desktop</code> (каталог можно изменить при установке); в macOS — «Программы»; в Linux — место, где лежит AppImage</td></tr>
           <tr><td>Настольные журналы</td><td>Настройки → Настольные инструменты → «Уровень журналирования» / «Журнал разработчика»; попадают в диагностический пакет</td></tr>
           <tr><td>Файлы сессий</td><td>хранилище сессий в каталоге данных; в «Диагностике» Ассистента восстановления можно открыть каталог профиля</td></tr>
           <tr><td>Файлы ваших проектов</td><td>рабочий каталог, выбранный для каждой сессии; он <strong>не</strong> входит в данные приложения и не удаляется при деинсталляции</td></tr>
@@ -544,7 +542,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: установка, сборка, среда разработки.</li>
         <li><code>docs/</code>: описание архитектуры, процесс выпуска, руководство по разработке плагинов.</li>
-        <li>В том же каталоге <code>Nonead-DSH-Desktop-User-Manual.en.md</code> и HTML-версии на восьми языках: содержание совпадает, удобно сверять.</li>
+<li>В том же каталоге HTML-версии на девяти языках (简体中文, English, Deutsch, Español, Français, 日本語, 한국어, Português, Русский): содержание совпадает, удобно сверять.</li>
       </ul>
     </section>
 
@@ -575,6 +573,20 @@
       const MIN_SCALE = 0.58;
       const MAX_SCALE = 1.28;
       const TWO_COLUMN_SCALE = 0.74;
+      const MOBILE_QUERY = "(max-width: 960px)";
+      const FIGURE_HINTS = {
+        zh: "左右滑动查看完整图示",
+        en: "Swipe sideways to see the full diagram",
+        de: "Seitlich wischen, um die ganze Grafik zu sehen",
+        es: "Desliza en horizontal para ver el diagrama completo",
+        fr: "Faites défiler horizontalement pour voir le schéma en entier",
+        ja: "横にスクロールして図全体を表示",
+        ko: "옆으로 밀어 전체 그림 보기",
+        pt: "Deslize para o lado para ver o diagrama completo",
+        ru: "Проведите в сторону, чтобы увидеть всю схему",
+      };
+      const figureHint = FIGURE_HINTS[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || FIGURE_HINTS.en;
+      const mobileQuery = window.matchMedia(MOBILE_QUERY);
       const source = document.getElementById("source");
       const coverSource = document.getElementById("cover-source");
       const pages = document.getElementById("pages");
@@ -582,9 +594,67 @@
       const zoomValue = document.getElementById("zoom-value");
       let userScale = null;
       let zoomToolsTimer = 0;
+      let compactMode = null;
+      let contentPrepared = false;
 
       function hasCover() {
         return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
+      }
+
+      function prepareContent() {
+        if (contentPrepared) return;
+        source.querySelectorAll("table").forEach((table) => {
+          const headers = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent.trim());
+          table.querySelectorAll("tbody tr").forEach((row) => {
+            Array.from(row.children).forEach((cell, index) => {
+              if (headers[index]) cell.setAttribute("data-label", headers[index]);
+              const value = document.createElement("span");
+              value.className = "cell-value";
+              while (cell.firstChild) value.appendChild(cell.firstChild);
+              cell.appendChild(value);
+            });
+          });
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          table.parentNode?.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+        source.querySelectorAll(".figure-block svg").forEach((svg) => {
+          const wrap = document.createElement("div");
+          wrap.className = "figure-scroll";
+          wrap.setAttribute("aria-label", figureHint);
+          svg.parentNode?.insertBefore(wrap, svg);
+          wrap.appendChild(svg);
+          const hint = document.createElement("div");
+          hint.className = "figure-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = figureHint;
+          wrap.parentNode?.insertBefore(hint, wrap.nextSibling);
+        });
+        contentPrepared = true;
+      }
+
+      function restoreContent() {
+        if (!contentPrepared) return;
+        source.querySelectorAll("td > .cell-value").forEach((value) => {
+          const cell = value.parentElement;
+          while (value.firstChild) cell.insertBefore(value.firstChild, value);
+          value.remove();
+          cell.removeAttribute("data-label");
+        });
+        source.querySelectorAll(".table-wrap").forEach((wrap) => {
+          const table = wrap.querySelector(":scope > table");
+          if (table) wrap.parentNode.insertBefore(table, wrap);
+          wrap.remove();
+        });
+        source.querySelectorAll(".figure-scroll").forEach((wrap) => {
+          const svg = wrap.querySelector(":scope > svg");
+          const hint = wrap.nextElementSibling;
+          if (hint?.classList.contains("figure-hint")) hint.remove();
+          if (svg) wrap.parentNode.insertBefore(svg, wrap);
+          wrap.remove();
+        });
+        contentPrepared = false;
       }
 
       function createCover() {
@@ -693,10 +763,12 @@
       }
 
       function fitPages() {
+        if (compactMode) return;
         applyScale(userScale ?? fitScale());
       }
 
       function showZoomTools() {
+        if (compactMode) return;
         viewerTools.classList.add("is-visible");
         clearTimeout(zoomToolsTimer);
         zoomToolsTimer = setTimeout(() => {
@@ -705,6 +777,7 @@
       }
 
       function zoomBy(delta) {
+        if (compactMode) return;
         const current = userScale ?? fitScale();
         userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
         applyScale(userScale);
@@ -712,21 +785,54 @@
       }
 
       function resetZoom() {
+        if (compactMode) return;
         userScale = null;
         fitPages();
         showZoomTools();
       }
 
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
+      function enterCompact() {
+        prepareContent();
+        pages.replaceChildren();
+        coverSource.removeAttribute("aria-hidden");
+        source.removeAttribute("aria-hidden");
+        applyDownloadLinks();
+        userScale = null;
+        viewerTools.classList.remove("is-visible");
+        clearTimeout(zoomToolsTimer);
+      }
+
+      function enterPaged() {
+        restoreContent();
+        coverSource.setAttribute("aria-hidden", "true");
+        source.setAttribute("aria-hidden", "true");
+        paginate();
+        fitPages();
+      }
+
+      function syncLayout() {
+        const nextCompact = mobileQuery.matches;
+        if (nextCompact === compactMode) {
+          if (!nextCompact) fitPages();
+          return;
+        }
+        compactMode = nextCompact;
+        if (compactMode) enterCompact();
+        else enterPaged();
+      }
+
+      syncLayout();
+      window.addEventListener("resize", syncLayout);
+      mobileQuery.addEventListener?.("change", syncLayout);
       window.addEventListener("wheel", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         event.preventDefault();
         zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
       }, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         if (event.key === "+" || event.key === "=") {
           event.preventDefault();
           zoomBy(0.08);
@@ -755,7 +861,9 @@
           frame.style.height = "";
         });
       });
-      window.addEventListener("afterprint", fitPages);
+      window.addEventListener("afterprint", () => {
+        if (!compactMode) fitPages();
+      });
     })();
   </script>
 </body>

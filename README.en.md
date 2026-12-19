@@ -85,11 +85,11 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.3.0-rc.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
 | Vendored runtime | `vendor/dsh-runtime/0.3.0-rc.4/` (several historical version directories are kept) |
-| Upstream pin | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
+| Upstream pin | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.88.3`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
-| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (upstream commit `aa12e7a`) |
+| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.cc331148fa022.rc8cd0f3c` (upstream commit `c331148f`) |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
 `upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.4` and `beta` to upstream `0.3.0-rc.4`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.4`. **Channel names describe runtime lines, not the release channel a workspace queries.**
@@ -121,7 +121,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Native desktop shell | Single-instance lock, native windows and menus, system tray, Dock icon; window materials are capability-gated (macOS accepts `off`/`transparent` and defaults to `transparent`, Linux accepts both but always resolves to `off`, Windows only `off`) |
 | Local Host management | The shell spawns the Host child process and owns its lifecycle: graceful shutdown first, `SIGTERM` after 10 s, `SIGKILL` after 5 more; installer updates require a graceful shutdown and are refused otherwise |
 | Official Web UI | Binds `127.0.0.1` only, ephemeral port by default; the shell generates a 32-byte random credential per Host generation and delivers it via `x-dsh-desktop-renderer` |
-| Profiles and first-run setup | Profile directories live at `$DSH_HOME/profiles/<name>`; an uninitialised profile first shows the Desktop Setup Wizard (Welcome, Plugin market, Remote control, Computer Use, Recovery — five steps; the Remote control page has a switch to enable remote control) before Host starts |
+| Profiles and first-run setup | Profile directories live at `$DSH_HOME/profiles/<name>`; an uninitialised profile first shows the Desktop Setup Wizard (Welcome, Plugin market, Remote control, Computer Use, Recovery — five steps; the Remote control page has a switch to enable remote control) before Host starts. "Finish and start" enables the recommended defaults: the visual plugin market `dshmarket` (replacing the built-in `dsh-community-market`), Computer Use, and 13 official experimental plugins (voice input, custom plugin index, automatic authorization review, change requests and worktrees, connectors, developer tools, timeline, persistent terminal, thinking-process machine translation, conversation-updated titles, DSH badge skill, Office read-only preview, session auto-resume); a "Desktop setup is complete" page then appears, where "Not now" enters the main UI without credentials (and "Visit NONEAD" opens the website for an API key). "Skip setup" keeps the bare defaults |
 | Browser and LAN access | "Open in browser" only controls whether the system browser is launched and does not change exposure; LAN access is a separate opt-in that also shows the current LAN URL |
 | Built-in plugin market | DSH Community Market provides discovery / installable / installed / sources views with extensible catalog sources and reviewed adapters |
 | Brand skin | `dsh-nonead-client-skin` ships with the installer and is mounted by the Profile for every profile, with no separate installation |
@@ -132,7 +132,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Environment file | Strict layered `.env` support fills in missing variables for the Host child process and never overrides the existing environment |
 | Market improvements | The plugin market previews non-image media and can install a plugin by name |
 | Terminal and working directory | The shell exposes terminal and working-directory capabilities as Desktop services for plugins |
-| Experimental capabilities | Computer Use is built into the dsh kernel and only introduced by the first-run wizard; it becomes available once permission is granted; speech, translation, Agent Team and Ralph ship with the runtime |
+| Experimental capabilities | Computer Use is built into the dsh kernel; completing the first-run wizard enables Computer Use and 13 official experimental plugins by default (voice input, custom plugin index, automatic authorization review, change requests and worktrees, connectors, developer tools, timeline, persistent terminal, thinking-process machine translation, conversation-updated titles, DSH badge skill, Office read-only preview, session auto-resume), while skipping leaves them off; other capabilities such as Agent Team and Ralph ship with the runtime |
 
 <a id="security"></a>
 

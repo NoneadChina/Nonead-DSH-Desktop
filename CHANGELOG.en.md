@@ -20,7 +20,7 @@ A kernel-following release with the desktop shell and bundled components synced 
 - Runtime: DSH upgraded to `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`); both desktop workspaces' `@deepseek-ai/dsh*` dependencies, `upstream-reference.json`, and root resolutions are synced to this version.
 - Patches: all 26 desktop patches rebased onto `@0.3.0-rc.4`, regenerated, and verified.
 - Agents Anywhere: the bridge is rebuilt from upstream `c331148fa022776c21f89ee3368240889a2a8d87` as `2.2.0-desktop.cc331148fa022.rc8cd0f3c`, with DSH 0.3.x projection API support and desktop customizations preserved.
-- Onboarding: the final page's skip button is renamed to 「开始求索」 in Chinese, and completing onboarding now enables 13 experimental plugins by default (voice input, custom plugin index, auto review, worktrees, connectors, developer tools, timeline, persistent terminal, chain-of-thought translation, session titles, DSH badge skill, Office preview, and session auto-resume).
+- Onboarding: the final page's skip button is renamed to 「开始许愿」 in Chinese, and completing onboarding now enables 13 experimental plugins by default (voice input, custom plugin index, auto review, worktrees, connectors, developer tools, timeline, persistent terminal, chain-of-thought translation, session titles, DSH badge skill, Office preview, and session auto-resume).
 - Version: both desktop workspace packages are bumped to 3.0.6.
 
 ## 3.0.4 — 2026-12-17

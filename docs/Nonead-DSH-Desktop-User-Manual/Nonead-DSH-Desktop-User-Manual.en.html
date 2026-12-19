@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264653">
   <title>Nonead DSH Desktop User Manual</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.en.css">
 </head>
@@ -36,7 +37,7 @@
           Applies to 3.0.6 (DSH runtime 0.3.0-rc.4)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimental)<br>
           Made by NONEAD · December 2026<br>
-          Ships without third-party plugins · install them as needed (see Section 9)
+          Built on official base components and optional tools · enable only what you need (see Section 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -157,7 +158,7 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point; the Remote control page offers a switch to enable remote control, while the plugin market and Computer Use pages are introductions with no other interactive choices.</p>
+<p>The first startup prepares a default configuration automatically (a Profile named <code>desktop</code>) and starts the interface service locally. You will see a five-step wizard first, and you can choose "Skip setup" at any point; the Remote control page offers a switch to enable remote control, while the remaining pages are introductions with no other interactive choices. <strong>Clicking "Finish and start"</strong> initializes the recommended defaults: it enables the visual plugin marketplace <code>dshmarket</code> (replacing the built-in <code>dsh-community-market</code>), enables Computer Use (automatic computer use) in the Profile patch layer, and enables 13 official experimental plugins — Voice input, Custom plugin index, Automatic review, Change requests and worktrees, Connectors, Developer tools, Timeline, Persistent terminal, Chain-of-thought translation, Conversation-updated titles, DSH badge skills, Office read-only preview, and Session auto-resume. After that the "Desktop setup is complete" page appears: "Visit NONEAD" opens the DeepSeek website to get an API key, while "Not now" skips credential setup and enters the main interface. Choosing "Skip setup" leaves all these defaults off and keeps a clean base configuration.</p>
 
       <table>
         <thead>
@@ -165,15 +166,15 @@
         </thead>
         <tbody>
           <tr><td>1 Welcome</td><td>A welcome and what the wizard covers</td><td>Click "Continue"</td></tr>
-          <tr><td>2 Plugin market</td><td>Introduces the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
+          <tr><td>2 Plugin market</td><td>Introduces the bundled visual plugin marketplace <code>dshmarket</code>: once enabled on the Plugins page, open it from the "Plugin market" tab to browse 12,000+ community plugins, find plugins with <code>/find-plugin</code>, and manage updates, favorites and backups</td><td>Click "Continue"</td></tr>
           <tr><td>3 Remote control</td><td>Introduces Agents Anywhere phone connection and lets you turn remote control on or off right here</td><td>Decide whether to enable it, then click "Continue"</td></tr>
-          <tr><td>4 Computer Use</td><td>Introduces Computer Use desktop control and its permissions (reading screenshots needs an image-capable model)</td><td>Click "Continue"</td></tr>
+          <tr><td>4 Computer Use</td><td>Introduces the kernel's built-in Computer Use (automatic computer use): see the screen, operate apps, stay in control; reading screenshots needs an image-capable model</td><td>Click "Continue"</td></tr>
           <tr><td>5 Recovery</td><td>How to enter the recovery assistant when a Profile cannot start</td><td>Nothing to do now; reach it from the tray menu if needed</td></tr>
         </tbody>
         <caption>Table 2　The five pages of the first-launch wizard.</caption>
       </table>
 
-      <p>When the wizard finishes you land in the main interface. <strong>Closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
+<p>The main interface starts only after the wizard is completed or skipped. Completing the wizard shows the "Desktop setup is complete" page before the main interface; <strong>closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
     </section>
 
     <section class="flow-block">
@@ -254,6 +255,7 @@
           <tr><td>App updates</td><td>Current version, check for updates, download and install; installing restarts the app and interrupts running tasks</td><td>Immediate</td></tr>
           <tr><td>Startup</td><td>Open at login</td><td>Immediate</td></tr>
           <tr><td>Background operation</td><td>Keep running after the window is closed; reopen from the tray</td><td>Immediate</td></tr>
+<tr><td>Remote control</td><td>"Enable remote control" switch: continue conversations on a phone, tablet or another computer through Agents Anywhere; once enabled, a "Remote control" entry appears above Settings in the sidebar</td><td>Restart the working environment to apply a change</td></tr>
           <tr><td>Desktop tools</td><td>Setup wizard, open the data / Profile / log directories, Developer Tools, log level, developer logging, open recovery assistant</td><td>Immediate</td></tr>
         </tbody>
         <caption>Table 5　The sections of the desktop settings page.</caption>
@@ -319,16 +321,12 @@
       <h2>9. Plugins: what ships and how to install them</h2>
 
       <h3>9.1 What ships in the box</h3>
-      <p>The installer <strong>pre-installs no third-party plugin at all</strong>. The default Profile created on first launch loads only two official base components:</p>
+<p>The installer bundles the official DSH runtime and the brand skin <code>dsh-nonead-client-skin</code>, and ships the visual plugin marketplace <code>dshmarket</code>, the built-in marketplace <code>dsh-community-market</code>, the Agents Anywhere bridge (remote control) and the official experimental plugins; it <strong>pre-installs no third-party community plugin</strong>. The default Profile created on first launch starts from the official base components and loads only two bundles:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — the Host kernel: sessions, tools, file access, model connections.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — the web interface you see.</li>
       </ul>
-      <p>In other words, a fresh install gives you a clean desktop app that can hold a conversation, read and write files and run commands; the plugin marketplace, expert teams, voice input, the task board, the code graph and so on <strong>are all yours to install</strong>. That is deliberate: what gets installed is your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
-
-      <div class="callout">
-        An earlier edition of this manual carried a list of "the 35 plugins installed on this machine". That was a record taken from one particular machine, not the shipped state, and it has been removed. To see what is on your machine, use the methods below.
-      </div>
+<p>In other words, a fresh install gives you a clean desktop app that can hold a conversation, read and write files and run commands. Completing the first-run wizard automatically enables <code>dshmarket</code>, Computer Use (automatic computer use), and 13 official experimental plugins (voice input, custom plugin index, automatic review, change requests and worktrees, connectors, developer tools, timeline, persistent terminal, chain-of-thought translation, conversation-updated titles, DSH badge skills, Office read-only preview, session auto-resume); other official capabilities (such as expert teams and Ralph) and third-party community plugins remain yours to enable and install from the Plugins page or a plugin market. Skipping the wizard leaves these defaults off.</p>
 
       <h3>9.2 Three ways to install</h3>
       <table>
@@ -337,7 +335,7 @@
         </thead>
         <tbody>
           <tr><td>Plugins page</td><td>Official and third-party plugins</td><td>Sidebar "Plugins" → "Add plugin" → "Install a third-party plugin", then enter an npm package name, a Git repository address or a local directory</td></tr>
-          <tr><td>Plugin market</td><td>Community third-party plugins</td><td>Enable either market on the official Plugins page, then search and install from it</td></tr>
+          <tr><td>Plugin market</td><td>Community third-party plugins</td><td>Enabled by default after the wizard; search and install from the "Plugin market" tab on the official Plugins page</td></tr>
           <tr><td>DSH terminal</td><td>Third-party plugins whose package name you know; batch operations</td><td>Tray → "Open DSH terminal", then run <code>dsh plugin add &lt;package&gt;</code></td></tr>
         </tbody>
         <caption>Table 6　The three ways to install a plugin.</caption>
@@ -349,11 +347,11 @@
         <li><strong>Manage what is installed</strong>: under "Installed plugins", enable, disable, uninstall and check for updates, and see each plugin's version, source and runtime status.</li>
       </ul>
 
-      <p>Some plugins are <strong>shipped together with DSH</strong>: they show "This plugin ships with DSH" — "Enable it without downloading another copy", and enabling one is all it takes. When such a plugin is older than the current DSH version, an "Update" action appears. This group includes expert teams, voice input, the plugin marketplace, automatic review, the terminal, session search, session titles, badge skills, Ralph, chain-of-thought translation, Inspector, LiveShare, Forge, worktree tools and personalised recommendations. The heavier ones that are not installed by default (the Claude Code subagent, the Codex subagent, Computer Use desktop control) are enabled from the same page when you need them.</p>
+<p>Some plugins are <strong>shipped together with DSH</strong>: they show "This plugin ships with DSH" — "Enable it without downloading another copy", and enabling one is all it takes. When such a plugin is older than the current DSH version, an "Update" action appears. This group includes expert teams, voice input, the plugin marketplace, automatic review, the terminal, session search, session titles, badge skills, Ralph, chain-of-thought translation, Inspector, LiveShare, Forge, worktree tools, personalised recommendations, timeline, Office read-only preview, connectors and session auto-resume. Computer Use (automatic computer use) is built into the kernel and enabled automatically when the wizard completes; heavier components such as the Claude Code subagent and the Codex subagent are still installed on demand from the Plugins page.</p>
 
       <p>Base components bundled with DSH (such as <code>dsh-base</code> and <code>dsh-web-app</code>) do not appear in the manageable list on the plugins page — they ship with the app, need no install, and are not managed individually.</p>
 
-      <p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dsh-market</code> (a community-curated marketplace drawing on awesome-dsh-plugin). Only one can be enabled at a time, and both are managed on the official Plugins page.</p>
+<p><strong>Plugin marketplace</strong> currently offers two choices: <code>dsh-community-market</code> (the built-in open marketplace, which supports custom data sources) and <code>dshmarket</code> (a community-curated marketplace drawing on awesome-dsh-plugin, pinned at 1.88.3 in the bundle). Only one can be enabled at a time, and both are managed on the official Plugins page; when the wizard completes, <code>dshmarket</code> is selected by default and <code>dsh-community-market</code> is disabled.</p>
 
       <p><strong>Three commands in the terminal</strong> (without <code>--profile</code> they act on the currently active Profile):</p>
       <table>
@@ -532,7 +530,7 @@
         </thead>
         <tbody>
           <tr><td>Application data (Profiles, settings, sessions, plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>The program itself</td><td>Windows defaults to <code>D:\Software\Nonead DSH Desktop</code> (changeable at install time); on macOS it is Applications; on Linux it is wherever the AppImage lives</td></tr>
+          <tr><td>The program itself</td><td>Windows defaults to <code>C:\Program Files\Nonead DSH Desktop</code> (changeable at install time); on macOS it is Applications; on Linux it is wherever the AppImage lives</td></tr>
           <tr><td>Desktop logs</td><td>Settings → Desktop tools → "Log level" / "Developer logging"; exported with the diagnostics bundle</td></tr>
           <tr><td>Session files</td><td>The session store inside the data directory; "Diagnostics" in the recovery assistant opens the Profile directory directly</td></tr>
           <tr><td>Your project files</td><td>The working directories you choose for each session; they are <strong>not</strong> in the application data and are not deleted by an uninstall</td></tr>
@@ -544,7 +542,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: installation, building, the development environment.</li>
         <li><code>docs/</code>: architecture notes, the release process, the plugin development guide.</li>
-        <li><code>Nonead-DSH-Desktop-User-Manual.en.md</code> in the same directory, plus the HTML editions in eight languages: the same content, useful for cross-checking.</li>
+<li>The HTML editions in this directory in nine languages (简体中文, English, Deutsch, Español, Français, 日本語, 한국어, Português, Русский): the same content, useful for cross-checking.</li>
       </ul>
     </section>
 
@@ -575,6 +573,20 @@
       const MIN_SCALE = 0.58;
       const MAX_SCALE = 1.28;
       const TWO_COLUMN_SCALE = 0.74;
+      const MOBILE_QUERY = "(max-width: 960px)";
+      const FIGURE_HINTS = {
+        zh: "左右滑动查看完整图示",
+        en: "Swipe sideways to see the full diagram",
+        de: "Seitlich wischen, um die ganze Grafik zu sehen",
+        es: "Desliza en horizontal para ver el diagrama completo",
+        fr: "Faites défiler horizontalement pour voir le schéma en entier",
+        ja: "横にスクロールして図全体を表示",
+        ko: "옆으로 밀어 전체 그림 보기",
+        pt: "Deslize para o lado para ver o diagrama completo",
+        ru: "Проведите в сторону, чтобы увидеть всю схему",
+      };
+      const figureHint = FIGURE_HINTS[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || FIGURE_HINTS.en;
+      const mobileQuery = window.matchMedia(MOBILE_QUERY);
       const source = document.getElementById("source");
       const coverSource = document.getElementById("cover-source");
       const pages = document.getElementById("pages");
@@ -582,9 +594,67 @@
       const zoomValue = document.getElementById("zoom-value");
       let userScale = null;
       let zoomToolsTimer = 0;
+      let compactMode = null;
+      let contentPrepared = false;
 
       function hasCover() {
         return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
+      }
+
+      function prepareContent() {
+        if (contentPrepared) return;
+        source.querySelectorAll("table").forEach((table) => {
+          const headers = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent.trim());
+          table.querySelectorAll("tbody tr").forEach((row) => {
+            Array.from(row.children).forEach((cell, index) => {
+              if (headers[index]) cell.setAttribute("data-label", headers[index]);
+              const value = document.createElement("span");
+              value.className = "cell-value";
+              while (cell.firstChild) value.appendChild(cell.firstChild);
+              cell.appendChild(value);
+            });
+          });
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          table.parentNode?.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+        source.querySelectorAll(".figure-block svg").forEach((svg) => {
+          const wrap = document.createElement("div");
+          wrap.className = "figure-scroll";
+          wrap.setAttribute("aria-label", figureHint);
+          svg.parentNode?.insertBefore(wrap, svg);
+          wrap.appendChild(svg);
+          const hint = document.createElement("div");
+          hint.className = "figure-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = figureHint;
+          wrap.parentNode?.insertBefore(hint, wrap.nextSibling);
+        });
+        contentPrepared = true;
+      }
+
+      function restoreContent() {
+        if (!contentPrepared) return;
+        source.querySelectorAll("td > .cell-value").forEach((value) => {
+          const cell = value.parentElement;
+          while (value.firstChild) cell.insertBefore(value.firstChild, value);
+          value.remove();
+          cell.removeAttribute("data-label");
+        });
+        source.querySelectorAll(".table-wrap").forEach((wrap) => {
+          const table = wrap.querySelector(":scope > table");
+          if (table) wrap.parentNode.insertBefore(table, wrap);
+          wrap.remove();
+        });
+        source.querySelectorAll(".figure-scroll").forEach((wrap) => {
+          const svg = wrap.querySelector(":scope > svg");
+          const hint = wrap.nextElementSibling;
+          if (hint?.classList.contains("figure-hint")) hint.remove();
+          if (svg) wrap.parentNode.insertBefore(svg, wrap);
+          wrap.remove();
+        });
+        contentPrepared = false;
       }
 
       function createCover() {
@@ -693,10 +763,12 @@
       }
 
       function fitPages() {
+        if (compactMode) return;
         applyScale(userScale ?? fitScale());
       }
 
       function showZoomTools() {
+        if (compactMode) return;
         viewerTools.classList.add("is-visible");
         clearTimeout(zoomToolsTimer);
         zoomToolsTimer = setTimeout(() => {
@@ -705,6 +777,7 @@
       }
 
       function zoomBy(delta) {
+        if (compactMode) return;
         const current = userScale ?? fitScale();
         userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
         applyScale(userScale);
@@ -712,21 +785,54 @@
       }
 
       function resetZoom() {
+        if (compactMode) return;
         userScale = null;
         fitPages();
         showZoomTools();
       }
 
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
+      function enterCompact() {
+        prepareContent();
+        pages.replaceChildren();
+        coverSource.removeAttribute("aria-hidden");
+        source.removeAttribute("aria-hidden");
+        applyDownloadLinks();
+        userScale = null;
+        viewerTools.classList.remove("is-visible");
+        clearTimeout(zoomToolsTimer);
+      }
+
+      function enterPaged() {
+        restoreContent();
+        coverSource.setAttribute("aria-hidden", "true");
+        source.setAttribute("aria-hidden", "true");
+        paginate();
+        fitPages();
+      }
+
+      function syncLayout() {
+        const nextCompact = mobileQuery.matches;
+        if (nextCompact === compactMode) {
+          if (!nextCompact) fitPages();
+          return;
+        }
+        compactMode = nextCompact;
+        if (compactMode) enterCompact();
+        else enterPaged();
+      }
+
+      syncLayout();
+      window.addEventListener("resize", syncLayout);
+      mobileQuery.addEventListener?.("change", syncLayout);
       window.addEventListener("wheel", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         event.preventDefault();
         zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
       }, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         if (event.key === "+" || event.key === "=") {
           event.preventDefault();
           zoomBy(0.08);
@@ -755,7 +861,9 @@
           frame.style.height = "";
         });
       });
-      window.addEventListener("afterprint", fitPages);
+      window.addEventListener("afterprint", () => {
+        if (!compactMode) fitPages();
+      });
     })();
   </script>
 </body>

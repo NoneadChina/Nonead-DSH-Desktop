@@ -108,7 +108,7 @@ export function Onboarding({ state, locale, bridge, renderNavigation, embedded =
             <img className="next-onboarding-whale" src={brandLogo} width="1024" height="1024" alt="" draggable={false} /><span>NONEAD.COM</span>
           </div>}
           {page === 1 && <div className="next-onboarding-market">
-            <h2 className="next-onboarding-market-title">{t('dshmarket · 逛一逛，点一下，装好。', 'dshmarket · Browse, click, done.')}</h2>
+            <h2 className="next-onboarding-market-title">{t('插件市场 · 逛一逛，点一下，装好了。', 'dshmarket · Browse, click, done.')}</h2>
             <p className="next-onboarding-market-intro">{t('可选的可视化插件市场。在「插件」页启用后，从「插件市场」标签打开。', 'An optional visual plugin market. Enable it on the Plugins page, then open the Plugin Market tab.')}</p>
             <ol className="next-onboarding-market-list">
               <li>

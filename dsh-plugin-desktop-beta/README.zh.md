@@ -4,7 +4,7 @@
 
 `dsh-plugin-desktop-beta` 在 Electron 中运行 DSH Desktop 抢先版，同时仍然参与普通 Cordis 组合。安装后的应用名称为 **DSH Desktop Beta**。该包只提供 `dsh-plugin-desktop-beta` 可执行命令和 `dsh-desktop-beta` 别名，不会与稳定版 npm 包或命令冲突。
 
-本仓库不再包含稳定版 Desktop workspace：`dsh-plugin-desktop-beta` 是其中唯一完整的桌面实现。原 `dsh-plugin-desktop/` workspace 已与其镜像门禁 `check:desktop-variants`、`scripts/verify-desktop-variants.mjs` 一并删除，因此不存在需要同步的第二份 Desktop 源码。另行发布的稳定版 `dsh-plugin-desktop` 仍可与 Beta 安装在同一台机器上。两者使用不同的应用名、系统身份、快捷方式、单实例锁和 Electron 用户数据目录，但会有意共用同一 `DSH_HOME`（或默认的 `~/.dsh`），因此 Profile、设置、插件和会话仍然共享。支持同时安装，但不保证可靠地同时运行，因为两版可能争用 Profile 文件、端口和依赖状态。自动更新只跟随 Beta 通道；托盘中提供显式操作，可在保留 Beta 的同时安装稳定版。相邻的 `nonead-dsh-desktop/` workspace 是另一套独立实验壳（Nonead DSH Desktop），复用本包的部分 `scripts/` 与 `src/`；它是另一个产品，不是本 Beta 应用。
+本仓库包含两个 Desktop workspace：`dsh-plugin-desktop-beta`（Beta 通道；本包是它完整的桌面实现）与 `nonead-dsh-desktop`（Nonead DSH Desktop 稳定版壳）；后者复用本包的部分 `scripts/` 与 `src/`，但拥有自己的应用身份，是另一个产品。原 `dsh-plugin-desktop/` workspace 已与其镜像门禁 `check:desktop-variants`、`scripts/verify-desktop-variants.mjs` 一并删除。另行发布的稳定版 `dsh-plugin-desktop` 仍可与 Beta 安装在同一台机器上。两者使用不同的应用名、系统身份、快捷方式、单实例锁和 Electron 用户数据目录，但会有意共用同一 `DSH_HOME`（或默认的 `~/.dsh`），因此 Profile、设置、插件和会话仍然共享。支持同时安装，但不保证可靠地同时运行，因为两版可能争用 Profile 文件、端口和依赖状态。自动更新只跟随 Beta 通道；托盘中提供显式操作，可在保留 Beta 的同时安装稳定版。
 
 ## 架构
 
@@ -144,7 +144,7 @@ dsh plugin update
 
 显式 `--profile <name>` 始终具有更高优先级，可用于在切换前准备其他 profile。
 
-`dshmarket` 是本 workspace 固定版本、带补丁的 dependency，不是由用户自行安装的第三方 package。已提交的 manifest 固定 `dshmarket@1.73.17`，根 manifest 带有与之匹配的 `dshmarket@npm:1.73.17` resolution 以应用 `.yarn/patches/dshmarket-desktop.patch`；`corepack yarn market:prepare` 会把该包刷新到 npm `latest` 并安装依赖树，`corepack yarn market:check` 则是构建时跑的离线一致性校验 —— 不联网、不写入，只确认已提交的版本、lockfile 与补丁彼此相符。Launcher 每个 generation 只组合一个 Market provider —— `dsh-market`、`community-market` 或 `disabled` —— 取自 Electron user-data 目录下自身的机器级状态，并会拒绝泄漏了其它 provider 的 Loader 图。已安装应用不会在启动时热更新内置市场。用户主动安装第三方 package 与 Desktop 将某个包嵌入 application archive 或 installer 是两个独立边界。
+`dshmarket` 是本 workspace 固定版本、带补丁的 dependency，不是由用户自行安装的第三方 package。已提交的 manifest 固定 `dshmarket@1.88.3`，根 manifest 带有与之匹配的 `dshmarket@npm:1.88.3` resolution 以应用 `.yarn/patches/dshmarket-desktop.patch`；`corepack yarn market:prepare` 会把该包刷新到 npm `latest` 并安装依赖树，`corepack yarn market:check` 则是构建时跑的离线一致性校验 —— 不联网、不写入，只确认已提交的版本、lockfile 与补丁彼此相符。Launcher 每个 generation 只组合一个 Market provider —— `dsh-market`、`community-market` 或 `disabled` —— 取自 Electron user-data 目录下自身的机器级状态，并会拒绝泄漏了其它 provider 的 Loader 图。已安装应用不会在启动时热更新内置市场。用户主动安装第三方 package 与 Desktop 将某个包嵌入 application archive 或 installer 是两个独立边界。
 
 Required injection、可选 Desktop 适配、TypeScript 示例、cancellation 与 fallback 指南详见[面向插件作者的 service 文档](docs/plugin-services.zh.md)。
 
@@ -277,12 +277,12 @@ corepack.cmd yarn dist:win-portable:beta
 - Linux 不支持扩展窗口与增强模式。Linux 继续使用兼容呈现。
 - macOS 与 Windows 托盘终端会提供私有 `dsh`、`pnpm` 与 `node` shim。除此之外，Host runtime 会在当前 Electron 进程的 `PATH` 中公开内置 `pnpm` 命令作为 ambient compatibility，并提供受管 `desktopPnpm` service；这些命令都不会加入系统 `PATH`，Linux 目前也没有 desktop 终端命令。
 - 在 Windows 上，ambient `pnpm` 命令与 lifecycle Node helper 是 `.cmd` shim。`desktopPnpm.run()` 会启动准确的已打包 pnpm entry，从而避免 manager process 的 shell lookup；上游 `dsh plugin`、PowerShell 与命令提示符则可通过 command interpreter 解析 ambient shim。第三方插件直接调用 Node `spawn('pnpm', { shell: false })`，或 lifecycle script 直接以 `shell: false` 执行其 `.cmd` `npm_node_execpath`，仍属于不可移植行为，应改用该 service 或 shell-aware 启动路径。
-- `dshmarket` 以固定版本、带补丁的 dependency 形式随本 workspace 发布，而不是可以任意漂移的用户自装 package；每个 generation 只组合一个 Market provider（`dsh-market`、`community-market` 或 `disabled`）。只有维护者执行 `corepack yarn market:prepare` 并同时提交刷新后的版本、Desktop 补丁与 lockfile，该 pin 才会移动；已安装应用不会在启动时热更新内置市场，因此 Desktop 侧的市场修复只能通过新构建到达用户。
+- `dshmarket` 以固定版本、带补丁的 dependency 形式随本 workspace 发布，而不是可以任意漂移的用户自装 package；每个 generation 只组合一个 Market provider（`dsh-market`、`community-market` 或 `disabled`）。只有维护者执行 `corepack yarn market:prepare` 并同时提交刷新后的版本、Desktop 补丁与 lockfile，该 pin 才会移动；已安装应用不会在启动时热更新内置市场，因此 Desktop 侧的市场修复只能通过新构建到达用户。Nonead DSH Desktop 改由官方插件页管理插件市场、不再使用这里的机器级开关，并在首次启动向导完成时默认启用 `dshmarket`。
 - 更新交接只验证下载容器，不验证 publisher 身份：Windows 安装包只按 PE 映像接受，macOS 镜像只按 UDIF 尾部接受，安装包的 ProductName/ProductVersion 资源只由 Windows 安装包 smoke 脚本读取，更新路径不读它。可选的 `sha256` 门禁只在版本服务为该平台发布摘要时才运行，而服务端目前尚未发布，因此当前不会对下载的安装包执行任何密码学摘要校验。macOS 仍要求用户从已打开的 DMG 替换应用；Windows 会运行已下载的 NSIS 安装器，但本地 `dist:win` 产物没有签名。签名产物、Authenticode/publisher 校验、SmartScreen 信誉与原生升级测试仍是发布 gate。
 - 共享 carrier 使用 HTTP 与 WebSocket，而不是 Electron IPC；默认只绑定 loopback，并支持经过明确确认的全接口局域网监听。替换 carrier 需要上游 DSH 提供 transport 扩展点，不属于该独立包的范围。
 - 内置的 Agents Anywhere bridge 由 `corepack yarn aa:prepare-release` 在固定 commit 上从源码构建。根的 `dist:*:beta` 命令会在打包前执行该准备并校验发布产物，通道升级后需要重建。
 - `corepack yarn check` 需要 `.git` 目录：bilingual-docs 门禁通过 Git 解析受跟踪的 `*.i18n.yaml` 记录与文档 blob hash。
-- Beta 使用固定官方 release 源码构建的 DSH `0.2.2-rc.3` 运行时（`upstream.json` 的 `beta` 通道）；桌面构建解析这些包接口，不直接链接源码 checkout。随包运行时当前的 Session 格式为 v4，上游迁移包会把历史的 v0–v3 会话向前迁移并保留原日志，桌面端不再生成预设别名。旧运行时无法读取 V4 会话。扩展和增强模式接入右侧 Sidebar 的文档预览、分栏和全屏，并通过 keyed `main` 槽位支持独立于会话选择的全局插件面板。
+- Beta 使用固定官方 release 源码构建的 DSH `0.3.0-rc.4` 运行时（`upstream.json` 的 `beta` 通道）；桌面构建解析这些包接口，不直接链接源码 checkout。随包运行时当前的 Session 格式为 v4，上游迁移包会把历史的 v0–v3 会话向前迁移并保留原日志，桌面端不再生成预设别名。旧运行时无法读取 V4 会话。扩展和增强模式接入右侧 Sidebar 的文档预览、分栏和全屏，并通过 keyed `main` 槽位支持独立于会话选择的全局插件面板。
 - `package:dir:beta` 是用于 smoke 的未封装产物。`dist:win` 会额外生成未签名的 NSIS 测试安装包，但不会建立 Authenticode 身份或 SmartScreen 信誉。安装与升级行为、原生通知与终端、Windows ACL sandbox，以及每台目标机器上的原生材质外观仍属于目标平台验证边界。
 
 ### 开发者日志

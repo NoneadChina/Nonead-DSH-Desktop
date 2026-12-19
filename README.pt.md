@@ -85,11 +85,11 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
 | Runtime do DSH | `0.3.0-rc.4`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
 | Runtime vendorizado | `vendor/dsh-runtime/0.3.0-rc.4/` (vários diretórios de versões históricas são mantidos) |
-| Pin upstream | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
+| Pin upstream | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Mercado de plugins | `dshmarket` `1.88.3`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
-| Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (commit upstream `aa12e7a`) |
+| Ponte de controle remoto | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.cc331148fa022.rc8cd0f3c` (commit upstream `c331148f`) |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
 O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.3.0-rc.4` e `beta` para o upstream `0.3.0-rc.4`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.3.0-rc.4`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
@@ -121,7 +121,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Shell desktop nativo | Bloqueio de instância única, janelas e menus nativos, bandeja do sistema, ícone no Dock; os materiais da janela dependem da capacidade da plataforma (o macOS aceita `off`/`transparent` e usa `transparent` por padrão, o Linux aceita ambos mas sempre resolve para `off`, o Windows apenas `off`) |
 | Gerenciamento local do Host | O shell cria o processo filho Host e controla seu ciclo de vida: encerramento gracioso primeiro, `SIGTERM` após 10 s, `SIGKILL` após mais 5; instalar atualizações exige encerramento gracioso e é recusado caso contrário |
 | Interface Web oficial | Vincula apenas `127.0.0.1`, porta efêmera por padrão; o shell gera uma credencial aleatória de 32 bytes por geração do Host e a entrega via `x-dsh-desktop-renderer` |
-| Perfis e configuração inicial | Os diretórios de perfil ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente de configuração do Desktop (boas-vindas, mercado de plugins, controle remoto, Computer Use e recuperação: cinco etapas; a página de controle remoto tem uma chave para ativá-lo) antes de o Host iniciar |
+| Perfis e configuração inicial | Os diretórios de perfil ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente de configuração do Desktop (boas-vindas, mercado de plugins, controle remoto, Computer Use e recuperação: cinco etapas; a página de controle remoto tem uma chave para ativá-lo) antes de o Host iniciar. «Concluir e iniciar» ativa as configurações recomendadas: o mercado visual de plugins `dshmarket` (substitui o integrado `dsh-community-market`), Computer Use e 13 plugins experimentais oficiais (entrada de voz, índice personalizado de plugins, revisão automática de autorizações, solicitações de alteração e árvores de trabalho, conectores, ferramentas de desenvolvedor, linha do tempo, terminal persistente, tradução automática do processo de raciocínio, títulos atualizados pela conversa, selo DSH, visualização do Office somente leitura e retomada automática de sessões); em seguida aparece a página «Configuração da área de trabalho concluída», onde «Agora não» entra na interface principal sem credenciais. «Pular configuração» mantém os padrões básicos |
 | Acesso pelo navegador e pela LAN | “Abrir no navegador” só controla se o navegador do sistema é aberto e não muda a exposição; o acesso pela LAN é uma opção separada que também mostra a URL atual da LAN |
 | Mercado de plugins integrado | O DSH Community Market oferece as visualizações de descoberta / instaláveis / instalados / fontes, com fontes de catálogo extensíveis e adaptadores revisados |
 | Skin da marca | `dsh-nonead-client-skin` acompanha o instalador e é montada pelo Perfil para cada perfil, sem instalação separada |
@@ -132,7 +132,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Arquivo de ambiente | O suporte estrito a `.env` em camadas preenche variáveis ausentes do processo filho Host e nunca sobrescreve o ambiente existente |
 | Melhorias no mercado | O mercado de plugins pré-visualiza mídia que não é imagem e pode instalar um plugin pelo nome |
 | Terminal e diretório de trabalho | O shell expõe recursos de terminal e de diretório de trabalho como serviços do Desktop para plugins |
-| Recursos experimentais | O Computer Use (uso do computador) vem integrado no núcleo do dsh e o assistente inicial apenas o apresenta; fica disponível depois de conceder a permissão; fala, tradução, Agent Team e Ralph vêm com o runtime |
+| Recursos experimentais | O Computer Use (uso do computador) vem integrado no núcleo do dsh; ao concluir o assistente inicial, Computer Use e 13 plugins experimentais oficiais são ativados por padrão (entrada de voz, índice personalizado de plugins, revisão automática de autorizações, solicitações de alteração e árvores de trabalho, conectores, ferramentas de desenvolvedor, linha do tempo, terminal persistente, tradução automática do processo de raciocínio, títulos atualizados pela conversa, selo DSH, visualização do Office somente leitura e retomada automática de sessões); ao pular a configuração eles permanecem desativados; outros recursos como Agent Team e Ralph vêm com o runtime |
 
 <a id="security"></a>
 

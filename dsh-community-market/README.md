@@ -6,7 +6,7 @@ DSH Community Market is the open plugin market built into [DSH Desktop](../READM
 
 > A catalog listing or an installable result is not a security review, compatibility guarantee, or endorsement. Installed plugins run locally with the user's permissions.
 
-The package declares a standard `dsh.bundle.patch`. Nonead DSH Desktop and the Beta Desktop select it per Profile through the Desktop Market setting, whose value is exactly one of `disabled`, `community-market`, or `dsh-market`: `dsh-community-market` and `dshmarket` are mutually exclusive, and the selected market bundle is a Desktop built-in bundle rather than a community plugin.
+The package declares a standard `dsh.bundle.patch`. `dsh-community-market` and `dshmarket` are mutually exclusive in a Profile's bundles and are managed on the official Plugins page. Beta Desktop selects the bundled market through the Desktop Market setting, whose value is exactly one of `disabled`, `community-market`, or `dsh-market` (mapping to `dsh-community-market` or `dshmarket`); Nonead DSH Desktop manages the market through the Profile bundles and switches to `dshmarket` by default when the first-run wizard completes. The selected market bundle is a Desktop built-in bundle rather than a community plugin.
 
 ## Product behavior
 

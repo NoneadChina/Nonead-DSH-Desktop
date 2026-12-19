@@ -6,7 +6,7 @@ DSH Community Market 是 [DSH Desktop](../README.md) 内置的开放插件市场
 
 > 目录收录或显示为可安装，不代表安全审核、兼容性保证或推荐。插件安装后会以用户权限作为本地代码运行。
 
-本包声明标准 `dsh.bundle.patch`。Nonead DSH Desktop 与 Beta Desktop 通过每个 Profile 的 Desktop Market 设置选用它，该设置的取值只能是 `disabled`、`community-market` 或 `dsh-market` 三者之一：`dsh-community-market` 与 `dshmarket` 互斥，被选中的市场 bundle 属于 Desktop 内置 bundle，而不是社区插件。
+本包声明标准 `dsh.bundle.patch`。`dsh-community-market` 与 `dshmarket` 在 Profile 的 bundles 中互斥，均由官方插件页管理。Beta Desktop 通过 Desktop Market 设置选用内置市场，该设置取值只能是 `disabled`、`community-market` 或 `dsh-market` 三者之一（分别对应 `dsh-community-market` 与 `dshmarket`）；Nonead DSH Desktop 通过 Profile 的 bundles 管理市场，并在首次启动向导完成时默认切换到 `dshmarket`。被选中的市场 bundle 属于 Desktop 内置 bundle，而不是社区插件。
 
 ## 产品行为
 

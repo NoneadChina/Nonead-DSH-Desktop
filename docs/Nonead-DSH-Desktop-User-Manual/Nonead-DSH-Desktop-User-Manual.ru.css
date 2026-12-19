@@ -416,3 +416,508 @@
 .w-52{width:52%}
 .cover-hero{height:96mm;background:linear-gradient(135deg,#264653 0%,#2a9d8f 100%);position:relative}
 .cover-hero-bg{position:absolute;inset:0;width:100%;height:100%}
+
+.figure-hint{display:none}
+
+/* --- mobile browser reading mode (<= 960px): continuous reflow instead of scaled A4 pages --- */
+@media screen and (max-width: 960px) {
+  :root {
+    --mobile-reading: 760px;
+    --mobile-gutter: clamp(18px, 5.2vw, 38px);
+    --mobile-radius: clamp(0px, 2.6vw, 18px);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: #edf2f1;
+  }
+
+  html, body {
+    min-width: 0;
+    background: #edf2f1;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  body {
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .viewer-tools,
+  #pages {
+    display: none !important;
+  }
+
+  #cover-source img,
+  #source img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Cover: turn the fixed A4 sheet into a compact, natural-height intro card. */
+  #cover-source.has-cover {
+    position: static;
+    left: auto;
+    top: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #cover-source .cover-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--mobile-reading);
+    height: auto;
+    min-height: 0;
+    margin: clamp(0px, 2vw, 16px) auto 0;
+    overflow: hidden;
+    border-radius: var(--mobile-radius);
+    background: var(--paper);
+    box-shadow: 0 8px 28px rgba(38, 70, 83, .08);
+  }
+
+  #cover-source .cover-hero {
+    display: none;
+  }
+
+  #cover-source .cover-title-panel {
+    padding: 30px var(--mobile-gutter) 24px;
+    border-top: 0;
+    background:
+      linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%) top / 100% 5px no-repeat,
+      linear-gradient(180deg, #f3faf8 0, var(--paper) 130px);
+  }
+
+  #cover-source .cover-brand {
+    margin: 0 0 20px;
+  }
+
+  #cover-source .cover-brand img {
+    width: min(100%, 320px);
+    height: auto;
+  }
+
+  #cover-source .cover-kicker {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+
+  #cover-source .cover-title {
+    margin: 0 0 13px;
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  #cover-source .cover-subtitle {
+    max-width: none;
+    margin: 0 0 18px;
+    color: #445256;
+    font-size: 16.5px;
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  #cover-source .cover-meta {
+    color: #5d696b;
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  #cover-source .cover-foot {
+    margin-top: 0;
+    padding: 16px var(--mobile-gutter) calc(20px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: #f7faf9;
+  }
+
+  #cover-source .cover-foot .doc-nav,
+  #cover-source .cover-foot .doc-langs {
+    margin-top: 0;
+    gap: 8px 7px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  #cover-source .cover-foot .doc-langs {
+    margin-top: 12px;
+  }
+
+  #cover-source .doc-nav .nav-label,
+  #cover-source .doc-langs .nav-label {
+    margin-right: 1px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  #cover-source .doc-nav a,
+  #cover-source .doc-nav .badge,
+  #cover-source .doc-langs a,
+  #cover-source .doc-langs strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    line-height: 1.25;
+  }
+
+  /* Body: render the source document directly as a readable single column. */
+  #source.doc-flow {
+    position: static;
+    left: auto;
+    top: auto;
+    visibility: visible;
+    pointer-events: auto;
+    width: 100%;
+    max-width: var(--mobile-reading);
+    height: auto;
+    margin: 12px auto 24px;
+    padding: 28px var(--mobile-gutter) calc(44px + env(safe-area-inset-bottom, 0px));
+    overflow-wrap: break-word;
+    border-radius: var(--mobile-radius);
+    background: var(--paper);
+    box-shadow: 0 8px 28px rgba(38, 70, 83, .08);
+    counter-reset: none;
+  }
+
+  #source h1,
+  #source h2,
+  #source h3 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  #source h1 {
+    margin: 0 0 14px;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  #source h2 {
+    margin: 42px 0 16px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--rule);
+    font-size: clamp(21px, 5.6vw, 26px);
+  }
+
+  #source h3 {
+    margin: 30px 0 10px;
+    font-size: clamp(18px, 4.6vw, 20.5px);
+  }
+
+  #source p {
+    margin: 0 0 1.05em;
+    text-align: left;
+    text-justify: auto;
+  }
+
+  #source .title-block {
+    margin-bottom: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  #source .title-block .report-kicker,
+  #source .title-block > h1 {
+    display: none;
+  }
+
+  #source .lede,
+  #source .lead {
+    color: #334347;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  #source .meta {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 14px 0;
+    color: #4d5b5f;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  #source .small {
+    color: #5b696c;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  #source .subtitle {
+    max-width: none;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  #source ul,
+  #source ol {
+    margin: .8em 0 1.2em;
+    padding-left: 1.35em;
+  }
+
+  #source li {
+    margin-bottom: .5em;
+    padding-left: .1em;
+  }
+
+  #source li::marker {
+    color: var(--accent-2);
+  }
+
+  #source .step-list {
+    padding-left: 0;
+  }
+
+  #source .step-list li {
+    margin-bottom: 12px;
+    padding-left: 34px;
+  }
+
+  #source .step-list li::before {
+    top: 3px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    line-height: 24px;
+  }
+
+  #source a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: rgba(42, 157, 143, .55);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  #source code,
+  #source kbd {
+    font-family: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+    font-size: .88em;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #source kbd {
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  #source .callout {
+    margin: 1.5em 0;
+    padding: 14px 16px;
+    border-left-width: 3px;
+    border-radius: 0 10px 10px 0;
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+
+  #source .plug {
+    margin-bottom: 18px;
+    padding: 2px 0 2px 14px;
+  }
+
+  #source .plug-head {
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+
+  #source .plug-head strong {
+    font-size: 16.5px;
+  }
+
+  #source .plug-head code {
+    padding: 1px 6px;
+    font-size: 12.5px;
+  }
+
+  #source .plug-ver {
+    font-size: 12px;
+  }
+
+  #source .plug-desc {
+    margin-bottom: 4px;
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  #source .plug-use {
+    font-size: 14.5px;
+    line-height: 1.72;
+  }
+
+  #source .plug-group {
+    margin-top: 26px;
+  }
+
+  #source .plug-group h3 {
+    margin-top: 24px;
+  }
+
+  #source .group-note {
+    margin: -2px 0 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  /* Tables: each row becomes a labelled card so no column is squeezed or clipped. */
+  #source .table-wrap {
+    margin: 1.3em 0 1.5em;
+  }
+
+  #source table {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14.5px;
+    line-height: 1.68;
+  }
+
+  #source table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  #source table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  #source table tr {
+    display: block;
+    margin: 0 0 12px;
+    overflow: hidden;
+    border: 1px solid #d6e0df;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 1px 2px rgba(38, 70, 83, .04);
+    break-inside: avoid;
+  }
+
+  #source table td {
+    display: grid;
+    grid-template-columns: minmax(68px, 24%) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid #e8efee;
+    background: transparent !important;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+
+  #source table td:last-child {
+    border-bottom: 0;
+  }
+
+  #source table td::before {
+    content: attr(data-label);
+    padding-top: 2px;
+    color: #2c7c73;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: .01em;
+  }
+
+  #source table td .cell-value {
+    min-width: 0;
+  }
+
+  #source table td:first-child {
+    display: block;
+    padding: 10px 14px;
+    border-bottom: 1px solid #d2e4e1;
+    background: #edf6f4 !important;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  #source table td:first-child::before {
+    display: none;
+  }
+
+  #source table caption {
+    display: block;
+    margin-top: 8px;
+    padding: 0 2px;
+    color: #617174;
+    font-size: 12.8px;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  /* Figures: keep diagram text readable and let only the diagram pan sideways. */
+  #source figure {
+    margin: 1.6em 0;
+  }
+
+  #source .figure-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcfc;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+
+  #source .figure-block svg {
+    display: block;
+    width: 620px;
+    max-width: none;
+    height: auto;
+    border: 0;
+    background: transparent;
+  }
+
+  #source .figure-hint {
+    display: block;
+    margin-top: 6px;
+    color: #5d6f72;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  #source .figure-hint::before {
+    content: "↔ ";
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  #source figcaption,
+  #source .caption {
+    margin-top: 8px;
+    margin-bottom: 0;
+    color: #5c6a6d;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  #source .acknowledgement {
+    break-before: auto;
+  }
+}

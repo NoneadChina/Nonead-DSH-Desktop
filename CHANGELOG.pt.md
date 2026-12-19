@@ -20,7 +20,7 @@ Versão de acompanhamento do kernel com o shell de desktop e os componentes incl
 - Runtime: DSH atualizado para `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`); as dependências `@deepseek-ai/dsh*` dos dois workspaces de desktop, `upstream-reference.json` e as resoluções raiz são sincronizados com esta versão.
 - Patches: os 26 patches de desktop foram rebased para `@0.3.0-rc.4`, regenerados e verificados.
 - Agents Anywhere: a ponte foi reconstruída a partir do upstream `c331148fa022776c21f89ee3368240889a2a8d87` como `2.2.0-desktop.cc331148fa022.rc8cd0f3c`, com suporte à API de projeções do DSH 0.3.x e personalizações de desktop preservadas.
-- Primeira configuração: o botão Pular da última página foi renomeado para 「开始求索」 em chinês, e concluir o assistente agora ativa por padrão 13 plugins experimentais (entrada de voz, índice de plugins personalizado, revisão automática, worktrees, conectores, ferramentas de desenvolvedor, linha do tempo, terminal persistente, tradução do raciocínio, títulos de sessão, habilidade de selo DSH, visualização do Office e retomada automática de sessões).
+- Primeira configuração: o botão Pular da última página foi renomeado para 「开始许愿」 em chinês, e concluir o assistente agora ativa por padrão 13 plugins experimentais (entrada de voz, índice de plugins personalizado, revisão automática, worktrees, conectores, ferramentas de desenvolvedor, linha do tempo, terminal persistente, tradução do raciocínio, títulos de sessão, habilidade de selo DSH, visualização do Office e retomada automática de sessões).
 - Versão: os dois pacotes de desktop foram atualizados para 3.0.6.
 
 ## 3.0.4 — 2026-12-17

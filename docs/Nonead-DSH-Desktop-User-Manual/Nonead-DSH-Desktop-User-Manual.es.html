@@ -3,7 +3,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264653">
   <title>Manual de usuario de Nonead DSH Desktop</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.es.css">
 </head>
@@ -36,7 +37,7 @@
           Versión aplicable 3.0.6 (tiempo de ejecución de DSH 0.3.0-rc.4)<br>
           Compatible con Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimental)<br>
           Producto de NONEAD · diciembre de 2026<br>
-          Sin complementos de terceros de fábrica · instálalos según los necesites (ver sección 9)
+          Incluye componentes oficiales básicos y herramientas opcionales · activa solo lo que necesites (ver sección 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -157,7 +158,7 @@
 
     <section class="flow-block">
       <h2>3. Primera apertura</h2>
-      <p>El primer arranque prepara automáticamente una configuración por defecto (un Profile llamado <code>desktop</code>) y arranca el servicio de interfaz en local. Verás primero un asistente de cinco pasos; puedes elegir «Omitir la configuración» en cualquier momento. La página «Control remoto» ofrece un interruptor para activar el control remoto; las páginas de mercado de plugins y Computer Use son introducciones sin más opciones interactivas.</p>
+<p>El primer arranque prepara automáticamente una configuración predeterminada (un Perfil llamado <code>desktop</code>) e inicia el servicio de interfaz en local. Verás primero un asistente de cinco pasos y puedes elegir «Omitir la configuración» en cualquier momento; la página «Control remoto» ofrece un interruptor para habilitar el control remoto y las demás páginas son presentaciones sin otras opciones interactivas. <strong>Al pulsar «Finalizar y empezar»</strong> se inicializan los valores recomendados: se habilita el mercado visual de complementos <code>dshmarket</code> (en lugar del integrado <code>dsh-community-market</code>), se activa Computer Use (control automático del ordenador) en la capa de parches del Perfil y se habilitan 13 complementos experimentales oficiales: entrada de voz, índice de complementos personalizado, revisión automática, solicitudes de cambio y árboles de trabajo, conectores, herramientas de desarrollo, línea de tiempo, terminal persistente, traducción de la cadena de pensamiento, títulos actualizados por conversación, habilidades de insignia de DSH, vista previa de Office de solo lectura y reanudación automática de sesiones. Después aparece la página «La configuración del escritorio está completa»: «Visitar NONEAD» abre la web de DeepSeek para obtener una clave de API y «Ahora no» omite la configuración de credenciales y entra en la interfaz principal. Si eliges «Omitir la configuración», estos valores predeterminados no se activan y se mantiene una configuración base limpia.</p>
 
       <table>
         <thead>
@@ -165,15 +166,15 @@
         </thead>
         <tbody>
           <tr><td>1 Bienvenida</td><td>Bienvenida y qué presenta el asistente</td><td>Pulsa «Continuar»</td></tr>
-          <tr><td>2 Mercado de complementos</td><td>Presenta los dos mercados incluidos, DSH Community Market y dshmarket</td><td>Pulsa «Continuar»</td></tr>
+          <tr><td>2 Mercado de complementos</td><td>Presenta el mercado visual de complementos incluido, <code>dshmarket</code>: una vez habilitado en la página Complementos, ábrelo desde la pestaña «Mercado de plugins» para explorar más de 12.000 complementos de la comunidad, buscar complementos con <code>/find-plugin</code> y gestionar actualizaciones, favoritos y copias de seguridad</td><td>Pulsa «Continuar»</td></tr>
           <tr><td>3 Control remoto</td><td>Presenta la conexión por móvil de Agents Anywhere y aquí mismo se puede activar o desactivar el control remoto</td><td>Decide si lo activas y pulsa «Continuar»</td></tr>
-          <tr><td>4 Computer Use</td><td>Presenta el control de escritorio Computer Use y sus permisos (leer capturas exige un modelo con entrada de imágenes)</td><td>Pulsa «Continuar»</td></tr>
+          <tr><td>4 Computer Use</td><td>Presenta Computer Use (control automático del ordenador) integrado en el núcleo: entender la pantalla, operar aplicaciones y mantener el control; leer capturas requiere un modelo con entrada de imágenes</td><td>Pulsa «Continuar»</td></tr>
           <tr><td>5 Recuperación</td><td>Cómo entrar en el asistente de recuperación cuando un Profile no arranca</td><td>Nada que hacer ahora; está en el menú de la bandeja</td></tr>
         </tbody>
         <caption>Tabla 2　Las cinco páginas del asistente de primer arranque.</caption>
       </table>
 
-      <p>Al terminar el asistente entras en la interfaz principal. <strong>Cerrar la ventana no es salir de la aplicación</strong>: por defecto solo se recoge en la bandeja, mientras el servicio en segundo plano y las tareas en curso siguen funcionando. Para salir de verdad, usa «Salir» en el menú de la bandeja.</p>
+<p>La interfaz principal solo se inicia tras completar u omitir el asistente. Al completarlo aparece la página «La configuración del escritorio está completa» antes de la interfaz principal; <strong>cerrar la ventana no equivale a salir de la aplicación</strong>: de forma predeterminada solo se oculta en la bandeja y el servicio en segundo plano y las tareas en curso siguen funcionando. Para salir de verdad, usa «Salir» en el menú de la bandeja.</p>
     </section>
 
     <section class="flow-block">
@@ -254,6 +255,7 @@
           <tr><td>Actualizaciones de la app</td><td>Versión actual, buscar actualizaciones, descargar e instalar; instalar reinicia la app e interrumpe las tareas en curso</td><td>Inmediato</td></tr>
           <tr><td>Inicio</td><td>Abrir al iniciar sesión</td><td>Inmediato</td></tr>
           <tr><td>Segundo plano</td><td>Sigue en marcha al cerrar la ventana; se reabre desde la bandeja</td><td>Inmediato</td></tr>
+<tr><td>Control remoto</td><td>Interruptor «Habilitar control remoto»: continúa conversaciones en un teléfono, tableta u otro ordenador mediante Agents Anywhere; al activarlo aparece la entrada «Control remoto» en la barra lateral, encima de Configuración</td><td>El cambio requiere reiniciar el entorno de trabajo</td></tr>
           <tr><td>Herramientas del escritorio</td><td>Asistente de configuración, abrir los directorios de datos / Profile / registros, herramientas de desarrollo, nivel de registro, registro de desarrollo, abrir el asistente de recuperación</td><td>Inmediato</td></tr>
         </tbody>
         <caption>Tabla 5　Las secciones de la página de Configuración de escritorio.</caption>
@@ -319,16 +321,12 @@
       <h2>9. Complementos: qué viene de fábrica y cómo se instala</h2>
 
       <h3>9.1 Qué trae de fábrica</h3>
-      <p>El instalador <strong>no incluye ningún complemento de terceros</strong>. El Profile por defecto que se crea en el primer arranque solo carga dos componentes base oficiales:</p>
+<p>El instalador incluye el runtime oficial de DSH y el skin de marca <code>dsh-nonead-client-skin</code>, y distribuye el mercado visual de complementos <code>dshmarket</code>, el mercado integrado <code>dsh-community-market</code>, el puente Agents Anywhere (control remoto) y los complementos experimentales oficiales; <strong>no preinstala complementos comunitarios de terceros</strong>. El Perfil predeterminado creado en el primer inicio parte de los componentes oficiales básicos y carga solo dos bundles:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — el núcleo del Host: sesiones, herramientas, acceso a archivos y conexión con los modelos.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — la interfaz web que ves.</li>
       </ul>
-      <p>Dicho de otro modo: recién instalado tienes una aplicación de escritorio limpia, capaz de conversar, leer y escribir archivos y ejecutar comandos; el mercado de plugins, los equipos de agentes, la entrada de voz, el tablero de tareas, el grafo de código y todo lo demás <strong>lo instalas tú</strong>. Es una decisión deliberada: tú decides qué entra, y cuando algo falla es fácil acotarlo a «lo último que instalé».</p>
-
-      <div class="callout">
-        Una versión anterior de este manual incluía una lista de «35 complementos instalados en este equipo». Era la medición de una máquina concreta, no el estado de fábrica, y se ha retirado. Para ver qué tienes instalado, usa el método que sigue.
-      </div>
+<p>Es decir, recién instalado obtienes una aplicación de escritorio limpia para conversar, leer y escribir archivos y ejecutar comandos. Al completar el asistente inicial, la aplicación habilita automáticamente <code>dshmarket</code>, Computer Use (control automático del ordenador) y 13 complementos experimentales oficiales (entrada de voz, índice de complementos personalizado, revisión automática, solicitudes de cambio y árboles de trabajo, conectores, herramientas de desarrollo, línea de tiempo, terminal persistente, traducción de la cadena de pensamiento, títulos actualizados por conversación, habilidades de insignia de DSH, vista previa de Office de solo lectura y reanudación automática de sesiones); el resto de capacidades oficiales (como equipos expertos y Ralph) y los complementos comunitarios de terceros siguen siendo tuyos para habilitarlos e instalarlos desde la página de Complementos o un mercado de complementos. Si omites el asistente, estos valores predeterminados no se activan.</p>
 
       <h3>9.2 Tres vías de instalación</h3>
       <table>
@@ -337,7 +335,7 @@
         </thead>
         <tbody>
           <tr><td>Página de Complementos</td><td>Complementos oficiales y de terceros</td><td>«Complementos» a la izquierda → «Agregar complemento» → «Instalar un complemento de terceros», e indica el nombre del paquete npm, la dirección del repositorio Git o un directorio local</td></tr>
-          <tr><td>Mercado de plugins</td><td>Plugins de terceros de la comunidad</td><td>Activa cualquiera de los mercados en la página oficial de Complementos y busca e instala desde él</td></tr>
+          <tr><td>Mercado de plugins</td><td>Plugins de terceros de la comunidad</td><td>Habilitado por defecto tras el asistente; busca e instala en la pestaña «Mercado de plugins» de la página oficial de Complementos</td></tr>
           <tr><td>Terminal de DSH</td><td>Complementos de terceros con nombre de paquete conocido y operaciones por lotes</td><td>Bandeja → «Abrir la terminal de DSH» y ejecuta <code>dsh plugin add &lt;nombre-del-paquete&gt;</code></td></tr>
         </tbody>
         <caption>Tabla 6　Las tres vías de instalación.</caption>
@@ -349,11 +347,11 @@
         <li><strong>Gestionar lo instalado</strong>: en «Instalado» puedes habilitar, desactivar, desinstalar y buscar actualizaciones, además de ver la versión, el origen y el estado de cada complemento.</li>
       </ul>
 
-      <p>Algunos complementos <strong>se envían con DSH</strong>: en su ficha aparece «Este complemento se envía con DSH», con lo que se explica que no hay que descargar nada aparte y basta con habilitarlo; si es más antiguo que la versión de DSH en uso, aparece «Actualizar». En este grupo están los equipos de agentes, la entrada de voz, el mercado de complementos, la revisión automática, la terminal, la búsqueda de sesiones, los títulos de sesión, las habilidades de insignia, Ralph, la traducción de la cadena de pensamiento, Inspector, LiveShare, Forge, las herramientas de worktree y las recomendaciones personalizadas. Los que pesan más o arrastran dependencias y no vienen activados (los subagentes de Claude Code y de Codex, el control de escritorio Computer Use) se habilitan también desde la página de Complementos cuando hagan falta.</p>
+<p>Algunos complementos se <strong>envían con DSH</strong>: en su ficha aparece «Este complemento se envía con DSH», con lo que se explica que no hay que descargar nada aparte y basta con habilitarlo; si es más antiguo que la versión de DSH en curso, aparece «Actualizar». Pertenecen a este grupo los equipos expertos, la entrada de voz, el mercado de complementos, la revisión automática, la terminal, la búsqueda de sesiones, los títulos de sesión, las habilidades de insignia, Ralph, la traducción de la cadena de pensamiento, Inspector, LiveShare, Forge, las herramientas de árboles de trabajo, las recomendaciones personalizadas, la línea de tiempo, la vista previa de Office de solo lectura, los conectores y la reanudación automática de sesiones. Computer Use (control automático del ordenador) está integrado en el núcleo y se habilita automáticamente al completar el asistente; los componentes más pesados, como el subagente de Claude Code y el subagente de Codex, se siguen instalando a petición desde la página Complementos.</p>
 
       <p>Los componentes base que DSH incluye (como <code>dsh-base</code> y <code>dsh-web-app</code>) no aparecen en la lista gestionable de la página de complementos: vienen con la aplicación, no hay que instalarlos y no se gestionan por separado.</p>
 
-      <p><strong>Mercados de plugins</strong>: ahora mismo hay dos disponibles, <code>dsh-community-market</code> (el mercado abierto integrado, que admite fuentes de datos propias) y <code>dsh-market</code> (el mercado de la comunidad, con datos de awesome-dsh-plugin). Solo uno puede estar activo a la vez, y ambos se gestionan en la página oficial de Complementos.</p>
+<p><strong>Mercados de plugins</strong>: ahora mismo hay dos disponibles, <code>dsh-community-market</code> (el mercado abierto integrado, que admite fuentes de datos propias) y <code>dshmarket</code> (el mercado de la comunidad, con datos de awesome-dsh-plugin, fijado en 1.88.3 dentro del paquete). Solo se puede habilitar uno a la vez y ambos se gestionan en la página oficial de Complementos; al completar el asistente se selecciona <code>dshmarket</code> por defecto y se deshabilita <code>dsh-community-market</code>.</p>
 
       <p><strong>Los tres comandos de la terminal</strong> (sin <code>--profile</code> actúan sobre el Profile activo):</p>
       <table>
@@ -535,7 +533,7 @@
         </thead>
         <tbody>
           <tr><td>Datos de la aplicación (Profile, configuración, sesiones, complementos)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>El programa en sí</td><td>En Windows, por defecto <code>D:\Software\Nonead DSH Desktop</code> (se puede cambiar al instalar); en macOS, «Aplicaciones»; en Linux, donde esté el AppImage</td></tr>
+          <tr><td>El programa en sí</td><td>En Windows, por defecto <code>C:\Program Files\Nonead DSH Desktop</code> (se puede cambiar al instalar); en macOS, «Aplicaciones»; en Linux, donde esté el AppImage</td></tr>
           <tr><td>Registros del escritorio</td><td>Configuración → Herramientas del escritorio → «Nivel de registro» / «Registro de desarrollo»; salen con el paquete de diagnóstico</td></tr>
           <tr><td>Archivos de sesión</td><td>El almacén de sesiones dentro del directorio de datos; en «Diagnóstico» del Asistente de recuperación se puede abrir directamente el directorio del Profile</td></tr>
           <tr><td>Los archivos de tus proyectos</td><td>El directorio de trabajo que asignas a cada sesión; <strong>no</strong> está en los datos de la aplicación y desinstalar no lo borra</td></tr>
@@ -547,7 +545,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>: instalación, compilación y entorno de desarrollo.</li>
         <li><code>docs/</code>: arquitectura, proceso de publicación y guía de desarrollo de complementos.</li>
-        <li>En la misma carpeta, <code>Nonead-DSH-Desktop-User-Manual.en.md</code> y las versiones HTML en ocho idiomas: el contenido se corresponde, así que sirven para contrastar.</li>
+<li>En la misma carpeta, las versiones HTML en nueve idiomas (简体中文, English, Deutsch, Español, Français, 日本語, 한국어, Português, Русский): el contenido se corresponde, así que sirven para contrastar.</li>
       </ul>
     </section>
 
@@ -579,6 +577,20 @@
       const MIN_SCALE = 0.58;
       const MAX_SCALE = 1.28;
       const TWO_COLUMN_SCALE = 0.74;
+      const MOBILE_QUERY = "(max-width: 960px)";
+      const FIGURE_HINTS = {
+        zh: "左右滑动查看完整图示",
+        en: "Swipe sideways to see the full diagram",
+        de: "Seitlich wischen, um die ganze Grafik zu sehen",
+        es: "Desliza en horizontal para ver el diagrama completo",
+        fr: "Faites défiler horizontalement pour voir le schéma en entier",
+        ja: "横にスクロールして図全体を表示",
+        ko: "옆으로 밀어 전체 그림 보기",
+        pt: "Deslize para o lado para ver o diagrama completo",
+        ru: "Проведите в сторону, чтобы увидеть всю схему",
+      };
+      const figureHint = FIGURE_HINTS[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || FIGURE_HINTS.en;
+      const mobileQuery = window.matchMedia(MOBILE_QUERY);
       const source = document.getElementById("source");
       const coverSource = document.getElementById("cover-source");
       const pages = document.getElementById("pages");
@@ -586,9 +598,67 @@
       const zoomValue = document.getElementById("zoom-value");
       let userScale = null;
       let zoomToolsTimer = 0;
+      let compactMode = null;
+      let contentPrepared = false;
 
       function hasCover() {
         return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
+      }
+
+      function prepareContent() {
+        if (contentPrepared) return;
+        source.querySelectorAll("table").forEach((table) => {
+          const headers = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent.trim());
+          table.querySelectorAll("tbody tr").forEach((row) => {
+            Array.from(row.children).forEach((cell, index) => {
+              if (headers[index]) cell.setAttribute("data-label", headers[index]);
+              const value = document.createElement("span");
+              value.className = "cell-value";
+              while (cell.firstChild) value.appendChild(cell.firstChild);
+              cell.appendChild(value);
+            });
+          });
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          table.parentNode?.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+        source.querySelectorAll(".figure-block svg").forEach((svg) => {
+          const wrap = document.createElement("div");
+          wrap.className = "figure-scroll";
+          wrap.setAttribute("aria-label", figureHint);
+          svg.parentNode?.insertBefore(wrap, svg);
+          wrap.appendChild(svg);
+          const hint = document.createElement("div");
+          hint.className = "figure-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = figureHint;
+          wrap.parentNode?.insertBefore(hint, wrap.nextSibling);
+        });
+        contentPrepared = true;
+      }
+
+      function restoreContent() {
+        if (!contentPrepared) return;
+        source.querySelectorAll("td > .cell-value").forEach((value) => {
+          const cell = value.parentElement;
+          while (value.firstChild) cell.insertBefore(value.firstChild, value);
+          value.remove();
+          cell.removeAttribute("data-label");
+        });
+        source.querySelectorAll(".table-wrap").forEach((wrap) => {
+          const table = wrap.querySelector(":scope > table");
+          if (table) wrap.parentNode.insertBefore(table, wrap);
+          wrap.remove();
+        });
+        source.querySelectorAll(".figure-scroll").forEach((wrap) => {
+          const svg = wrap.querySelector(":scope > svg");
+          const hint = wrap.nextElementSibling;
+          if (hint?.classList.contains("figure-hint")) hint.remove();
+          if (svg) wrap.parentNode.insertBefore(svg, wrap);
+          wrap.remove();
+        });
+        contentPrepared = false;
       }
 
       function createCover() {
@@ -697,10 +767,12 @@
       }
 
       function fitPages() {
+        if (compactMode) return;
         applyScale(userScale ?? fitScale());
       }
 
       function showZoomTools() {
+        if (compactMode) return;
         viewerTools.classList.add("is-visible");
         clearTimeout(zoomToolsTimer);
         zoomToolsTimer = setTimeout(() => {
@@ -709,6 +781,7 @@
       }
 
       function zoomBy(delta) {
+        if (compactMode) return;
         const current = userScale ?? fitScale();
         userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
         applyScale(userScale);
@@ -716,21 +789,54 @@
       }
 
       function resetZoom() {
+        if (compactMode) return;
         userScale = null;
         fitPages();
         showZoomTools();
       }
 
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
+      function enterCompact() {
+        prepareContent();
+        pages.replaceChildren();
+        coverSource.removeAttribute("aria-hidden");
+        source.removeAttribute("aria-hidden");
+        applyDownloadLinks();
+        userScale = null;
+        viewerTools.classList.remove("is-visible");
+        clearTimeout(zoomToolsTimer);
+      }
+
+      function enterPaged() {
+        restoreContent();
+        coverSource.setAttribute("aria-hidden", "true");
+        source.setAttribute("aria-hidden", "true");
+        paginate();
+        fitPages();
+      }
+
+      function syncLayout() {
+        const nextCompact = mobileQuery.matches;
+        if (nextCompact === compactMode) {
+          if (!nextCompact) fitPages();
+          return;
+        }
+        compactMode = nextCompact;
+        if (compactMode) enterCompact();
+        else enterPaged();
+      }
+
+      syncLayout();
+      window.addEventListener("resize", syncLayout);
+      mobileQuery.addEventListener?.("change", syncLayout);
       window.addEventListener("wheel", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         event.preventDefault();
         zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
       }, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         if (event.key === "+" || event.key === "=") {
           event.preventDefault();
           zoomBy(0.08);
@@ -759,7 +865,9 @@
           frame.style.height = "";
         });
       });
-      window.addEventListener("afterprint", fitPages);
+      window.addEventListener("afterprint", () => {
+        if (!compactMode) fitPages();
+      });
     })();
   </script>
 </body>

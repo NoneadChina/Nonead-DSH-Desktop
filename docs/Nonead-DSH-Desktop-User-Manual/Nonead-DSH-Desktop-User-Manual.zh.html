@@ -3,7 +3,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264653">
   <title>Nonead DSH Desktop 用户使用手册</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.zh.css">
 </head>
@@ -36,7 +37,7 @@
           适用版本 3.0.6（DSH 运行时 0.3.0-rc.4）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64（实验性）<br>
           拓德科技（NONEAD）出品 · 2026 年 12 月<br>
-          出厂不含第三方插件 · 按需安装（见第九节）
+          内置官方基础组件与可选工具 · 只启用你需要的（见第九节）
         </div>
       </div>
       <div class="cover-foot">
@@ -157,7 +158,7 @@
 
     <section class="flow-block">
       <h2>三、第一次打开</h2>
-      <p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到一段向导，共五步，随时可以「跳过设置」；其中「远程控制」页提供启用远程控制的开关，插件市场与 Computer Use 等页面为介绍，不含其他可操作选项。</p>
+<p>首次启动会自动准备好一套默认配置（名为 <code>desktop</code> 的 Profile），并在本机启动界面服务。你会先看到一段向导，共五步，随时可以「跳过设置」；其中「远程控制」页提供启用远程控制的开关，其余页面为介绍，不含其他可操作选项。<strong>点「完成并开始」</strong>会按推荐的默认配置完成初始化：启用可视化插件市场 <code>dshmarket</code>（替代内置的 <code>dsh-community-market</code>），启用 Computer Use（自动电脑操作）并写入 Profile 补丁层，同时启用 13 个官方实验性插件——语音输入、自定义插件索引、自动授权审查、变更请求与工作树、连接器、开发者工具、时间线、持久终端、思考过程机器翻译、随对话更新的标题、DSH 徽章技能、Office 只读预览、会话续跑。完成后会先看到「桌面设置已完成」页：点「访问 NONEAD」可前往 DeepSeek 官网获取 API Key，点「开始许愿」跳过凭据设置直接进入主界面。向导中点「跳过设置」则不启用上述默认项，保持干净的基础配置。</p>
 
       <table>
         <thead>
@@ -165,15 +166,15 @@
         </thead>
         <tbody>
           <tr><td>1 欢迎</td><td>欢迎使用，并介绍向导将涵盖的内容</td><td>点「下一步」</td></tr>
-          <tr><td>2 插件市场</td><td>介绍随包提供的 DSH Community Market 与 dshmarket 两个市场</td><td>点「下一步」</td></tr>
+          <tr><td>2 插件市场</td><td>介绍随包提供的可视化插件市场 <code>dshmarket</code>：在「插件」页启用后从「插件市场」标签打开，可浏览 12,000+ 社区插件、用 <code>/find-plugin</code> 查找插件、管理更新与收藏备份</td><td>点「下一步」</td></tr>
           <tr><td>3 远程控制</td><td>介绍 Agents Anywhere 手机连接，并可在这里直接开启或关闭远程控制</td><td>决定是否启用后点「下一步」</td></tr>
-          <tr><td>4 Computer Use</td><td>介绍 Computer Use 桌面控制与权限说明（看懂截图需要支持图片输入的模型）</td><td>点「下一步」</td></tr>
+          <tr><td>4 Computer Use</td><td>介绍内核自带的 Computer Use（自动电脑操作）：看懂屏幕、操作应用、由你掌控；看懂截图需要支持图片输入的模型</td><td>点「下一步」</td></tr>
           <tr><td>5 恢复模式</td><td>说明 Profile 无法启动时如何进入恢复助手</td><td>了解即可，出问题时可从托盘菜单进入</td></tr>
         </tbody>
         <caption>表 2　首次启动向导的五页。</caption>
       </table>
 
-      <p>向导完成后会进入主界面。<strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
+<p>完成或跳过后才会启动主界面。完成向导时会在进入主界面之前显示「桌面设置已完成」页；<strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
     </section>
 
     <section class="flow-block">
@@ -254,6 +255,7 @@
           <tr><td>应用更新</td><td>当前版本、检查更新、下载并安装；安装会重启应用，正在跑的任务会中断</td><td>立即</td></tr>
           <tr><td>启动</td><td>登录时自动启动</td><td>立即</td></tr>
           <tr><td>后台运行</td><td>关闭窗口后仍保持运行，从托盘重新打开</td><td>立即</td></tr>
+<tr><td>远程控制</td><td>「启用远程控制」开关：通过 Agents Anywhere 在手机、平板或其他电脑上继续对话；开启后侧边栏设置上方会出现「远程控制」入口</td><td>切换需要重启工作环境</td></tr>
           <tr><td>桌面工具</td><td>设置向导、打开数据 / Profile / 日志目录、开发者工具、日志级别、开发者日志、打开恢复助手</td><td>立即</td></tr>
         </tbody>
         <caption>表 5　桌面设置页的分区。</caption>
@@ -319,16 +321,12 @@
       <h2>九、插件：出厂状态与安装方法</h2>
 
       <h3>9.1 出厂自带什么</h3>
-      <p>安装包<strong>不预装任何第三方插件</strong>。首次启动时创建的默认 Profile 只加载两个官方基础组件：</p>
+<p>安装包内置官方 DSH 运行时与品牌皮肤 <code>dsh-nonead-client-skin</code>，并随包分发可视化插件市场 <code>dshmarket</code>、内置市场 <code>dsh-community-market</code>、Agents Anywhere 桥（远程控制）以及官方实验性插件；它<strong>不预装第三方社区插件</strong>。首次启动时创建的默认 Profile 从官方基础组件开始，只加载两个 bundle：</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code>——Host 内核：会话、工具、文件访问、模型接入。</li>
         <li><code>@deepseek-ai/dsh-web-app</code>——你看到的 Web 界面。</li>
       </ul>
-      <p>也就是说，刚装好时你得到的是一个干净、能对话、能读写文件、能跑命令的桌面应用；插件市场、专家团、语音输入、任务看板、代码图谱等等，<strong>都要你自己装</strong>。这是有意的设计：装什么由你决定，出问题也容易定位到「最近装的那个」。</p>
-
-      <div class="callout">
-        本手册旧版曾列出一份「本机已装 35 个插件」的清单，那是某台机器上的实测记录，不是出厂状态，已删除。你机器上装了什么，用下面的方法查看。
-      </div>
+<p>也就是说，刚装好时你得到的是一个干净、能对话、能读写文件、能跑命令的桌面应用。完成首次向导时，应用会自动启用 <code>dshmarket</code>、Computer Use（自动电脑操作）以及 13 个官方实验性插件（语音输入、自定义插件索引、自动授权审查、变更请求与工作树、连接器、开发者工具、时间线、持久终端、思考过程机器翻译、随对话更新的标题、DSH 徽章技能、Office 只读预览、会话续跑）；其余官方能力（如专家团、Ralph）和第三方社区插件仍由你在插件页或插件市场里按需启用与安装。若跳过了向导，这些默认项不会启用。</p>
 
       <h3>9.2 三条安装途径</h3>
       <table>
@@ -337,7 +335,7 @@
         </thead>
         <tbody>
           <tr><td>插件页</td><td>官方插件与第三方插件</td><td>左侧「插件」→「添加插件」→「安装第三方插件」，填 npm 包名、Git 仓库地址或本地目录</td></tr>
-          <tr><td>插件市场</td><td>社区第三方插件</td><td>在官方插件页启用任一市场后，在市场里搜索安装</td></tr>
+          <tr><td>插件市场</td><td>社区第三方插件</td><td>完成向导后默认启用 <code>dshmarket</code>；在官方插件页的「插件市场」标签中搜索安装</td></tr>
           <tr><td>DSH 终端</td><td>已知包名的第三方插件、批量操作</td><td>托盘 →「打开 DSH 终端」，执行 <code>dsh plugin add &lt;包名&gt;</code></td></tr>
         </tbody>
         <caption>表 6　三条安装途径。</caption>
@@ -349,11 +347,11 @@
         <li><strong>管已装的</strong>：在「已安装插件」里启用、停用、卸载、检查更新，也能看到每个插件的版本、来源与运行状态。</li>
       </ul>
 
-      <p>有一部分插件是<strong>随 DSH 一起提供的</strong>：它们显示为「插件已随 DSH 提供 · 无需下载，启用即可使用」，点启用就生效；当它比当前 DSH 版本旧时会出现「更新」。属于这一类的有专家团、语音输入、插件市场、自动审查、终端、会话搜索、会话标题、徽章技能、Ralph、思维链翻译、Inspector、LiveShare、Forge、工作树工具、个性化推荐等。体积或依赖较重、默认不装的（Claude Code 子代理、Codex 子代理、Computer Use 桌面控制）同样从插件页按需启用。</p>
+<p>有一部分插件是<strong>随 DSH 一起提供的</strong>：它们显示为「插件已随 DSH 提供 · 无需下载，启用即可使用」，点启用就生效；当它比当前 DSH 版本旧时会出现「更新」。属于这一类的有专家团、语音输入、插件市场、自动审查、终端、会话搜索、会话标题、徽章技能、Ralph、思维链翻译、Inspector、LiveShare、Forge、工作树工具、个性化推荐、时间线、Office 只读预览、连接器、会话续跑等。Computer Use（自动电脑操作）已由内核自带，完成向导时会自动启用；Claude Code 子代理、Codex 子代理等较重组件仍从插件页按需安装。</p>
 
       <p>随 DSH 内置的基础组件（<code>dsh-base</code>、<code>dsh-web-app</code> 这类）不出现在插件页的可管理列表里——它们随应用提供，无需安装，也不单独管理。</p>
 
-      <p><strong>插件市场</strong>当前有两个可选：<code>dsh-community-market</code>（内置的开放市场，支持自定义数据源）与 <code>dsh-market</code>（社区热门市场，数据来自 awesome-dsh-plugin）。两者一次只能启用一个，均在官方插件页管理。</p>
+<p><strong>插件市场</strong>当前有两个可选：<code>dsh-community-market</code>（内置的开放市场，支持自定义数据源）与 <code>dshmarket</code>（社区热门市场，数据来自 awesome-dsh-plugin，随包固定在 1.88.3）。两者一次只能启用一个，均在官方插件页管理；完成向导时默认选用 <code>dshmarket</code> 并停用 <code>dsh-community-market</code>。</p>
 
       <p><strong>终端里的三条命令</strong>（不带 <code>--profile</code> 时作用于当前激活的 Profile）：</p>
       <table>
@@ -532,7 +530,7 @@
         </thead>
         <tbody>
           <tr><td>应用数据（Profile、设置、会话、插件）</td><td>Windows：<code>%APPDATA%\Nonead DSH Desktop</code>；macOS：<code>~/Library/Application Support/Nonead DSH Desktop</code>；Linux：<code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>程序本体</td><td>Windows 默认 <code>D:\Software\Nonead DSH Desktop</code>（安装时可改）；macOS 为「应用程序」；Linux 为 AppImage 所在位置</td></tr>
+          <tr><td>程序本体</td><td>Windows 默认 <code>C:\Program Files\Nonead DSH Desktop</code>（安装时可改）；macOS 为「应用程序」；Linux 为 AppImage 所在位置</td></tr>
           <tr><td>桌面日志</td><td>设置 → 桌面工具 →「日志级别」「开发者日志」；随诊断包导出</td></tr>
           <tr><td>会话文件</td><td>数据目录下的会话存储；恢复助手「诊断」里可直接打开 Profile 目录</td></tr>
           <tr><td>你的项目文件</td><td>你为每个会话指定的工作目录，<strong>不在</strong>应用数据里，卸载也不会删</td></tr>
@@ -544,7 +542,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>：安装、构建、开发环境。</li>
         <li><code>docs/</code>：架构说明、发布流程、插件开发指南。</li>
-        <li>同目录 <code>Nonead-DSH-Desktop-User-Manual.en.md</code> 与八个语言的 HTML 版：内容对应，便于对照。</li>
+<li>同目录的九种语言 HTML 版（简体中文、English、Deutsch、Español、Français、日本語、한국어、Português、Русский）：内容对应，便于对照。</li>
       </ul>
     </section>
 
@@ -575,6 +573,20 @@
       const MIN_SCALE = 0.58;
       const MAX_SCALE = 1.28;
       const TWO_COLUMN_SCALE = 0.74;
+      const MOBILE_QUERY = "(max-width: 960px)";
+      const FIGURE_HINTS = {
+        zh: "左右滑动查看完整图示",
+        en: "Swipe sideways to see the full diagram",
+        de: "Seitlich wischen, um die ganze Grafik zu sehen",
+        es: "Desliza en horizontal para ver el diagrama completo",
+        fr: "Faites défiler horizontalement pour voir le schéma en entier",
+        ja: "横にスクロールして図全体を表示",
+        ko: "옆으로 밀어 전체 그림 보기",
+        pt: "Deslize para o lado para ver o diagrama completo",
+        ru: "Проведите в сторону, чтобы увидеть всю схему",
+      };
+      const figureHint = FIGURE_HINTS[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || FIGURE_HINTS.en;
+      const mobileQuery = window.matchMedia(MOBILE_QUERY);
       const source = document.getElementById("source");
       const coverSource = document.getElementById("cover-source");
       const pages = document.getElementById("pages");
@@ -582,9 +594,67 @@
       const zoomValue = document.getElementById("zoom-value");
       let userScale = null;
       let zoomToolsTimer = 0;
+      let compactMode = null;
+      let contentPrepared = false;
 
       function hasCover() {
         return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
+      }
+
+      function prepareContent() {
+        if (contentPrepared) return;
+        source.querySelectorAll("table").forEach((table) => {
+          const headers = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent.trim());
+          table.querySelectorAll("tbody tr").forEach((row) => {
+            Array.from(row.children).forEach((cell, index) => {
+              if (headers[index]) cell.setAttribute("data-label", headers[index]);
+              const value = document.createElement("span");
+              value.className = "cell-value";
+              while (cell.firstChild) value.appendChild(cell.firstChild);
+              cell.appendChild(value);
+            });
+          });
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          table.parentNode?.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+        source.querySelectorAll(".figure-block svg").forEach((svg) => {
+          const wrap = document.createElement("div");
+          wrap.className = "figure-scroll";
+          wrap.setAttribute("aria-label", figureHint);
+          svg.parentNode?.insertBefore(wrap, svg);
+          wrap.appendChild(svg);
+          const hint = document.createElement("div");
+          hint.className = "figure-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = figureHint;
+          wrap.parentNode?.insertBefore(hint, wrap.nextSibling);
+        });
+        contentPrepared = true;
+      }
+
+      function restoreContent() {
+        if (!contentPrepared) return;
+        source.querySelectorAll("td > .cell-value").forEach((value) => {
+          const cell = value.parentElement;
+          while (value.firstChild) cell.insertBefore(value.firstChild, value);
+          value.remove();
+          cell.removeAttribute("data-label");
+        });
+        source.querySelectorAll(".table-wrap").forEach((wrap) => {
+          const table = wrap.querySelector(":scope > table");
+          if (table) wrap.parentNode.insertBefore(table, wrap);
+          wrap.remove();
+        });
+        source.querySelectorAll(".figure-scroll").forEach((wrap) => {
+          const svg = wrap.querySelector(":scope > svg");
+          const hint = wrap.nextElementSibling;
+          if (hint?.classList.contains("figure-hint")) hint.remove();
+          if (svg) wrap.parentNode.insertBefore(svg, wrap);
+          wrap.remove();
+        });
+        contentPrepared = false;
       }
 
       function createCover() {
@@ -693,10 +763,12 @@
       }
 
       function fitPages() {
+        if (compactMode) return;
         applyScale(userScale ?? fitScale());
       }
 
       function showZoomTools() {
+        if (compactMode) return;
         viewerTools.classList.add("is-visible");
         clearTimeout(zoomToolsTimer);
         zoomToolsTimer = setTimeout(() => {
@@ -705,6 +777,7 @@
       }
 
       function zoomBy(delta) {
+        if (compactMode) return;
         const current = userScale ?? fitScale();
         userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
         applyScale(userScale);
@@ -712,21 +785,54 @@
       }
 
       function resetZoom() {
+        if (compactMode) return;
         userScale = null;
         fitPages();
         showZoomTools();
       }
 
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
+      function enterCompact() {
+        prepareContent();
+        pages.replaceChildren();
+        coverSource.removeAttribute("aria-hidden");
+        source.removeAttribute("aria-hidden");
+        applyDownloadLinks();
+        userScale = null;
+        viewerTools.classList.remove("is-visible");
+        clearTimeout(zoomToolsTimer);
+      }
+
+      function enterPaged() {
+        restoreContent();
+        coverSource.setAttribute("aria-hidden", "true");
+        source.setAttribute("aria-hidden", "true");
+        paginate();
+        fitPages();
+      }
+
+      function syncLayout() {
+        const nextCompact = mobileQuery.matches;
+        if (nextCompact === compactMode) {
+          if (!nextCompact) fitPages();
+          return;
+        }
+        compactMode = nextCompact;
+        if (compactMode) enterCompact();
+        else enterPaged();
+      }
+
+      syncLayout();
+      window.addEventListener("resize", syncLayout);
+      mobileQuery.addEventListener?.("change", syncLayout);
       window.addEventListener("wheel", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         event.preventDefault();
         zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
       }, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         if (event.key === "+" || event.key === "=") {
           event.preventDefault();
           zoomBy(0.08);
@@ -755,7 +861,9 @@
           frame.style.height = "";
         });
       });
-      window.addEventListener("afterprint", fitPages);
+      window.addEventListener("afterprint", () => {
+        if (!compactMode) fitPages();
+      });
     })();
   </script>
 </body>

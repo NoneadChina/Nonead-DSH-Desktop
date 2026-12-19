@@ -3,7 +3,8 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264653">
   <title>Nonead DSH Desktop ユーザーマニュアル</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.ja.css">
 </head>
@@ -36,7 +37,7 @@
           適用バージョン 3.0.6（DSH ランタイム 0.3.0-rc.4）<br>
           対応プラットフォーム Windows x64 · macOS Universal · Linux x64 · Windows ARM64（実験的）<br>
           拓徳科技（NONEAD）による製作 · 2026 年 12 月<br>
-          サードパーティのプラグインは同梱していない · 必要に応じてインストール（第九節参照）
+          公式の基本コンポーネントとオプションツールを内蔵 · 必要なものだけ有効に（第九節参照）
         </div>
       </div>
       <div class="cover-foot">
@@ -156,7 +157,7 @@
 
     <section class="flow-block">
       <h2>三、初回の起動</h2>
-      <p>初回起動では既定の構成（<code>desktop</code> という Profile）が自動で用意され、画面サービスの起動もローカルで行われます。最初に 5 ステップのウィザードが表示されます。「セットアップをスキップ」はいつでも選べます。「リモートコントロール」ページにはリモートコントロールを有効にするスイッチがあり、プラグインマーケットや Computer Use などのページは操作項目のない紹介のみです。</p>
+<p>初回起動時には既定の設定（<code>desktop</code> という名前の Profile）が自動的に用意され、ローカルで画面サービスの提供が始まります。最初に全 5 ステップのウィザードが表示され、いつでも「セットアップをスキップ」を選べます。「リモート接続」のページにはリモート接続を有効にするスイッチがあり、それ以外のページは紹介のみで操作できる項目はありません。<strong>「完了して開始」を押す</strong>と、推奨の既定設定で初期化されます。ビジュアルなプラグインマーケット <code>dshmarket</code> が有効になり（同梱の <code>dsh-community-market</code> は置き換え）、Computer Use（自動コンピューター操作）が Profile のパッチレイヤーに書き込まれ、公式の実験的プラグイン 13 個（音声入力、カスタムプラグインインデックス、自動レビュー、変更リクエストと作業ツリー、コネクター、開発者ツール、タイムライン、永続ターミナル、思考連鎖の翻訳、会話に追従するタイトル、DSH バッジスキル、Office 読み取り専用プレビュー、セッション自動再開）が有効になります。その後、メイン画面の前に「デスクトップのセットアップが完了しました」のページが表示されます。「NONEAD を訪れる」で DeepSeek の公式サイトを開いて API キーを取得でき、「今はしない」を押すと認証情報の設定を飛ばしてメイン画面に進みます。ウィザードで「セットアップをスキップ」を選んだ場合は、上記の既定項目は有効にならず、クリーンな基本構成のままになります。</p>
 
       <table>
         <thead>
@@ -164,15 +165,15 @@
         </thead>
         <tbody>
           <tr><td>1 ようこそ</td><td>ようこそ。ウィザードで紹介する内容</td><td>「次へ」を押す</td></tr>
-          <tr><td>2 プラグインマーケット</td><td>同梱の DSH Community Market と dshmarket の二つのマーケットを紹介</td><td>「次へ」を押す</td></tr>
+          <tr><td>2 プラグインマーケット</td><td>同梱のビジュアルなプラグインマーケット <code>dshmarket</code> を紹介します。プラグインページで有効にした後、「プラグインマーケット」タブから開き、12,000 以上のコミュニティプラグインの閲覧、<code>/find-plugin</code> による検索、更新・お気に入り・バックアップの管理ができます</td><td>「次へ」を押す</td></tr>
           <tr><td>3 リモートコントロール</td><td>Agents Anywhere によるスマートフォン接続を紹介し、ここでリモートコントロールを有効または無効にできる</td><td>有効にするかを決めて「次へ」を押す</td></tr>
-          <tr><td>4 Computer Use</td><td>Computer Use によるデスクトップ操作と権限の説明（スクリーンショットの理解には画像入力対応モデルが必要）</td><td>「次へ」を押す</td></tr>
+          <tr><td>4 Computer Use</td><td>カーネルに組み込まれた Computer Use（自動コンピューター操作）を紹介します。画面を理解し、アプリを操作し、制御はあなたに残ります。スクリーンショットの理解には画像入力対応モデルが必要です</td><td>「次へ」を押す</td></tr>
           <tr><td>5 復元</td><td>Profile が起動しないときに復元アシスタントをどう開くか</td><td>いまは何もしなくてよい。必要ならトレイメニューから</td></tr>
         </tbody>
         <caption>表 2　初回起動ウィザードの 5 ページ。</caption>
       </table>
 
-      <p>ウィザードが終わるとメイン画面に入る。<strong>ウィンドウを閉じてもアプリは終了しない</strong>：既定ではウィンドウがトレイに収まるだけで、バックグラウンドサービスと実行中のタスクは動き続ける。本当に終了するには、トレイメニューの「終了」を使う。</p>
+<p>メイン画面はウィザードを完了またはスキップした後に起動します。完了時はメイン画面の前に「デスクトップのセットアップが完了しました」のページが表示されます。<strong>ウィンドウを閉じてもアプリは終了しません</strong>：既定ではトレイに収まるだけで、バックグラウンドサービスと実行中のタスクは動き続けます。本当に終了するには、トレイメニューの「終了」を使います。</p>
     </section>
 
     <section class="flow-block">
@@ -253,6 +254,7 @@
           <tr><td>アプリの更新</td><td>現在のバージョン、更新の確認、ダウンロードとインストール。インストールするとアプリが再起動し、実行中のタスクは中断される</td><td>即時</td></tr>
           <tr><td>起動</td><td>ログイン時に自動で起動する</td><td>即時</td></tr>
           <tr><td>バックグラウンド実行</td><td>ウィンドウを閉じても動かし続け、トレイから開き直す</td><td>即時</td></tr>
+<tr><td>リモートコントロール</td><td>「リモートコントロールを有効にする」スイッチ：Agents Anywhere を使用して、スマートフォン、タブレット、または別のコンピューターで会話を続けられます。有効にすると、サイドバーの設定の上に「リモートコントロール」の項目が表示されます</td><td>切り替えには作業環境の再起動が必要です</td></tr>
           <tr><td>デスクトップツール</td><td>セットアップウィザード、データ / プロファイル / ログの各ディレクトリを開く、開発者ツール、ログレベル、開発者ログ、復元アシスタントを開く</td><td>即時</td></tr>
         </tbody>
         <caption>表 5　デスクトップ設定ページのセクション。</caption>
@@ -318,16 +320,12 @@
       <h2>九、プラグイン：出荷状態とインストール方法</h2>
 
       <h3>9.1 出荷時に何が入っているか</h3>
-      <p>インストールパッケージに<strong>サードパーティのプラグインは一切入っていない</strong>。初回起動時に作成される既定のプロファイルが読み込むのは、公式の基本コンポーネント二つだけである：</p>
+<p>インストーラーには公式 DSH ランタイムとブランドスキン <code>dsh-nonead-client-skin</code> が組み込まれ、ビジュアルなプラグインマーケット <code>dshmarket</code>、同梱マーケット <code>dsh-community-market</code>、Agents Anywhere ブリッジ（リモートコントロール）、公式の実験的プラグインが同送されます。ただし<strong>サードパーティのコミュニティプラグインは事前インストールされません</strong>。初回起動時に作成される既定の Profile は公式の基本コンポーネントから始まり、次の 2 つの bundle のみを読み込みます：</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code>——Host カーネル：セッション、ツール、ファイルアクセス、モデル接続。</li>
         <li><code>@deepseek-ai/dsh-web-app</code>——画面に表示される Web UI。</li>
       </ul>
-      <p>つまり、インストール直後に手に入るのは、きれいで、会話ができ、ファイルを読み書きでき、コマンドを走らせられるデスクトップアプリである。プラグインマーケット、専門家チーム、音声入力、タスクボード、コードグラフなどは<strong>すべて自分で入れる</strong>。これは意図された設計だ：何を入れるかを自分で決められ、問題が起きたときも「直前に導入したもの」に絞り込める。</p>
-
-      <div class="callout">
-        本マニュアルの旧版には、あるマシンに導入済みのプラグインを並べた一覧があったが、それはその一台での実測記録であって出荷状態ではないため削除した。自分のマシンに何が入っているかは、次の方法で確認できる。
-      </div>
+<p>つまり、インストール直後の状態は、会話ができ、ファイルの読み書きとコマンド実行ができるクリーンなデスクトップアプリです。初回ウィザードを完了すると、<code>dshmarket</code>、Computer Use（自動コンピューター操作）、および 13 個の公式実験的プラグイン（音声入力、カスタムプラグインインデックス、自動レビュー、変更リクエストと作業ツリー、コネクター、開発者ツール、タイムライン、永続ターミナル、思考連鎖の翻訳、会話に追従するタイトル、DSH バッジスキル、Office 読み取り専用プレビュー、セッション自動再開）が自動で有効になります。その他の公式機能（専門家チームや Ralph など）とサードパーティのコミュニティプラグインは、引き続きプラグインページまたはプラグインマーケットから必要に応じて有効化・インストールします。ウィザードをスキップした場合、これらの既定項目は有効になりません。</p>
 
       <h3>9.2 三つのインストール経路</h3>
       <table>
@@ -336,7 +334,7 @@
         </thead>
         <tbody>
           <tr><td>プラグインページ</td><td>公式プラグインとサードパーティプラグイン</td><td>左側の「プラグイン」→「プラグインを追加」→「サードパーティのプラグインをインストール」で、npm パッケージ名、Git リポジトリのアドレス、またはローカルディレクトリを入力</td></tr>
-          <tr><td>プラグインマーケット</td><td>コミュニティのサードパーティプラグイン</td><td>公式プラグインページでいずれかのマーケットを有効にし、そこから検索してインストール</td></tr>
+          <tr><td>プラグインマーケット</td><td>コミュニティのサードパーティプラグイン</td><td>ウィザード完了後は既定で有効。公式プラグインページの「プラグインマーケット」タブから検索してインストールします</td></tr>
           <tr><td>DSH 端末</td><td>パッケージ名が分かっているサードパーティプラグイン、一括操作</td><td>トレイ →「DSH 端末を開く」で <code>dsh plugin add &lt;パッケージ名&gt;</code> を実行</td></tr>
         </tbody>
         <caption>表 6　三つのインストール経路。</caption>
@@ -348,11 +346,11 @@
         <li><strong>入れたものを管理する</strong>：「インストール済みプラグイン」で有効化、無効化、アンインストール、更新の確認ができ、各プラグインのバージョン、入手元、稼働状態も見える。</li>
       </ul>
 
-      <p>一部のプラグインは<strong>DSH に同梱されている</strong>：「このプラグインは DSH に同梱されています · 追加のダウンロードなしで有効にできます」と表示され、有効化すればそのまま効く。現在の DSH より古い場合は「更新」が現れる。これに該当するのは、専門家チーム、音声入力、プラグインマーケット、自動レビュー、端末、セッション検索、セッションタイトル、バッジスキル、Ralph、思考連鎖の翻訳、Inspector、LiveShare、Forge、ワークツリーツール、パーソナライズ推薦などである。サイズや依存が重く、既定では入らないもの（Claude Code サブエージェント、Codex サブエージェント、Computer Use デスクトップ操作）も、同じくプラグインページから必要に応じて有効化する。</p>
+<p>一部のプラグインは <strong>DSH に同梱されている</strong>：表示は「このプラグインは DSH に同梱されています · 追加のダウンロードなしで有効にできます」で、有効化すればそのまま使えます。現在の DSH より古い場合は「更新」が表示されます。これに該当するのは、専門家チーム、音声入力、プラグインマーケット、自動レビュー、端末、セッション検索、セッションタイトル、バッジスキル、Ralph、思考連鎖の翻訳、Inspector、LiveShare、Forge、作業ツリーツール、パーソナライズされたおすすめ、タイムライン、Office 読み取り専用プレビュー、コネクター、セッション自動再開などです。Computer Use（自動コンピューター操作）はカーネルに組み込まれ、ウィザード完了時に自動で有効になります。Claude Code サブエージェントや Codex サブエージェントなどサイズの大きいコンポーネントは、引き続きプラグインページから必要に応じてインストールします。</p>
 
       <p>DSH に同梱される基本コンポーネント（<code>dsh-base</code> や <code>dsh-web-app</code> など）は、プラグインページの管理可能リストには表示されません。アプリに同梱されており、インストールも個別管理も不要です。</p>
 
-      <p><strong>プラグインマーケット</strong>は現在二つから選べる：<code>dsh-community-market</code>（同梱のオープンマーケット。独自のデータソースに対応）と <code>dsh-market</code>（コミュニティの人気マーケット。データは awesome-dsh-plugin 由来）。同時に有効化できるのは一つだけで、どちらも公式プラグインページで管理する。</p>
+<p><strong>プラグインマーケット</strong>は現在二つから選べる：<code>dsh-community-market</code>（同梱のオープンマーケット。独自のデータソースに対応）と <code>dshmarket</code>（コミュニティの人気マーケット。データは awesome-dsh-plugin 由来で、バンドル内で 1.88.3 に固定）。同時に有効化できるのは一つだけで、どちらも公式プラグインページで管理する。ウィザードの完了時は <code>dshmarket</code> が既定で選ばれ、<code>dsh-community-market</code> は無効になる。</p>
 
       <p><strong>端末の三つのコマンド</strong>（<code>--profile</code> を付けない場合は現在有効なプロファイルに作用する）：</p>
       <table>
@@ -531,7 +529,7 @@
         </thead>
         <tbody>
           <tr><td>アプリデータ（プロファイル、設定、セッション、プラグイン）</td><td>Windows：<code>%APPDATA%\Nonead DSH Desktop</code>。macOS：<code>~/Library/Application Support/Nonead DSH Desktop</code>。Linux：<code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>プログラム本体</td><td>Windows の既定は <code>D:\Software\Nonead DSH Desktop</code>（インストール時に変更可）。macOS は「アプリケーション」、Linux は AppImage のある場所</td></tr>
+          <tr><td>プログラム本体</td><td>Windows の既定は <code>C:\Program Files\Nonead DSH Desktop</code>（インストール時に変更可）。macOS は「アプリケーション」、Linux は AppImage のある場所</td></tr>
           <tr><td>デスクトップログ</td><td>設定 → デスクトップツール →「ログレベル」「開発者ログ」。診断パッケージに含めてエクスポートされる</td></tr>
           <tr><td>セッションファイル</td><td>データディレクトリ内のセッションストア。復旧アシスタントの「診断」からプロファイルディレクトリを直接開ける</td></tr>
           <tr><td>プロジェクトのファイル</td><td>セッションごとに指定した作業ディレクトリ。<strong>アプリデータの中にはなく</strong>、アンインストールしても消えない</td></tr>
@@ -543,7 +541,7 @@
       <ul>
         <li><code>README.md</code> / <code>README.zh.md</code>：インストール、ビルド、開発環境。</li>
         <li><code>docs/</code>：アーキテクチャの説明、リリース手順、プラグイン開発ガイド。</li>
-        <li>同ディレクトリの <code>Nonead-DSH-Desktop-User-Manual.en.md</code> と八言語の HTML 版：内容は対応しており、突き合わせに便利である。</li>
+<li>同ディレクトリの九言語の HTML 版（简体中文、English、Deutsch、Español、Français、日本語、한국어、Português、Русский）：内容は対応しており、突き合わせに便利である。</li>
       </ul>
     </section>
 
@@ -573,6 +571,20 @@
       const MIN_SCALE = 0.58;
       const MAX_SCALE = 1.28;
       const TWO_COLUMN_SCALE = 0.74;
+      const MOBILE_QUERY = "(max-width: 960px)";
+      const FIGURE_HINTS = {
+        zh: "左右滑动查看完整图示",
+        en: "Swipe sideways to see the full diagram",
+        de: "Seitlich wischen, um die ganze Grafik zu sehen",
+        es: "Desliza en horizontal para ver el diagrama completo",
+        fr: "Faites défiler horizontalement pour voir le schéma en entier",
+        ja: "横にスクロールして図全体を表示",
+        ko: "옆으로 밀어 전체 그림 보기",
+        pt: "Deslize para o lado para ver o diagrama completo",
+        ru: "Проведите в сторону, чтобы увидеть всю схему",
+      };
+      const figureHint = FIGURE_HINTS[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || FIGURE_HINTS.en;
+      const mobileQuery = window.matchMedia(MOBILE_QUERY);
       const source = document.getElementById("source");
       const coverSource = document.getElementById("cover-source");
       const pages = document.getElementById("pages");
@@ -580,9 +592,67 @@
       const zoomValue = document.getElementById("zoom-value");
       let userScale = null;
       let zoomToolsTimer = 0;
+      let compactMode = null;
+      let contentPrepared = false;
 
       function hasCover() {
         return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
+      }
+
+      function prepareContent() {
+        if (contentPrepared) return;
+        source.querySelectorAll("table").forEach((table) => {
+          const headers = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent.trim());
+          table.querySelectorAll("tbody tr").forEach((row) => {
+            Array.from(row.children).forEach((cell, index) => {
+              if (headers[index]) cell.setAttribute("data-label", headers[index]);
+              const value = document.createElement("span");
+              value.className = "cell-value";
+              while (cell.firstChild) value.appendChild(cell.firstChild);
+              cell.appendChild(value);
+            });
+          });
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          table.parentNode?.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+        source.querySelectorAll(".figure-block svg").forEach((svg) => {
+          const wrap = document.createElement("div");
+          wrap.className = "figure-scroll";
+          wrap.setAttribute("aria-label", figureHint);
+          svg.parentNode?.insertBefore(wrap, svg);
+          wrap.appendChild(svg);
+          const hint = document.createElement("div");
+          hint.className = "figure-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = figureHint;
+          wrap.parentNode?.insertBefore(hint, wrap.nextSibling);
+        });
+        contentPrepared = true;
+      }
+
+      function restoreContent() {
+        if (!contentPrepared) return;
+        source.querySelectorAll("td > .cell-value").forEach((value) => {
+          const cell = value.parentElement;
+          while (value.firstChild) cell.insertBefore(value.firstChild, value);
+          value.remove();
+          cell.removeAttribute("data-label");
+        });
+        source.querySelectorAll(".table-wrap").forEach((wrap) => {
+          const table = wrap.querySelector(":scope > table");
+          if (table) wrap.parentNode.insertBefore(table, wrap);
+          wrap.remove();
+        });
+        source.querySelectorAll(".figure-scroll").forEach((wrap) => {
+          const svg = wrap.querySelector(":scope > svg");
+          const hint = wrap.nextElementSibling;
+          if (hint?.classList.contains("figure-hint")) hint.remove();
+          if (svg) wrap.parentNode.insertBefore(svg, wrap);
+          wrap.remove();
+        });
+        contentPrepared = false;
       }
 
       function createCover() {
@@ -691,10 +761,12 @@
       }
 
       function fitPages() {
+        if (compactMode) return;
         applyScale(userScale ?? fitScale());
       }
 
       function showZoomTools() {
+        if (compactMode) return;
         viewerTools.classList.add("is-visible");
         clearTimeout(zoomToolsTimer);
         zoomToolsTimer = setTimeout(() => {
@@ -703,6 +775,7 @@
       }
 
       function zoomBy(delta) {
+        if (compactMode) return;
         const current = userScale ?? fitScale();
         userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
         applyScale(userScale);
@@ -710,21 +783,54 @@
       }
 
       function resetZoom() {
+        if (compactMode) return;
         userScale = null;
         fitPages();
         showZoomTools();
       }
 
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
+      function enterCompact() {
+        prepareContent();
+        pages.replaceChildren();
+        coverSource.removeAttribute("aria-hidden");
+        source.removeAttribute("aria-hidden");
+        applyDownloadLinks();
+        userScale = null;
+        viewerTools.classList.remove("is-visible");
+        clearTimeout(zoomToolsTimer);
+      }
+
+      function enterPaged() {
+        restoreContent();
+        coverSource.setAttribute("aria-hidden", "true");
+        source.setAttribute("aria-hidden", "true");
+        paginate();
+        fitPages();
+      }
+
+      function syncLayout() {
+        const nextCompact = mobileQuery.matches;
+        if (nextCompact === compactMode) {
+          if (!nextCompact) fitPages();
+          return;
+        }
+        compactMode = nextCompact;
+        if (compactMode) enterCompact();
+        else enterPaged();
+      }
+
+      syncLayout();
+      window.addEventListener("resize", syncLayout);
+      mobileQuery.addEventListener?.("change", syncLayout);
       window.addEventListener("wheel", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         event.preventDefault();
         zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
       }, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!event.ctrlKey && !event.metaKey) return;
+        if (compactMode) return;
         if (event.key === "+" || event.key === "=") {
           event.preventDefault();
           zoomBy(0.08);
@@ -753,7 +859,9 @@
           frame.style.height = "";
         });
       });
-      window.addEventListener("afterprint", fitPages);
+      window.addEventListener("afterprint", () => {
+        if (!compactMode) fitPages();
+      });
     })();
   </script>
 </body>

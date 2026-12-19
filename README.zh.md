@@ -85,11 +85,11 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.3.0-rc.4`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
 | 已 vendored 运行时 | `vendor/dsh-runtime/0.3.0-rc.4/`（另有若干历史版本目录保留） |
-| 上游 pin | `181d6850adc0aee018af2e4d66def7f42f23e3be`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| 上游 pin | `22a53e17f6b4c38096bfa655da76c46f2f9887b3`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
 | 插件市场 | `dshmarket` `1.88.3`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
-| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9`（上游提交 `aa12e7a`） |
+| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.cc331148fa022.rc8cd0f3c`（上游提交 `c331148f`） |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
 `upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.3.0-rc.4`，`beta` 对应上游 `0.3.0-rc.4`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.3.0-rc.4`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
@@ -121,7 +121,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | 原生桌面封装 | 单实例锁、原生窗口与菜单、系统托盘、Dock 图标；窗口材质按平台能力收敛（macOS 支持 `off`/`transparent`（默认 `transparent`），Linux 接受两者但一律解析为 `off`，Windows 只接受 `off`） |
 | 本地 Host 托管 | 壳自动以 Node 模式 spawn Host 子进程并托管其生命周期：先请求优雅退出，10 秒未退 `SIGTERM`，再 5 秒未退 `SIGKILL`；安装更新要求优雅退出成功，否则拒绝安装 |
 | 官方 Web UI | 默认只绑定 `127.0.0.1`、端口由系统分配；壳为每个 Host generation 生成 32 字节随机凭据，经 `x-dsh-desktop-renderer` 头下发 |
-| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（欢迎、插件市场、远程控制、Computer Use、恢复模式，共 5 步；其中「远程控制」页可开关启用远程控制），完成或跳过后才启动 Host |
+| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 profile 首次启动会先显示 Desktop 自带的 Setup Wizard（欢迎、插件市场、远程控制、Computer Use、恢复模式，共 5 步；其中「远程控制」页可开关启用远程控制），完成或跳过后才启动 Host。点「完成并开始」会按推荐默认启用可视化插件市场 `dshmarket`（替换内置 `dsh-community-market`）、Computer Use 与 13 个官方实验性插件（语音输入、自定义插件索引、自动授权审查、变更请求与工作树、连接器、开发者工具、时间线、持久终端、思考过程机器翻译、随对话更新的标题、DSH 徽章技能、Office 只读预览、会话续跑），并在进入主界面前显示「桌面设置已完成」页（点「开始许愿」可直接进入主界面，跳过凭据设置）；点「跳过设置」不启用这些默认项 |
 | 浏览器与局域网访问 | 「用浏览器打开」只影响是否自动唤起系统浏览器，不改变暴露范围；局域网访问是独立开关，开启后显示当前可用的局域网 URL |
 | 内置插件市场 | DSH Community Market 提供发现 / 可安装 / 已安装 / 来源四个视图，支持可扩展的目录来源与受审 adapter |
 | 品牌皮肤 | `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载，不需要单独安装 |
@@ -132,7 +132,7 @@ Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链�
 | 环境变量文件 | 支持严格 `.env` 分层文件，只补齐 Host 子进程缺失的变量，不覆盖已有环境 |
 | 市场增强 | 插件市场支持非图片媒体预览，并支持按名字安装插件 |
 | 终端与工作目录 | 桌面壳提供终端能力与工作目录选择，并把它们以 Desktop 服务的形式暴露给插件 |
-| 实验能力 | Computer Use（自动电脑操作）由 dsh 内核自带，首次设置向导仅作介绍，授权后可用；语音、翻译、Agent Team、Ralph 等随运行时提供 |
+| 实验能力 | Computer Use（自动电脑操作）由 dsh 内核自带；完成首次向导时默认启用 Computer Use 与 13 个官方实验性插件（语音输入、自定义插件索引、自动授权审查、变更请求与工作树、连接器、开发者工具、时间线、持久终端、思考过程机器翻译、随对话更新的标题、DSH 徽章技能、Office 只读预览、会话续跑），跳过则不启用；Agent Team、Ralph 等其余能力随运行时提供 |
 
 <a id="security"></a>
 

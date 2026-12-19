@@ -2,7 +2,7 @@
 
 [English documentation](README.en.md)
 
-这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.2.6**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
+这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **3.0.6**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
 
 ## 按目标阅读
 
@@ -32,14 +32,14 @@
 | [Market 目录提供方合同](../dsh-community-market/docs/catalog-provider-contract.zh.md) | 面向实现团队的 Schema、query 参数、多来源和适配器规范 |
 | [Desktop service 参考](../dsh-plugin-desktop-beta/docs/plugin-services.md) | `desktopProfiles`、`desktopPnpm` 的稳定 contract 和 TypeScript 示例 |
 | [Beta 包级参考](../dsh-plugin-desktop-beta/README.md) | Beta 工作区（`dsh-plugin-desktop-beta`）的构建、运行、发布和已知限制 |
-| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及 Community Market 适配 |
+| [Nonead 工作区说明](../nonead-dsh-desktop/README.zh.md) | Nonead DSH Desktop 工作区（`nonead-dsh-desktop`）的独立壳、Profiles 与恢复，以及内置插件市场适配 |
 | [品牌皮肤插件](../dsh-nonead-client-skin/README.md) | 随安装包分发的 `dsh-nonead-client-skin`：由 Profile 组合为每个 Profile 默认加载 |
 | [实测证据存档](evidence/) | 发布与安装行为的日期化实测记录（Windows 安装器升级、NSIS A/B 方法），是历史证据，不随版本更新 |
 
 ## 文档命名与双语约定
 
 - 本目录的成对文档是 `X.md`（中文）与 `X.en.md`（英文），两侧内容等价，改动必须成对进行。
-- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 126 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
+- `*.i18n.yaml` 记录成对文件的 Git blob 哈希。`docs/` 的七对文档、根 `README`/`CHANGELOG` 与各子包 README 都已记录（当前 57 条记录，覆盖 127 个文档）。校验器只遍历 `git ls-files` 命中的记录，新增的 `*.i18n.yaml` 必须先 `git add` 才会被检查；`corepack yarn check:bilingual-docs` 会校验哈希一致，改文档后必须按 [`README.md` 的"从源码开发"](../README.md#从源码开发) 一节重算哈希。
 - 仓库根的 `README.md` 是中文、`README.en.md` 是英文；子包的口径相反（`README.md` 英文、`README.zh.md` 中文），引用时按目录判断。
 
 ## README 文件怎么分工
@@ -53,7 +53,7 @@
 
 `dsh-plugin-desktop-beta/README.md` 与 `dsh-plugin-desktop-beta/README.zh.md` 是 npm 包随包发布的包级参考，比根 README 更技术化；`nonead-dsh-desktop/README.md`（英文）与 `nonead-dsh-desktop/README.zh.md`（中文）介绍 Nonead DSH Desktop 工作区；`dsh-plugin-desktop-beta/docs/` 是稳定 API 合同，不是营销页；`.agents/notes/implemented/` 是日期化的维护者决策记录，适合追溯取舍，不替代用户文档。
 
-`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`，当前 pin 为 DSH `0.2.2-rc.5`（`9c2670d3bce5275e0d1610272958121af87787bb`），随附 vendored 运行时 `vendor/dsh-runtime/0.2.2-rc.5/`；另一个通道 `stable` 记录为 DSH `0.2.0-rc.2`（`639ed015`）。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
+`deepseek-harness/` 是固定版本的官方上游子模块：`beta` 与 `stable` 两个通道当前 pin 均为 DSH `0.3.0-rc.4`（`22a53e17f6b4c38096bfa655da76c46f2f9887b3`），随附 vendored 运行时 `vendor/dsh-runtime/0.3.0-rc.4/`。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
 
 ## 状态约定
 

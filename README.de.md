@@ -85,11 +85,11 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 | Workspace des Beta-Kanals | `dsh-plugin-desktop-beta` (Root-Skripte mit Suffix `:beta`) |
 | DSH-Laufzeit | `0.3.0-rc.4`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
 | Vendored Laufzeit | `vendor/dsh-runtime/0.3.0-rc.4/` (mehrere historische Versionsverzeichnisse bleiben erhalten) |
-| Upstream-Pin | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` in `upstream.json`, gespiegelt in `nonead-dsh-desktop/upstream-reference.json`) |
+| Upstream-Pin | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` (`channels.beta` in `upstream.json`, gespiegelt in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / Packager | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` gepatcht) |
 | Node / Yarn | Node `^24.22.3` oder `>=26.13.1`; Yarn `4.18.0` über Corepack (`nodeLinker: node-modules`) |
 | Plugin-Marktplatz | `dshmarket` `1.88.3`, dazu `dsh-community-market` `0.1.0-dev.0` aus diesem Repository |
-| Bridge zur Fernsteuerung | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (Upstream-Commit `aa12e7a`) |
+| Bridge zur Fernsteuerung | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.cc331148fa022.rc8cd0f3c` (Upstream-Commit `c331148f`) |
 | Marken-Skin | `dsh-nonead-client-skin` (wird mit dem Installationsprogramm ausgeliefert, pro Profil eingebunden) |
 
 `upstream.json` führt zwei vendored Laufzeitlinien: `stable` verweist auf Upstream `0.3.0-rc.4`, `beta` auf Upstream `0.3.0-rc.4`. Was tatsächlich in einem Installationsprogramm landet, ist die Linie, die ein Workspace exakt pinnt – derzeit pinnen beide Desktop-Workspaces `0.3.0-rc.4`. **Kanalnamen beschreiben Laufzeitlinien, nicht den Release-Kanal, den ein Workspace abfragt.**
@@ -121,7 +121,7 @@ Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutz
 | Native Desktop-Shell | Einzelinstanz-Sperre, native Fenster und Menüs, System-Tray, Dock-Symbol; die Fenstermaterialien sind an die Plattformfähigkeiten gebunden (macOS akzeptiert `off`/`transparent` und verwendet standardmäßig `transparent`, Linux akzeptiert beides, löst aber immer zu `off` auf, Windows nur `off`) |
 | Lokale Host-Verwaltung | Die Shell startet den Host-Kindprozess und verwaltet dessen Lebenszyklus: zuerst geordnetes Herunterfahren, `SIGTERM` nach 10 s, `SIGKILL` nach weiteren 5 s; die Installation eines Updates setzt ein geordnetes Herunterfahren voraus und wird sonst abgelehnt |
 | Offizielle Web UI | Bindet nur `127.0.0.1`, standardmäßig ein flüchtiger Port; die Shell erzeugt pro Host-Generation 32 zufällige Byte als Anmeldedaten und liefert sie über `x-dsh-desktop-renderer` aus |
-| Profile und Ersteinrichtung | Profilverzeichnisse liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den Desktop-Einrichtungsassistenten (Willkommen, Plugin-Marktplatz, Fernsteuerung, Computer Use, Wiederherstellung – fünf Schritte; die Seite Fernsteuerung enthält einen Schalter zum Aktivieren der Fernsteuerung), bevor der Host startet |
+| Profile und Ersteinrichtung | Profilverzeichnisse liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den Desktop-Einrichtungsassistenten (Willkommen, Plugin-Marktplatz, Fernsteuerung, Computer Use, Wiederherstellung – fünf Schritte; die Seite Fernsteuerung enthält einen Schalter zum Aktivieren der Fernsteuerung), bevor der Host startet. „Fertig stellen und starten“ aktiviert die empfohlenen Standardeinstellungen: den visuellen Plugin-Markt `dshmarket` (ersetzt das eingebaute `dsh-community-market`), Computer Use und 13 offizielle experimentelle Plugins (Spracheingabe, eigener Plugin-Index, automatische Autorisierungsprüfung, Änderungsanfragen und Arbeitsbäume, Konnektoren, Entwicklerwerkzeuge, Zeitachse, dauerhaftes Terminal, maschinelle Übersetzung der Denkprozesse, dialogaktualisierte Titel, DSH-Abzeichen-Fähigkeit, Office-Vorschau im Nur-Lese-Modus, automatische Fortsetzung von Sitzungen); danach erscheint die Seite „Desktop-Einrichtung abgeschlossen“, auf der „Nicht jetzt“ ohne Zugangsdaten direkt zur Hauptoberfläche führt. „Einrichtung überspringen“ behält die nackten Standardeinstellungen |
 | Browser- und LAN-Zugriff | „Im Browser öffnen“ steuert nur, ob der Systembrowser gestartet wird, und ändert nichts an der Exposition; LAN-Zugriff ist eine separate Option, die zusätzlich die aktuelle LAN-URL anzeigt |
 | Integrierter Plugin-Marktplatz | DSH Community Market bietet die Ansichten Entdecken / Installierbar / Installiert / Quellen mit erweiterbaren Katalogquellen und geprüften Adaptern |
 | Marken-Skin | `dsh-nonead-client-skin` wird mit dem Installationsprogramm ausgeliefert und vom Profil für jedes Profil eingebunden, ohne separate Installation |
@@ -132,7 +132,7 @@ Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutz
 | Umgebungsdatei | Strikte geschichtete `.env`-Unterstützung ergänzt fehlende Variablen für den Host-Kindprozess und überschreibt niemals die vorhandene Umgebung |
 | Marktplatz-Verbesserungen | Der Plugin-Marktplatz zeigt auch Nicht-Bildmedien als Vorschau an und kann ein Plugin anhand seines Namens installieren |
 | Terminal und Arbeitsverzeichnis | Die Shell stellt Terminal- und Arbeitsverzeichnis-Funktionen als Desktop-Dienste für Plugins bereit |
-| Experimentelle Funktionen | Computer Use (Computersteuerung) ist Teil des dsh-Kerns und wird im Einrichtungsassistenten nur vorgestellt; nach Erteilung der Berechtigung steht es zur Verfügung; Sprache, Übersetzung, Agent Team und Ralph sind mit der Laufzeit enthalten |
+| Experimentelle Funktionen | Computer Use (Computersteuerung) ist Teil des dsh-Kerns; beim Abschluss des Einrichtungsassistenten werden Computer Use und 13 offizielle experimentelle Plugins standardmäßig aktiviert (Spracheingabe, eigener Plugin-Index, automatische Autorisierungsprüfung, Änderungsanfragen und Arbeitsbäume, Konnektoren, Entwicklerwerkzeuge, Zeitachse, dauerhaftes Terminal, maschinelle Übersetzung der Denkprozesse, dialogaktualisierte Titel, DSH-Abzeichen-Fähigkeit, Office-Vorschau im Nur-Lese-Modus, automatische Fortsetzung von Sitzungen); beim Überspringen bleiben sie aus; weitere Funktionen wie Agent Team und Ralph sind mit der Laufzeit enthalten |
 
 <a id="security"></a>
 

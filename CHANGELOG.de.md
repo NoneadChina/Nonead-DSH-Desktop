@@ -20,7 +20,7 @@ Kernel-Folgeversion mit auf rc.4 synchronisierter Desktop-Shell und mitgeliefert
 - Laufzeit: DSH auf `0.3.0-rc.4` aktualisiert (Upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`); die `@deepseek-ai/dsh*`-Abhängigkeiten beider Desktop-Workspaces, `upstream-reference.json` und die Root-Resolutions sind auf diese Version synchronisiert.
 - Patches: alle 26 Desktop-Patches auf `@0.3.0-rc.4` neu basiert, neu erzeugt und geprüft.
 - Agents Anywhere: die Bridge wurde aus Upstream `c331148fa022776c21f89ee3368240889a2a8d87` als `2.2.0-desktop.cc331148fa022.rc8cd0f3c` neu gebaut, mit Unterstützung der DSH-0.3.x-Projektions-API und beibehaltenen Desktop-Anpassungen.
-- Erststart: Die Schaltfläche „Überspringen“ der letzten Seite heißt auf Chinesisch nun „开始求索“; beim Abschluss werden 13 experimentelle Plugins standardmäßig aktiviert (Spracheingabe, eigener Plugin-Index, Auto-Review, Worktrees, Konnektoren, Entwicklerwerkzeuge, Zeitleiste, dauerhaftes Terminal, Gedankenübersetzung, Sitzungstitel, DSH-Badge-Skill, Office-Vorschau und automatische Sitzungsfortsetzung).
+- Erststart: Die Schaltfläche „Überspringen“ der letzten Seite heißt auf Chinesisch nun „开始许愿“; beim Abschluss werden 13 experimentelle Plugins standardmäßig aktiviert (Spracheingabe, eigener Plugin-Index, Auto-Review, Worktrees, Konnektoren, Entwicklerwerkzeuge, Zeitleiste, dauerhaftes Terminal, Gedankenübersetzung, Sitzungstitel, DSH-Badge-Skill, Office-Vorschau und automatische Sitzungsfortsetzung).
 - Version: Beide Desktop-Pakete wurden auf 3.0.6 aktualisiert.
 
 ## 3.0.4 — 2026-12-17
