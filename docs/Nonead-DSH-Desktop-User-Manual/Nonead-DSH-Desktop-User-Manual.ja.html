@@ -34,7 +34,7 @@
         <p class="cover-subtitle">インストールから日常の使い方まで、この一冊で「使い方」「探し方」「トラブル対処」を明確に説明する。</p>
         <div class="cover-meta">
           適用バージョン 3.0.5（DSH ランタイム 0.3.0-rc.4）<br>
-          対応プラットフォーム Windows x64 · macOS Universal · Linux x64 · Windows ARM64（実験的）<br>
+          対応プラットフォーム Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓徳科技（NONEAD）による製作 · 2026 年 12 月<br>
           サードパーティのプラグインは同梱していない · 必要に応じてインストール（第九節参照）
         </div>
@@ -140,18 +140,18 @@
         </thead>
         <tbody>
           <tr><td>Windows x64</td><td>単一ファイルの .exe インストーラー</td><td>実行して表示に従い、次へで完了</td></tr>
-          <tr><td>Windows ARM64</td><td>単一ファイルの .exe インストーラー</td><td>上と同じ；ARM デバイス専用（実験的ビルド）</td></tr>
+          <tr><td>Windows ARM64</td><td>単一ファイルの .exe インストーラー</td><td>上と同じ；ARM64 ネイティブビルド</td></tr>
           <tr><td>macOS（Intel / Apple チップ共通）</td><td>.dmg ディスクイメージ</td><td>開いてアイコンを「アプリケーション」へドラッグ</td></tr>
           <tr><td>Linux x64</td><td>.AppImage</td><td>まず <code>chmod +x</code> で実行権限を付与し、その後ダブルクリックまたはコマンドラインで実行</td></tr>
         </tbody>
-        <caption>表 1　プラットフォーム別のインストール方法（Windows には ARM64 の実験的インストーラーもある）。Linux で FUSE 不足の警告が出る場合は <code>--appimage-extract-and-run</code> で実行できる。</caption>
+        <caption>表 1　プラットフォーム別のインストール方法（Windows には x64 と ARM64 のインストーラーがある）。Linux で FUSE 不足の警告が出る場合は <code>--appimage-extract-and-run</code> で実行できる。</caption>
       </table>
 
       <p><strong>アップグレードインストールで旧版を手動で終了する必要はない。</strong>インストーラーはまず実行中の旧版に終了を要求し、応答がなければ強制終了してからファイルを上書きする。どうしても終了できない場合は、インストールが明確にエラーを出して停止する——インストールは終わったのに起動しない、という事態にはならない。とはいえ、アップグレードの前に作業中の内容を保存しておくことを勧める。</p>
 
       <p class="small">Windows 版のインストーラーは NSIS で作った単一の .exe である。既定のインストール先は <code>C:\Program Files\Nonead DSH Desktop</code>（すべてのユーザー向けのインストールでは管理者の確認が必要です。最初のページで「自分のみ」を選べば、管理者権限なしで現在のユーザー向けにインストールできます） で、ウィザードは簡体字中国語・英語・日本語・スペイン語・フランス語・ドイツ語・ロシア語・ポルトガル語（ブラジル）の 8 言語に対応する（システムの表示言語に従い、最初のページで切り替えられる）。インストーラーもアンインストーラーも、ファイルを触る前に起動中の Nonead DSH Desktop を終了させる。</p>
 
-      <p class="small">注：Windows ARM64 は現在実験的ビルドである。本体は ARM64 ネイティブだが、パッケージ内の一部のペイロード（同梱の Python / Node インタープリターと Office 文書ライブラリ、一部のネイティブモジュール）は依然として x64 で、ARM デバイスでの完全な検証は済んでいない。通常のユーザーには x64 版を推奨する。ARM64 用の単一ファイル版も用意されており、そのインタープリターペイロードは設計上 x64 版を再利用している。</p>
+<p class="small">注：Windows ARM64 インストーラーはネイティブ ARM64 の本体と、ネイティブ ARM64 の Python / Node / Office ランタイムを同梱している。x64 ホストでのクロスビルドのため、ビルドホストでしか実行できないスモークテストは省略され、このリリースはまだ ARM 実機で実行されていない。</p>
     </section>
 
     <section class="flow-block">
@@ -532,7 +532,7 @@
         </thead>
         <tbody>
           <tr><td>アプリデータ（プロファイル、設定、セッション、プラグイン）</td><td>Windows：<code>%APPDATA%\Nonead DSH Desktop</code>。macOS：<code>~/Library/Application Support/Nonead DSH Desktop</code>。Linux：<code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>プログラム本体</td><td>Windows の既定は <code>D:\Software\Nonead DSH Desktop</code>（インストール時に変更可）。macOS は「アプリケーション」、Linux は AppImage のある場所</td></tr>
+          <tr><td>プログラム本体</td><td>Windows の既定は <code>C:\Program Files\Nonead DSH Desktop</code>（インストール時に変更可）。macOS は「アプリケーション」、Linux は AppImage のある場所</td></tr>
           <tr><td>デスクトップログ</td><td>設定 → デスクトップツール →「ログレベル」「開発者ログ」。診断パッケージに含めてエクスポートされる</td></tr>
           <tr><td>セッションファイル</td><td>データディレクトリ内のセッションストア。復旧アシスタントの「診断」からプロファイルディレクトリを直接開ける</td></tr>
           <tr><td>プロジェクトのファイル</td><td>セッションごとに指定した作業ディレクトリ。<strong>アプリデータの中にはなく</strong>、アンインストールしても消えない</td></tr>

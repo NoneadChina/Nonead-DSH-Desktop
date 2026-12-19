@@ -98,17 +98,17 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 ## 下载与安装
 
-正式安装包支持 Windows x64、macOS（Universal，含 Intel 与 Apple Silicon）与 Linux x64（AppImage）。无需额外环境，下载安装即可使用。Linux x64 的 AppImage 与 deb 由 Beta 通道构建；稳定通道在 Linux 上只产出可运行的目录产物，不提供安装包。
+正式安装包支持 Windows x64、Windows ARM64、macOS（Universal，含 Intel 与 Apple Silicon）与 Linux x64（AppImage）。无需额外环境，下载安装即可使用。Windows x64 与 Windows ARM64 安装包分别由 `corepack yarn dist:win:stable` 与 `corepack yarn dist:win:arm64:stable` 生成，随包携带对应架构的原生运行时。Linux x64 的 AppImage 与 deb 由 Beta 通道构建；稳定通道在 Linux 上只产出可运行的目录产物，不提供安装包。
 
 | 平台 | 下载 | 安装方式 |
 | --- | --- | --- |
-| Windows x64 | [下载安装程序](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | 运行 NSIS 安装程序并按提示完成安装 |
+| Windows x64 / ARM64 | [下载安装程序](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | 运行对应架构的 NSIS 安装程序（`Nonead-DSH-Desktop-*-x64-Setup.exe` 或 `*-arm64-Setup.exe`）并按提示完成安装 |
 | macOS Universal | [下载 DMG](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | 打开 DMG，将 Nonead DSH Desktop 拖入 Applications |
 | Linux x64 | [下载 AppImage](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | 赋予执行权限后运行：`chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Linux 说明：部分发行版需要先安装 FUSE，或改用 `--appimage-extract-and-run` 运行；应用内更新在 Linux 上**只检查版本、不下载安装包**，升级请重新下载 AppImage。需要 Linux 安装包时请使用 Beta 通道（稳定通道在 Linux 上只产出可运行的目录产物）。
 
-Windows ARM64 目前只提供**实验性构建**，不进入上面的下载链接与自动更新：主程序是原生 arm64，但内置的 Python / Node / Office 运行时仍是 x64 载荷（由 Windows 的仿真层执行），且尚未在 ARM 设备上完成运行验证。需要时按下文[常用命令](#dev)自行构建。
+Windows ARM64 安装包内置原生 arm64 的主程序与 Python / Node / Office 运行时，使用 `corepack yarn dist:win:arm64:stable` 构建。在 x64 主机上构建 ARM64 安装包属于跨架构打包，会跳过只能在本机执行的冒烟测试；当前发布尚未在 ARM 设备上完成运行验证。
 
 详细步骤、profile 与插件命令见[用户指南](docs/user-guide.md)，平台与使用边界问题见[常见问题](docs/faq.md)。
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | 构建或校验 Agents Anywhere 发布产物 |
 | `corepack yarn package:dir:beta` | 生成未打包的应用目录 |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | 生成对应平台的发布产物 |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | 生成 Windows ARM64 实验性安装包（默认 x64；跨架构打包会跳过只能在本机执行的冒烟测试） |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | 分别生成 Windows x64 与 Windows ARM64 正式安装包（跨架构打包会跳过只能在本机执行的冒烟测试） |
 
 约定：
 
@@ -332,7 +332,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 ## 已知限制
 
 - **Linux 应用内更新只检查版本**，不下载安装包；升级需重新下载 AppImage。
-- **Windows ARM64 是实验性构建**：`dist:win:stable` 默认只产 x64 安装包；arm64 需设置 `DSH_PACKAGE_ARCH=arm64`（建议同时用 `DSH_PACKAGE_OUTPUT_DIR` 指定独立输出目录）。产物主程序为原生 arm64，内置运行时仍是 x64 载荷（Windows 仿真），跨架构打包会跳过运行类冒烟测试；更新通道目前只有单一 `windows` 产物，无法同时分发 x64 与 arm64。
+- **Windows x64 与 ARM64 安装包均提供**：`dist:win:stable` 生成 x64，`corepack yarn dist:win:arm64:stable` 生成 arm64，主程序与随包运行时均为对应架构的原生构建。在 x64 主机上构建 ARM64 属于跨架构打包，会跳过只能在本机执行的冒烟测试，且当前发布尚未在 ARM 设备上完成运行验证。更新通道目前只有单一 `windows` 产物，无法同时自动分发 x64 与 arm64。
 - **Windows 安装包尚未做密码学摘要校验**：下载路径支持服务端 `installerSha256`，但当前版本端点未发布该字段，在此之前只校验 PE 版本资源中的 `ProductName` / `ProductVersion`（仅稳定壳；Beta 壳只校验安装包魔数与大小，随后直接执行）。
 - **局域网访问无鉴权**，等同于把本机 DSH 交给同网段所有人。
 - **插件 `inject` 服务名写错会静默 pending**，不产生警告，只表现为相关接口 4xx。

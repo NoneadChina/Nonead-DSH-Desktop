@@ -98,17 +98,17 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 ## ダウンロードとインストール
 
-公式インストーラーは Windows x64、macOS（Universal、Intel と Apple Silicon を含む）、Linux x64（AppImage）に対応しています。追加の環境は不要で、ダウンロードしてインストールすればすぐに使えます。Linux x64 の AppImage と deb は Beta チャネルがビルドします。安定チャネルは Linux では実行可能なディレクトリ成果物のみを生成し、インストーラーは提供しません。
+公式インストーラーは Windows x64、Windows ARM64、macOS（Universal、Intel と Apple Silicon を含む）、Linux x64（AppImage）に対応しています。追加の環境は不要で、ダウンロードしてインストールすればすぐに使えます。Windows x64 と Windows ARM64 のインストーラーはそれぞれ `corepack yarn dist:win:stable` と `corepack yarn dist:win:arm64:stable` で生成され、各アーキテクチャ向けのネイティブランタイムを同梱します。Linux x64 の AppImage と deb は Beta チャネルがビルドします。安定チャネルは Linux では実行可能なディレクトリ成果物のみを生成し、インストーラーは提供しません。
 
 | プラットフォーム | ダウンロード | インストール方法 |
 | --- | --- | --- |
-| Windows x64 | [インストーラーをダウンロード](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | NSIS インストーラーを実行し、画面の指示に従ってインストールします |
+| Windows x64 / ARM64 | [インストーラーをダウンロード](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | 対象アーキテクチャの NSIS インストーラー（`Nonead-DSH-Desktop-*-x64-Setup.exe` または `*-arm64-Setup.exe`）を実行し、画面の指示に従ってインストールします |
 | macOS Universal | [DMG をダウンロード](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | DMG を開き、Nonead DSH Desktop を Applications にドラッグします |
 | Linux x64 | [AppImage をダウンロード](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | 実行権限を付与してから実行します：`chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Linux について：一部のディストリビューションでは先に FUSE のインストールが必要です。または `--appimage-extract-and-run` を付けて実行できます。Linux のアプリ内アップデートは**バージョンを確認するだけで、インストーラーをダウンロードしません**。アップグレードは新しい AppImage をダウンロードしてください。Linux 用インストーラーが必要な場合は Beta チャネルを使用してください（安定チャネルは Linux では実行可能なディレクトリ成果物のみを生成します）。
 
-Windows ARM64 は現在**実験的なビルド**のみを提供しており、上記のダウンロードリンクと自動アップデートの対象外です。シェルはネイティブ arm64 ですが、同梱の Python / Node / Office ランタイムは x64 のペイロードのままで（Windows のエミュレーション層で実行）、ARM 実機での動作検証もまだ完了していません。必要な場合は、後述の[よく使うコマンド](#dev)に従ってご自身でビルドしてください。
+Windows ARM64 インストーラーはネイティブ arm64 のシェルと Python / Node / Office ランタイムを同梱し、`corepack yarn dist:win:arm64:stable` で生成します。x64 ホスト上で ARM64 インストーラーを生成する場合はクロスアーキテクチャビルドとなり、このホストでしか実行できないスモークテストはスキップされます。今回のリリースはまだ ARM 実機で動作検証していません。
 
 詳しい手順、プロファイル、プラグインのコマンドは[ユーザーガイド](docs/user-guide.en.md)を、プラットフォームと利用範囲のご質問は[よくある質問](docs/faq.en.md)をご覧ください。
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | Agents Anywhere のリリース成果物をビルドまたは検証 |
 | `corepack yarn package:dir:beta` | パッケージ化前のアプリケーションディレクトリを生成 |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | 対象プラットフォームのリリース成果物を生成 |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | Windows ARM64 の実験的なインストーラーを生成（既定は x64。クロスアーキテクチャでビルドすると、このホストでしか実行できないスモークテストはスキップされます） |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | Windows x64 と Windows ARM64 の正式なインストーラーをそれぞれ生成（クロスアーキテクチャビルドでは、このホストでしか実行できないスモークテストはスキップされます） |
 
 規約：
 
@@ -332,7 +332,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 ## 既知の制限
 
 - **Linux のアプリ内アップデートはバージョンを確認するだけ**で、インストーラーをダウンロードしません。アップグレードには新しい AppImage をダウンロードしてください。
-- **Windows ARM64 は実験的なビルド**です：`dist:win:stable` は既定で x64 インストーラーのみを生成します。arm64 には `DSH_PACKAGE_ARCH=arm64` が必要です（併せて `DSH_PACKAGE_OUTPUT_DIR` で出力先を分けることを推奨します）。シェルはネイティブ arm64 ですが、同梱ランタイムは x64 のペイロードのままで（Windows のエミュレーション）、クロスアーキテクチャでビルドすると実行を伴うスモークテストはスキップされます。また、アップデートチャネルは現在単一の `windows` 成果物しか持たないため、x64 と arm64 を同時に配信できません。
+- **Windows は x64 と ARM64 の両方のインストーラーを提供**：`dist:win:stable` は x64、`corepack yarn dist:win:arm64:stable` は arm64 を生成し、シェルと同梱ランタイムはそれぞれのアーキテクチャ向けのネイティブビルドです。x64 ホスト上での ARM64 向けビルドはクロスアーキテクチャビルドとなり、このホストでしか実行できないスモークテストはスキップされ、今回のリリースはまだ ARM 実機で動作検証していません。アップデートチャネルは現在単一の `windows` 成果物しか持たないため、x64 と arm64 を同時に自動配信できません。
 - **Windows インストーラーはまだ暗号学的なダイジェスト検証を行っていません**：ダウンロード経路はサーバーの `installerSha256` に対応していますが、現在のバージョンエンドポイントはこのフィールドを公開していないため、当面は `ProductName` / `ProductVersion` のみを比較します（安定シェルのみ。Beta シェルはインストーラーのマジックバイトとサイズだけを検証してから実行します）。
 - **LAN アクセスには認証がありません** — 同じネットワークセグメントの全員に、このコンピューターの DSH を引き渡すことになります。
 - **プラグインの `inject` サービス名を間違えると静かに pending になります** — 警告は出ず、関連する API の 4xx としてのみ現れます。

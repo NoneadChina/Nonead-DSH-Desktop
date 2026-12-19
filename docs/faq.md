@@ -1,10 +1,10 @@
 # Nonead DSH Desktop 常见问题
 
-本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 2.2.15。功能范围以[最新 GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
+本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 3.0.5。功能范围以[最新 GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
 
 ## Nonead DSH Desktop 是什么？
 
-Nonead DSH Desktop 是面向 Windows 和 macOS 的开源 DeepSeek Harness 桌面客户端。它把官方 Harness 的本地 Web 界面、Host 服务和插件系统装进原生应用，并提供窗口、系统托盘、终端、更新、Profile 管理，以及内置的 DSH Community Market 插件市场。
+Nonead DSH Desktop 是面向 Windows、macOS 与 Linux 的开源 DeepSeek Harness 桌面客户端。它把官方 Harness 的本地 Web 界面、Host 服务和插件系统装进原生应用，并提供窗口、系统托盘、终端、更新、Profile 管理，以及内置的 DSH Community Market 插件市场。
 
 ## 这是 DeepSeek 官方产品吗？
 
@@ -12,11 +12,11 @@ Nonead DSH Desktop 是面向 Windows 和 macOS 的开源 DeepSeek Harness 桌面
 
 ## 支持哪些操作系统？
 
-正式安装包的发行脚本覆盖 Windows x64 与 universal macOS（Intel 与 Apple Silicon）；Linux x64 的 AppImage 与 Debian 包由 CI 的 `desktop-linux` 作业调用 Beta 工作区构建，只支持 x64。Linux 上应用内更新只检查版本、不下载安装包，升级需要重新下载 AppImage。
+正式安装包的发行脚本覆盖 Windows x64、Windows ARM64 与 universal macOS（Intel 与 Apple Silicon），每个 Windows 架构使用各自的原生运行时；Linux x64 的 AppImage 与 Debian 包由 CI 的 `desktop-linux` 作业调用 Beta 工作区构建，只支持 x64。Linux 上应用内更新只检查版本、不下载安装包，升级需要重新下载 AppImage。
 
 ## 需要先安装 Node.js、pnpm 或 DSH 吗？
 
-不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.2.2-rc.5`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
+不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.3.0-rc.4`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
 
 ## 首次启动需要联网下载运行环境吗？
 
@@ -24,7 +24,7 @@ Nonead DSH Desktop 是面向 Windows 和 macOS 的开源 DeepSeek Harness 桌面
 
 ## 会修改官方 Harness 吗？
 
-不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（Beta 通道 pin 为 `9c2670d3bce5275e0d1610272958121af87787bb`，对应 DSH `0.2.2-rc.5`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
+不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（stable 与 Beta 通道的 pin 均为 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`，对应 DSH `0.3.0-rc.4`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
 
 ## 数据保存在本地吗？
 
@@ -105,7 +105,7 @@ better-sidebar (dsh-better-sidebar): pending (waiting for service: webRuntime)
 
 ## 在哪里下载和报告问题？
 
-从[项目下载页](https://www.dshdesktop.cn/)或[最新 GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest)下载安装包。遇到问题先查看[用户指南](user-guide.md)的排查部分，仍无法解决再提交 [GitHub Issue](https://github.com/anywhere-labs/deepseek-harness-desktop/issues/new/choose)，并附上操作系统、应用版本、复现步骤和错误信息；涉及网络时请附上日志里的 `outbound proxy = ...` 那一行。
+从[项目下载页](https://www.dshdesktop.cn/)或[最新 GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest)下载安装包。遇到问题先查看[用户指南](user-guide.md)的排查部分，仍无法解决再提交 [GitHub Issue](https://github.com/NoneadChina/Nonead-DSH-Desktop/issues/new/choose)，并附上操作系统、应用版本、复现步骤和错误信息；涉及网络时请附上日志里的 `outbound proxy = ...` 那一行。
 
 ## 相关文档
 

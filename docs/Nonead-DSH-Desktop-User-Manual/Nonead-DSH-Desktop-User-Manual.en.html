@@ -34,7 +34,7 @@
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
           Applies to 3.0.5 (DSH runtime 0.3.0-rc.4)<br>
-          Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimental)<br>
+          Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
           Ships without third-party plugins · install them as needed (see Section 9)
         </div>
@@ -141,18 +141,18 @@
         </thead>
         <tbody>
           <tr><td>Windows x64</td><td>single-file .exe installer</td><td>Run it and follow the prompts to finish</td></tr>
-          <tr><td>Windows ARM64</td><td>single-file .exe installer</td><td>Same as above; ARM devices only (experimental build)</td></tr>
+          <tr><td>Windows ARM64</td><td>single-file .exe installer</td><td>Same as above; native ARM64 build</td></tr>
           <tr><td>macOS (Universal: Intel / Apple silicon)</td><td>.dmg disk image</td><td>Open it and drag the icon into Applications</td></tr>
           <tr><td>Linux x64</td><td>.AppImage</td><td>Run <code>chmod +x</code> to grant the execute bit first, then double-click it or run it from the command line</td></tr>
         </tbody>
-        <caption>Table 1　Installation per platform (Windows also ships an experimental ARM64 installer). If Linux reports missing FUSE, run it with <code>--appimage-extract-and-run</code> instead.</caption>
+        <caption>Table 1　Installation per platform (Windows ships x64 and ARM64 installers). If Linux reports missing FUSE, run it with <code>--appimage-extract-and-run</code> instead.</caption>
       </table>
 
       <p><strong>Upgrading does not mean closing the old version by hand.</strong> The installer first asks the running copy to quit, force-closes it if it does not, and only then overwrites the files; if it genuinely cannot be closed, the installation reports an explicit error and stops, rather than leaving you with an app that will not open after the install. Saving your work first is still worth the habit.</p>
 
       <p class="small">The Windows installer is a single-file .exe built with NSIS: it installs to <code>C:\Program Files\Nonead DSH Desktop</code> (installing for all users asks for administrator approval; choose "Only for me" on the first page to install per user without administrator rights) by default, its wizard speaks Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese (Brazil) — it follows the system display language and you can switch it on the first page — and running the installer or the uninstaller closes a running Nonead DSH Desktop before touching any files.</p>
 
-      <p class="small">Note: Windows ARM64 is currently an experimental build. The main program is ARM64-native, but some of the bundled payloads (the built-in Python / Node interpreters and the Office document libraries, some native modules) are still x64, and it has not been fully validated on ARM devices — everyday users should use the x64 build. A separate single-file ARM64 installer ships too; its interpreter payload intentionally reuses the x64 build.</p>
+<p class="small">Note: the Windows ARM64 installer ships a native ARM64 shell and native ARM64 Python / Node / Office runtimes. It is cross-built on an x64 host, so smokes that can only run on the build host are skipped, and this release has not yet been run on ARM hardware.</p>
     </section>
 
     <section class="flow-block">
@@ -533,7 +533,7 @@
         </thead>
         <tbody>
           <tr><td>Application data (Profiles, settings, sessions, plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>The program itself</td><td>Windows defaults to <code>D:\Software\Nonead DSH Desktop</code> (changeable at install time); on macOS it is Applications; on Linux it is wherever the AppImage lives</td></tr>
+          <tr><td>The program itself</td><td>Windows defaults to <code>C:\Program Files\Nonead DSH Desktop</code> (changeable at install time); on macOS it is Applications; on Linux it is wherever the AppImage lives</td></tr>
           <tr><td>Desktop logs</td><td>Settings → Desktop tools → "Log level" / "Developer logging"; exported with the diagnostics bundle</td></tr>
           <tr><td>Session files</td><td>The session store inside the data directory; "Diagnostics" in the recovery assistant opens the Profile directory directly</td></tr>
           <tr><td>Your project files</td><td>The working directories you choose for each session; they are <strong>not</strong> in the application data and are not deleted by an uninstall</td></tr>

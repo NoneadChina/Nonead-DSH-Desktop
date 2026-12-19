@@ -34,7 +34,7 @@
         <p class="cover-subtitle">Von der Installation bis zum Alltag: in einem Handbuch erklärt, wie es benutzt wird, wo die Funktionen liegen und was bei Problemen zu tun ist.</p>
         <div class="cover-meta">
           Für Version 3.0.5 (DSH-Laufzeit 0.3.0-rc.4)<br>
-          Unterstützt Windows x64 · macOS Universal · Linux x64 · Windows ARM64 (experimentell)<br>
+          Unterstützt Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Ein Produkt von NONEAD · Dezember 2026<br>
           Ab Werk ohne Drittanbieter-Plugins · Installation nach Bedarf (siehe Abschnitt neun)
         </div>
@@ -141,18 +141,18 @@
         </thead>
         <tbody>
           <tr><td>Windows x64</td><td>.exe-Installer (einzelne Datei)</td><td>Doppelklick, den Anweisungen bis zum Ende folgen</td></tr>
-          <tr><td>Windows ARM64</td><td>.exe-Installer (einzelne Datei)</td><td>Wie oben; nur ARM-Geräte (experimenteller Build)</td></tr>
+          <tr><td>Windows ARM64</td><td>.exe-Installer (einzelne Datei)</td><td>Wie oben; nativer ARM64-Build</td></tr>
           <tr><td>macOS (Intel / Apple Silicon, Universal)</td><td>.dmg-Disk-Image</td><td>Öffnen und das Symbol in „Programme“ ziehen</td></tr>
           <tr><td>Linux x64</td><td>.AppImage</td><td>Zuerst mit <code>chmod +x</code> ausführbar machen, dann per Doppelklick oder über die Kommandozeile starten</td></tr>
         </tbody>
-        <caption>Tab. 1　Installation je Plattform (für Windows gibt es zusätzlich einen experimentellen ARM64-Installer). Meldet Linux fehlendes FUSE, kann mit <code>--appimage-extract-and-run</code> gestartet werden.</caption>
+        <caption>Tab. 1　Installation je Plattform (für Windows gibt es x64- und ARM64-Installer). Meldet Linux fehlendes FUSE, kann mit <code>--appimage-extract-and-run</code> gestartet werden.</caption>
       </table>
 
       <p><strong>Für ein Update muss die alte Version nicht von Hand beendet werden.</strong> Der Installer fordert die laufende alte Version zuerst zum Beenden auf, beendet sie notfalls gewaltsam und überschreibt danach die Dateien; lässt sie sich wirklich nicht beenden, bricht die Installation mit einer klaren Fehlermeldung ab, statt ein unbrauchbares Paket zu hinterlassen. Vor dem Aktualisieren trotzdem die laufende Arbeit speichern.</p>
 
       <p class="small">Der Windows-Installer ist eine einzelne .exe-Datei aus NSIS: Er installiert standardmäßig nach <code>C:\Program Files\Nonead DSH Desktop</code> (die Installation für alle Benutzer verlangt eine Administratorbestätigung; wählen Sie auf der ersten Seite „Nur für mich“, um ohne Administratorrechte für den aktuellen Benutzer zu installieren), sein Assistent spricht Vereinfachtes Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch (Brasilien) – er folgt der Systemsprache, auf der ersten Seite lässt sich die Sprache wechseln – und Installer wie Deinstaller beenden zuerst ein laufendes Nonead DSH Desktop.</p>
 
-      <p class="small">Hinweis: Windows ARM64 ist derzeit ein experimenteller Build. Das Hauptprogramm ist ARM64-nativ, Teile der Nutzlast im Paket (eingebaute Python- und Node-Interpreter und die Office-Dokumentbibliotheken, einige native Module) sind jedoch weiterhin x64 und wurden auf ARM-Geräten nicht vollständig geprüft; normalen Anwendern ist die x64-Version empfohlen. Für ARM64 gibt es ein eigenes Einzeldatei-Paket; seine Interpreter-Nutzlast nutzt bewusst die x64-Version.</p>
+<p class="small">Hinweis: Der Windows-ARM64-Installer enthält eine native ARM64-Anwendung sowie native ARM64-Laufzeiten für Python / Node / Office. Er wird auf einem x64-Host architekturübergreifend gebaut; dabei werden Smokes übersprungen, die nur auf dem Build-Host laufen können. Diese Version wurde noch nicht auf ARM-Geräten ausgeführt.</p>
     </section>
 
     <section class="flow-block">
@@ -534,7 +534,7 @@
         </thead>
         <tbody>
           <tr><td>Anwendungsdaten (Profile, Einstellungen, Sitzungen, Plugins)</td><td>Windows: <code>%APPDATA%\Nonead DSH Desktop</code>; macOS: <code>~/Library/Application Support/Nonead DSH Desktop</code>; Linux: <code>~/.config/Nonead DSH Desktop</code></td></tr>
-          <tr><td>Das Programm selbst</td><td>Windows standardmäßig <code>D:\Software\Nonead DSH Desktop</code> (bei der Installation änderbar); macOS „Programme“; Linux das Verzeichnis des AppImage</td></tr>
+          <tr><td>Das Programm selbst</td><td>Windows standardmäßig <code>C:\Program Files\Nonead DSH Desktop</code> (bei der Installation änderbar); macOS „Programme“; Linux das Verzeichnis des AppImage</td></tr>
           <tr><td>Desktop-Protokolle</td><td>Einstellungen → Desktop-Werkzeuge → „Protokollstufe“ / „Entwicklerprotokoll“; gehen ins Diagnosepaket</td></tr>
           <tr><td>Sitzungsdateien</td><td>Im Sitzungsspeicher des Datenverzeichnisses; im Wiederherstellungsassistenten unter „Diagnose“ lässt sich das Profilverzeichnis direkt öffnen</td></tr>
           <tr><td>Ihre Projektdateien</td><td>Das Arbeitsverzeichnis, das Sie je Sitzung festlegen – <strong>nicht</strong> in den Anwendungsdaten, bleiben auch nach einer Deinstallation erhalten</td></tr>

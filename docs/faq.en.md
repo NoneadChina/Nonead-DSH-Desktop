@@ -1,10 +1,10 @@
 # Nonead DSH Desktop FAQ
 
-This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 2.2.15. The feature scope follows the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
+This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 3.0.5. The feature scope follows the [latest GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
 
 ## What is Nonead DSH Desktop?
 
-Nonead DSH Desktop is an open-source desktop client for DeepSeek Harness on Windows and macOS. It wraps the official Harness local Web interface, Host service, and plugin system in a native application and adds windows, a system tray, a terminal, updates, profile management, and the bundled DSH Community Market plugin market.
+Nonead DSH Desktop is an open-source desktop client for DeepSeek Harness on Windows, macOS, and Linux. It wraps the official Harness local Web interface, Host service, and plugin system in a native application and adds windows, a system tray, a terminal, updates, profile management, and the bundled DSH Community Market plugin market.
 
 ## Is this an official DeepSeek product?
 
@@ -12,11 +12,11 @@ No. Nonead DSH Desktop is a community-maintained, independent open-source projec
 
 ## Which operating systems are supported?
 
-The release scripts for official installers cover Windows x64 and universal macOS (Intel and Apple Silicon); the Linux x64 AppImage and Debian packages are built by the CI `desktop-linux` job using the Beta workspace and are x64 only. On Linux the in-app update only checks the version and downloads no installer, so upgrading means downloading the AppImage again.
+The release scripts for official installers cover Windows x64, Windows ARM64, and universal macOS (Intel and Apple Silicon); each Windows architecture uses its own native runtime. The Linux x64 AppImage and Debian packages are built by the CI `desktop-linux` job using the Beta workspace and are x64 only. On Linux the in-app update only checks the version and downloads no installer, so upgrading means downloading the AppImage again.
 
 ## Do I need to install Node.js, pnpm, or DSH first?
 
-No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.2.2-rc.5`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
+No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.4`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
 
 ## Does the first launch download a runtime?
 
@@ -24,7 +24,7 @@ No. The runtime and pinned dependencies ship inside the installer, which is why 
 
 ## Does Nonead DSH Desktop modify official Harness?
 
-No. The repository imports the unmodified official Harness at a pinned upstream commit (the Beta channel pin is `9c2670d3bce5275e0d1610272958121af87787bb`, corresponding to DSH `0.2.2-rc.5`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
+No. The repository imports the unmodified official Harness at a pinned upstream commit (the stable and Beta channel pins are both `22a53e17f6b4c38096bfa655da76c46f2f9887b3`, corresponding to DSH `0.3.0-rc.4`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
 
 ## Is my data stored locally?
 
@@ -105,7 +105,7 @@ better-sidebar (dsh-better-sidebar): pending (waiting for service: webRuntime)
 
 ## Where do I download it and report problems?
 
-Download the installer from the [product download page](https://www.dshdesktop.cn/) or the [latest GitHub Release](https://github.com/anywhere-labs/deepseek-harness-desktop/releases/latest). When you hit a problem, read the troubleshooting part of the [user guide](user-guide.en.md) first; if that does not help, open a [GitHub Issue](https://github.com/anywhere-labs/deepseek-harness-desktop/issues/new/choose) with your operating system, application version, reproduction steps, and error text. For network problems, include the `outbound proxy = ...` line from the log.
+Download the installer from the [product download page](https://www.dshdesktop.cn/) or the [latest GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest). When you hit a problem, read the troubleshooting part of the [user guide](user-guide.en.md) first; if that does not help, open a [GitHub Issue](https://github.com/NoneadChina/Nonead-DSH-Desktop/issues/new/choose) with your operating system, application version, reproduction steps, and error text. For network problems, include the `outbound proxy = ...` line from the log.
 
 ## Related documentation
 

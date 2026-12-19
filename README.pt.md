@@ -98,17 +98,17 @@ O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia p
 
 ## Download e instalação
 
-Os instaladores oficiais cobrem Windows x64, macOS (Universal, Intel e Apple Silicon) e Linux x64 (AppImage). Nenhum ambiente extra é necessário. O AppImage e o deb para Linux x64 são gerados pelo canal Beta; o canal estável só produz um diretório executável no Linux, não um instalador.
+Os instaladores oficiais cobrem Windows x64, Windows ARM64, macOS (Universal, Intel e Apple Silicon) e Linux x64 (AppImage). Nenhum ambiente extra é necessário. Os instaladores para Windows x64 e Windows ARM64 são gerados por `corepack yarn dist:win:stable` e `corepack yarn dist:win:arm64:stable`, respectivamente, e incluem runtimes nativos para sua arquitetura. O AppImage e o deb para Linux x64 são gerados pelo canal Beta; o canal estável só produz um diretório executável no Linux, não um instalador.
 
 | Plataforma | Download | Instalação |
 | --- | --- | --- |
-| Windows x64 | [Baixar o instalador](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Execute o instalador NSIS e siga as instruções |
+| Windows x64 / ARM64 | [Baixar o instalador](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Execute o instalador NSIS da sua arquitetura (`Nonead-DSH-Desktop-*-x64-Setup.exe` ou `*-arm64-Setup.exe`) e siga as instruções |
 | macOS Universal | [Baixar o DMG](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | Abra o DMG e arraste o Nonead DSH Desktop para Aplicativos |
 | Linux x64 | [Baixar o AppImage](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | Torne-o executável e execute: `chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Notas para Linux: algumas distribuições precisam do FUSE instalado, ou você pode executar com `--appimage-extract-and-run`. A atualização no aplicativo no Linux **apenas verifica a versão e nunca baixa um instalador**; para atualizar, baixe um AppImage novo. Use o canal Beta quando precisar de um instalador para Linux — o canal estável só produz um diretório executável no Linux.
 
-O Windows ARM64 está disponível apenas como **build experimental** e não é servido pelos links de download nem pelas atualizações no aplicativo acima: o shell é arm64 nativo, mas o runtime de Python / Node / Office embutido ainda é o payload x64 (executado pela emulação do Windows), e o artefato ainda não foi executado em hardware ARM. Compile você mesmo com o comando em [Comandos comuns](#dev).
+O instalador para Windows ARM64 inclui shell e runtimes de Python / Node / Office nativos arm64 e é gerado com `corepack yarn dist:win:arm64:stable`. Compilá-lo em um host x64 é um build de arquitetura cruzada que pula os smokes que só podem rodar neste host; esta versão ainda não foi executada em hardware ARM.
 
 O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuário](docs/user-guide.en.md); dúvidas sobre plataformas e escopo são respondidas nas [Perguntas frequentes](docs/faq.en.md).
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | Gera ou verifica artefatos de lançamento do Agents Anywhere |
 | `corepack yarn package:dir:beta` | Produz um diretório de aplicação não empacotado |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | Produz artefatos de lançamento da plataforma |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | Produz um instalador experimental para Windows ARM64 (x64 por padrão; um build de arquitetura cruzada pula os smokes que só podem rodar neste host) |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | Produzem os instaladores estáveis para Windows x64 e Windows ARM64, respectivamente (um build de arquitetura cruzada pula os smokes que só podem rodar neste host) |
 
 Convenções:
 
@@ -332,7 +332,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 ## Limitações conhecidas
 
 - **A atualização no aplicativo no Linux apenas verifica a versão** e nunca baixa um instalador; para atualizar, baixe um AppImage novo.
-- **O Windows ARM64 é distribuído como build experimental**: `dist:win:stable` produz apenas o instalador x64 por padrão; arm64 exige `DSH_PACKAGE_ARCH=arm64` (combine com `DSH_PACKAGE_OUTPUT_DIR` para um diretório de saída separado). O shell é arm64 nativo enquanto o runtime embutido permanece no payload x64 (emulação do Windows), um build de arquitetura cruzada pula os smokes de execução, e o canal de atualização atualmente carrega um único artefato `windows`, então não pode servir x64 e arm64 lado a lado.
+- **Os instaladores para Windows x64 e ARM64 estão ambos disponíveis**: `dist:win:stable` produz x64 e `corepack yarn dist:win:arm64:stable` produz arm64; o shell e os runtimes embutidos são builds nativos para sua arquitetura. Compilar ARM64 em um host x64 é um build de arquitetura cruzada que pula os smokes que só podem rodar neste host, e esta versão ainda não foi executada em hardware ARM. O canal de atualização atualmente carrega um único artefato `windows`, então não pode distribuir x64 e arm64 automaticamente ao mesmo tempo.
 - **Os instaladores do Windows ainda não são verificados criptograficamente**: o caminho de download suporta um `installerSha256` do servidor, mas o endpoint de versão não o publica, então apenas `ProductName` / `ProductVersion` são comparados por enquanto (somente shell Stable; o shell Beta verifica apenas os bytes mágicos e o tamanho do instalador, depois o executa).
 - **O acesso pela LAN não tem autenticação** — ele entrega o DSH desta máquina a todos no mesmo segmento de rede.
 - **Um nome de serviço `inject` errado em um plugin falha silenciosamente** como um plugin permanentemente pendente, aparecendo apenas como HTTP 4xx.

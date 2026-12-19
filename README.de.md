@@ -98,17 +98,17 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 
 ## Download und Installation
 
-Die offiziellen Installationsprogramme decken Windows x64, macOS (Universal, Intel und Apple Silicon) und Linux x64 (AppImage) ab. Eine zusätzliche Umgebung ist nicht erforderlich. Das AppImage und das deb für Linux x64 werden vom Beta-Kanal gebaut; der Stable-Kanal erzeugt unter Linux nur ein lauffähiges Verzeichnis, kein Installationsprogramm.
+Die offiziellen Installationsprogramme decken Windows x64, Windows ARM64, macOS (Universal, Intel und Apple Silicon) und Linux x64 (AppImage) ab. Eine zusätzliche Umgebung ist nicht erforderlich. Die Windows-Installationsprogramme für x64 und ARM64 werden von `corepack yarn dist:win:stable` bzw. `corepack yarn dist:win:arm64:stable` erzeugt und enthalten native Laufzeiten für ihre jeweilige Architektur. Das AppImage und das deb für Linux x64 werden vom Beta-Kanal gebaut; der Stable-Kanal erzeugt unter Linux nur ein lauffähiges Verzeichnis, kein Installationsprogramm.
 
 | Plattform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Installationsprogramm herunterladen](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | NSIS-Installationsprogramm ausführen und den Anweisungen folgen |
+| Windows x64 / ARM64 | [Installationsprogramm herunterladen](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Führen Sie das NSIS-Installationsprogramm für Ihre Architektur (`Nonead-DSH-Desktop-*-x64-Setup.exe` oder `*-arm64-Setup.exe`) aus und folgen Sie den Anweisungen |
 | macOS Universal | [DMG herunterladen](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | DMG öffnen und Nonead DSH Desktop in den Ordner „Programme“ ziehen |
 | Linux x64 | [AppImage herunterladen](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | Ausführbar machen und starten: `chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Hinweise zu Linux: Manche Distributionen benötigen FUSE, alternativ können Sie mit `--appimage-extract-and-run` starten. Das In-App-Update prüft unter Linux **nur die Version und lädt niemals ein Installationsprogramm herunter**; aktualisieren Sie durch Herunterladen eines frischen AppImage. Nutzen Sie den Beta-Kanal, wenn Sie ein Linux-Installationsprogramm benötigen – der Stable-Kanal erzeugt unter Linux nur ein lauffähiges Verzeichnis.
 
-Windows ARM64 ist **nur als experimenteller Build** verfügbar und wird nicht über die obigen Download-Links oder In-App-Updates ausgeliefert: Die Shell ist nativ für arm64 gebaut, die mitgelieferte Python-/Node-/Office-Laufzeit ist jedoch weiterhin die x64-Payload (ausgeführt über die Windows-Emulation), und das Artefakt wurde noch nicht auf ARM-Hardware ausgeführt. Bauen Sie es bei Bedarf selbst mit dem Befehl unter [Häufige Befehle](#dev).
+Das Windows-ARM64-Installationsprogramm enthält eine native arm64-Shell sowie native arm64-Laufzeiten für Python / Node / Office und wird mit `corepack yarn dist:win:arm64:stable` erzeugt. Der Build auf einem x64-Host ist ein architekturübergreifender Build, der die Smokes überspringt, die nur auf diesem Host laufen können; dieses Release wurde noch nicht auf ARM-Hardware ausgeführt.
 
 Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutzerhandbuch](docs/user-guide.en.md); Fragen zu Plattformen und Geltungsbereich beantwortet die [FAQ](docs/faq.en.md).
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | Baut oder prüft Agents-Anywhere-Release-Artefakte |
 | `corepack yarn package:dir:beta` | Erzeugt ein nicht paketiertes Anwendungsverzeichnis |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | Erzeugt die Release-Artefakte der jeweiligen Plattform |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | Erzeugt ein experimentelles Windows-ARM64-Installationsprogramm (standardmäßig x64; ein architekturübergreifender Build überspringt die Smokes, die nur auf diesem Host laufen können) |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | Erzeugen die stabilen Windows-Installationsprogramme für x64 bzw. ARM64 (ein architekturübergreifender Build überspringt die Smokes, die nur auf diesem Host laufen können) |
 
 Konventionen:
 
@@ -332,7 +332,7 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 ## Bekannte Einschränkungen
 
 - **Das In-App-Update prüft unter Linux nur die Version** und lädt niemals ein Installationsprogramm herunter; aktualisieren Sie durch Herunterladen eines frischen AppImage.
-- **Windows ARM64 wird als experimenteller Build ausgeliefert**: `dist:win:stable` erzeugt standardmäßig nur das x64-Installationsprogramm; arm64 erfordert `DSH_PACKAGE_ARCH=arm64` (kombinieren Sie es mit `DSH_PACKAGE_OUTPUT_DIR` für ein separates Ausgabeverzeichnis). Die Shell ist nativ für arm64 gebaut, während die mitgelieferte Laufzeit auf der x64-Payload bleibt (Windows-Emulation), ein architekturübergreifender Build überspringt die Smokes, die nur zur Laufzeit möglich sind, und der Update-Kanal führt derzeit ein einziges `windows`-Artefakt, sodass er x64 und arm64 nicht nebeneinander ausliefern kann.
+- **Windows-Installationsprogramme für x64 und ARM64 sind beide verfügbar**: `dist:win:stable` erzeugt x64 und `corepack yarn dist:win:arm64:stable` erzeugt arm64; Shell und mitgelieferte Laufzeiten sind native Builds für ihre jeweilige Architektur. Der ARM64-Build auf einem x64-Host ist ein architekturübergreifender Build, der die Smokes überspringt, die nur auf diesem Host laufen können, und dieses Release wurde noch nicht auf ARM-Hardware ausgeführt. Der Update-Kanal führt derzeit ein einziges `windows`-Artefakt und kann x64 und arm64 daher nicht gleichzeitig automatisch ausliefern.
 - **Windows-Installationsprogramme werden noch nicht kryptografisch verifiziert**: Der Download-Pfad unterstützt ein serverseitiges `installerSha256`, aber der Versions-Endpunkt veröffentlicht es nicht, daher werden derzeit nur `ProductName` / `ProductVersion` verglichen (nur Stable-Shell; die Beta-Shell prüft nur die Magic Bytes und die Größe des Installationsprogramms und führt es dann aus).
 - **Der LAN-Zugriff hat keine Authentifizierung** – er übergibt das DSH dieses Rechners an alle im selben Netzsegment.
 - **Ein falscher `inject`-Dienstname eines Plugins scheitert stillschweigend** als dauerhaft ausstehendes Plugin und zeigt sich nur als HTTP-4xx.

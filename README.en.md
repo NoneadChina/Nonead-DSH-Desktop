@@ -98,17 +98,17 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 ## Download and install
 
-Official installers cover Windows x64, macOS (Universal, Intel and Apple Silicon) and Linux x64 (AppImage). No extra environment is required. The Linux x64 AppImage and deb are built by the Beta channel; the stable channel only produces a runnable directory on Linux, not an installer.
+Official installers cover Windows x64, Windows ARM64, macOS (Universal, Intel and Apple Silicon) and Linux x64 (AppImage). No extra environment is required. The Windows x64 and Windows ARM64 installers are produced by `corepack yarn dist:win:stable` and `corepack yarn dist:win:arm64:stable` respectively, and each bundles native runtimes for its architecture. The Linux x64 AppImage and deb are built by the Beta channel; the stable channel only produces a runnable directory on Linux, not an installer.
 
 | Platform | Download | Installation |
 | --- | --- | --- |
-| Windows x64 | [Download installer](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Run the NSIS installer and follow the prompts |
+| Windows x64 / ARM64 | [Download installer](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Run the NSIS installer for your architecture (`Nonead-DSH-Desktop-*-x64-Setup.exe` or `*-arm64-Setup.exe`) and follow the prompts |
 | macOS Universal | [Download DMG](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | Open the DMG and drag Nonead DSH Desktop into Applications |
 | Linux x64 | [Download AppImage](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | Make it executable and run: `chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Linux notes: some distributions need FUSE installed, or you can run with `--appimage-extract-and-run`. In-app update on Linux **only checks the version and never downloads an installer**; upgrade by downloading a fresh AppImage. Use the Beta channel when you need a Linux installer — the stable channel only produces a runnable directory on Linux.
 
-Windows ARM64 is available as an **experimental build only** and is not served by the download links or in-app updates above: the shell is native arm64, but the bundled Python / Node / Office runtime is still the x64 payload (executed through Windows emulation), and the artifact has not been run on ARM hardware yet. Build it yourself with the command under [Common commands](#dev).
+The Windows ARM64 installer bundles a native arm64 shell and native arm64 Python / Node / Office runtimes, built with `corepack yarn dist:win:arm64:stable`. Building the ARM64 installer on an x64 host is a cross-architecture build that skips the smoke tests which can only run on this host; the current release has not yet been run on ARM hardware.
 
 Step-by-step usage, profiles and plugin commands are in the [user guide](docs/user-guide.en.md); platform and scope questions are answered in the [FAQ](docs/faq.en.md).
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | Build or verify Agents Anywhere release artifacts |
 | `corepack yarn package:dir:beta` | Produce an unpacked application directory |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | Produce platform release artifacts |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | Produce an experimental Windows ARM64 installer (x64 by default; a cross-arch build skips the smokes that can only run on this host) |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | Produce the Windows x64 and Windows ARM64 stable installers respectively (a cross-arch build skips the smokes that can only run on this host) |
 
 Conventions:
 
@@ -332,7 +332,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 ## Known limitations
 
 - **In-app update on Linux only checks the version** and never downloads an installer; upgrade by downloading a fresh AppImage.
-- **Windows ARM64 ships as an experimental build**: `dist:win:stable` produces only the x64 installer by default; arm64 requires `DSH_PACKAGE_ARCH=arm64` (pair it with `DSH_PACKAGE_OUTPUT_DIR` for a separate output directory). The shell is native arm64 while the bundled runtime stays on the x64 payload (Windows emulation), a cross-arch build skips the run-only smokes, and the update channel currently carries a single `windows` artifact, so it cannot serve x64 and arm64 side by side.
+- **Both Windows x64 and ARM64 installers are available**: `dist:win:stable` produces x64 and `corepack yarn dist:win:arm64:stable` produces arm64, each with native binaries for its architecture. Building ARM64 on an x64 host is a cross-architecture build that skips the smoke tests which can only run on the host, and the current release has not yet been run on ARM hardware. The update channel currently carries a single `windows` artifact, so it cannot serve x64 and arm64 automatically at the same time.
 - **Windows installers are not cryptographically verified yet**: the download path supports a server `installerSha256`, but the version endpoint does not publish it, so only `ProductName` / `ProductVersion` are compared for now (Stable shell only; the Beta shell checks just the installer magic bytes and size, then executes it).
 - **LAN access has no authentication** — it hands this machine's DSH to everyone on the same network segment.
 - **A wrong plugin `inject` service name fails silently** as a permanently pending plugin, showing up only as HTTP 4xx.

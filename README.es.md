@@ -98,17 +98,17 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 
 ## Descarga e instalación
 
-Los instaladores oficiales cubren Windows x64, macOS (Universal, con Intel y Apple Silicon) y Linux x64 (AppImage). No hace falta ningún entorno adicional. El AppImage y el deb de Linux x64 los genera el canal Beta; en Linux, el canal estable solo produce un directorio ejecutable, no un instalador.
+Los instaladores oficiales cubren Windows x64, Windows ARM64, macOS (Universal, con Intel y Apple Silicon) y Linux x64 (AppImage). No hace falta ningún entorno adicional. Los instaladores de Windows x64 y Windows ARM64 se generan con `corepack yarn dist:win:stable` y `corepack yarn dist:win:arm64:stable` respectivamente, e incluyen runtimes nativos para su arquitectura. El AppImage y el deb de Linux x64 los genera el canal Beta; en Linux, el canal estable solo produce un directorio ejecutable, no un instalador.
 
 | Plataforma | Descarga | Instalación |
 | --- | --- | --- |
-| Windows x64 | [Descargar el instalador](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Ejecuta el instalador NSIS y sigue las indicaciones |
+| Windows x64 / ARM64 | [Descargar el instalador](https://www.nonead.com/software/ndsh-desktop/downloads/windows) | Ejecuta el instalador NSIS de tu arquitectura (`Nonead-DSH-Desktop-*-x64-Setup.exe` o `*-arm64-Setup.exe`) y sigue las indicaciones |
 | macOS Universal | [Descargar el DMG](https://www.nonead.com/software/ndsh-desktop/downloads/mac) | Abre el DMG y arrastra Nonead DSH Desktop a la carpeta Aplicaciones |
 | Linux x64 | [Descargar el AppImage](https://www.nonead.com/software/ndsh-desktop/downloads/linux) | Dale permisos de ejecución y ejecútalo: `chmod +x Nonead-DSH-Desktop-*.AppImage && ./Nonead-DSH-Desktop-*.AppImage` |
 
 Notas sobre Linux: algunas distribuciones necesitan FUSE instalado, o puedes ejecutarlo con `--appimage-extract-and-run`. La actualización desde la aplicación en Linux **solo comprueba la versión y nunca descarga un instalador**; para actualizar, descarga un AppImage nuevo. Usa el canal Beta cuando necesites un instalador de Linux: en Linux, el canal estable solo produce un directorio ejecutable.
 
-Windows ARM64 solo está disponible como **compilación experimental** y no se ofrece en los enlaces de descarga ni en las actualizaciones desde la aplicación anteriores: el shell es arm64 nativo, pero el runtime de Python / Node / Office incluido sigue siendo el paquete x64 (se ejecuta mediante la emulación de Windows) y el artefacto aún no se ha ejecutado en hardware ARM. Compílalo tú mismo con el comando de [comandos habituales](#dev).
+El instalador de Windows ARM64 incluye un shell y unos runtimes de Python / Node / Office nativos arm64, y se genera con `corepack yarn dist:win:arm64:stable`. Compilarlo en un host x64 es una compilación cruzada que omite las pruebas de humo que solo pueden ejecutarse en este host; esta versión aún no se ha ejecutado en hardware ARM.
 
 Los pasos detallados de uso, los perfiles y los comandos de plugins están en la [guía de usuario](docs/user-guide.en.md); las dudas sobre plataformas y alcance se responden en las [preguntas frecuentes](docs/faq.en.md).
 
@@ -250,7 +250,7 @@ git submodule update --init --recursive
 | `corepack yarn aa:prepare-release` / `aa:check` | Compila o verifica los artefactos de publicación de Agents Anywhere |
 | `corepack yarn package:dir:beta` | Genera un directorio de aplicación sin empaquetar |
 | `corepack yarn dist:win:beta` / `dist:mac:beta` / `dist:win-portable:beta` | Genera los artefactos de publicación de cada plataforma |
-| `DSH_PACKAGE_ARCH=arm64 corepack yarn dist:win:stable` | Genera un instalador experimental de Windows ARM64 (x64 por defecto; una compilación cruzada omite las pruebas de humo que solo pueden ejecutarse en este host) |
+| `corepack yarn dist:win:stable` / `corepack yarn dist:win:arm64:stable` | Generan los instaladores estables de Windows x64 y Windows ARM64 respectivamente (una compilación cruzada omite las pruebas de humo que solo pueden ejecutarse en este host) |
 
 Convenciones:
 
@@ -332,7 +332,7 @@ El historial completo está en el [registro de cambios](CHANGELOG.es.md) ([中�
 ## Limitaciones conocidas
 
 - **La actualización desde la aplicación en Linux solo comprueba la versión** y nunca descarga un instalador; para actualizar, descarga un AppImage nuevo.
-- **Windows ARM64 se distribuye como compilación experimental**: `dist:win:stable` solo genera el instalador x64 por defecto; arm64 requiere `DSH_PACKAGE_ARCH=arm64` (combínalo con `DSH_PACKAGE_OUTPUT_DIR` para un directorio de salida aparte). El shell es arm64 nativo mientras el runtime incluido sigue en el paquete x64 (emulación de Windows), una compilación cruzada omite las pruebas de humo que requieren ejecución, y el canal de actualización solo lleva un artefacto `windows`, así que no puede servir x64 y arm64 a la vez.
+- **Se ofrecen instaladores para Windows x64 y ARM64**: `dist:win:stable` genera x64 y `corepack yarn dist:win:arm64:stable` genera arm64; el shell y los runtimes incluidos son compilaciones nativas para su arquitectura. Compilar ARM64 en un host x64 es una compilación cruzada que omite las pruebas de humo que solo pueden ejecutarse en este host, y esta versión aún no se ha ejecutado en hardware ARM. El canal de actualización actualmente solo lleva un artefacto `windows`, así que no puede distribuir x64 y arm64 automáticamente a la vez.
 - **Los instaladores de Windows aún no se verifican criptográficamente**: la ruta de descarga admite un `installerSha256` del servidor, pero el endpoint de versión no lo publica, así que por ahora solo se comparan `ProductName` / `ProductVersion` (solo en el shell estable; el shell Beta comprueba únicamente los bytes mágicos y el tamaño del instalador y luego lo ejecuta).
 - **El acceso a la LAN no tiene autenticación**: entrega el DSH de este equipo a cualquiera en el mismo segmento de red.
 - **Un nombre de servicio `inject` equivocado en un plugin falla en silencio** y queda como un plugin pendiente para siempre, visible solo como un 4xx HTTP.
