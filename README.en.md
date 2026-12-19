@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.3-4B32C3" alt="DSH runtime 0.3.0-rc.3">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.4-4B32C3" alt="DSH runtime 0.3.0-rc.4">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.3</code> · DSH runtime <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  Product <code>3.0.5</code> · DSH runtime <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,19 +80,19 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.3` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.5` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.3.0-rc.3`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.3.0-rc.3/` (several historical version directories are kept) |
-| Upstream pin | `181d6850adc0aee018af2e4d66def7f42f23e3be` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
+| DSH runtime | `0.3.0-rc.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.3.0-rc.4/` (several historical version directories are kept) |
+| Upstream pin | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.88.3`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
-| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9` (upstream commit `aa12e7a`); optional `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
+| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` (upstream commit `aa12e7a`); optional `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.3` and `beta` to upstream `0.3.0-rc.3`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.3`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.4` and `beta` to upstream `0.3.0-rc.4`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.4`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `3.0.5` | 2026-12-18 | Runtime raised to DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 packages); all 26 desktop patches rebased and validated; 5 preinstalled plugins updated to their latest versions and validated on rc.4; AA bridge rebuilt as `rc8cd0f3c`; installer/uninstaller process closing, 8-language UI and messages, install-directory reuse, and logo behavior unchanged |
 | `3.0.3` | 2026-12-17 | Runtime raised to DSH `0.3.0-rc.3` (upstream `181d6850`, 444 packages); all 26 desktop patches rebased and validated; `dshmarket` moves to 1.88.3; preinstalled plugins updated and validated; AA bridge `r943e2da9`; Computer Use now ships in the kernel; desktop market toggle and old entries removed; the six-page wizard is localised in 8 languages (the preinstalled-plugins page is restored with in-wizard installation, progress, and localized per-plugin introductions; Skip advances to Recovery without installing); installer/uninstaller process closing and 8-language selection fixed; also bundles the optional AA Bridge `1.2.1`, onboarding default-enables `dshmarket` and `ui-cua`, and fixes the blank plugin page and CUA helper unpack |
 | `2.3.8` | 2026-12-06 | Runtime raised to DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 packages); all 25 desktop patches rebased line by line and forward-checked; `cordis`, `schemastery` and the cordis plugin family move to alpha.3 to match the kernel ranges; bundled `dshmarket` raised to 1.86.1 with its patch migrated to the new manifest context; the AA bridge is rebuilt for alpha.4 peers as `r19879698`; fixed agent presets reporting `agent-preset/invalid` after installation — duplicate runtime-closure copies are deduplicated by digest and archive views fall back to the physical copy |
 | `2.3.6` | 2026-11-30 | Runtime raised to DSH `0.2.3-alpha.3` (upstream `841f76d3c5`, 420 packages) with all 24 desktop patches rebased and verified both ways; bundled `dshmarket` raised to 1.85.1 with its update context migrated; AA bridge rebuilt for the alpha.3 peers as `ra5308528`; fixes a blank application window on a first install (no `.dsh`): a blank document reloads once and then goes to Recovery, and the platform-login watcher no longer stops on a missing `attempt`; the wizard’s built-in plugin page and the bundled plugin directory (with four manifest scripts) are removed, so plugins now come from the plugin market ; the first-install blank-window fixes are folded in: the setup wizard portals to the body again, the main window paints its dark first frame with the branded boot page, bootstrap errors reach the main process early, and a 120-second boot deadline with `boot-trace` diagnostics ships alongside; a missing interface now shows a dark failure page, Windows 10 disables GPU compositing and keeps painting while occluded, and the splash copy follows the interface language |

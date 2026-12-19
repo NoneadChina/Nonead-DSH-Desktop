@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.3-4B32C3" alt="DSH runtime 0.3.0-rc.3">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.4-4B32C3" alt="DSH runtime 0.3.0-rc.4">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>3.0.3</code> · DSH 运行时 <code>0.3.0-rc.3</code> · Electron 44 · MIT License
+  产品版本 <code>3.0.5</code> · DSH 运行时 <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,19 +80,19 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `3.0.3`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `3.0.5`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.3.0-rc.3`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.3.0-rc.3/`（另有若干历史版本目录保留） |
-| 上游 pin | `181d6850adc0aee018af2e4d66def7f42f23e3be`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| DSH 运行时 | `0.3.0-rc.4`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.3.0-rc.4/`（另有若干历史版本目录保留） |
+| 上游 pin | `22a53e17f6b4c38096bfa655da76c46f2f9887b3`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
 | 插件市场 | `dshmarket` `1.88.3`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
-| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.r943e2da9`（上游提交 `aa12e7a`）；可选 `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
+| 手机远控桥 | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c`（上游提交 `aa12e7a`）；可选 `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.3.0-rc.3`，`beta` 对应上游 `0.3.0-rc.3`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.3.0-rc.3`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.3.0-rc.4`，`beta` 对应上游 `0.3.0-rc.4`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.3.0-rc.4`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `3.0.5` | 2026-12-18 | 运行时升级到 DSH `0.3.0-rc.4`（上游 `22a53e17`，444 个包），26 个桌面补丁重定基并通过校验，5 个预装插件更新到最新版本并在 rc.4 上验证，AA 桥重建为 `rc8cd0f3c`；安装/卸载关进程、8 语言界面与提示、安装目录沿用及 logo 行为保持不变 |
 | `3.0.3` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 6 页支持 8 种语言（恢复预装插件页并支持页内安装、进度与本地化插件介绍，跳过不安装并进入恢复模式），安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |
 | `2.3.8` | 2026-12-06 | 运行时升级到 DSH `0.2.3-alpha.4`（上游 `da0d9842`，436 个包），25 个桌面定制补丁逐行重定基并通过正向应用校验；`cordis`、`schemastery` 与 cordis 插件家族升到 alpha.3 对齐内核声明的区间；随包市场 `dshmarket` 升到 1.86.1 并迁到新清单上下文；AA 桥按 alpha.4 的 peers 重建为 `r19879698`；修复安装后新建会话时 Agent 预设报 `agent-preset/invalid` 的问题——运行时闭包里内容相同的重复包按摘要去重，归档视图改回退到物理副本 |
 | `2.3.6` | 2026-11-30 | 运行时升级到 DSH `0.2.3-alpha.3`（上游 `841f76d3c5`，420 个包），24 个桌面定制补丁逐行重定基并双向校验；随包市场 `dshmarket` 升到 1.85.1 并迁移更新上下文；AA 桥按 alpha.3 的 peers 重建为 `ra5308528`；修复首次安装（无 `.dsh`）时应用窗口可能停在空白页的问题：空白文档自动重载一次，仍空白则进入恢复模式；平台登录监视器不再因缺失 `attempt` 抛 `TypeError`；并移除向导的「内置插件」安装页、随包插件目录与 4 个插件清单脚本，插件统一从插件市场安装；并把首次安装的白屏修复并入本版：设置向导重新 portal 到 body、主窗口首帧绘制深色底与品牌启动页、引导错误提前上报、启动期限与 `boot-trace` 诊断；界面资源缺失时改显示深色失败页、Windows 10 关闭 GPU 合成并保持遮挡时绘制、启动页文案跟随界面语言 |

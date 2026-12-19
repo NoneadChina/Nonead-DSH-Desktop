@@ -154,6 +154,10 @@ console.log(`\n${report.length} 个插件：${updated} 个更新，${report.leng
 
 const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
 if (rebuilt.status !== 0) process.exitCode = rebuilt.status ?? 1
+else {
+  const compat = spawnSync(process.execPath, [join(root, 'scripts', 'patch-plugin-compat.mjs')], { cwd: root, stdio: 'inherit' })
+  if (compat.status !== 0) process.exitCode = compat.status ?? 1
+}
 // A skipped plugin means plugin/ did not reach the requested state; a zero exit would report the
 // refresh as complete to `yarn plugins:update` and to anyone scripting around it.
 if (report.some(row => row.action === 'skipped')) process.exitCode = 1

@@ -13,6 +13,16 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
+## 3.0.5 — 2026-12-18
+
+一次内核跟进发布，桌面外壳与随包组件同步到 rc.4：
+
+- 运行时：DSH 升级到 `0.3.0-rc.4`（上游 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`），预置运行时收录 444 个包；两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖、`upstream-reference.json` 与根 resolutions 同步到该版本。
+- 补丁：26 个桌面定制补丁全部重定基到 `@0.3.0-rc.4` 并通过正向应用校验。
+- 预装插件：更新 5 个预装插件到最新版本（`dsh-client-auto-continue` 0.24.1、`linxin666-dsh-client-ui-task-board` 0.4.31、`michengai-dsh-agency-agents` 1.6.0、`michengai-dsh-archive-manager` 1.10.3、`michengai-dsh-code-review` 1.0.23），`plugin/` 共 25 个插件均通过 rc.4 兼容性校验。
+- Agents Anywhere：桥按 rc.4 的 peers 重建为 `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c`；稳定端携带同一桥。
+- 安装包：NSIS x64/arm64 stable 重新打包，继续在安装/卸载前关闭运行的桌面程序，八语言界面与提示文案、安装目录沿用及 logo 行为保持不变。
+
 ## 3.0.3 — 2026-12-17
 
 一次内核跟进发布，桌面外壳与随包组件同步到 rc.3：

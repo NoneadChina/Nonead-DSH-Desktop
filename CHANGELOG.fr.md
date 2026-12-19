@@ -13,6 +13,16 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
 
+## 3.0.5 — 2026-12-18
+
+Une version de suivi du noyau : le bureau et les composants embarqués passent à rc.4 :
+
+- Runtime : DSH passe à `0.3.0-rc.4` (amont `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) avec 444 paquets dans le runtime embarqué ; toutes les dépendances `@deepseek-ai/dsh*` des deux espaces de travail, `upstream-reference.json` et les resolutions racine suivent cette version.
+- Correctifs : les 26 correctifs de bureau sont rebasés sur `@0.3.0-rc.4` et validés en application directe.
+- Plugins embarqués : cinq plugins préinstallés sont mis à jour vers leur dernière version (`dsh-client-auto-continue` 0.24.1, `linxin666-dsh-client-ui-task-board` 0.4.31, `michengai-dsh-agency-agents` 1.6.0, `michengai-dsh-archive-manager` 1.10.3, `michengai-dsh-code-review` 1.0.23) ; les 25 plugins de `plugin/` réussissent la validation de compatibilité avec rc.4.
+- Agents Anywhere : le pont est reconstruit pour les peers rc.4 en `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` ; le bureau stable embarque le même pont.
+- Installateurs : les installateurs NSIS x64/arm64 stables sont reconstruits ; l'installateur/désinstalleur ferme toujours les processus du bureau en cours d'exécution, conserve son interface et ses messages en huit langues, préserve le répertoire d'installation existant et le logo.
+
 ## 3.0.3 — 2026-12-17
 
 Une version de suivi du noyau qui amène le shell de bureau et les composants embarqués à rc.3 :

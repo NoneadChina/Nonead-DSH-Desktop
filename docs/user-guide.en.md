@@ -1,10 +1,10 @@
 # Nonead DSH Desktop User Guide
 
-This guide is for people who install and use Nonead DSH Desktop. It covers installation and first launch, windows and the tray, profiles, plugins, the terminal, updates, and troubleshooting. The stable Nonead DSH Desktop build is the baseline; differences in DSH Desktop Beta (a separate installer and product identity) are called out explicitly. The current product version is 3.0.3.
+This guide is for people who install and use Nonead DSH Desktop. It covers installation and first launch, windows and the tray, profiles, plugins, the terminal, updates, and troubleshooting. The stable Nonead DSH Desktop build is the baseline; differences in DSH Desktop Beta (a separate installer and product identity) are called out explicitly. The current product version is 3.0.5.
 
 ## Installation and first launch
 
-Download the macOS or Windows installer from the product download page. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.3`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
+Download the macOS or Windows installer from the product download page. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.3.0-rc.4`, shipped with the package and never downloaded), so ordinary users do not need to install Node.js or pnpm separately.
 
 The first launch prepares the default profile and starts the official DSH Web surface locally. The first-run wizard has six steps: welcome, plugin market, remote control, Computer Use, preinstalled plugins, and recovery mode. The Remote control page provides a switch to enable remote control; the Preinstalled plugins page installs the 25 bundled plugins inside the wizard with progress and per-plugin introductions, and clicking Skip does not install them and advances directly to recovery mode; the other pages are introductions. Completing the wizard also sets the sidebar layout to Icons in Settings → Cost → Display and enables 13 experimental plugins by default (Voice Input, Custom Plugin Index, Automatic Permission Review, Change Requests and Worktrees, Connectors, Developer Tools, Timeline, Persistent Terminal, Chain-of-thought Translation, Titles Updated with Conversation, DSH Badge Skill, Read-only Office Preview, and Session Auto-resume); all of these can be changed in their settings later. When a tray is available, closing the window only hides it by default; quit from the tray menu instead.
 

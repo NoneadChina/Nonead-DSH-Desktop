@@ -13,6 +13,16 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) e no log de commits.
 
+## 3.0.5 — 2026-12-18
+
+Uma versão de acompanhamento do kernel: o desktop e os componentes incluídos passam para o rc.4:
+
+- Runtime: o DSH sobe para `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) com 444 pacotes no runtime incluído; todas as dependências `@deepseek-ai/dsh*` dos dois espaços de trabalho, o `upstream-reference.json` e as resolutions da raiz seguem essa versão.
+- Patches: os 26 patches de desktop são rebaseados sobre `@0.3.0-rc.4` e validados na aplicação direta.
+- Plugins incluídos: cinco plugins pré-instalados são atualizados para a versão mais recente (`dsh-client-auto-continue` 0.24.1, `linxin666-dsh-client-ui-task-board` 0.4.31, `michengai-dsh-agency-agents` 1.6.0, `michengai-dsh-archive-manager` 1.10.3, `michengai-dsh-code-review` 1.0.23); os 25 plugins de `plugin/` passam na validação de compatibilidade com o rc.4.
+- Agents Anywhere: a ponte é reconstruída para os peers do rc.4 como `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c`; o desktop estável inclui a mesma ponte.
+- Instaladores: os instaladores NSIS x64/arm64 estáveis são reconstruídos; o instalador/desinstalador continua fechando os processos do desktop em execução, mantém a interface e as mensagens em oito idiomas, preserva o diretório de instalação existente e o logo.
+
 ## 3.0.3 — 2026-12-17
 
 Uma versão de acompanhamento do kernel que leva o shell de desktop e os componentes incluídos ao rc.3:

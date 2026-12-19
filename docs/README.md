@@ -53,7 +53,7 @@
 
 `dsh-plugin-desktop-beta/README.md` 与 `dsh-plugin-desktop-beta/README.zh.md` 是 npm 包随包发布的包级参考，比根 README 更技术化；`nonead-dsh-desktop/README.md`（英文）与 `nonead-dsh-desktop/README.zh.md`（中文）介绍 Nonead DSH Desktop 工作区；`dsh-plugin-desktop-beta/docs/` 是稳定 API 合同，不是营销页；`.agents/notes/implemented/` 是日期化的维护者决策记录，适合追溯取舍，不替代用户文档。
 
-`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`；当前 `beta` 与 `stable` 都固定为 DSH `0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`），并共享 `vendor/dsh-runtime/0.3.0-rc.3/` 的随附运行时。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
+`deepseek-harness/` 是固定版本的官方上游子模块：活动通道为 `beta`；当前 `beta` 与 `stable` 都固定为 DSH `0.3.0-rc.4`（`22a53e17f6b4c38096bfa655da76c46f2f9887b3`），并共享 `vendor/dsh-runtime/0.3.0-rc.4/` 的随附运行时。两个通道的记录都在根 `upstream.json`。常规构建、类型检查与测试**不需要**该子模块，只有 `corepack yarn upstream:*` 需要上游源码。它自己的 README 与 `docs/` 属于上游项目，不能当作 Desktop 文档。
 
 ## 状态约定
 

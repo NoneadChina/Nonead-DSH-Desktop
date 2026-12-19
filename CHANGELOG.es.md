@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 3.0.5 — 2026-12-18
+
+Una versión de seguimiento del kernel: el escritorio y los componentes incluidos pasan a rc.4:
+
+- Runtime: DSH sube a `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) con 444 paquetes en el runtime incluido; todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de trabajo, `upstream-reference.json` y las resolutions de la raíz siguen esa versión.
+- Parches: los 26 parches de escritorio se rebasan sobre `@0.3.0-rc.4` y se validan en aplicación directa.
+- Complementos empaquetados: cinco complementos preinstalados se actualizan a su última versión (`dsh-client-auto-continue` 0.24.1, `linxin666-dsh-client-ui-task-board` 0.4.31, `michengai-dsh-agency-agents` 1.6.0, `michengai-dsh-archive-manager` 1.10.3, `michengai-dsh-code-review` 1.0.23); los 25 complementos de `plugin/` pasan la validación de compatibilidad con rc.4.
+- Agents Anywhere: el puente se reconstruye para los peers de rc.4 como `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c`; el escritorio estable incluye el mismo puente.
+- Instaladores: los instaladores NSIS x64/arm64 estables se reconstruyen; el instalador/desinstalador sigue cerrando los procesos del escritorio en ejecución, mantiene la interfaz y los mensajes en ocho idiomas, conserva el directorio de instalación existente y el logo.
+
 ## 3.0.3 — 2026-12-17
 
 Una versión de seguimiento del kernel que lleva el shell de escritorio y los componentes incluidos a rc.3:

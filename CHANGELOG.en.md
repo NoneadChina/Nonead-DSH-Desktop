@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 3.0.5 — 2026-12-18
+
+A kernel follow-up release, bringing the desktop shell and bundled components to rc.4:
+
+- Runtime: DSH moves to `0.3.0-rc.4` (upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) with 444 packages in the vendored runtime; every `@deepseek-ai/dsh*` dependency in both desktop workspaces, `upstream-reference.json` and the root resolutions follow that version.
+- Patches: all 26 desktop patches are rebased onto `@0.3.0-rc.4` and forward-checked.
+- Bundled plugins: five preinstalled plugins are updated to their latest releases (`dsh-client-auto-continue` 0.24.1, `linxin666-dsh-client-ui-task-board` 0.4.31, `michengai-dsh-agency-agents` 1.6.0, `michengai-dsh-archive-manager` 1.10.3, `michengai-dsh-code-review` 1.0.23); all 25 plugins in `plugin/` pass rc.4 compatibility validation.
+- Agents Anywhere: the bridge is rebuilt for the rc.4 peers as `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c`; the stable desktop ships the same bridge.
+- Installers: NSIS x64/arm64 stable installers are rebuilt; the installer/uninstaller still closes running desktop processes, keeps its eight-language UI and message strings, preserves the existing install directory on upgrade, and retains the logo.
+
 ## 3.0.3 — 2026-12-17
 
 A kernel follow-up release that moves the desktop shell and bundled components to rc.3:

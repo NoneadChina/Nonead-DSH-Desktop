@@ -13,6 +13,16 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
+## 3.0.5 — 2026-12-18
+
+Eine Kernel-Folgeversion: Desktop-Shell und mitgelieferte Komponenten wechseln auf rc.4:
+
+- Laufzeit: DSH steigt auf `0.3.0-rc.4` (Upstream `22a53e17f6b4c38096bfa655da76c46f2f9887b3`) mit 444 Paketen in der mitgelieferten Runtime; alle `@deepseek-ai/dsh*`-Abhängigkeiten beider Desktop-Workspaces, `upstream-reference.json` und die Wurzel-Resolutions folgen dieser Version.
+- Patches: alle 26 Desktop-Patches werden auf `@0.3.0-rc.4` rebasiert und vorwärts geprüft.
+- Mitgelieferte Plugins: Fünf vorinstallierte Plugins werden auf ihre neueste Version aktualisiert (`dsh-client-auto-continue` 0.24.1, `linxin666-dsh-client-ui-task-board` 0.4.31, `michengai-dsh-agency-agents` 1.6.0, `michengai-dsh-archive-manager` 1.10.3, `michengai-dsh-code-review` 1.0.23); alle 25 Plugins in `plugin/` bestehen die Kompatibilitätsprüfung mit rc.4.
+- Agents Anywhere: die Brücke wird für die rc.4-Peers als `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` neu gebaut; der stabile Desktop liefert dieselbe Brücke mit.
+- Installationsprogramme: die stabilen NSIS-Installer für x64/arm64 werden neu gebaut; Installer/Deinstaller beenden weiterhin laufende Desktop-Prozesse, behalten die achtsprachige Oberfläche und Meldungen, den vorhandenen Installationsordner und das Logo.
+
 ## 3.0.3 — 2026-12-17
 
 Eine Kernel-Folgeversion, die die Desktop-Shell und die mitgelieferten Komponenten auf rc.3 hebt:
