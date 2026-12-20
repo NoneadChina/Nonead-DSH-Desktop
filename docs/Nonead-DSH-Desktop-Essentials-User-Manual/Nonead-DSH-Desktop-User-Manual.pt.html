@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">Da instalação ao uso diário: como usar, onde encontrar e o que fazer quando algo dá errado.</p>
         <div class="cover-meta">
-          Versão aplicável 3.0.6 (runtime DSH 0.3.0-rc.4)<br>
+          Versão aplicável 3.0.5 (runtime DSH 0.3.0-rc.4)<br>
           Compatível com Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           NONEAD · dezembro de 2026<br>
           Inclui 25 plugins selecionados · instale-os conforme necessário no assistente de primeira execução (ver secção 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Baixar</a>
-          <span class="badge badge-ver">3.0.6 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Manual do usuário do Nonead DSH Desktop</h1>
       <p class="lede lead">Este é um manual de operação para usuários comuns. Ele não exige que você saiba programar nem que instale antes Node.js, pnpm ou qualquer ferramenta de desenvolvimento — o pacote de instalação já traz todo o ambiente de execução; depois de instalar, é só usar.</p>
       <div class="meta">
-        <div><strong>Versão aplicável</strong>: 3.0.6 (runtime DSH 0.3.0-rc.4) · dezembro de 2026</div>
+        <div><strong>Versão aplicável</strong>: 3.0.5 (runtime DSH 0.3.0-rc.4) · dezembro de 2026</div>
         <div><strong>Para quem</strong>: quem está tendo o primeiro contato com o produto; leia na ordem dos capítulos ou vá direto à seção de que precisa</div>
       </div>
     </section>
@@ -168,16 +168,16 @@
         </thead>
         <tbody>
           <tr><td>1 Boas-vindas</td><td>Boas-vindas e o que o assistente apresenta</td><td>Clique em «Continuar»</td></tr>
-          <tr><td>2 Mercado de plug-ins</td><td>Apresenta o mercado visual de plugins incluído, <code>dshmarket</code>: após ativá-lo na página Plugins, abra-o na aba «Mercado de plugins» para navegar por mais de 12.000 plugins da comunidade, encontrar plugins com <code>/find-plugin</code> e gerenciar atualizações, favoritos e backups</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>2 Mercado de plug-ins</td><td>Apresenta os dois mercados incluídos, DSH Community Market e dshmarket</td><td>Clique em «Continuar»</td></tr>
           <tr><td>3 Conexão remota</td><td>Apresenta a «Conexão remota» integrada do kernel para continuar a conversa pelo celular, tablet ou outro computador</td><td>Clique em «Continuar»</td></tr>
-          <tr><td>4 Uso do computador</td><td>Apresenta o Computer Use (automação do computador) integrado ao núcleo: entender a tela, operar aplicativos e manter o controle; ler capturas exige um modelo com entrada de imagens</td><td>Clique em «Continuar»</td></tr>
+          <tr><td>4 Uso do computador</td><td>Apresenta o uso do computador integrado no núcleo do dsh e as permissões (ler capturas exige um modelo com entrada de imagens)</td><td>Clique em «Continuar»</td></tr>
           <tr><td>5 Plugins pré-instalados</td><td>Instala os 25 plugins incluídos no assistente, com progresso e apresentação de cada plugin; Pular avança para a recuperação sem instalar</td><td>Clique em «Instalar plugins»</td></tr>
           <tr><td>6 Recuperação</td><td>Como entrar no assistente de recuperação quando um Profile não inicia</td><td>Nada a fazer agora; fica no menu da bandeja</td></tr>
         </tbody>
         <caption>Tabela 2　As seis páginas do assistente de primeira execução.</caption>
       </table>
 
-      <p>A interface principal só é iniciada depois de concluir ou pular o assistente. Ao concluir, a página «A configuração da área de trabalho está completa» aparece antes da interface principal. Esta página lembra você de obter uma chave de API no site da DeepSeek. «Visitar NONEAD» abre a página de código aberto do DSH da NONEAD, e «Começar a explorar» pula a configuração das credenciais e entra diretamente na interface principal (você poderá entrar depois pelo menu da conta). Se pular todo o assistente, esta página não aparece e esses padrões permanecem desativados. <strong>Fechar a janela não é sair do aplicativo</strong>: por padrão, fechar apenas recolhe a janela para a bandeja, e o serviço em segundo plano e as tarefas em andamento continuam rodando; para sair de verdade, use «Sair» no menu da bandeja.</p>
+      <p>Ao concluir o assistente você entra na tela principal. <strong>Fechar a janela não é sair do aplicativo</strong>: por padrão, fechar apenas recolhe a janela para a bandeja, e o serviço em segundo plano e as tarefas em andamento continuam rodando; para sair de verdade, use «Sair» no menu da bandeja.</p>
     </section>
 
     <section class="flow-block">
@@ -335,7 +335,39 @@
         Os plugins incluídos são os listados em <code>plugin/manifest.json</code> do instalador: 25 pacotes, incluindo o plugin de simulação URSim. Para ver o que está instalado na sua, use o método abaixo.
       </div>
 
-      <h3>9.2 Os três caminhos de instalação</h3>
+      <!-- plugin-intros:start -->
+      <h3>9.2 Os plugins empacotados em resumo</h3>
+      <p>Aqui estão os 25 plugins empacotados e uma breve descrição de cada um. Os nomes de pacote e a ordem correspondem a <code>plugin/manifest.json</code>, para você consultar antes ou depois de instalar.</p>
+      <ul>
+        <li><code>@linxin666/dsh-client-ui-git-graph</code> — Grafo do Git: troque de branch em uma sessão em branco, veja o grafo visual de commits e o isolamento de worktrees. As operações do Git rodam no host com proteções de segurança, ideais para desenvolvimento paralelo com vários agentes.</li>
+        <li><code>@linxin666/dsh-client-ui-task-board</code> — Quadro de tarefas: os cartões são gerenciados pelo host e executam sessões reais do DSH, com agendamento cron e proteção opcional contra suspensão por inatividade para revisões, verificações e pipelines sem supervisão.</li>
+        <li><code>@memef1f1y/dsh-plugin-tts</code> — Ler respostas em voz alta: sete backends TTS (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice e GPT-SoVITS), leitura automática, apenas da seleção e divisão sem cortes de textos longos; também inicia serviços locais e detecta modelos instalados.</li>
+        <li><code>@michengai/dsh-agency-agents</code> — Biblioteca de especialistas: 331 agentes especializados invocáveis e cinco equipes de especialistas para dividir tarefas conforme a área, com formas de colaboração personalizáveis quando você precisar de uma perspectiva específica.</li>
+        <li><code>@michengai/dsh-archive-manager</code> — Arquivo de sessões: arquive, restaure, favorite e exclua permanentemente sessões, além de diagnosticar registros danificados; útil para limpar o histórico ou recuperar conversas arquivadas por engano.</li>
+        <li><code>@michengai/dsh-code-review</code> — Revisão de código: inicie uma revisão na sessão atual; um subagente independente verifica Git, código-fonte, chamadores e testes e devolve o relatório. Aceita revisão por escopo ou solicitação e relatórios em chinês e inglês.</li>
+        <li><code>@michengai/dsh-skills-manager</code> — Gerenciador de habilidades: carregue e gerencie com segurança as habilidades locais dos agentes, instale pelo GitHub, visualize atualizações e restaure backups; centraliza a manutenção de habilidades dispersas.</li>
+        <li><code>@tt-a1i/archify-dsh</code> — Habilidade de diagramas de arquitetura: integra o Archify ao DSH como pacote apenas de habilidades, para o modelo gerar diagramas de arquitetura a partir de descrições; útil para mapear sistemas ou apresentar propostas técnicas.</li>
+        <li><code>@wenaixi/dsh-superpower</code> — Pacote de habilidades de engenharia: 15 habilidades de disciplina do obra/superpowers, com descrições em chinês e inglês intercambiáveis e ativação individual de cada habilidade; traz métodos sistemáticos ao desenvolvimento diário.</li>
+        <li><code>billion-context</code> — Compactação de contexto: dobra conversas longas em resumos para trabalhar com uma janela menor e menos tokens. Feito para tarefas longas, com sessões de meses e bilhões de tokens anunciados.</li>
+        <li><code>dsh-better-sidebar</code> — Barra lateral aprimorada: reúne árvore de arquivos, editor, alterações, tarefas e chat lateral em uma só coluna, independente por sessão, e expõe serviços de abas e visualizadores a outros plugins; ideal para editar enquanto conversa.</li>
+        <li><code>dsh-client-auto-continue</code> — Continuação automática: quando uma solicitação é interrompida por erro de rede ou outra causa não humana, envia um aviso de continuação localizado; também pode repetir após turnos bem-sucedidos para tarefas longas sem supervisão.</li>
+        <li><code>dsh-config-manager</code> — Gerenciador de configurações: faça backup, restaure, exporte, importe, migre e sincronize a configuração do DSH — ajustes, plugins, MCP, habilidades, predefinições de agentes e áreas de trabalho; suporta mudar de máquina e backups agendados.</li>
+        <li><code>dsh-context</code> — Visão e gestão do contexto: um painel mostra do que o contexto é feito e como cresce, com compactação quando necessário; inclui o comando /context e um painel lateral para descobrir o que enche a janela.</li>
+        <li><code>dsh-cost-meter</code> — Painel de custos e cotas: acompanha tokens e custos da sessão, do dia e do histórico, com mais de 170 modelos associados a preços; consulta cotas de 19 assinaturas Coding Plan e saldos de provedores personalizados, e avisa antes da troca de tarifa de pico/fora de pico.</li>
+        <li><code>dsh-excel-chat</code> — Chat do Excel: leia, edite, limpe e gere relatórios de planilhas em linguagem natural, rechecando fórmulas e corrigindo erros silenciosos após cada edição; o trabalho principal não exige Excel local, ideal para edições em lote.</li>
+        <li><code>dsh-ffmpeg</code> — Processamento de áudio e vídeo: detecta o FFmpeg local e depois corta, transcodifica, grava legendas, extrai quadros e exporta GIFs; útil para lidar com materiais em lote ou atender especificações de entrega.</li>
+        <li><code>dsh-find-plugins</code> — Descoberta de plugins: pesquisa em cinco catálogos da comunidade e no GitHub e npm em tempo real, classificando por relevância, confiabilidade, novidade e popularidade, não apenas estrelas; veja rápido se uma função já tem plugin.</li>
+        <li><code>dsh-github-skills</code> — Habilidades de fluxo de trabalho do GitHub: adapta a semântica do fluxo GitHub do OpenAI Codex aos vários provedores, mecanismos de aprovação e carregamento de habilidades sob demanda do DSH; para lidar com issues, PRs e Actions com mais rigor.</li>
+        <li><code>dsh-mcp-connector</code> — Conector MCP: marketplace com centenas de conectores, autorização unificada, busca de ferramentas entre conexões e diagnóstico de problemas; suporta OAuth, chaves de API e HTTP/stdio — para conectar dados corporativos.</li>
+        <li><code>dsh-nonead-prompt-rewind</code> — Retrocesso da conversa: volte no lugar a qualquer mensagem anterior do usuário, que é preenchida de novo na entrada; também restaura arquivos modificados por ferramentas de escrita sem depender do git — útil quando for preciso recomeçar.</li>
+        <li><code>dsh-nonead-ursim</code> — Simulação offline de UR: monte e valide movimentos de robôs Universal Robots em simulação, sem robô físico. O canal de robô real fica desativado por padrão e precisa ser ativado explicitamente. Ideal para testar trajetórias e lógica antes do hardware real.</li>
+        <li><code>dsh-ppt-master</code> — Fluxo de geração de PPT: transforma conteúdo em PPTX editável, gera snapshots SVG, preenche modelos nativos e aprimora apresentações existentes; transforma rapidamente um roteiro ou artigo em apresentação.</li>
+        <li><code>dsh-prime-memory</code> — Memória destilada em camadas: captura cada sessão (L0), extrai memórias atômicas (L1), consolida blocos de cenário (L2) e destila uma persona (L3), injetando lembranças relevantes antes de cada passo do modelo; armazenada localmente em SQLite com busca vetorial para projetos de longo prazo.</li>
+        <li><code>dsh-remotion</code> — Bancada de vídeo: transforma projetos React em vídeo, com habilidades oficiais do Remotion, busca de projetos, modelos, ordenação de mídias, prévia no Studio e exportação MP4; vídeo animado conduzido por código.</li>
+      </ul>
+      <!-- plugin-intros:end -->
+
+      <h3>9.3 Os três caminhos de instalação</h3>
       <table>
         <thead>
           <tr><th class="w-20">Caminho</th><th class="w-34">Serve para instalar</th><th>Como usar</th></tr>
@@ -372,7 +404,7 @@
         </tbody>
       </table>
 
-      <h3>9.3 Instalar exige reiniciar e confirmar</h3>
+      <h3>9.4 Instalar exige reiniciar e confirmar</h3>
       <p>Depois de instalar um plugin é preciso <strong>reiniciar o aplicativo</strong> para carregá-lo — ao concluir, a interface avisa «Instalado; reinicie DSH para carregá-lo.». Para confirmar que entrou:</p>
       <ol class="step-list">
         <li>Abra a página de plug-ins e veja se ele aparece em «Plug-ins instalados» e se está ativado.</li>
@@ -380,14 +412,14 @@
         <li>Se ainda houver dúvida, abra «Configurações → Ferramentas do desktop», aumente o nível de log e reinicie uma vez; falha de carregamento costuma vir com erro explícito.</li>
       </ol>
 
-      <h3>9.4 Desativar e desinstalar</h3>
+      <h3>9.5 Desativar e desinstalar</h3>
       <ul>
 <li><strong>Desative antes de desinstalar</strong>: desativar só impede o carregamento no próximo arranque; os ficheiros e a configuração continuam lá e dá para reativar quando quiser. Desinstalar passa por <code>dsh plugin remove</code> e apaga o pacote; a interface pergunta «O que ele fornece desaparece quando é desinstalado.». No assistente de recuperação, «desativar» aparece como «Desativado» — é a mesma coisa.</li>
 <li>Componentes de que o próprio gerenciamento de plug-ins precisa (o Host, o serviço web, o acesso a arquivos etc.) aparecem com a marca «Necessário ao gerenciamento de plug-ins; não pode ser desativado nem desinstalado» — isso evita deixar o aplicativo inutilizável. Já componentes básicos como <code>dsh-base</code> e <code>dsh-web-app</code> nunca entram na lista gerenciável.</li>
 <li>Em Profiles atualizados de versões antigas, o mercado de plugins passa a ser gerido na página oficial de Plug-ins e a aplicação deixa de gerenciar a antiga escolha de mercado; a configuração de controle remoto existente é mantida e continua podendo ser alterada nas Configurações ou no passo 3 do assistente.</li>
 </ul>
 
-      <h3>9.5 Quando um plugin quebra o aplicativo</h3>
+      <h3>9.6 Quando um plugin quebra o aplicativo</h3>
       <p>Não é preciso reinstalar o sistema nem apagar o diretório de dados. Use o assistente de recuperação da seção dez: primeiro desative em «Gerenciamento de plugins» o último que você instalou e inicie; se ainda assim não abrir, use «Rollback» para voltar ao último ponto de verificação que iniciava.</p>
     </section>
 
