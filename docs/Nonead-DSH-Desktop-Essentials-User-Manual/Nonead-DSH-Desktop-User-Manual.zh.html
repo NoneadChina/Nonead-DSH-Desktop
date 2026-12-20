@@ -4,8 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#264653">
   <title>Nonead DSH Desktop 用户使用手册</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.zh.css">
+  <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.mobile.css">
 </head>
 <body data-theme="engineering">
   <section id="cover-source" class="has-cover" aria-hidden="true">
@@ -33,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">从安装到日常使用，一册讲清怎么用、去哪里找、出问题怎么办。</p>
         <div class="cover-meta">
-          适用版本 3.0.5（DSH 运行时 0.3.0-rc.4）<br>
+          适用版本 3.0.6（DSH 运行时 0.3.0-rc.4）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓德科技（NONEAD）出品 · 2026 年 12 月<br>
           预装 25 个精选插件 · 在首次向导中按需安装（见第九节）
@@ -46,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">官网</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">下载</a>
-          <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.6 · DSH 0.3.0-rc.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +75,7 @@
       <h1>Nonead DSH Desktop 用户使用手册</h1>
       <p class="lede lead">这是一份给普通使用者的操作手册。它不要求你会写代码，也不需要事先安装 Node.js、pnpm 或任何开发工具——安装包里已经带好了全部运行环境，装完就能用。</p>
       <div class="meta">
-        <div><strong>适用版本</strong>：3.0.5（DSH 运行时 0.3.0-rc.4） · 2026 年 12 月</div>
+        <div><strong>适用版本</strong>：3.0.6（DSH 运行时 0.3.0-rc.4） · 2026 年 12 月</div>
         <div><strong>适用对象</strong>：第一次接触本产品的使用者；按章节顺序读，或直接跳到需要的那一节</div>
       </div>
     </section>
@@ -165,16 +168,16 @@
         </thead>
         <tbody>
           <tr><td>1 欢迎</td><td>欢迎使用，并介绍向导将涵盖的内容</td><td>点「下一步」</td></tr>
-          <tr><td>2 插件市场</td><td>介绍随包提供的 DSH Community Market 与 dshmarket 两个市场</td><td>点「下一步」</td></tr>
+          <tr><td>2 插件市场</td><td>介绍随包提供的可视化插件市场 <code>dshmarket</code>：在「插件」页启用后从「插件市场」标签打开，可浏览 12,000+ 社区插件、用 <code>/find-plugin</code> 查找插件、管理更新与收藏备份</td><td>点「下一步」</td></tr>
           <tr><td>3 远程控制</td><td>介绍 Agents Anywhere 手机连接，并可在这里直接开启或关闭远程控制</td><td>决定是否启用后点「下一步」</td></tr>
-          <tr><td>4 自动电脑操作</td><td>介绍核心 dsh 自带的自动电脑操作与权限说明（看懂截图需要支持图片输入的模型）</td><td>点「下一步」</td></tr>
+          <tr><td>4 自动电脑操作</td><td>介绍内核自带的 Computer Use（自动电脑操作）：看懂屏幕、操作应用、由你掌控；看懂截图需要支持图片输入的模型</td><td>点「下一步」</td></tr>
           <tr><td>5 预装插件</td><td>在向导内安装随包的 25 个插件，显示进度和逐个插件介绍；点「跳过」不会安装并直接进入恢复模式</td><td>点「安装插件」</td></tr>
           <tr><td>6 恢复模式</td><td>说明 Profile 无法启动时如何进入恢复助手</td><td>了解即可，出问题时可从托盘菜单进入</td></tr>
         </tbody>
         <caption>表 2　首次启动向导的六页。</caption>
       </table>
 
-      <p>向导完成后会进入主界面。<strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
+      <p>完成或跳过后才会启动主界面。完成向导时会在进入主界面之前显示「桌面设置已完成」页；该页会提示你前往 DeepSeek 官网获取 API Key：点「访问 NONEAD」会打开 NONEAD 的 DSH 开源页面，点「开始许愿」则跳过凭据设置，直接进入主界面（之后仍可在账号菜单中登录）。如果跳过整个向导，就不会显示这一页，也不会启用上述默认项。 <strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
     </section>
 
     <section class="flow-block">
@@ -569,196 +572,6 @@
   </nav>
   <div id="pages" aria-label="分页文档"></div>
 
-  <script>
-    (() => {
-      const BASE_WIDTH = 794;
-      const BASE_HEIGHT = 1123;
-      const SIDE_GAP = 28;
-      const MIN_SCALE = 0.58;
-      const MAX_SCALE = 1.28;
-      const TWO_COLUMN_SCALE = 0.74;
-      const source = document.getElementById("source");
-      const coverSource = document.getElementById("cover-source");
-      const pages = document.getElementById("pages");
-      const viewerTools = document.querySelector(".viewer-tools");
-      const zoomValue = document.getElementById("zoom-value");
-      let userScale = null;
-      let zoomToolsTimer = 0;
-
-      function hasCover() {
-        return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
-      }
-
-      function createCover() {
-        if (!hasCover()) return;
-        const frame = document.createElement("div");
-        frame.className = "page-frame cover-frame";
-        const page = document.createElement("article");
-        page.className = "page";
-        page.innerHTML = coverSource.innerHTML;
-        frame.appendChild(page);
-        pages.appendChild(frame);
-      }
-
-      function createPage(index) {
-        const frame = document.createElement("div");
-        frame.className = "page-frame";
-        const page = document.createElement("article");
-        page.className = "page";
-        const content = document.createElement("div");
-        content.className = "page-content";
-        const slice = document.createElement("div");
-        slice.className = "doc-flow column-flow page-slice";
-        slice.style.setProperty("--slice-index", index);
-        slice.innerHTML = source.innerHTML;
-        const folio = document.createElement("div");
-        folio.className = "folio";
-        const folioMark = document.createElement("img");
-        folioMark.src = "assets/nonead-ai-mark.png";
-        folioMark.alt = "";
-        const folioNum = document.createElement("span");
-        folioNum.textContent = String(index + 1);
-        folio.append(folioMark, folioNum);
-        content.appendChild(slice);
-        page.append(content, folio);
-        frame.appendChild(page);
-        pages.appendChild(frame);
-      }
-
-      function createMeasure() {
-        const measure = document.createElement("div");
-        measure.className = "doc-flow column-flow measure-flow";
-        measure.innerHTML = source.innerHTML;
-        document.body.appendChild(measure);
-        return measure;
-      }
-
-      function pageCountFor(measure) {
-        const contentHeight = document.querySelector(".page-content")?.clientHeight || measure.clientHeight;
-        const sourceHeight = source.scrollHeight;
-        const byHeight = Math.ceil(sourceHeight / contentHeight);
-        const colWidth = measure.getBoundingClientRect().width || 0;
-        const gap = parseFloat(getComputedStyle(measure).columnGap) || 0;
-        const stride = colWidth + gap;
-        const byColumn = stride > 0 ? Math.ceil(measure.scrollWidth / stride) : byHeight;
-        return Math.max(1, byHeight, byColumn);
-      }
-
-      function detectDownloadTarget() {
-        const data = navigator.userAgentData;
-        const raw = String((data && data.platform) || navigator.platform || "").toLowerCase();
-        if (raw.includes("win")) return "https://www.nonead.com/software/ndsh-desktop/downloads/windows";
-        if (raw.includes("mac") || raw.includes("iphone") || raw.includes("ipad")) return "https://www.nonead.com/software/ndsh-desktop/downloads/mac";
-        if (raw.includes("linux") || raw.includes("x11")) return "https://www.nonead.com/software/ndsh-desktop/downloads/linux";
-        return null;
-      }
-
-      function applyDownloadLinks() {
-        const target = detectDownloadTarget();
-        if (!target) return;
-        document.querySelectorAll('[data-download="auto"]').forEach((link) => {
-          link.setAttribute("href", target);
-        });
-      }
-
-      function paginate() {
-        pages.innerHTML = "";
-        createCover();
-        const measure = createMeasure();
-        const count = pageCountFor(measure);
-        measure.remove();
-        for (let index = 0; index < count; index += 1) createPage(index);
-        applyDownloadLinks();
-      }
-
-      function clamp(value, min, max) {
-        return Math.min(max, Math.max(min, value));
-      }
-
-      function fitScale() {
-        return Math.min(1, Math.max(MIN_SCALE, (window.innerWidth - SIDE_GAP) / BASE_WIDTH));
-      }
-
-      function pageColumns(scale) {
-        const twoColumnWidth = BASE_WIDTH * scale * 2 + 18 + SIDE_GAP;
-        return scale <= TWO_COLUMN_SCALE && pages.children.length > 1 && window.innerWidth >= twoColumnWidth ? 2 : 1;
-      }
-
-      function applyScale(scale) {
-        document.documentElement.style.setProperty("--page-scale", scale.toFixed(4));
-        document.documentElement.style.setProperty("--page-columns", pageColumns(scale));
-        document.querySelectorAll(".page-frame").forEach((frame) => {
-          frame.style.width = `${BASE_WIDTH * scale}px`;
-          frame.style.height = `${BASE_HEIGHT * scale}px`;
-        });
-        zoomValue.textContent = `${Math.round(scale * 100)}%`;
-      }
-
-      function fitPages() {
-        applyScale(userScale ?? fitScale());
-      }
-
-      function showZoomTools() {
-        viewerTools.classList.add("is-visible");
-        clearTimeout(zoomToolsTimer);
-        zoomToolsTimer = setTimeout(() => {
-          viewerTools.classList.remove("is-visible");
-        }, 1050);
-      }
-
-      function zoomBy(delta) {
-        const current = userScale ?? fitScale();
-        userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
-        applyScale(userScale);
-        showZoomTools();
-      }
-
-      function resetZoom() {
-        userScale = null;
-        fitPages();
-        showZoomTools();
-      }
-
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
-      window.addEventListener("wheel", (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        event.preventDefault();
-        zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
-      }, { passive: false });
-      window.addEventListener("keydown", (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        if (event.key === "+" || event.key === "=") {
-          event.preventDefault();
-          zoomBy(0.08);
-        }
-        if (event.key === "-" || event.key === "_") {
-          event.preventDefault();
-          zoomBy(-0.08);
-        }
-        if (event.key === "0") {
-          event.preventDefault();
-          resetZoom();
-        }
-      });
-      viewerTools.addEventListener("click", (event) => {
-        const action = event.target?.dataset?.zoom;
-        if (action === "in") zoomBy(0.08);
-        if (action === "out") zoomBy(-0.08);
-        if (action === "reset") resetZoom();
-        event.target?.blur?.();
-      });
-      window.addEventListener("beforeprint", () => {
-        document.documentElement.style.setProperty("--page-scale", "1");
-        document.documentElement.style.setProperty("--page-columns", "1");
-        document.querySelectorAll(".page-frame").forEach((frame) => {
-          frame.style.width = "";
-          frame.style.height = "";
-        });
-      });
-      window.addEventListener("afterprint", fitPages);
-    })();
-  </script>
+  <script src="Nonead-DSH-Desktop-User-Manual.viewer.js"></script>
 </body>
 </html>

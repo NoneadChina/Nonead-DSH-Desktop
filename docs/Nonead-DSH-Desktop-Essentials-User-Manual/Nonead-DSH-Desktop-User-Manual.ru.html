@@ -4,8 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#264653">
   <title>Руководство пользователя Nonead DSH Desktop</title>
   <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.ru.css">
+  <link rel="stylesheet" href="Nonead-DSH-Desktop-User-Manual.mobile.css">
 </head>
 <body data-theme="engineering">
   <section id="cover-source" class="has-cover" aria-hidden="true">
@@ -33,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">От установки до повседневной работы: как пользоваться, где искать нужное и что делать, если что-то не так.</p>
         <div class="cover-meta">
-          Для версии 3.0.5 (среда выполнения DSH 0.3.0-rc.4)<br>
+          Для версии 3.0.6 (среда выполнения DSH 0.3.0-rc.4)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Производится NONEAD (Tuode Technology) · декабрь 2026<br>
           Включает 25 отобранных плагинов · установите их при необходимости в мастере первого запуска (см. раздел 9)
@@ -46,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Сайт</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Скачать</a>
-          <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.6 · DSH 0.3.0-rc.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -72,7 +75,7 @@
       <h1>Руководство пользователя Nonead DSH Desktop</h1>
       <p class="lede lead">Это руководство для обычного пользователя. Оно не требует умения писать код и не предполагает, что у вас заранее установлены Node.js, pnpm или любые инструменты разработки: всё нужное уже есть в установщике — установили и работаете.</p>
       <div class="meta">
-        <div><strong>Версия</strong>: 3.0.5 (DSH runtime 0.3.0-rc.4) · декабрь 2026</div>
+        <div><strong>Версия</strong>: 3.0.6 (DSH runtime 0.3.0-rc.4) · декабрь 2026</div>
         <div><strong>Для кого</strong>: для тех, кто впервые знакомится с продуктом; читайте по порядку или сразу переходите к нужному разделу</div>
       </div>
     </section>
@@ -165,16 +168,16 @@
         </thead>
         <tbody>
           <tr><td>1 Приветствие</td><td>Приветствие и что расскажет мастер</td><td>Нажмите «Далее»</td></tr>
-          <tr><td>2 Магазин плагинов</td><td>Знакомит с двумя встроенными магазинами — DSH Community Market и dshmarket</td><td>Нажмите «Далее»</td></tr>
+          <tr><td>2 Магазин плагинов</td><td>Знакомит с поставляемым визуальным магазином плагинов <code>dshmarket</code>: после включения на странице «Плагины» откройте его на вкладке «Магазин плагинов», чтобы просматривать более 12 000 плагинов сообщества, искать плагины с помощью <code>/find-plugin</code> и управлять обновлениями, избранным и резервными копиями</td><td>Нажмите «Далее»</td></tr>
           <tr><td>3 Удалённое управление</td><td>Знакомит с подключением телефона через Agents Anywhere и позволяет прямо здесь включить или выключить удалённое управление</td><td>Решите, включать ли, затем нажмите «Далее»</td></tr>
-          <tr><td>4 Управление компьютером</td><td>Знакомит со встроенным в ядро dsh управлением компьютером и его разрешениями (для понимания снимков нужна модель с поддержкой изображений)</td><td>Нажмите «Далее»</td></tr>
+          <tr><td>4 Управление компьютером</td><td>Знакомит со встроенным в ядро Computer Use (автоматизация управления компьютером): понимать экран, управлять приложениями и сохранять контроль; для чтения снимков нужна модель с поддержкой изображений</td><td>Нажмите «Далее»</td></tr>
           <tr><td>5 Предустановленные плагины</td><td>Устанавливает 25 входящих плагинов в мастере с прогрессом и представлением каждого; «Пропустить» переводит к восстановлению без установки</td><td>Нажмите «Установить плагины»</td></tr>
           <tr><td>6 Восстановление</td><td>Как открыть помощник восстановления, если Profile не запускается</td><td>Сейчас делать ничего не нужно; доступно из меню в трее</td></tr>
         </tbody>
         <caption>Таблица 2　Шесть страниц мастера первого запуска.</caption>
       </table>
 
-      <p>После мастера открывается главное окно. <strong>Закрыть окно — не значит выйти из приложения</strong>: по умолчанию окно лишь сворачивается в трей, фоновый сервис и запущенные задачи продолжают работать. Чтобы действительно выйти, используйте «Выйти» в меню трея.</p>
+      <p>Основной интерфейс запускается только после завершения или пропуска мастера. При завершении перед основным интерфейсом появляется страница «Настройка рабочего стола завершена». На этой странице предлагается получить API-ключ на сайте DeepSeek. «Открыть NONEAD» открывает страницу открытого исходного кода DSH от NONEAD, а «Начать исследование» пропускает настройку учётных данных и сразу открывает основной интерфейс (войти можно позже из меню учётной записи). Если пропустить мастер целиком, эта страница не появится, а указанные значения по умолчанию не включатся. <strong>Закрыть окно — не значит выйти из приложения</strong>: по умолчанию окно лишь сворачивается в трей, фоновый сервис и запущенные задачи продолжают работать. Чтобы действительно выйти, используйте «Выйти» в меню трея.</p>
     </section>
 
     <section class="flow-block">
@@ -569,196 +572,6 @@
   </nav>
   <div id="pages" aria-label="Постраничный документ"></div>
 
-  <script>
-    (() => {
-      const BASE_WIDTH = 794;
-      const BASE_HEIGHT = 1123;
-      const SIDE_GAP = 28;
-      const MIN_SCALE = 0.58;
-      const MAX_SCALE = 1.28;
-      const TWO_COLUMN_SCALE = 0.74;
-      const source = document.getElementById("source");
-      const coverSource = document.getElementById("cover-source");
-      const pages = document.getElementById("pages");
-      const viewerTools = document.querySelector(".viewer-tools");
-      const zoomValue = document.getElementById("zoom-value");
-      let userScale = null;
-      let zoomToolsTimer = 0;
-
-      function hasCover() {
-        return Boolean(coverSource?.classList.contains("has-cover") && coverSource.innerHTML.trim());
-      }
-
-      function createCover() {
-        if (!hasCover()) return;
-        const frame = document.createElement("div");
-        frame.className = "page-frame cover-frame";
-        const page = document.createElement("article");
-        page.className = "page";
-        page.innerHTML = coverSource.innerHTML;
-        frame.appendChild(page);
-        pages.appendChild(frame);
-      }
-
-      function createPage(index) {
-        const frame = document.createElement("div");
-        frame.className = "page-frame";
-        const page = document.createElement("article");
-        page.className = "page";
-        const content = document.createElement("div");
-        content.className = "page-content";
-        const slice = document.createElement("div");
-        slice.className = "doc-flow column-flow page-slice";
-        slice.style.setProperty("--slice-index", index);
-        slice.innerHTML = source.innerHTML;
-        const folio = document.createElement("div");
-        folio.className = "folio";
-        const folioMark = document.createElement("img");
-        folioMark.src = "assets/nonead-ai-mark.png";
-        folioMark.alt = "";
-        const folioNum = document.createElement("span");
-        folioNum.textContent = String(index + 1);
-        folio.append(folioMark, folioNum);
-        content.appendChild(slice);
-        page.append(content, folio);
-        frame.appendChild(page);
-        pages.appendChild(frame);
-      }
-
-      function createMeasure() {
-        const measure = document.createElement("div");
-        measure.className = "doc-flow column-flow measure-flow";
-        measure.innerHTML = source.innerHTML;
-        document.body.appendChild(measure);
-        return measure;
-      }
-
-      function pageCountFor(measure) {
-        const contentHeight = document.querySelector(".page-content")?.clientHeight || measure.clientHeight;
-        const sourceHeight = source.scrollHeight;
-        const byHeight = Math.ceil(sourceHeight / contentHeight);
-        const colWidth = measure.getBoundingClientRect().width || 0;
-        const gap = parseFloat(getComputedStyle(measure).columnGap) || 0;
-        const stride = colWidth + gap;
-        const byColumn = stride > 0 ? Math.ceil(measure.scrollWidth / stride) : byHeight;
-        return Math.max(1, byHeight, byColumn);
-      }
-
-      function detectDownloadTarget() {
-        const data = navigator.userAgentData;
-        const raw = String((data && data.platform) || navigator.platform || "").toLowerCase();
-        if (raw.includes("win")) return "https://www.nonead.com/software/ndsh-desktop/downloads/windows";
-        if (raw.includes("mac") || raw.includes("iphone") || raw.includes("ipad")) return "https://www.nonead.com/software/ndsh-desktop/downloads/mac";
-        if (raw.includes("linux") || raw.includes("x11")) return "https://www.nonead.com/software/ndsh-desktop/downloads/linux";
-        return null;
-      }
-
-      function applyDownloadLinks() {
-        const target = detectDownloadTarget();
-        if (!target) return;
-        document.querySelectorAll('[data-download="auto"]').forEach((link) => {
-          link.setAttribute("href", target);
-        });
-      }
-
-      function paginate() {
-        pages.innerHTML = "";
-        createCover();
-        const measure = createMeasure();
-        const count = pageCountFor(measure);
-        measure.remove();
-        for (let index = 0; index < count; index += 1) createPage(index);
-        applyDownloadLinks();
-      }
-
-      function clamp(value, min, max) {
-        return Math.min(max, Math.max(min, value));
-      }
-
-      function fitScale() {
-        return Math.min(1, Math.max(MIN_SCALE, (window.innerWidth - SIDE_GAP) / BASE_WIDTH));
-      }
-
-      function pageColumns(scale) {
-        const twoColumnWidth = BASE_WIDTH * scale * 2 + 18 + SIDE_GAP;
-        return scale <= TWO_COLUMN_SCALE && pages.children.length > 1 && window.innerWidth >= twoColumnWidth ? 2 : 1;
-      }
-
-      function applyScale(scale) {
-        document.documentElement.style.setProperty("--page-scale", scale.toFixed(4));
-        document.documentElement.style.setProperty("--page-columns", pageColumns(scale));
-        document.querySelectorAll(".page-frame").forEach((frame) => {
-          frame.style.width = `${BASE_WIDTH * scale}px`;
-          frame.style.height = `${BASE_HEIGHT * scale}px`;
-        });
-        zoomValue.textContent = `${Math.round(scale * 100)}%`;
-      }
-
-      function fitPages() {
-        applyScale(userScale ?? fitScale());
-      }
-
-      function showZoomTools() {
-        viewerTools.classList.add("is-visible");
-        clearTimeout(zoomToolsTimer);
-        zoomToolsTimer = setTimeout(() => {
-          viewerTools.classList.remove("is-visible");
-        }, 1050);
-      }
-
-      function zoomBy(delta) {
-        const current = userScale ?? fitScale();
-        userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
-        applyScale(userScale);
-        showZoomTools();
-      }
-
-      function resetZoom() {
-        userScale = null;
-        fitPages();
-        showZoomTools();
-      }
-
-      paginate();
-      fitPages();
-      window.addEventListener("resize", fitPages);
-      window.addEventListener("wheel", (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        event.preventDefault();
-        zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
-      }, { passive: false });
-      window.addEventListener("keydown", (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        if (event.key === "+" || event.key === "=") {
-          event.preventDefault();
-          zoomBy(0.08);
-        }
-        if (event.key === "-" || event.key === "_") {
-          event.preventDefault();
-          zoomBy(-0.08);
-        }
-        if (event.key === "0") {
-          event.preventDefault();
-          resetZoom();
-        }
-      });
-      viewerTools.addEventListener("click", (event) => {
-        const action = event.target?.dataset?.zoom;
-        if (action === "in") zoomBy(0.08);
-        if (action === "out") zoomBy(-0.08);
-        if (action === "reset") resetZoom();
-        event.target?.blur?.();
-      });
-      window.addEventListener("beforeprint", () => {
-        document.documentElement.style.setProperty("--page-scale", "1");
-        document.documentElement.style.setProperty("--page-columns", "1");
-        document.querySelectorAll(".page-frame").forEach((frame) => {
-          frame.style.width = "";
-          frame.style.height = "";
-        });
-      });
-      window.addEventListener("afterprint", fitPages);
-    })();
-  </script>
+  <script src="Nonead-DSH-Desktop-User-Manual.viewer.js"></script>
 </body>
 </html>
