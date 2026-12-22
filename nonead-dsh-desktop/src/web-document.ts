@@ -228,7 +228,10 @@ export async function serveWebDocument(request: Request, root: string, waitForHo
   const content = waitForHost && (pathname === '/' || pathname === '/index.html')
     ? injectIndexMarkers(body.toString(), locale) : new Uint8Array(body)
   return new Response(request.method === 'HEAD' ? null : content, {
-    headers: { 'content-type': MIME[extname(target)] ?? 'application/octet-stream' },
+    headers: {
+      'content-type': MIME[extname(target)] ?? 'application/octet-stream',
+      'cache-control': 'no-store',
+    },
   })
 }
 

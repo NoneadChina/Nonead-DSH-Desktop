@@ -2,7 +2,7 @@
  * Apply local compatibility patches to bundled plugin archives.
  *
  * `@stardustlc/dsh-updates@0.2.12` reads `host.root`, which Cordis 4.2 rejects as
- * an un-injected property. The ffmpeg and Remotion host entries wrap their
+ * an un-injected property. The ffmpeg, Remotion and HyperFrames host entries wrap their
  * `registerUpdates` context so `.root` resolves to the real root context, and
  * their embedded update clients read the Cordis root symbol instead.
  *
@@ -67,6 +67,14 @@ const TARGETS = [
     host: 'package/lib/index.js',
     client: 'package/lib/client.js',
     call: 'registerUpdates(ctx, { name: "dsh-remotion" });',
+  },
+  {
+    file: 'dsh-hyperframes-0.15.0.tgz',
+    name: 'dsh-hyperframes',
+    version: '0.15.0',
+    host: 'package/lib/index.js',
+    client: 'package/lib/client.js',
+    call: 'registerUpdates(ctx, { name: "dsh-hyperframes" });',
   },
 ]
 

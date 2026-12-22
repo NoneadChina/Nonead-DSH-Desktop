@@ -55,11 +55,12 @@ const CATEGORY_BY_NAME = {
   'dsh-client-auto-continue': 'workspace',
   'dsh-cost-meter': 'workspace',
   'dsh-find-plugins': 'workspace',
+  'dsh-genui': 'workspace',
   '@michengai/dsh-archive-manager': 'workspace',
   // 智能体与技能
   '@michengai/dsh-agency-agents': 'agent',
   'dsh-superagent': 'agent',
-  '@michengai/dsh-skills-manager': 'agent',
+  'dsh-skill-harbor': 'agent',
   '@weibaohui/skills-management': 'agent',
   '@wenaixi/dsh-superpower': 'agent',
   'dsh-github-skills': 'agent',
@@ -71,6 +72,7 @@ const CATEGORY_BY_NAME = {
   'dsh-univer-office': 'docs',
   'dsh-image-gen': 'docs',
   'dsh-remotion': 'docs',
+  'dsh-hyperframes': 'docs',
   'dsh-ffmpeg': 'docs',
   // 代码与工程
   '@michengai/dsh-code-review': 'engineering',
@@ -88,6 +90,7 @@ const CATEGORY_BY_NAME = {
 const AUTHOR_BY_NAME = {
   'dsh-superagent': 'DeepSeek Harness Team',
   'dsh-univer-office': 'DreamNum',
+  'dsh-genui': 'omdsh-dev',
 }
 const NONEAD_AUTHOR = '拓德科技'
 const FALLBACK_AUTHOR = '社区贡献者'
@@ -132,6 +135,7 @@ const DESCRIPTION_ZH = {
   'dsh-cost-meter': '费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查 16 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。',
   'dsh-excel-chat': 'Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。',
   'dsh-find-plugins': '插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。',
+  'dsh-genui': '生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。',
   'dsh-github-skills': 'GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。',
   'dsh-image-gen': '图片生成：在 DSH 里用说话的方式画图，支持 Gemini、OpenAI、Seedream、DashScope 与本地 ComfyUI 等渠道，也支持订阅账号免 Key 使用。适合出配图、改图或批量生成素材。',
   'dsh-mcp-connector': 'MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。',
@@ -141,6 +145,8 @@ const DESCRIPTION_ZH = {
   'dsh-office-tools': 'Office 文件工具：用 8 个工具创建、读取和追加 Word、Excel、PowerPoint 文件，全部经官方文件服务读写。适合在会话里直接产出 docx、xlsx、pptx 交付物。',
   'dsh-ppt-master': 'PPT 生成工作流：按内容生成可编辑的 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。适合把大纲或文章快速变成演示文稿。',
   'dsh-remotion': '视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。',
+  'dsh-hyperframes': 'HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。',
+  'dsh-skill-harbor': '技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。',
   'dsh-ffmpeg': '音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。',
   'dsh-superagent': '主动式智能体原型：监听一个 GitHub 仓库（可选飞书），按 Policy 评估请求，把被授权的请求转成工单并在独立会话中执行。Web 面板汇总待人工处理项；属 DeepSeek 研究原型，非官方产品。',
   'dsh-univer-office': 'Office 集成：把电子表格、文档、演示、画布与多维表接进 DSH，改动可在对话里预览、批准或丢弃。适合围绕 Excel、Word、PPT 做协作编辑与审阅。',
@@ -151,7 +157,6 @@ const DESCRIPTION_ZH = {
   '@michengai/dsh-agency-agents': '专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。',
   '@michengai/dsh-archive-manager': '会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。',
   '@michengai/dsh-code-review': '代码审查：在当前会话发起审查，由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话。可按范围或要求审查，报告支持中英文。',
-  '@michengai/dsh-skills-manager': '技能管理：统一加载并安全管理本机 Agent 技能，支持从 GitHub 安装、预览更新与备份回退。适合把散落的技能收拢到一处维护。',
   '@tt-a1i/archify-dsh': '架构图技能：以纯技能包的形式把 Archify 架构图能力接入 DSH，让模型能按描述生成架构图。适合梳理系统结构或表达技术方案。',
   '@weibaohui/skills-management': '技能市场：一个页面管理本机各类 coding agent 的技能，可一键收编进 DSH 用户库供 skill 工具调用。内置 6600+ 技能市场，并统计每个技能的注入开销。',
   '@wenaixi/dsh-superpower': '工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述中英双语可切换、每个都能单独开关。适合给日常开发加上成体系的方法约束。',
@@ -164,6 +169,8 @@ const DESCRIPTION_ZH = {
  */
 const DESCRIPTION_EN = {
   'dsh-prime-memory': 'Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.',
+  'dsh-skill-harbor': 'Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.',
+  'dsh-hyperframes': 'HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.',
   '@memef1f1y/dsh-plugin-tts': 'Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.',
   'dsh-ffmpeg': 'Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.',
   'dsh-nonead-ursim': 'UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware.',

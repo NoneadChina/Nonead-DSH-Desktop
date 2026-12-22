@@ -1,7 +1,7 @@
 diff --git a/client/client.js b/client/client.js
 --- a/client/client.js
 +++ b/client/client.js
-@@ -16186,7 +16186,7 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
+@@ -17616,7 +17616,7 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
  					return next;
  				});
  			}, []);
@@ -10,7 +10,7 @@ diff --git a/client/client.js b/client/client.js
  			const updatableNames = Object.keys(installed).filter((name) => name !== selfName && !effectiveDisabledSet.has(name) && isPluginUpdatable(name, String(installed[name]), updates[name], updatedNames));
  			const batchUpdatableNames = updatableNames.filter((name) => updates[name]?.restoreRequired !== true);
  			const ignoredUpdateSet = (0, react.useMemo)(() => new Set(ignoredUpdateNames), [ignoredUpdateNames]);
-@@ -19254,7 +19254,7 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
+@@ -20883,7 +20883,7 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
  			const heldMarketVersion = marketUpdateStatus?.heldUpdate;
  			const showMarketWait = typeof heldMarketVersion?.latest === "string" && heldMarketVersion.latest !== "" && heldMarketVersion.latest !== eligibleMarketVersion && !updatedNames.includes(selfName) && !quietUpdateSet.has(selfName);
  			const marketOffer = (() => {
@@ -22,7 +22,34 @@ diff --git a/client/client.js b/client/client.js
 diff --git a/lib/routes.js b/lib/routes.js
 --- a/lib/routes.js
 +++ b/lib/routes.js
-@@ -3150,7 +3150,7 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -23,7 +23,7 @@ import { BundleError, extractBundle, isInsideOfflineRoot, MAX_BUNDLE_BYTES } fro
+ import { settingsNamespaceState } from './settings.js';
+ import { buildEnvFromUnknown, bundleDeclaredDependencyOwners, bundleLayerTargetOwners, cleanHotDir, clearBrokenPluginState, forgetInstalled, hotMount, hotMountFailure, hotUnmount, isLiveFiber, listHotMounts, listLiveHotMounts, marketStatePath, resetHotState, MAX_BLOCKED, MAX_BLOCKED_NAME, MAX_FAVORITES, MAX_NOTE, MAX_UPDATE_EXEMPT, mountClientOnlyDeps, purgeMarketState, readMarketState, recordInstalled, recordUpdated, writeMarketState, } from './hot.js';
+ import { createGroup, deleteGroup, moveGroup, removeFromGroups, renameGroup, setGroupMembers } from './groups.js';
+-import { currentLauncherInstallAnchor, dshHostInfo, findDshInstallDir, hostBundledOptionalBundles } from './dsh-install.js';
++import { currentLauncherInstallAnchor, dshHostInfo, findDshInstallDir } from './dsh-install.js';
+ import { catalogReleaseManifest, deriveHostCompatibility, DiscoveryManifestIndex, findCompatibleVersion, githubCompatibilityRevision, manifestFacts } from './discovery-compatibility.js';
+ import { listHostVersions, previewInstalledAgainstHost } from './installed-host-preview.js';
+ import { configurePersistentLog, exportLogs, logEvent, readPersistentLog } from './log.js';
+@@ -760,13 +760,10 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+     if (marketState.channel !== undefined)
+         config.channel = marketState.channel;
+     const activeChannel = () => resolveChannel(config.channel, marketVersion());
+-    const selfBundledByHost = () => {
+-        const bundled = hostBundledOptionalBundles(dshHostInfo()?.directory ?? null);
+-        for (const name of SELF_NAMES)
+-            if (bundled.has(name))
+-                return true;
+-        return false;
+-    };
++    // Nonead Desktop bundles dshmarket as a replaceable plugin and relies on the
++    // profile-side self-update and rollback path. Keep it self-managed instead of
++    // the stock host-only update path for applications that ship the market.
++    const selfBundledByHost = () => false;
+     // The card-saved build environment (issue #336) outranks the composition,
+     // the same way a hand-picked channel does. `composedBuildEnv` is kept so
+     // clearing the card can inherit the composition again without a restart;
+@@ -3346,7 +3343,7 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
          // unreleased work.
          const channel = activeChannel();
          const installed = readInstalled(config.profile, activeProfileDir);
@@ -31,8 +58,8 @@ diff --git a/lib/routes.js b/lib/routes.js
              .filter(name => SELF_NAMES.has(name))
              .map(name => [name, channel]));
          const onlineSourceFor = new Map();
-@@ -3278,12 +3278,15 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
-         },
+@@ -3594,13 +3591,16 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+         preferences: () => readNotificationLocalState().preferences,
          check: async (force) => {
              const installed = readInstalled(config.profile, activeProfileDir);
 -            if (Object.keys(installed).length === 0)
@@ -42,13 +69,14 @@ diff --git a/lib/routes.js b/lib/routes.js
                  return { updates: {} };
              const { channelFor, onlineSourceFor, catalogNpmByRepo, releaseSources, sourceMigrationFor, lookupFailed } = await updateCheckInputs();
              const runtime = dshHostInfo();
+             const selfBundled = selfBundledByHost();
              const checked = await checkUpdates(config.profile, force, activeProfileDir, channelFor, onlineSourceFor, catalogNpmByRepo, {
                  holdYoungReleases: config.desktopHost === true, releaseSources,
 +                hostProvidedNpmVersions: new Map([['dshmarket', marketVersion()]]),
+                 ...(selfBundled ? { hostBundledSelf: { runningVersion: marketVersion() } } : {}),
                  ...(runtime?.version == null ? {} : { hostCompatibility: {
                          version: runtime.version,
-                         packages: corePackageNames(runtime.directory ?? null),
-@@ -6825,7 +6828,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -7234,7 +7234,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                              });
                              return;
                          }
@@ -58,7 +86,7 @@ diff --git a/lib/routes.js b/lib/routes.js
                          if (spec === undefined || INBOX_BUNDLES.has(name)) {
                              sendJson(response, 400, { error: 'plugin is not installed' });
                              return;
-@@ -6965,7 +6969,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -7381,7 +7382,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                          if (isReleaseTarball) {
                              const source = (await updateCheckInputs()).releaseSources.get(name);
                              if (source !== undefined) {
@@ -68,7 +96,7 @@ diff --git a/lib/routes.js b/lib/routes.js
                                  releaseUpdate = await publishedReleaseUpdate(source, name);
                                  if (releaseUpdate === null || (compatVersion !== null && releaseUpdate.version !== compatVersion)) {
                                      sendJson(response, 409, { error: '无法确认新版完整包，插件没有改动。请刷新市场后重试。 / The published complete package could not be verified. Nothing was changed; refresh the market and try again.' });
-@@ -7059,7 +7064,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -7475,7 +7477,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                          // Desktop boundary; it is what turns a silent skip into a
                          // failure with a name.
                          if (usesNpmUpdateTarget) {
@@ -78,7 +106,7 @@ diff --git a/lib/routes.js b/lib/routes.js
                              if (compatVersion !== null && orgPin !== undefined && compatVersion !== orgPin) {
                                  const cmpPin = compareVersions(compatVersion, orgPin);
                                  if (cmpPin === null || cmpPin > 0) {
-@@ -7344,7 +7350,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -7760,7 +7763,8 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                          // one needs a refresh, not a restart.
                          const wasLive = verifyActivation(config.profile, name, liveNames(), activeProfileDir, disabled.has(name)).state === 'live'
                              && hasHostHalf(config.profile, name, activeProfileDir);
@@ -88,7 +116,7 @@ diff --git a/lib/routes.js b/lib/routes.js
                          // #874: on DSH Desktop a generation-managed plugin is materialised
                          // by the host and its `dependencies` entry is suspended while pnpm
                          // runs, so the profile lockfile never records it. Read here, before
-@@ -7447,6 +7454,7 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -7863,6 +7867,7 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                          // well as after.
                          const bundlesBefore = brokenClientBundles(config.profile, activeProfileDir);
                          const manifestBefore = manifestCapture.snapshot;
@@ -96,7 +124,7 @@ diff --git a/lib/routes.js b/lib/routes.js
                          const lockfileCapture = captureProfileLockfile();
                          const previousVersionZh = beforeVersion === null ? '更新前版本未知' : `更新前版本为 v${beforeVersion}`;
                          const previousVersionEn = beforeVersion === null ? 'the previous version is unknown' : `the previous version was v${beforeVersion}`;
-@@ -8140,14 +8148,16 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
+@@ -8558,14 +8563,16 @@ export function mountMarketRoutes(host, config, commandRuntime, agentsLookup, ho
                          if (ok) {
                              const stack = readBundleStack(activeProfileDir);
                              const trial = trialValidate(activeProfileDir, stack.community, hostAnchorOption);
@@ -146,7 +174,7 @@ diff --git a/lib/update-notifications.js b/lib/update-notifications.js
 diff --git a/lib/updates.js b/lib/updates.js
 --- a/lib/updates.js
 +++ b/lib/updates.js
-@@ -878,7 +878,14 @@ catalogNpmByRepo = new Map(),
+@@ -888,7 +888,14 @@ catalogNpmByRepo = new Map(),
   */
  options = {}) {
      const activeProfileDir = profileDir(profile, explicitDir);
@@ -161,21 +189,21 @@ diff --git a/lib/updates.js b/lib/updates.js
      const lockCommits = readLockCommits(profile, activeProfileDir);
      const composed = new Set(readProfileBundles(activeProfileDir));
      const installedIdentity = JSON.stringify(Object.entries(installed).sort(([a], [b]) => a.localeCompare(b))
-@@ -888,7 +895,7 @@ options = {}) {
+@@ -898,7 +905,7 @@ options = {}) {
      // answer immediately, and a cache keyed on the profile alone would serve
      // the stable verdict for the rest of the TTL — reading as "the setting did
      // nothing".
--    const cacheKey = `${activeProfileDir}\u0000${options.holdYoungReleases === true ? 'hold' : 'any'}\u0000${selfUpdateAllowed ? 'self' : 'noself'}\u0000${[...channelFor].map(([n, c]) => `${n}:${c}`).sort().join(',')}\u0000${[...onlineSourceFor].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${[...catalogNpmByRepo].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${options.holdYoungReleases === true ? profilePolicyFingerprint(activeProfileDir) : ''}` + JSON.stringify([...(options.releaseSources ?? [])]) + installedIdentity + JSON.stringify([...lockCommits].sort())
-+    const cacheKey = `${activeProfileDir}\u0000${options.holdYoungReleases === true ? 'hold' : 'any'}\u0000${selfUpdateAllowed ? 'self' : 'noself'}\u0000${[...channelFor].map(([n, c]) => `${n}:${c}`).sort().join(',')}\u0000${[...onlineSourceFor].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${[...catalogNpmByRepo].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${options.holdYoungReleases === true ? profilePolicyFingerprint(activeProfileDir) : ''}\u0000${JSON.stringify([...hostProvidedNpmVersions])}` + JSON.stringify([...(options.releaseSources ?? [])]) + installedIdentity + JSON.stringify([...lockCommits].sort())
+-    const cacheKey = `${activeProfileDir}\u0000${options.holdYoungReleases === true ? 'hold' : 'any'}\u0000${selfUpdateAllowed ? 'self' : 'noself'}\u0000${options.hostBundledSelf?.runningVersion ?? ''}\u0000${[...channelFor].map(([n, c]) => `${n}:${c}`).sort().join(',')}\u0000${[...onlineSourceFor].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${[...catalogNpmByRepo].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${options.holdYoungReleases === true ? profilePolicyFingerprint(activeProfileDir) : ''}` + JSON.stringify([...(options.releaseSources ?? [])]) + installedIdentity + JSON.stringify([...lockCommits].sort())
++    const cacheKey = `${activeProfileDir}\u0000${options.holdYoungReleases === true ? 'hold' : 'any'}\u0000${selfUpdateAllowed ? 'self' : 'noself'}\u0000${options.hostBundledSelf?.runningVersion ?? ''}\u0000${[...channelFor].map(([n, c]) => `${n}:${c}`).sort().join(',')}\u0000${[...onlineSourceFor].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${[...catalogNpmByRepo].map(([n, s]) => `${n}:${s}`).sort().join(',')}\u0000${options.holdYoungReleases === true ? profilePolicyFingerprint(activeProfileDir) : ''}\u0000${JSON.stringify([...hostProvidedNpmVersions])}` + JSON.stringify([...(options.releaseSources ?? [])]) + installedIdentity + JSON.stringify([...lockCommits].sort())
          + JSON.stringify(options.hostCompatibility === undefined ? null : [options.hostCompatibility.version, [...options.hostCompatibility.packages].sort()]);
      if (!force && updatesCache?.key === cacheKey && Date.now() < updatesCache.recheckAt) {
          return updatesCache.data;
-@@ -897,7 +904,7 @@ options = {}) {
+@@ -907,7 +914,7 @@ options = {}) {
      const result = {};
      let nextCandidateMaturityAt = Infinity;
      await Promise.all(Object.entries(installed).map(async ([name, spec]) => {
 -        const version = readInstalledVersion(profile, name, activeProfileDir);
 +        const version = provided.get(name) ?? readInstalledVersion(profile, name, activeProfileDir);
          const normalizedSpec = spec.toLowerCase();
-         if (!selfUpdateAllowed && (name === 'dshmarket' || name === 'dsh-market')) {
-             const kind = normalizedSpec.startsWith('link:')
+         if (options.hostBundledSelf !== undefined && (name === 'dshmarket' || name === 'dsh-market')) {
+             // Bundled inside the desktop app (dsh.optionalBundles, #1439): the host

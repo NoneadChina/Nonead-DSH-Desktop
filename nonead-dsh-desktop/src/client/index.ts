@@ -11,10 +11,11 @@ import { installSidebarFooterStyles } from '../../../dsh-plugin-desktop-beta/src
 import { NextSettingsAdapter } from './settings-adapter.ts'
 import { NextDesktopSettings, NextDesktopActions } from './settings.tsx'
 import { installWindowStyles } from './styles.ts'
+import { installNextDesktopSettingsStyles } from './settings-styles.ts'
 import { registerDesktopOnboarding } from '../../../dsh-plugin-desktop-beta/src/client/onboarding.tsx'
 import { Onboarding } from '../native-ui/onboarding.tsx'
+import { createRemoteControl } from '../remote-control.ts'
 import '../../../dsh-plugin-desktop-beta/src/client/onboarding.css'
-import { installPermissionStyles } from './permission-styles.ts'
 import { DesktopSettingsLauncher } from './settings-launcher.tsx'
 import { installSettingsLauncherStyles } from './settings-launcher-styles.ts'
 import { desktopDirectoryPicker, registerDesktopDirectoryPicker } from './directory-picker.ts'
@@ -28,7 +29,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
   }
 }
 
-export const inject = ['slots', 'layout', 'locale']
+export const inject = ['slots', 'layout', 'locale', 'remote', 'remote.pluginManager']
 
 export function apply(ctx: Context): void {
   ctx.effect(() => ctx.locale.register('nonead-dsh-desktop', {
@@ -42,20 +43,18 @@ export function apply(ctx: Context): void {
     pt: { settings: 'Configurações da área de trabalho', settingsTrigger: 'Configurações', language: 'pt', safeMode: 'Modo de segurança', safeModeDetail: 'Você está usando um ambiente temporário. Sair do Modo de segurança e reiniciar retorna ao Perfil original e remove os dados temporários.', dismiss: 'Dispensar aviso', recovery: 'Abrir o assistente de recuperação' },
   }), 'Next settings and recovery labels')
   ctx.effect(() => installDesktopSettingsStyles('nonead-dsh-desktop'), 'Shared Desktop settings styles')
-  ctx.effect(installPermissionStyles, 'Permission dialog styles')
   // The Desktop window adds workspaces through the system folder dialog like upstream
   // Desktop, whatever directory flow the Host mounted; ordinary browsers have no bridge.
   const directoryPicker = desktopDirectoryPicker()
   if (directoryPicker) registerDesktopDirectoryPicker(ctx, directoryPicker)
+  const remoteControl = createRemoteControl(ctx.remote.pluginManager)
   registerDesktopOnboarding(ctx, (snapshot, locale, finish, renderNavigation) => createElement(Onboarding, {
     embedded: true,
     renderNavigation,
+    remoteControl,
     locale,
     state: {
       selected: snapshot.profile,
-      features: {
-        remoteControl: snapshot.input.aaEnabled ?? false,
-      },
     },
     bridge: {
       command: async command => {
@@ -66,19 +65,12 @@ export function apply(ctx: Context): void {
         }
         if (command.type !== 'onboarding-complete') throw new Error('Unexpected onboarding command')
         const { appVersion: _version, profileName: _profile, platform: _platform, ...selection } = snapshot.input
-        await finish(snapshot.profile, {
-          ...selection,
-          aaEnabled: command.features.remoteControl,
-        })
+        await finish(snapshot.profile, selection)
       },
     },
   }))
   if (window.desktopNext) {
-    const permissions = window.desktopNext.permissions
-    if (permissions) ctx.effect(() => {
-      const dispose = ctx.reflect.provide('desktopPermissions', permissions)
-      return () => { void dispose() }
-    }, 'Native Desktop permissions')
+    ctx.effect(installNextDesktopSettingsStyles, 'Next Desktop settings appearance')
     ctx.effect(installSidebarFooterStyles, 'Shared Desktop sidebar footer layout')
     ctx.effect(installSettingsLauncherStyles, 'Direct settings trigger styles')
     // Upstream's account launcher turns the sidebar settings seat into a menu whose first item is
@@ -90,15 +82,18 @@ export function apply(ctx: Context): void {
     const adapter = new NextSettingsAdapter(window.desktopNext)
     const t = ctx.locale.bind('nonead-dsh-desktop')
     // The shared settings shell maps the legacy section ID to our display icon.
+    // Register at the largest safe order so third-party sections (even ones that
+    // ask for a larger order than the built-in pages) still sort above Desktop,
+    // pinning this entry to the bottom of the settings navigation.
     ctx.slots.inject('settings.section', () => ctx.slots.register({
-      name: 'settings.section', id: 'desktop', order: 100, locale: 'nonead-dsh-desktop', label: () => t('settings'),
+      name: 'settings.section', id: 'desktop', order: Number.MAX_SAFE_INTEGER, locale: 'nonead-dsh-desktop', label: () => t('settings'),
       inject: () => ({ adapter }),
     }, DesktopSettings))
     ctx.slots.inject('settings.action', () => ctx.slots.register({
       name: 'settings.action', id: 'desktop-native-actions', order: 1, locale: 'nonead-dsh-desktop', inject: () => ({ adapter }),
     }, SettingsActions))
     ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-      name: 'shell.overlay', id: 'nonead-dsh-desktop-settings-requests', order: 90, locale: 'nonead-dsh-desktop',
+      name: 'shell.overlay', id: 'nonead-dsh-desktop-settings-requests', order: 90,
     }, SettingsRequests))
     ctx.slots.inject('shell.overlay', () => ctx.slots.register({
       name: 'shell.overlay', id: 'nonead-dsh-desktop-safe-mode', order: 100, locale: 'nonead-dsh-desktop',

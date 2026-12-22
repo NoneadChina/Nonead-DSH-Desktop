@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 3.0.7 — 2026-12-22
+
+A release focused on first-run setup, remote control and the completion page:
+
+- First-run wizard: now a six-step flow — Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode. Every step has an illustration and clearer copy. The complete interface is localized into Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese and follows the installer language; long translations no longer overlap Continue and Back.
+- Remote control: a dedicated wizard page. Fresh Profiles leave the optional `@agents-anywhere/dsh-agent-bridge` plugin (which contains the AA 3.0 connector) disabled by default. Turning on its switch in the wizard, or later on the official Plugins page, enables it as an ordinary optional plugin and requires Agents Anywhere 3.0.0 or later; turning the switch off disables it too. Profiles that had enabled the legacy `@agents-anywhere/dsh-bridge-next` migrate to the new bridge with enabled state preserved; other existing Profiles are not force-enabled. Desktop settings still has no separate remote-control section.
+- Bundled plugins: the installer now carries 27 plugins. Added `dsh-genui` 0.3.6, `dsh-hyperframes` 0.15.0 and `dsh-skill-harbor` 0.9.101; removed `@michengai/dsh-skills-manager`; updated the task board, agency agents, engineering skills, configuration manager, context insight, MCP connector and tiered memory plugins. The Bundled plugins page installs them in place with real progress and localized per-plugin descriptions. Skip installs nothing and goes straight to Recovery mode; the hint beside it tells users who prefer to choose plugins themselves to click Skip and use the Plugin market.
+- Completion page and desktop settings: finishing or skipping setup shows the redesigned “Desktop setup complete” page. It keeps the Visit NONEAD, Start exploring and DeepSeek API key guidance, and adds a two-tab carousel below for Collaboration flow and Tips. Flow advances every 8 seconds and Tips every 10 seconds; hover pauses it, tabs and pause/play are manual, and reduced-motion mode disables autoplay and animation. Desktop settings uses more consistent rounded cards and controls and fixes the repeated transition when switching languages.
+- Installers and docs: Windows x64 and ARM64 installers were rebuilt as 3.0.7 on DSH `0.3.0-rc.4`. The installer language continues to propagate into the desktop UI. Startup now clears old front-end caches and sends no-cache responses so upgrades do not keep the previous interface. READMEs, user manuals, the user guide and release notes in all nine languages were updated for this release.
+
 ## 3.0.5 — 2026-12-18
 
 A kernel follow-up release, bringing the desktop shell and bundled components to rc.4:

@@ -11,13 +11,11 @@ const shellFields = { macosMaterial: 'macosMaterial', windowsMaterial: 'windowsM
 const notificationFields = { enabled: 'notifications', notifyOnTurnCompletion: 'turnCompleted', notifyOnTurnFailure: 'turnFailed', notifyOnJobCompletion: 'jobCompleted', notifyOnJobFailure: 'jobFailed', notifyOnScheduleCompletion: 'scheduleCompleted', notifyOnScheduleFailure: 'scheduleFailed' } as const
 
 export function projectSettings(state: DesktopState, links: DesktopBrowserLinks = { localUrl: null, lanUrls: [] }): DesktopSettingsView {
-  const enabled = !state.safeMode && state.phase === 'ready'
   const lan = state.lan
   const lanUrls = links.lanUrls
   return {
     current: state.selected,
     profiles: state.profiles.map(name => ({ name, exists: true, webCapable: !state.unavailableProfiles.includes(name), selectable: !state.unavailableProfiles.includes(name), deletable: name !== state.selected && name !== DEFAULT_PROFILE })),
-    aa: { requested: state.features.remoteControl, effective: enabled && state.features.remoteControl },
     market: { requested: 'disabled', effective: 'disabled', legacyDefaulted: false },
     web: { localUrl: links.localUrl ?? '', lanUrls, lanState: lan?.state ?? 'inactive', lanError: lan?.errorCode ?? null, lanCaFingerprint: lan?.caFingerprint ?? null,
       lanCaUrls: lanUrls.map(value => new URL('/.well-known/dsh-desktop-ca.crt', value).href) },

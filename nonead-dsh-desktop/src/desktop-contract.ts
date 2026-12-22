@@ -1,7 +1,5 @@
 /** General renderer state omits credentials; browser login links use a separate native operation. */
-import type { Features, OnboardingChoices } from './profiles.ts'
 import type { DesktopLanHttpsRuntimeSnapshot } from './lan-https-runtime.ts'
-import type { DesktopPermissions } from './permissions.ts'
 import type { DesktopDeepLink } from './deep-link.ts'
 import type { BundledPlugin } from './preinstall-plugins.ts'
 
@@ -12,7 +10,7 @@ export type DesktopNotification =
   | { outcome: 'turn-failed' }
   | { outcome: 'schedule-completed' | 'schedule-failed' }
 export type NotificationOutcome = DesktopNotification['outcome']
-export type DesktopSettingsPage = 'general' | 'permissions'
+export type DesktopSettingsPage = 'general'
 /** Startup stages shared with the recovery assistant's labels. */
 export type DesktopFailureStage =
   | 'electron-ready' | 'shell-environment' | 'runtime-bootstrap' | 'profile-selection'
@@ -60,7 +58,6 @@ export interface DesktopState {
   selected: string
   profiles: string[]
   unavailableProfiles: string[]
-  features: Features
   preferences: DesktopPreferences
   phase: 'starting' | 'ready' | 'error' | 'recovery'
   busy: boolean
@@ -110,15 +107,14 @@ export interface DesktopBrowserLinks {
 export type DesktopCommand =
   | { type: 'check-updates' | 'download-update' | 'install-update' | 'retry-install-update' | 'skip-update' | 'clear-skipped-update' }
   | { type: 'recovery-action'; action: string; id?: string }
-  | ({ type: 'onboarding-complete'; profile: string } & OnboardingChoices)
+  | { type: 'onboarding-complete'; profile: string }
   | { type: 'onboarding-skip'; profile: string }
   | { type: 'onboarding-install-bundled'; profile: string }
   | { type: 'onboarding-skip-bundled'; profile: string }
   | { type: 'open-browser-url' | 'copy-browser-url'; url: string }
   | { type: 'create' | 'switch' | 'delete'; name: string }
-  | { type: 'features'; features: Features }
   | { type: 'preferences'; preferences: DesktopPreferences }
-  | { type: 'controls'; page?: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' | 'permissions' }
+  | { type: 'controls'; page?: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' }
   | { type: 'restart-app' | 'restart-recovery' | 'restart-onboarding' | 'close-controls' }
   | { type: 'set-open-at-login'; enabled: boolean }
   | { type: 'restart' | 'recover' | 'safe-mode' | 'normal-mode' | 'rollback' | 'repair-global'
@@ -126,7 +122,6 @@ export type DesktopCommand =
     | 'diagnostics' | 'open-browser' | 'open-lan' | 'copy-browser' | 'copy-lan' | 'export-ca' | 'quit' }
 
 export interface DesktopBridge {
-  readonly permissions?: DesktopPermissions
   /** Native menu/Host requests, delivered only to the main app. */
   onOpenSettings?(listener: (page: DesktopSettingsPage) => void): () => void
   /** `dsh-desktop://` links forwarded after the window was focused. */

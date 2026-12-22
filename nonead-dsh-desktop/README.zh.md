@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-基于固定版本上游 DeepSeek Harness **0.3.0-rc.4** 构建的独立实验包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.3.0-rc.4/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、Agents Anywhere 手机远控、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
+基于固定版本上游 DeepSeek Harness **0.3.0-rc.4** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.3.0-rc.4/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
 
 包名为 `nonead-dsh-desktop`，产品名为 **Nonead DSH Desktop**，应用 id 为 `ai.deepseek.dsh.desktop`。早期版本以 `dsh-desktop-next`／`DSH NEXT` 发布同一个壳，本文仍沿用简称 **Next**。改名覆盖产品名、包名与目录名、`nonead-dsh-desktop:*` IPC 通道、临时目录前缀、`DSH_NONEAD_*` 环境变量前缀，以及日志与数据文件名。`src/legacy-names.ts` 让存量安装跨过改名继续可用：每个读取点先找新文件名，找不到再回退一次旧名；在拥有该文件的写入方以新名保存之前，不做任何隐式改写。
 
@@ -49,20 +49,20 @@ Next 的 macOS 打包与 Stable、Beta 一样，直接使用分层 `.icon` 源�
 
 ## 使用
 
-在官方主界面中打开 **设置 → 桌面设置**。托盘的 **设置…** 和 `CmdOrCtrl+,` 会唤起主窗口，打开同一个官方设置弹窗，不再创建独立设置窗口。恢复和 Profile 工具保留现有窗口。Host 启动失败时，设置快捷入口会打开恢复助手。切换 Profile 会先保存选择，等待原 Host 退出后完整重启应用；更改端口仅重启 Host，两者都会中断当前任务。浏览器和局域网访问开关即时生效，无需重启。
+在官方主界面中打开 **设置 → 桌面设置**。「桌面设置」始终固定在官方设置左侧菜单最底部。内容页采用跟随明暗主题的圆角卡片布局：顶部标题区、Profile 管理、窗口外观与原生材质、浏览器和局域网访问、桌面通知、应用更新、启动、后台运行与桌面工具。托盘的 **设置…** 和 `CmdOrCtrl+,` 会唤起主窗口并打开同一个官方设置弹窗，不创建独立设置窗口。恢复和 Profile 工具保留现有窗口。Host 启动失败时，设置快捷入口会打开恢复助手。切换 Profile 会先保存选择，等待原 Host 退出后完整重启应用；更改端口仅重启 Host，两者都会中断当前任务。浏览器和局域网访问开关即时生效，无需重启。
 
-- **托盘与后台运行：** 沿用原桌面版的常用项顺序：打开主窗口、重新加载界面、打开 DSH 终端、导出诊断、进入／退出安全模式、Profile 选择与新建。另保留桌面设置和恢复助手入口；原生菜单跟随应用内语言。开启后台运行且托盘可用时，关闭主窗口不会停止 Host 和手机远控（Agents Anywhere）；明确退出或重启应用时，先隐藏已有窗口，再等待 HTTPS 入口与 Host 清理完成，最后退出或重新启动应用；仅重启 Host 时保留主窗口。系统托盘不可用时，关闭主窗口会退出应用，避免留下无法重新打开的进程。
+- **托盘与后台运行：** 沿用原桌面的常用项顺序：打开主窗口、重新加载界面、打开 DSH 终端、导出诊断、进入／退出安全模式、Profile 选择与新建。另保留桌面设置和恢复助手入口；原生菜单跟随应用内语言。开启后台运行且托盘可用时，关闭主窗口不会停止 Host；如果用户启用了 AA3 插件，它可能作为普通插件独立维持连接。明确退出或重启应用时，先隐藏已有窗口，再等待 HTTPS 入口与 Host 清理完成，最后退出或重新启动应用；仅重启 Host 时保留主窗口。系统托盘不可用时，关闭主窗口将退出应用，不留下无法重新打开的进程。
 - **侧边栏浏览器：** 桌面应用复用官方浏览器工具栏，由隔离的 Electron `WebContentsView` 承载网页。GitHub 等禁止 iframe 嵌入的网站按顶层页面加载，保留 CSP 与 `X-Frame-Options`。前进、后退与地址栏跟随真实导航。视图跟随分栏尺寸和缩放，避让调整宽度的拖动区域，在弹窗或其他分栏遮挡时隐藏，并随标签关闭或渲染器退出而释放。每个标签使用临时会话，不含应用 preload、应用 Cookie、Node 接口、下载或自动授权。普通 Web 客户端继续使用官方 iframe。
-- **桌面设置：** 后台运行、macOS 透明材质、本机和局域网访问、日志级别，以及用户回合完成／失败时的独立通知开关。后台任务不发送通知。沿用原桌面版的分组卡片、Profile 选择和通知开关；开关与材质即时保存。官方设置顶部提供终端和重启菜单，包含重新加载界面、重启应用和重启到恢复模式。与原桌面版保持一致，Windows 不提供材质选项，始终使用不透明窗口；旧的 Acrylic 或 Mica 偏好按关闭读取。通知还需系统授权，仅在主窗口未聚焦时显示。成功通知以本轮用户消息为标题、AI 最后一条可见回复为正文，过长内容会截断；失败通知显示通用状态，子代理和自动回合不发送通知。
+- **桌面设置：** 可管理后台运行、macOS 透明材质、本机和局域网访问、日志级别、应用更新，以及用户回合完成／失败时的独立通知开关。后台任务不发送通知。开关与材质即时保存。Next 的内容页用限定作用域的明暗主题卡片重做共享桌面设置组件的外观，不影响其他版本。官方设置顶部提供终端和重启菜单，包括重新加载界面、重启应用和重启到恢复模式。Windows 不提供材质选项，始终使用不透明窗口；旧 Acrylic 或 Mica 偏好按关闭读取。通知还需系统授权，仅在主窗口未聚焦时显示。成功通知以本轮用户消息为标题、最终可见助手回复为正文，并限制预览长度；失败通知使用通用状态，子代理和自动化回合不通知。
 - **Profile：** 首次启动和隔离的安全模式默认使用 `desktop`。已有的选择继续保留，包括此前名为 `default` 的 Profile；不会重命名或覆盖已有目录。支持新建、切换、打开目录或移除未使用的 Profile。托盘的新建入口直接聚焦名称，创建后可切换；损坏的清单或缺少 Next bundle 的 Profile 标为不可用，切换当前 Profile 不会重复重启。移除操作将文件移入恢复备份目录，当前 Profile 和 `desktop` 不可移除。Profile 分别保存插件依赖、激活列表和补丁；会话、设置和凭据仍按上游规则在同一个 Next home 内共享，不提供账号或数据隔离。
-- **首次引导：** 先按桌面端自己的 Profile 完成记录或主动重新打开请求判断是否显示桌面设置。无需显示、完成或跳过后，固定版本上游的官方账号引导再按账号、API Key 和官方进度独立判断是否显示；两者不代替对方完成或重置记录。六步引导嵌入官方容器并沿用官方主题：欢迎、插件市场、远程控制、Computer Use、预装插件、恢复说明。远程控制页提供「启用远程控制」开关（默认关闭，完成后在侧边栏的“远程控制”中登录并配对），欢迎页使用 Nonead DSH Desktop 品牌插图，远程控制页保留设备插图，其余页面为介绍；预装插件页就地安装全部随包插件，展示安装进度与本地化的逐插件介绍，跳过则直接进入恢复模式且不安装；不再于 Host 启动前打开独立欢迎窗口。返回上一页；完成时保存远程控制与 Computer Use 选择并重启 Host；跳过保留原配置。未完成的引导下次继续，已完成的 Profile 不自动重复，安全模式和恢复模式绕过桌面引导。“桌面设置 → 桌面工具 → 设置向导”可确认重启并带入当前配置。由于固定版本上游没有公开第三方引导扩展接口，兼容补丁为官方页面增加续接槽。
-- **插件市场：** Community Market 与 dshmarket 仍是已安装的可选 bundle，统一由官方**插件**页管理；桌面端不再提供市场切换，也不再隐藏它们各自的插件卡片。社区市场保留侧边栏入口；dshmarket 保留**设置 → 插件市场**入口。旧 `nonead-dsh-desktop.features.json` 仅作为远程控制选择的只读兼容保留，市场字段不再读取。
-- **手机远控：** 桌面设置的**远程控制**分组与首次引导第 3 页提供 `@agents-anywhere/dsh-bridge-next` 的启用开关（默认关闭）。启用后侧边栏设置上方出现**远程控制**入口，在其中登录并配对，切换需要重启工作环境。AA 使用默认状态目录（`~/.agents-anywhere/dsh-bridge-next`），与 Stable/Beta 及其他 Next Profile 共享登录、设备绑定和 Connector 设置。启用状态按 Profile 保存；切换 Profile 会停止旧 Host 和其中的远控连接。旧版 Next 生成的逐 Profile 状态目录覆盖会在下次 Host 启动时移除。原状态目录保留，不自动合并凭据；只在旧隔离目录中登录过的用户可能需要重新登录。多个版本同时运行时，仍受 AA 的共享状态所有权检查约束。
+- **首次引导：** 先按桌面端自己的 Profile 完成记录或主动重新打开请求判断是否显示桌面设置。无需显示、完成或跳过后，固定版本上游的官方账号引导再按账号、API Key 和官方进度独立判断是否显示；两者不代替对方完成或重置记录。六页引导嵌入官方容器并沿用官方主题：欢迎、插件市场、自动电脑操作、预装插件、远程控制、恢复模式。每页配有插图和更清晰的说明；界面文案覆盖中、英、日、西、法、德、俄、葡八种语言并跟随安装器语言，布局在长翻译下也保持「下一步／上一步」不重叠。自动电脑操作页介绍内核自带能力；预装插件页在向导内原地安装随包插件，显示真实进度与逐插件本地化介绍，底部提示想自行安装的用户点击「跳过」后前往插件市场。点击「跳过」不会安装并直接进入恢复模式；在恢复模式页点完成后才结束 Desktop 设置并启动 Host。远程控制页见下条。没有单独的 Host 前欢迎窗口；返回回到上一页。中断后可继续，完成的 Profile 不会自动重复，安全模式与恢复模式绕过桌面引导。**桌面设置 → 桌面工具 → 设置向导** 可在确认重启后重新打开。兼容补丁新增了延续槽位，因为固定版本上游未发布第三方 onboarding 扩展 API。
+- **插件市场：** Community Market 与 dshmarket 仍是随包可选 bundle，统一由官方**插件**页管理；桌面端不提供市场切换，也不隐藏它们各自的插件卡片。社区市场保留侧边栏入口；dshmarket 保留**设置 → 插件市场**入口。旧桌面版遗留的 `nonead-dsh-desktop.features.json` 不再作为功能开关真源读取，并会在 Agents Anywhere 迁移时移除。
+- **Agents Anywhere 3.0 连接：** 随包的可选 `@agents-anywhere/dsh-agent-bridge` 1.2.1（内置 AA 3.0 连接器）是普通可选 bundle。全新 Profile 的 `dsh.profile.bundles` 默认不包含它，因此初始为停用状态。可在首次引导的「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上）；开关与之后的启停都通过官方插件管理器操作这个普通插件，关闭开关会一并停用插件。启用后可继续在官方插件页或连接器自己的界面管理，连接或断开时可能需要按插件要求重启工作环境。旧 Profile 不会被强制启用：曾启用已退役 `@agents-anywhere/dsh-bridge-next` 的 Profile 会在恢复备份后迁移到 AA3 bundle，并保留启用状态；旧 overlay 和功能开关文件会被移除。AA3 保留自己的连接器状态与配置，不合并退役桥的旧状态。桌面壳仍不提供独立的远程控制设置页或栏目；向导的远程控制页是桌面端唯一提供的开关，实际启停委托官方插件管理器。
 - **桌面工具：** 打开数据、Profile 和日志目录，刷新界面，打开开发者工具，导出诊断，以及打开 macOS/Windows 终端。终端提供当前安装的 `dsh`、`pnpm` 和基于 Electron 的 `node`；应用处于安全模式时，终端仍选择原 Profile。
 
-官方**插件**页只显示普通插件卡片；桌面端不再在其上方添加市场或远程控制控件，也不再隐藏市场 bundle。dshmarket 自己的插件停用逻辑保持原样。Agents Anywhere 桥的开关位于桌面设置的「远程控制」分组与首次引导的远程控制页，选择写入 Profile 的 `dsh.profile.bundles`。旧版本写入的 Profile 清单若包含旧桌面功能字段，会在加载时整理：市场字段忽略，远程控制选择迁移到 `dsh.profile.bundles`。
+官方**插件**页显示普通插件卡片；桌面端不在其上方添加市场控件，也不隐藏市场 bundle。首次引导的「远程控制」页以普通可选插件的方式、通过官方插件管理器启停 Agents Anywhere 桥，启用状态记录在 Profile 的 `dsh.profile.bundles` 中。dshmarket 自身的插件停用行为不变。更早桌面版本写入的市场字段或功能标志会被忽略。
 
-侧边栏扩展入口复用原桌面的底部布局：多个入口纵向排列在设置上方，数量较多时在限定高度内滚动，保留工作区列表空间。
+侧边栏扩展入口继续遵循官方设置与插件扩展的排序规则。Next 以最大安全整数注册桌面设置 section，确保它稳定排在所有内置及第三方设置 section 之后。
 
 **自动化任务**位于官方“插件”分组，沿用上游插图、实验性标记、原生启用开关和组件详情。它是可选插件，默认关闭。Next 保留现有的 Schedule 选择及其旧版 Profile 迁移，不另设独立的“定时任务”卡片。
 
@@ -74,33 +74,11 @@ Next 的 macOS 打包与 Stable、Beta 一样，直接使用分层 `.icon` 源�
 
 ### 原生权限与 Computer Use
 
-Computer Use 旁的齿轮，以及**设置 → 桌面设置 → 授权设置**，都使用应用内授权弹窗，复用官方 Modal、Button 和 StateDot 组件。弹窗显示屏幕录制、macOS 辅助功能和麦克风的权限状态。打开弹窗时只查询权限；用户点击按钮后才请求系统授权或打开对应的系统隐私设置。macOS 系统设置中的权限变更可能需要重启应用。macOS 对屏幕录制和辅助功能没有“尚未询问”状态：两者在授权出现前都显示为未授权并保持可请求，屏幕录制的请求就是首次截屏尝试触发的系统弹窗；弹窗会说明开启屏幕录制后 macOS 会要求重新打开应用，以及系统设置中仍显示开启的辅助功能条目属于更早一次构建的签名，需要移除后重新添加。Windows 麦克风限制提供隐私设置入口；平台不支持的状态查询返回 `unknown`，不假定已经授权。
+桌面端新增的应用内授权弹窗、系统权限设置栏目、独立权限设置按钮及 `desktopPermissions` Cordis 服务均已移除。Computer Use 仍是内核提供的可选 bundle，其 provider 通过自己的 `check_permissions` 流程报告权限状态。系统授权与实际捕获由运行时 provider 和操作系统控制，请按 Computer Use 显示的系统提示操作，并在系统设置中授予所需权限；Next 不代填、不推断授权结果。
 
-Next 向原生客户端插件和 Host 插件提供 Cordis 服务 `desktopPermissions`。从 `nonead-dsh-desktop/permissions` 导入类型，并注入 `desktopPermissions`；普通浏览器客户端没有此服务。方法为 `query(permission)`、`request(permission)` 和 `openSettings(permission)`，权限名称包括 `microphone`、`screen`、`accessibility`。结果包含 `status`、`canRequest` 和 `canOpenSettings`。
+- Computer Use 由内核以可选 bundle `@deepseek-ai/dsh-cua-bundle` 提供，桌面端不再自带 provider，**默认停用**。在**插件 → 实验性插件 → Computer Use** 中开启。选择记录在 Profile 的 `dsh.profile.bundles` 列表中——与插件市场及其他可选 bundle 共用同一字段——因此开或关都不会改写用户的 `cordis.patch.yml`。Windows 上该 bundle 注册内置的 C# provider，不下载任何内容；macOS 上加载应用内置的已签名 helper。
 
-```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from 'nonead-dsh-desktop/permissions'
-
-export const inject = ['desktopPermissions']
-
-// 从原生客户端插件的“录音”按钮中直接调用。
-export async function record(ctx: Context) {
-  const state = await ctx.desktopPermissions.request('microphone')
-  if (state.status === 'denied' || state.status === 'restricted') return
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-  // 将流交给录音器；结束录音时停止所有 track。
-  return stream
-}
-```
-
-客户端请求必须由当前前台窗口中的用户操作触发。Host 请求不能模拟用户点击：它会在主窗口显示授权弹窗，并返回当前系统状态，插件应在用户授权后重新查询。在前端挂载前发出的原生设置请求会保留，待界面就绪后交付。Host IPC 关联请求与响应，设置超时，并在卸载时拒绝尚未完成的请求。每次查询都会重新读取系统状态。
-
-屏幕共享应在用户点击“共享”时直接调用 `navigator.mediaDevices.getDisplayMedia({ video: true, audio: false })`。macOS 15 及以上使用 Electron 的系统选择器，其余系统使用原生菜单选择来源，不自动选择屏幕。系统选择器的单次共享授权可能不同于全局屏幕录制权限。权限服务本身不录制媒体，屏幕共享也不授予电脑输入控制能力。打包 Next 时保留产品自己的 `NSMicrophoneUsageDescription`，主应用和 Helper 签名直接使用固定上游 checkout 中的 `apps/desktop/scripts/macos-entitlements.plist`。语音输入通过 `getUserMedia` 触发 Chromium/macOS 的录音授权，语音插件旁不再提供额外权限按钮。
-
-Computer Use 由内核以可选 bundle `@deepseek-ai/dsh-cua-bundle` 提供，桌面端不再自带 provider，**默认停用**。在**插件 → 实验性插件 → Computer Use** 中开启。选择记录在 Profile 的 `dsh.profile.bundles` 列表中——与远程控制、插件市场是同一个字段——因此开或关都不会改写用户的 `cordis.patch.yml`。Windows 上该 bundle 注册内置的 C# provider，无需下载；macOS 上加载随包签名的 helper。
-
-共享的 `computer-use` 注册服务属于该 bundle，桌面端不会再挂第二个 provider，注册表不会被注册两次。操作和截图沿用现有对话工具卡片及图片附件；理解截图需要模型路由声明支持图片输入。权限状态由 provider 自己的 `check_permissions` 报告：存在 `desktopPermissions` 时经桌面服务查询，`prompt: true` 为缺失权限打开弹窗，随后以 `prompt: false` 做只读复核。不根据桌面返回值假定授权成功；没有桌面服务时保留上游行为。
+共享的 `computer-use` 注册服务属于该 bundle，桌面端不会再挂第二个 provider，注册表不会被注册两次。操作和截图沿用现有对话工具卡片及图片附件；理解截图需要模型路由声明支持图片输入。权限状态由 provider 自己的 `check_permissions` 报告；桌面端已不再提供 `desktopPermissions` 服务，因此沿用上游行为。不根据桌面返回值推断授权结果，系统授权与真实电脑操作仍需人工验收。
 
 因此桌面端不再携带 Computer Use 驱动、`@trycua/*` 平台包及其版本限定 Yarn 补丁，打包时也不再把原生驱动解包到 `app.asar` 旁。原生系统授权和实际电脑操作仍需手动验收。
 
@@ -111,7 +89,7 @@ Computer Use 由内核以可选 bundle `@deepseek-ai/dsh-cua-bundle` 提供，�
 启动时打开的恢复助手按系统首选语言的顺序选择受支持的中文或英文，无需等待 Host 加载语言设置。主界面可用后，原生控件继续跟随设置中选择的语言。
 
 - **安全模式：** 使用独立的临时 home 和随应用提供的 bundle 启动官方界面，不载入原有凭据，关闭浏览器访问并停用桌面通知。原始数据与配置保持不变。退出安全模式后返回原 Profile，并移除临时环境；在临时环境中创建的内容不会保留。
-- **修复 Profile：** 先备份清单、Profile 补丁和遗留的功能开关文件，再恢复内置 bundle、停用第三方插件并把远程控制恢复为关闭。损坏的 `package.json` 也可以修复。已安装的插件文件、共享会话和凭据会保留。
+- **修复 Profile：** 先备份清单、Profile 补丁与可能存在的旧功能开关文件，再用全新 Profile 的内置集合（不含可选的 AA3 桥）重建 `dsh.profile.bundles`，并把 Profile 补丁重置为空列表；已完成的引导元数据保留。损坏的 `package.json` 也可以修复。已安装的插件文件、共享会话和凭据会保留；损坏清单中的第三方启用记录不会恢复。若修复前启用了可选的 Agents Anywhere 桥，修复后需在向导或官方插件页重新显式启用。
 - **回滚 Profile：** 先备份当前文件、校验备份摘要，再恢复最近一次成功启动 Host 时的配置。范围为 `package.json`、`cordis.patch.yml` 和遗留的功能开关文件，不包含已安装插件的版本或共享数据。
 - **全局补丁修复：** 单独备份并停用 home 级 `cordis.patch.yml`，会影响所有 Next Profile。修复 Profile 不会自动改动全局补丁。
 

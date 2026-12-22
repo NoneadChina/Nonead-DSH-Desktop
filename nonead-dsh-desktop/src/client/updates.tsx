@@ -22,7 +22,8 @@ export function NextUpdateSettings({ state, language, run }: { state: DesktopSta
   return <section className="dshDesktopSettingsGroup" data-next-updates>
     <h3>{t('应用更新', 'App updates')}</h3>
     <p className="dshDesktopSettingsHint">Nonead DSH Desktop · {state.version}</p>
-    <p role={update.phase === 'error' ? 'alert' : 'status'}>{updateLabel(update, language)}</p>
+    {/* Idle repeats the action button's own label; keep the status line for phases that report something. */}
+    {update.phase !== 'idle' && <p role={update.phase === 'error' ? 'alert' : 'status'}>{updateLabel(update, language)}</p>}
     {/* The bar belongs to the progress label directly above it: the release notes that follow are
         long, scrollable content, so putting the bar after them hides it below the fold while a
         download is running. */}

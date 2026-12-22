@@ -36,10 +36,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">Von der Installation bis zum Alltag: in einem Handbuch erklärt, wie es benutzt wird, wo die Funktionen liegen und was bei Problemen zu tun ist.</p>
         <div class="cover-meta">
-          Für Version 3.0.5 (DSH-Laufzeit 0.3.0-rc.4)<br>
+          Für Version 3.0.7 (DSH-Laufzeit 0.3.0-rc.4)<br>
           Unterstützt Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Ein Produkt von NONEAD · Dezember 2026<br>
-          Enthält 25 ausgewählte Plugins · Installation nach Bedarf im ersten Einrichtungsassistenten (siehe Abschnitt 9)
+          Enthält 27 ausgewählte Plugins · Installation nach Bedarf im ersten Einrichtungsassistenten (siehe Abschnitt 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">3.0.5 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.7 · DSH 0.3.0-rc.4</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop – Benutzerhandbuch</h1>
       <p class="lede lead">Dies ist ein Handbuch für normale Anwender. Es setzt keine Programmierkenntnisse voraus und verlangt keine vorab installierten Werkzeuge wie Node.js oder pnpm – die gesamte Laufzeitumgebung steckt bereits im Installationspaket, nach dem Installieren kann es sofort verwendet werden.</p>
       <div class="meta">
-        <div><strong>Für Version</strong>: 3.0.5 (DSH-Laufzeit 0.3.0-rc.4) · Dezember 2026</div>
+        <div><strong>Für Version</strong>: 3.0.7 (DSH-Laufzeit 0.3.0-rc.4) · Dezember 2026</div>
         <div><strong>Zielgruppe</strong>: Anwender, die dieses Produkt zum ersten Mal verwenden; der Reihe nach lesen oder direkt zu dem Abschnitt springen, den Sie brauchen</div>
       </div>
     </section>
@@ -86,7 +86,7 @@
       <ul>
         <li><strong>1 · Was ist das</strong> – drei Schichten; im Alltag berühren Sie nur die oberste.</li>
         <li><strong>2 · Installation</strong> – welches Paket für welche Plattform, und wie es installiert wird.</li>
-        <li><strong>3 · Der erste Start</strong> – der Assistent in sechs Schritten und „Schließen ist nicht Beenden“.</li>
+        <li><strong>3 · Der erste Start</strong> – der Assistent in sechs Schritten, das Abschluss-Karussell und „Schließen ist nicht Beenden“.</li>
         <li><strong>4 · Die Hauptoberfläche</strong> – was die vier Bereiche jeweils steuern.</li>
         <li><strong>5 · Die erste Unterhaltung</strong> – wie Sie Ihre Anforderung klar formulieren.</li>
         <li><strong>6 · Das Tray-Menü</strong> – hier liegen alle systemweiten Zugänge.</li>
@@ -160,24 +160,20 @@
 
     <section class="flow-block">
       <h2>3. Der erste Start</h2>
-      <p>Beim ersten Start wird automatisch eine Standardkonfiguration angelegt (ein Profil namens <code>desktop</code>) und der Oberflächendienst lokal gestartet. Zuerst erscheint ein Assistent mit sechs Schritten: Begrüßung, Plugin-Markt, Fernsteuerung, Computersteuerung, vorinstallierte Plugins und Wiederherstellung. Die Seite „Fernsteuerung“ bietet einen Schalter zum Aktivieren der Fernsteuerung; die Seite „Vorinstallierte Plugins“ installiert die 25 mitgelieferten Plugins mit Fortschritt und Vorstellung jedes Plugins, und „Überspringen“ führt ohne Installation zur Wiederherstellung. Beim Abschluss wird außerdem das Seitenleisten-Layout unter „Einstellungen → Kosten → Anzeige“ auf „Symbole“ gesetzt, 13 experimentelle Plugins und Computersteuerung werden standardmäßig aktiviert und dshmarket wird als Standardmarkt eingerichtet; all das lässt sich später ändern.</p>
-
+      <p>Beim ersten Start eines noch nicht initialisierten Profiles zeigt der Desktop zuerst seinen Einrichtungsassistenten mit sechs Schritten; erst nach Abschluss oder Überspringen wird das Standardprofil vorbereitet und Host sowie die offizielle DSH-Weboberfläche starten. Der Assistent führt durch Willkommen, Plugin-Markt, Computersteuerung, Mitgelieferte Plugins, Fernsteuerung und Wiederherstellung; die Texte sind in acht Sprachen verfügbar und folgen der Installationssprache. Computersteuerung erklärt die integrierte Computer-Use-Funktion. Mitgelieferte Plugins installiert die 27 mitgelieferten Plugins direkt im Assistenten, mit echtem Fortschritt und lokalisierten Vorstellungen; der Hinweis unten empfiehlt Überspringen für alle, die lieber selbst im Plugin-Markt auswählen. Überspringen installiert nichts und führt direkt in die Wiederherstellung; erst der Abschlussknopf auf jener Seite beendet den Assistenten. Die Agents-Anywhere-3.0-Brücke (<code>@agents-anywhere/dsh-agent-bridge</code>, mit offiziellem AA-3.0-Konnektor) ist ein gewöhnliches optionales Plugin und in neuen Profiles standardmäßig deaktiviert: Auf der Seite Fernsteuerung lässt sie sich per Schalter aktivieren (erfordert Agents Anywhere 3.0.0 oder neuer), danach verwaltet die offizielle Seite Plugins sie; das Ausschalten deaktiviert sie ebenfalls. Nur Profile, die die alte Brücke aktiviert hatten, werden mit beibehaltener Aktivierung migriert.</p>
       <table>
-        <thead>
-          <tr><th class="w-20">Schritt</th><th class="w-46">Was hier vorgestellt wird</th><th>So geht es weiter</th></tr>
-        </thead>
+        <thead><tr><th class="w-20">Schritt</th><th class="w-46">Was hier vorgestellt wird</th><th>So geht es weiter</th></tr></thead>
         <tbody>
-          <tr><td>1 Willkommen</td><td>Willkommen und was der Assistent vorstellt</td><td>„Weiter“ klicken</td></tr>
-          <tr><td>2 Plugin-Markt</td><td>Stellt die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
-          <tr><td>3 Fernsteuerung</td><td>Stellt die Agents-Anywhere-Handyverbindung vor; hier lässt sich die Fernsteuerung direkt ein- oder ausschalten</td><td>Entscheiden, ob aktiviert, dann „Weiter“ klicken</td></tr>
-          <tr><td>4 Computersteuerung</td><td>Stellt die in den dsh-Kern integrierte Computersteuerung und ihre Berechtigungen vor (Screenshots lesen setzt ein bildfähiges Modell voraus)</td><td>„Weiter“ klicken</td></tr>
-          <tr><td>5 Vorinstallierte Plugins</td><td>Installiert die 25 mitgelieferten Plugins im Assistenten mit Fortschritt und Vorstellung je Plugin; „Überspringen“ führt zur Wiederherstellung</td><td>„Plugins installieren“ klicken</td></tr>
-          <tr><td>6 Wiederherstellung</td><td>Wie der Wiederherstellungsassistent erreichbar ist, wenn ein Profil nicht startet</td><td>Jetzt nichts zu tun; bei Bedarf über das Tray-Menü</td></tr>
+          <tr><td>1 Willkommen</td><td>Begrüßung und Überblick über den Assistenten</td><td>„Einrichtung starten“ klicken</td></tr>
+          <tr><td>2 Plugin-Markt</td><td>Stellt ausgewählte Community-Plugins und die beiden mitgelieferten Märkte DSH Community Market und dshmarket vor</td><td>„Weiter“ klicken</td></tr>
+          <tr><td>3 Computersteuerung</td><td>Erklärt die integrierte Computersteuerung, ihre Berechtigungsgrenzen und wie man sie jederzeit stoppt</td><td>„Weiter“ klicken</td></tr>
+          <tr><td>4 Mitgelieferte Plugins</td><td>Installiert die 27 mitgelieferten Plugins im Assistenten mit echtem Fortschritt und lokalisierten Vorstellungen; Überspringen führt ohne Installation zur Wiederherstellung</td><td>Installieren und danach „Weiter“ klicken</td></tr>
+          <tr><td>5 Fernsteuerung</td><td>Stellt das Fortsetzen von Gesprächen auf anderen Geräten mit Agents Anywhere vor; der Schalter ist standardmäßig aus und aktiviert eingeschaltet das offizielle optionale AA-3.0-Brücken-Plugin</td><td>Nach Bedarf ein- oder ausschalten, dann „Weiter“ klicken</td></tr>
+          <tr><td>6 Wiederherstellung</td><td>Erklärt, wie der Wiederherstellungsassistent ein nicht normal startendes Profil prüft und eine passende Reparatur auswählt</td><td>„Fertig und starten“ klicken</td></tr>
         </tbody>
         <caption>Tabelle 2　Die sechs Seiten des Assistenten beim ersten Start.</caption>
       </table>
-
-      <p>Danach öffnet sich die Hauptoberfläche. <strong>Das Fenster zu schließen bedeutet nicht, die Anwendung zu beenden</strong>: Standardmäßig wandert es nur ins Tray, Hintergrunddienst und laufende Aufgaben arbeiten weiter. Zum echten Beenden im Tray-Menü „Beenden“ wählen.</p>
+      <p>Danach startet der Host und die offizielle Konto-Einführung übernimmt. Ihre Seite „Desktop-Einrichtung abgeschlossen“ zeigt unten ein umschaltbares, pausierbares Karussell zu Zusammenarbeit und Tipps; bei reduzierter Bewegung werden Animation und automatischer Wechsel gestoppt. <strong>Das Fenster zu schließen bedeutet nicht, die Anwendung zu beenden</strong>: Standardmäßig wandert es nur ins Tray, Hintergrunddienst und laufende Aufgaben arbeiten weiter. Zum echten Beenden im Tray-Menü „Beenden“ wählen.</p>
     </section>
 
     <section class="flow-block">
@@ -244,7 +240,7 @@
 
     <section class="flow-block">
       <h2>7. Die Einstellungsseite</h2>
-      <p>Der Einstieg liegt unten in der Seitenleiste (Einstellungen → Desktop-Einstellungen). Diese Seite betrifft die Anwendung selbst:</p>
+      <p>Der Einstieg liegt unten in der Seitenleiste (Einstellungen → Desktop-Einstellungen). „Desktop-Einstellungen“ steht in der Einstellungs-Seitenleiste immer ganz unten; der Inhalt wird als abgerundete Karten dargestellt, die dem hellen und dunklen Design folgen. Diese Seite betrifft die Anwendung selbst:</p>
       <table>
         <thead>
           <tr><th class="w-22">Bereich</th><th class="w-52">Änderbar</th><th>Wirkt</th></tr>
@@ -254,11 +250,9 @@
           <tr><td>Fensterdarstellung</td><td>Fenstermaterial (einfarbig / Glas) nur unter macOS; Windows und Linux bieten diesen Abschnitt nicht</td><td>Automatischer Neustart nach dem Speichern</td></tr>
           <tr><td>Browser und lokales Netzwerk</td><td>Öffnen im Browser erlauben, nur lokal oder im LAN, Fingerabdruck und Export des LAN-CA-Zertifikats</td><td>Sofort oder Neustart</td></tr>
           <tr><td>Desktop-Benachrichtigungen</td><td>Hauptschalter; Schalter pro Ereignis (Durchlauf, Hintergrundauftrag, Automatisierung) liegen in den Einstellungen der offiziellen Web-App</td><td>Sofort</td></tr>
-          <tr><td>Berechtigungen</td><td>Systemberechtigungen wie Bildschirmaufnahme und Bedienungshilfen prüfen und erteilen</td><td>Sofort</td></tr>
           <tr><td>App-Updates</td><td>Aktuelle Version, nach Updates suchen, herunterladen und installieren; die Installation startet die App neu und unterbricht laufende Aufgaben</td><td>Sofort</td></tr>
           <tr><td>Start</td><td>Beim Anmelden automatisch starten</td><td>Sofort</td></tr>
           <tr><td>Hintergrundbetrieb</td><td>Nach dem Schließen des Fensters weiterlaufen; über das Tray wieder öffnen</td><td>Sofort</td></tr>
-          <tr><td>Fernsteuerung</td><td>Fernsteuerung ein- oder ausschalten; wenn aktiv, Gespräche über Agents Anywhere auf Smartphone, Tablet oder einem anderen Computer fortsetzen</td><td>Sofort; startet die Arbeitsumgebung neu</td></tr>
           <tr><td>Desktop-Werkzeuge</td><td>Einrichtungsassistent, Daten-/Profil-/Protokollverzeichnis öffnen, Entwicklertools, Protokollstufe, Entwicklerprotokoll, Wiederherstellungsassistent öffnen</td><td>Sofort</td></tr>
         </tbody>
         <caption>Tab. 5　Die Bereiche der Desktop-Einstellungsseite.</caption>
@@ -325,20 +319,20 @@
       <h2>9. Plugins: Auslieferungszustand und Installation</h2>
 
       <h3>9.1 Was ab Werk enthalten ist</h3>
-      <p>Das Installationspaket liefert 25 mitgelieferte Plugins in <code>plugin/</code> mit (einschließlich des URSim-Simulationsplugins). Sie werden auf der Seite „Vorinstallierte Plugins“ des ersten Einrichtungsassistenten installiert; wenn Sie diese Seite überspringen, werden sie nicht automatisch installiert, und Sie können sie später auf der Plugins-Seite installieren. Das beim ersten Start angelegte Standardprofil lädt die folgenden zwei offiziellen Grundkomponenten:</p>
+      <p>Das Installationspaket liefert 27 mitgelieferte Plugins in <code>plugin/</code> mit (einschließlich des URSim-Simulationsplugins). Sie werden auf der Seite „Vorinstallierte Plugins“ des ersten Einrichtungsassistenten installiert; wenn Sie diese Seite überspringen, werden sie nicht automatisch installiert, und Sie können sie später auf der Plugins-Seite installieren. Das beim ersten Start angelegte Standardprofil lädt die folgenden zwei offiziellen Grundkomponenten:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> – der Host-Kern: Sitzungen, Werkzeuge, Dateizugriff, Modellanbindung.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> – die Web-Oberfläche, die Sie sehen.</li>
       </ul>
-      <p>Anders gesagt: Nach der Installation erhalten Sie eine Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; die 25 mitgelieferten Plugins ergänzen – sofern sie auf der Assistentenseite „Vorinstallierte Plugins“ installiert wurden – Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und mehr, und jedes lässt sich später aktivieren oder deaktivieren. Was installiert wird, bleibt Ihre Entscheidung; bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
+      <p>Anders gesagt: Nach der Installation erhalten Sie eine Desktop-Anwendung, die chatten, Dateien lesen und schreiben und Befehle ausführen kann; die 27 mitgelieferten Plugins ergänzen – sofern sie auf der Assistentenseite „Vorinstallierte Plugins“ installiert wurden – Plugin-Markt, Expertenteams, Spracheingabe, Aufgabenboard, Code-Graph und mehr, und jedes lässt sich später aktivieren oder deaktivieren. Was installiert wird, bleibt Ihre Entscheidung; bei Problemen lässt sich der „zuletzt installierte“ Kandidat leicht finden.</p>
 
       <div class="callout">
-        Die mitgelieferten Plugins sind in <code>plugin/manifest.json</code> des Installationspakets aufgeführt: 25 Pakete, einschließlich des URSim-Simulationsplugins. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
+        Die mitgelieferten Plugins sind in <code>plugin/manifest.json</code> des Installationspakets aufgeführt: 27 Pakete, einschließlich des URSim-Simulationsplugins. Was auf Ihrem Rechner installiert ist, sehen Sie mit der unten beschriebenen Methode.
       </div>
 
       <!-- plugin-intros:start -->
       <h3>9.2 Mitgelieferte Plugins im Überblick</h3>
-      <p>Hier sind die 25 mitgelieferten Plugins und ihre kurzen Beschreibungen. Die Paketnamen und die Reihenfolge entsprechen <code>plugin/manifest.json</code>, sodass Sie sie vor oder nach der Installation nachschlagen können.</p>
+      <p>Hier sind die 27 mitgelieferten Plugins und ihre kurzen Beschreibungen. Die Paketnamen und die Reihenfolge entsprechen <code>plugin/manifest.json</code>, sodass Sie sie vor oder nach der Installation nachschlagen können.</p>
       <ul>
         <li><code>@linxin666/dsh-client-ui-git-graph</code> – Git-Graph: Wechseln Sie aus einer leeren Sitzung den Branch, sehen Sie den visuellen Commit-Graph und isolierte Worktrees. Git läuft mit Sicherheitsprüfungen im Host – ideal für parallele Entwicklung mit mehreren Agenten.</li>
         <li><code>@linxin666/dsh-client-ui-task-board</code> – Aufgabenboard: Vom Host verwaltete Karten starten echte DSH-Sitzungen, mit Cron-Zeitplänen und optionalem Schutz vor Leerlaufruhezustand für unbeaufsichtigte Reviews, Prüfungen und Pipelines.</li>
@@ -346,7 +340,6 @@
         <li><code>@michengai/dsh-agency-agents</code> – Expertenbibliothek: 331 aufrufbare Spezialagenten und fünf Expertenteams für fachlich verteilte Aufgaben – mit anpassbaren Kollaborationsformen, wenn Sie eine bestimmte Perspektive brauchen.</li>
         <li><code>@michengai/dsh-archive-manager</code> – Sitzungsarchiv: Sitzungen archivieren, wiederherstellen, als Favorit markieren und endgültig löschen sowie beschädigte Sitzungsprotokolle diagnostizieren – ideal zum Aufräumen oder Wiederfinden versehentlich archivierter Gespräche.</li>
         <li><code>@michengai/dsh-code-review</code> – Code-Review: Starten Sie eine Prüfung in der aktuellen Sitzung; ein unabhängiger Subagent prüft Git, Quellcode, Aufrufer und Tests und liefert den Bericht zurück. Prüfungen nach Umfang oder Anforderung, Berichte auf Chinesisch und Englisch.</li>
-        <li><code>@michengai/dsh-skills-manager</code> – Skill-Manager: Lokale Agenten-Skills sicher laden und verwalten, von GitHub installieren, Updates vorab ansehen und aus Sicherungen zurückrollen – ein zentraler Ort für verstreute Skills.</li>
         <li><code>@tt-a1i/archify-dsh</code> – Architekturdiagramm-Skill: Archify wird als reines Skill-Paket in DSH eingebunden, sodass das Modell Architekturdiagramme aus Beschreibungen erzeugen kann – nützlich zur Systemdarstellung oder für technische Konzepte.</li>
         <li><code>@wenaixi/dsh-superpower</code> – Engineering-Skill-Paket: 15 Disziplin-Skills aus obra/superpowers mit umschaltbaren chinesischen/englischen Beschreibungen und einem Schalter pro Skill – systematische Methoden für die tägliche Entwicklung.</li>
         <li><code>billion-context</code> – Kontextkompression: Lange Unterhaltungen werden zu Zusammenfassungen gefaltet, damit die Arbeit in ein kleineres Fenster mit weniger Tokens passt. Für lange Aufgaben gedacht – laut Hersteller monatelange Einzelsitzungen und Milliarden Tokens.</li>
@@ -358,13 +351,16 @@
         <li><code>dsh-excel-chat</code> – Excel-Chat: Tabellen in natürlicher Sprache lesen, bearbeiten, bereinigen und auswerten – mit Formelprüfung und stiller Fehlerkorrektur nach jeder Änderung. Die Kernfunktionen brauchen kein lokales Excel, ideal für Massenbearbeitung.</li>
         <li><code>dsh-ffmpeg</code> – Audio- und Videoverarbeitung: prüft lokales FFmpeg und schneidet, transcodiert, brennt Untertitel ein, extrahiert Frames und exportiert GIFs – für Stapelverarbeitung oder Liefervorgaben.</li>
         <li><code>dsh-find-plugins</code> – Plugin-Entdeckung: durchsucht fünf Community-Kataloge sowie live GitHub und npm und sortiert nach Relevanz, Vertrauen, Frische und Beliebtheit statt nur nach Sternen – so sehen Sie schnell, ob es für eine Funktion bereits ein Plugin gibt.</li>
+        <li><code>dsh-genui</code> – GenUI: rendert interaktive Diagramme, Formulare, Taschenrechner, Dashboards und Mini-Apps direkt in den Antworten des Assistenten; Klicks und Eingaben gehen an das Modell zurück, damit das Gespräch weitergeht. Praktisch, um Daten anschaulich zu zeigen, strukturierte Angaben in einem Zug zu erfassen oder auf der Stelle ein kleines Werkzeug zu bauen.</li>
         <li><code>dsh-github-skills</code> – GitHub-Workflow-Skills: GitHub-Workflow-Semantik im OpenAI-Codex-Stil, angepasst an DSH mit mehreren Providern, Freigabemechanismen und bedarfsgesteuertem Skill-Laden – für saubere Issue-, PR- und Actions-Abläufe.</li>
+        <li><code>dsh-hyperframes</code> – HTML-Videowerkstatt: integrierte physische OP-DSH-Mehrspur-Regiekonsole mit Live-Monitor, 24-LED-Matrix und durchscrubbarer Mehrspur-Timeline, offizielle HyperFrames-Skills, Projektsuche, Vorlagenbibliothek, Materialreihenfolge, Browser-Vorschau und lokalem MP4-Export; 13 helle Stile und 8 zweischichtige Schriftkombinationen Chinesisch/Englisch.</li>
         <li><code>dsh-mcp-connector</code> – MCP-Connector: Marktplatz mit Hunderten von Konnektoren, einheitlicher Autorisierung, toolübergreifender Suche und Fehlerdiagnose; unterstützt OAuth, API-Schlüssel und HTTP/stdio – für Unternehmensdaten.</li>
         <li><code>dsh-nonead-prompt-rewind</code> – Gespräch zurückspulen: Springen Sie direkt zu einer früheren Benutzernachricht zurück, die automatisch ins Eingabefeld übernommen wird. Dateien, die Schreibwerkzeuge geändert haben, werden auch ohne Git wiederhergestellt – praktisch, wenn Sie neu starten müssen.</li>
         <li><code>dsh-nonead-ursim</code> – UR-Offline-Simulation: Universal-Robots-Bewegungen in der Simulation ohne physischen Roboter erproben und validieren. Der Echtroboter-Kanal ist standardmäßig aus und muss ausdrücklich aktiviert werden. Ideal, um Bahnen und Logik zunächst offline zu prüfen.</li>
         <li><code>dsh-ppt-master</code> – PPT-Erstellungsworkflow: Inhalte in bearbeitbares PPTX umwandeln, SVG-Aufnahmen ausgeben, native Vorlagen füllen und bestehende Präsentationen verbessern – Gliederungen oder Artikel schnell in eine Präsentation verwandeln.</li>
         <li><code>dsh-prime-memory</code> – Geschichtetes destilliertes Gedächtnis: erfasst jede Sitzung (L0), extrahiert atomare Erinnerungen (L1), konsolidiert Szenarioblöcke (L2) und destilliert ein Profil (L3) und spielt relevante Erinnerungen vor jedem Modellschritt ein; lokal in SQLite mit Vektorsuche für langfristige Projekte.</li>
         <li><code>dsh-remotion</code> – Video-Werkstatt: React-Projekte werden zu Video, mit offiziellen Remotion-Skills, Projektsuche, Vorlagen, Materialreihenfolge, Studio-Vorschau und MP4-Export – codegesteuerte animierte Videos.</li>
+        <li><code>dsh-skill-harbor</code> – Skill-Hafen: Ein zentrales Skill-Management-Panel, das Skills lokaler Agenten findet, verdeckte Skills kennzeichnet, ein Audit-Protokoll führt, Installation per hineingezogenem Link ermöglicht und Skills im integrierten Marktplatz vorab anzeigt, installiert, aktualisiert oder deinstalliert.</li>
       </ul>
       <!-- plugin-intros:end -->
 
@@ -417,7 +413,7 @@
       <ul>
 <li><strong>Erst deaktivieren, dann deinstallieren</strong>: Deaktivieren verhindert nur das Laden beim nächsten Start; Dateien und Konfiguration bleiben, jederzeit wieder einschaltbar. Deinstallieren läuft über <code>dsh plugin remove</code> und löscht das Paket; die Oberfläche fragt „Was es bereitstellt, verschwindet beim Deinstallieren“. Im Wiederherstellungsassistenten heißt „deaktivieren“ „Deaktiviert“ — dasselbe.</li>
 <li>Bausteine, die die Plugin-Verwaltung selbst braucht (Host, Webdienst, Dateizugriff und so weiter), tragen den Hinweis „Für die Plugin-Verwaltung nötig; kann nicht deaktiviert oder deinstalliert werden“ – das verhindert, dass die App unbrauchbar wird. Basisbausteine wie <code>dsh-base</code> und <code>dsh-web-app</code> landen gar nicht erst in der verwaltbaren Liste.</li>
-<li>Bei Profilen aus älteren Versionen wird der Plugin-Markt jetzt auf der offiziellen Plugin-Seite verwaltet; die alte Marktwahl wird nicht mehr von der Desktop-App verwaltet. Die vorhandene Fernsteuerungs-Einstellung bleibt erhalten und lässt sich weiterhin in den Einstellungen oder auf Schritt 3 des Assistenten umschalten.</li>
+<li>Aus älteren Versionen aktualisierte Profile: Ein Profil, in dem die alte Agents-Anywhere-Brücke <code>@agents-anywhere/dsh-bridge-next</code> aktiv war, wird mit beibehaltener Aktivierung automatisch auf <code>@agents-anywhere/dsh-agent-bridge</code> (AA 3.0) migriert; andere alte Profile werden nicht zwangsweise umgestellt, und neue Profile lassen dieses gewöhnliche optionale Plugin ebenfalls standardmäßig deaktiviert. Bei Bedarf schaltet man es auf der Seite Fernsteuerung des ersten Assistenten oder später auf der offiziellen Seite „Plugins“ ein; das Ausschalten im Assistenten deaktiviert ebenfalls das Plugin, und nach dem Aktivieren wird es auf der offiziellen Seite „Plugins“ verwaltet.</li>
 </ul>
 
       <h3>9.6 Was tun, wenn ein Plugin die Anwendung lahmlegt</h3>

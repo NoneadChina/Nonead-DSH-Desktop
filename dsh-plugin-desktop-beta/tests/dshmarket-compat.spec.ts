@@ -40,11 +40,13 @@ interface MarketCommandRuntime {
 type MarketRoute = (request: object, response: object) => void | Promise<void>
 
 const { registryFetch } = vi.hoisted(() => ({ registryFetch: vi.fn<typeof fetch>() }))
-// Market uses undici's fetch with its own dispatcher, bypassing global fetch.
-// Mock that transport so version lookups cannot escape to the live registry.
-vi.mock('undici', async importOriginal => ({
+// Market performs every HTTP lookup through its own transport module, which
+// uses the undici copy installed beside dshmarket (not the workspace's copy or
+// global fetch). Mock that boundary so version lookups cannot escape to the
+// live registry.
+vi.mock('../node_modules/dshmarket/lib/net.js', async importOriginal => ({
   ...await importOriginal<Record<string, unknown>>(),
-  fetch: registryFetch,
+  marketFetch: registryFetch,
 }))
 const temporaryProfiles: string[] = []
 

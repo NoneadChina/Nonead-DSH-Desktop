@@ -6,12 +6,26 @@ import { preferredDesktopLocale } from './menu-locale.ts'
 import { normalizeDesktopLocale, type DesktopLocale } from './desktop-i18n.ts'
 
 type Locale = DesktopLocale
+export const INSTALLER_LANGUAGE_FILE = 'installer-language.txt'
+
 function supported(value: unknown): Locale | undefined {
   return typeof value === 'string' ? normalizeDesktopLocale(value) : undefined
 }
 
+/**
+ * Read the language chosen by the fresh-install NSIS package.
+ * The marker is written beside `resources`; malformed or linked files are ignored.
+ */
+export function readInstallerLocale(file: string): Locale | undefined {
+  try {
+    return supported(readPrivateFile(file, 64)?.trim())
+  } catch {
+    return undefined
+  }
+}
+
 export class NativeLocaleStore {
-  constructor(private readonly home: string) {}
+  constructor(private readonly home: string, private readonly installerLocale?: Locale) {}
   private get file(): string { return join(this.home, 'desktop-locale.json') }
   private read(): Record<string, Locale> {
     try {
@@ -38,7 +52,7 @@ export class NativeLocaleStore {
         }
       }
     } catch { /* Broken configuration must not prevent recovery from opening. */ }
-    return supported(this.read()[profile]) ?? preferredDesktopLocale([fallback])
+    return supported(this.read()[profile]) ?? this.installerLocale ?? preferredDesktopLocale([fallback])
   }
   remember(profile: string, language: string): void {
     const locale = supported(language)

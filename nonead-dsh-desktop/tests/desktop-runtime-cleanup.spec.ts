@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { NextDesktopRuntime } from '../src/desktop-runtime.ts'
 import { DEFAULT_PREFERENCES, SAFE_MODE_PREFERENCES } from '../src/desktop-contract.ts'
-import { NextProfiles, WEB_BUNDLES } from '../src/profiles.ts'
+import { NextProfiles, FRESH_PROFILE_BUNDLES } from '../src/profiles.ts'
 
 vi.mock('../../dsh-plugin-desktop-beta/src/disposable-tree.ts', () => ({
   cleanupDisposableTree: vi.fn(),
@@ -49,8 +49,7 @@ it('keeps Next safe-home preparation and bypasses broken original settings and P
   expect(runtime.settings.file).toBe(join(home, 'electron-user-data', 'safe-mode', 'desktop-preferences.json'))
   expect(safeHome).toContain(join(runtime.recovery.directory, 'safe-runtime-'))
   expect(runtime.terminalTarget().profileName).toBe('desktop')
-  expect(JSON.parse(readFileSync(join(new NextProfiles(safeHome).directory('desktop'), 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
-  expect(runtime.state().features).toEqual({ remoteControl: false })
+  expect(JSON.parse(readFileSync(join(new NextProfiles(safeHome).directory('desktop'), 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
   expect(() => runtime.writePreferences(DEFAULT_PREFERENCES)).toThrow('fixed')
   expect(readFileSync(join(home, 'desktop-preferences.json'), 'utf8')).toBe('{broken preferences')
   expect(readFileSync(join(home, 'nonead-dsh-desktop.json'), 'utf8')).toBe('{broken selection')

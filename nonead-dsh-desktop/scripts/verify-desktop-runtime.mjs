@@ -138,7 +138,7 @@ try {
   assert.equal(runtime.state().safeMode, false)
   assert.deepEqual(runtime.terminalTarget(), { homeDir: home, profileDir: dir, profileName: 'desktop', mode: 'normal' })
   assert.equal(existsSync(safeTarget.homeDir), false)
-  assert.deepEqual(runtime.state().features, { remoteControl: false })
+  assert.equal(runtime.state().features, undefined, 'Onboarding no longer records Desktop remote-control features')
   // Broken global patches require their separate repair, never a silent reset.
   await runtime.backend.stop()
   writeFileSync(join(home, 'cordis.patch.yml'), '[broken: yaml')

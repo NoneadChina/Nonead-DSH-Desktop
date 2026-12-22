@@ -13,12 +13,12 @@ import { claimDesktopSingleInstance } from './single-instance.ts'
 import { DesktopWindowStateStore, trackWindowState, visibleWindowBounds, type DesktopWorkArea } from './window-state.ts'
 import { readOpenAtLogin, writeOpenAtLogin } from './login-item.ts'
 import { deepLinkFromArgv, isSupportedDeepLinkAction, parseDeepLink, registerDeepLinkProtocol, type DesktopDeepLink } from './deep-link.ts'
-import { NEXT_PACKAGE, parseFeatures, profileName } from './profiles.ts'
+import { NEXT_PACKAGE, profileName } from './profiles.ts'
 import { APP_URL, IPC, SHELL_URL } from './ipc.ts'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { preferredDesktopLocale, resolveDesktopLocale } from './menu-locale.ts'
 import { desktopTemplate, desktopText } from './desktop-i18n.ts'
-import { NativeLocaleStore } from './native-locale.ts'
+import { INSTALLER_LANGUAGE_FILE, NativeLocaleStore, readInstallerLocale } from './native-locale.ts'
 import { NextDesktopRuntime } from './desktop-runtime.ts'
 import type { EnvLayer } from './env-file.ts'
 import { probeSystemProxy, type DesktopSystemProxyProbe } from './system-proxy.ts'
@@ -41,7 +41,7 @@ import { windowMaterial } from './window-material.ts'
 import { ONBOARDING_ARGUMENT, RECOVERY_ARGUMENT, SAFE_ARGUMENT, relaunchApp, relaunchArguments } from './relaunch.ts'
 import { DESKTOP_RUNTIME_FILE, readInstalledPackageVersion, verifyPackagedRuntimeIdentity } from './runtime-tree.ts'
 import { unpackedPath } from './asar-archive-policy.ts'
-import { createNativePermissions, installMediaPermissions } from './electron-permissions.ts'
+import { installMediaPermissions } from './electron-permissions.ts'
 import { defaultDataDirectory, readDataDirectory, validateDataDirectory } from './data-directory.ts'
 import { maskSecrets } from './mask-secrets.ts'
 import { DesktopBrowserGuests } from './browser-guests.ts'
@@ -110,7 +110,8 @@ if (ownsInstance) {
   }
 }
 const electronData = ownsInstance && safeModeRequested && !safeModeFailed ? safeElectronData : electronDataRoot
-const nativeLocale = new NativeLocaleStore(safeModeRequested ? electronData : home)
+const installerLocale = app.isPackaged ? readInstallerLocale(join(dirname(process.resourcesPath), INSTALLER_LANGUAGE_FILE)) : undefined
+const nativeLocale = new NativeLocaleStore(safeModeRequested ? electronData : home, installerLocale)
 app.setPath('userData', electronData)
 app.setPath('sessionData', electronData)
 // macOS delivers protocol launches through `open-url`, which must be registered before `ready`.
@@ -220,17 +221,6 @@ const runtime = new NextDesktopRuntime({
       void shell.openExternal(url).catch(error => runtime.diagnostics.append(String(error), 'warn'))
     } else platformLogin.open(url)
   },
-  onPermission: async (action, permission) => {
-    if (quitting) throw new Error('Desktop is shutting down')
-    const snapshot = permissions.query(permission)
-    // Host calls reveal the permission dialog on every platform; only a user click there may prompt
-    // the OS. Platforms without an OS request or settings shortcut still receive the dialog, which
-    // reports the current status, because silence would leave the request without any visible answer.
-    if (action === 'open-settings' || action === 'request' && snapshot.status !== 'granted') {
-      openSettings('permissions')
-    }
-    return snapshot
-  },
 })
 /**
  * Install the plugins shipped with this application into the selected Profile. The setup
@@ -276,7 +266,6 @@ const platformLogin = new PlatformLoginWindow({
 })
 const native = new NativeDesktop({ root, language: () => windowsLanguage, state, window: () => mainWindow,
   show: openMain, run, warn: error => runtime.diagnostics.append(String(error), 'warn') })
-const permissions = createNativePermissions()
 const updateInstaller = new NextUpdateInstaller({ platform: process.platform, executable: process.execPath,
   log: error => runtime.diagnostics.append(String(error), 'warn') })
 const updates = new NextUpdates({ version, platform: process.platform, packaged: app.isPackaged, userData: electronData,
@@ -491,9 +480,9 @@ function openSettings(page: DesktopSettingsPage = 'general'): void {
   mainWindow?.webContents.send(IPC.settingsOpen)
 }
 
-function openControls(page: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' | 'permissions' = 'general', strict = false): Promise<void> {
+function openControls(page: 'general' | 'profiles' | 'create-profile' | 'tools' | 'recovery' = 'general', strict = false): Promise<void> {
   if (quitting) return Promise.resolve()
-  if (page === 'general' || page === 'tools' || page === 'permissions') { openSettings(page === 'permissions' ? 'permissions' : 'general'); return Promise.resolve() }
+  if (page === 'general' || page === 'tools') { openSettings('general'); return Promise.resolve() }
   if (page === 'recovery' && !runtime.safeMode && !runtime.recoveryMode) {
     runtime.recoveryMode = true
     onboarding = false
@@ -562,8 +551,7 @@ function handleDeepLink(link: DesktopDeepLink): void {
   // and is forwarded to the renderer below.
   if (link.action === 'settings') {
     const page = link.segments[0] ?? link.params.page
-    if (page === 'permissions') openSettings('permissions')
-    else if (page === 'general' || page === undefined) openSettings('general')
+    if (page === 'general' || page === undefined) openSettings('general')
     else if (page === 'profiles' || page === 'create-profile' || page === 'tools' || page === 'recovery') openControls(page)
   }
   openMain()
@@ -1038,7 +1026,7 @@ async function loggedCommand(input: Record<string, unknown>, type: string, sourc
 
 async function performCommand(input: Record<string, unknown>, type: string, source: 'app' | 'shell' | 'native'): Promise<unknown> {
   if (type === 'controls') {
-    if (input.page !== undefined && (typeof input.page !== 'string' || !['general', 'profiles', 'create-profile', 'tools', 'recovery', 'permissions'].includes(input.page))) throw new Error('Invalid controls page')
+    if (input.page !== undefined && (typeof input.page !== 'string' || !['general', 'profiles', 'create-profile', 'tools', 'recovery'].includes(input.page))) throw new Error('Invalid controls page')
     openControls(input.page as Parameters<typeof openControls>[0]); return
   }
   if (type === 'close-controls') { shellWindow?.close(); return }
@@ -1121,8 +1109,7 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
     if (type === 'onboarding-complete' || type === 'onboarding-skip') {
       if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
       await runtime.restart(async () => {
-        runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete'
-          ? { features: input.features } : undefined)
+        runtime.profiles.finishOnboarding(runtime.selected, type === 'onboarding-complete')
         onboarding = false
       })
       await reloadMain()
@@ -1217,15 +1204,14 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       if (mainWindow) applyWindowMaterial(mainWindow, preferences)
       return
     }
-    if (!['switch', 'features', 'restart', 'recover', 'safe-mode', 'normal-mode', 'rollback', 'repair-global'].includes(String(type))) throw new Error('Invalid Next command')
+    if (!['switch', 'restart', 'recover', 'safe-mode', 'normal-mode', 'rollback', 'repair-global'].includes(String(type))) throw new Error('Invalid Next command')
     const next = type === 'switch' ? profileName(input.name) : runtime.selected
     if (type === 'switch' && next === runtime.selected && !runtime.safeMode && !runtime.recoveryMode && runtime.backend.state.phase === 'ready') return
     if (type === 'switch' && !runtime.profiles.selectable(next)) throw new Error('Profile is unavailable for Desktop Next')
-    const features = type === 'features' ? parseFeatures(input.features) : undefined
     if (type === 'rollback' && !runtime.recovery.latest(next)) throw new Error(t('尚无成功启动的配置备份。', 'No successful-start configuration is available.'))
     const messages: Record<string, string> = {
       switch: t('切换到 Profile「{next}」并重启应用？', 'Switch to Profile “{next}” and restart the application?', { next }),
-      recover: t('备份并修复当前 Profile？将禁用第三方插件和远程控制。', 'Back up and repair this Profile? Third-party plugins and remote control will be disabled.'),
+      recover: t('备份并修复当前 Profile？将禁用第三方插件。', 'Back up and repair this Profile? Third-party plugins will be disabled.'),
       'repair-global': t('备份并停用全局补丁？这会影响所有 Next Profile。', 'Back up and disable the global patch? This affects every Next Profile.'),
       rollback: t('恢复最近成功启动的 Profile 配置？当前配置会先备份。', 'Restore the last successful-start Profile configuration? The current configuration will be backed up first.'),
       'safe-mode': t('在独立的临时环境中进入安全模式？原有数据和配置会保留。', 'Enter safe mode in a separate temporary environment? Existing data and configuration are preserved.'),
@@ -1245,17 +1231,6 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       await recoveryStopping
       await runtime.backend.stop()
       relaunch = relaunchArguments(process.argv.slice(1), false, type === 'safe-mode')
-      app.quit()
-      return
-    }
-    if (type === 'features') {
-      // Desktop settings changes (for example the Remote control switch) alter
-      // which bundles the next Host boot loads. Restarting only the in-process
-      // Host leaves the existing renderer reconnecting to a previous session;
-      // use the same graceful desktop relaunch as the other settings actions.
-      if (!features) throw new Error('Invalid Next command')
-      runtime.profiles.setFeatures(next, features)
-      relaunch = relaunchArguments(process.argv.slice(1), false, false)
       app.quit()
       return
     }
@@ -1415,6 +1390,11 @@ async function recoveryAction(input: Record<string, unknown>): Promise<void> {
 }
 
 async function main(): Promise<void> {
+  // Windows 10 composites the window a frame later than 11; on the reported machines the client
+  // area showed the platform's white before the document's first paint. The switch must be set
+  // before `ready`; Windows 11 keeps GPU compositing.
+  const windowsBuild = process.platform === 'win32' ? Number((process.getSystemVersion?.() ?? '').split('.')[2] ?? '0') : 0
+  if (windowsBuild > 0 && windowsBuild < 22_000) app.commandLine.appendSwitch('disable-gpu-compositing')
   await app.whenReady()
   if (quitting) return
   // A packaged build claims the scheme itself; a source run registers this executable plus the
@@ -1431,13 +1411,19 @@ async function main(): Promise<void> {
     })
   app.once('will-quit', () => { desktopShortcuts?.dispose() })
   if (process.platform === 'darwin' && !app.isPackaged) app.dock?.setIcon(join(root, 'build', 'app-icon-mac.png'))
-  // Windows 10 composites the window a frame later than 11; on the reported machines the client
-  // area showed the platform's white before the document's first paint. The switch must be set
-  // before `ready`; Windows 11 keeps GPU compositing.
-  const windowsBuild = process.platform === 'win32' ? Number((process.getSystemVersion?.() ?? '').split('.')[2] ?? '0') : 0
-  if (windowsBuild > 0 && windowsBuild < 22_000) app.commandLine.appendSwitch('disable-gpu-compositing')
-  // Recovery can open without a Host; Chromium's app locale may differ from the OS language.
-  windowsLanguage = preferredDesktopLocale([...app.getPreferredSystemLanguages(), app.getLocale()])
+  // Renderer modules are read from the installed app.asar through `dsh-app://app`. Drop Chromium's
+  // persisted HTTP cache before the first window opens so an in-place upgrade cannot reuse a
+  // previous build's shell or wizard under the same application version.
+  const clearRendererCache = session.defaultSession.clearCache?.bind(session.defaultSession)
+  if (clearRendererCache !== undefined) {
+    try { await clearRendererCache() } catch (error) {
+      runtime.diagnostics.append(`startup renderer cache clear: ${error instanceof Error ? error.message : String(error)}`, 'warn')
+    }
+  }
+  // The fresh-install wizard follows the language picked in Setup; later Settings choices
+  // and explicit Profile overrides persist through NativeLocaleStore ahead of the marker.
+  const systemLanguage = preferredDesktopLocale([...app.getPreferredSystemLanguages(), app.getLocale()])
+  windowsLanguage = nativeLocale.resolve(runtime.selected, systemLanguage)
   // Finder and Dock launches carry no login-shell exports, so the Host, its terminals and tool subprocesses
   // would run with the minimal system PATH and no locale. Recover the exports the Desktop variants
   // recover, then make sure a UTF-8 locale is set, as Terminal.app does for the shells it opens.
@@ -1491,12 +1477,10 @@ async function main(): Promise<void> {
       let accountPending = false
       let input = { appVersion: version, profileName: runtime.selected, platform: process.platform,
         mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback',
-        market: 'disabled' as 'disabled' | 'community-market' | 'dsh-market', aaEnabled: false,
+        market: 'disabled' as 'disabled' | 'community-market' | 'dsh-market',
         notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false, notifyOnScheduleCompletion: true, notifyOnScheduleFailure: true } }
       try {
-        const features = runtime.profiles.features(runtime.selected)
         accountPending = !onboarding && runtime.profiles.accountSetupPending(runtime.selected)
-        input = { ...input, aaEnabled: features.remoteControl }
       } catch (error) {
         runtime.diagnostics.append(`Onboarding settings unavailable: ${String(error)}`, 'warn')
       }
@@ -1510,9 +1494,7 @@ async function main(): Promise<void> {
     }
     if (value.action !== 'finish' || !onboarding || value.profile !== runtime.selected || runtime.safeMode) throw new Error('Setup is unavailable')
     if (value.selection === undefined) return command({ type: 'onboarding-skip', profile: value.profile })
-    const choice = value.selection as Record<string, unknown>
-    if (!choice || typeof choice !== 'object' || typeof choice.aaEnabled !== 'boolean') throw new Error('Invalid setup choices')
-    return command({ type: 'onboarding-complete', profile: value.profile, features: { remoteControl: choice.aaEnabled } })
+    return command({ type: 'onboarding-complete', profile: value.profile })
   })
   ipcMain.handle(IPC.settingsTake, event => {
     assertSender(event, mainWindow, APP_URL)
@@ -1529,20 +1511,6 @@ async function main(): Promise<void> {
   ipcMain.handle(IPC.browserRelease, (event, lease: unknown) => {
     assertSender(event, mainWindow, APP_URL)
     return browserGuests.release(event.sender, lease)
-  })
-  ipcMain.handle(IPC.permissionQuery, (event, permission: unknown) => { assertDesktopSender(event); return permissions.query(permission) })
-  const permissionGesture = async (event: IpcMainInvokeEvent): Promise<void> => {
-    assertDesktopSender(event)
-    if (!event.sender.isFocused() || !await event.sender.executeJavaScript('navigator.userActivation.isActive')) {
-      throw new Error('Desktop permission requests require a focused window and user gesture')
-    }
-    assertDesktopSender(event)
-  }
-  ipcMain.handle(IPC.permissionRequest, async (event, permission: unknown) => {
-    await permissionGesture(event); return permissions.request(permission)
-  })
-  ipcMain.handle(IPC.permissionSettings, async (event, permission: unknown) => {
-    await permissionGesture(event); await permissions.openSettings(permission)
   })
   installMediaPermissions(session.defaultSession, {
     window: () => mainWindow, language: () => windowsLanguage, warn: error => runtime.diagnostics.append(String(error), 'warn'),
@@ -1597,7 +1565,9 @@ async function main(): Promise<void> {
   })
   ipcMain.handle(IPC.localeRead, event => {
     assertSender(event, mainWindow, APP_URL)
-    return { languages: [...app.getPreferredSystemLanguages(), app.getLocale()], preference: null }
+    const systemLanguages = [...app.getPreferredSystemLanguages(), app.getLocale()]
+    const preferred = nativeLocale.resolve(runtime.selected, preferredDesktopLocale(systemLanguages))
+    return { languages: [preferred, ...systemLanguages], preference: null }
   })
   nativeTheme.on('updated', () => { if (mainWindow && !mainWindow.isDestroyed()) applyWindowMaterial(mainWindow, runtime.preferences) })
   runtime.safeMode = safeModeRequested

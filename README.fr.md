@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>3.0.5</code> · Runtime DSH <code>0.3.0-rc.4</code> · Electron 44 · Licence MIT
+  Version du produit <code>3.0.7</code> · Runtime DSH <code>0.3.0-rc.4</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -80,7 +80,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `3.0.5` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `3.0.7` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
 | Runtime DSH | `0.3.0-rc.4`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
@@ -89,7 +89,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 | Electron / outil de packaging | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` patché) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1` ; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Marché de plugins | `dshmarket` `1.88.3`, ainsi que `dsh-community-market` `0.1.0-dev.0` de ce dépôt |
-| Pont de contrôle à distance | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` (commit en amont `aa12e7a`) ; plus l'option `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
+| Connexion Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (intègre le connecteur AA 3.0) ; plugin optionnel ordinaire géré sur la page officielle Plugins, désactivé par défaut dans les nouveaux profils et disponible depuis la page Contrôle à distance de l’assistant ou la page officielle Plugins (nécessite Agents Anywhere 3.0.0 ou ultérieur) ; les profils qui avaient activé l’ancien pont migrent automatiquement en conservant leur état actif |
 | Habillage de marque | `dsh-nonead-client-skin` (fourni avec l’installateur, monté par profil) |
 
 `upstream.json` consigne deux lignes de runtime vendored : `stable` correspond à l’amont `0.3.0-rc.4` et `beta` à l’amont `0.3.0-rc.4`. Ce qui est réellement embarqué dans un installateur est la ligne épinglée exactement par un espace de travail — actuellement, les deux espaces de travail de bureau épinglent `0.3.0-rc.4`. **Les noms de canal décrivent des lignes de runtime, pas le canal de publication interrogé par un espace de travail.**
@@ -121,7 +121,7 @@ L’utilisation pas à pas, les profils et les commandes de plugins sont décrit
 | Enveloppe de bureau native | Verrou d’instance unique, fenêtres et menus natifs, barre d’état système, icône Dock ; les matériaux de fenêtre dépendent des capacités du système (macOS accepte `off`/`transparent` et utilise `transparent` par défaut, Linux accepte les deux mais résout toujours en `off`, Windows uniquement `off`) |
 | Gestion du Host local | L’enveloppe lance le processus enfant Host et gère son cycle de vie : arrêt gracieux d’abord, `SIGTERM` après 10 s, `SIGKILL` 5 s plus tard ; l’installation d’une mise à jour exige un arrêt gracieux et est refusée sinon |
 | Interface Web officielle | Se lie uniquement à `127.0.0.1`, port éphémère par défaut ; l’enveloppe génère un identifiant aléatoire de 32 octets par génération Host et le transmet via `x-dsh-desktop-renderer` |
-| Profils et configuration initiale | Les répertoires de profil se trouvent dans `$DSH_HOME/profiles/<name>` ; un profil non initialisé affiche d'abord l'assistant de configuration Desktop (accueil, marché de plugins, contrôle à distance, Computer Use, plugins préinstallés et récupération : six étapes ; la page de contrôle à distance propose un interrupteur pour l'activer ; la page des plugins préinstallés installe tous les plugins fournis avec progression et présentation individuelle, et Passer mène à la récupération sans installer ; à la fin, l'assistant règle aussi la mise en page de la barre latérale sur Icônes (Paramètres → Coût → Affichage) et active 13 plugins expérimentaux) avant le démarrage du Host |
+| Profils et configuration initiale | Les profils se trouvent dans `$DSH_HOME/profiles/<name>` ; un profil non initialisé affiche d’abord l’assistant Desktop en six étapes (Bienvenue, Boutique de plugins, Utilisation de l’ordinateur, Plugins inclus, Contrôle à distance et Récupération), traduit en huit langues et aligné sur la langue de l’installateur. `@agents-anywhere/dsh-agent-bridge` est un plugin optionnel ordinaire désactivé par défaut dans les nouveaux profils ; activez-le par l’interrupteur Contrôle à distance (Agents Anywhere 3.0.0 ou ultérieur requis), il est ensuite géré par la page officielle Plugins et désactiver l’interrupteur désactive aussi le plugin. Les profils qui avaient activé l’ancien pont migrent en conservant leur état. Plugins inclus installe sur place les 27 plugins fournis avec une progression réelle ; Passer n’installe rien et mène directement à Récupération. À la fin ou après avoir passé, le Host démarre puis l’onboarding officiel du compte prend le relais, avec sur sa page de fin le carrousel commutable Flux de collaboration / Conseils d’utilisation |
 | Accès navigateur et réseau local | « Ouvrir dans le navigateur » contrôle uniquement le lancement du navigateur système et ne modifie pas l’exposition ; l’accès réseau local est une option distincte qui affiche aussi l’URL actuelle du réseau local |
 | Marché de plugins intégré | DSH Community Market propose les vues découverte / installables / installés / sources, avec des sources de catalogue extensibles et des adaptateurs audités |
 | Habillage de marque | `dsh-nonead-client-skin` est fourni avec l’installateur et monté par le profil, pour chaque profil, sans installation séparée |

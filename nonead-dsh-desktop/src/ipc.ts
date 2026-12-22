@@ -9,7 +9,6 @@ export const IPC = {
   browserLinks: 'nonead-dsh-desktop:browser-links',
   browserAcquire: 'nonead-dsh-desktop:browser-acquire', browserRelease: 'nonead-dsh-desktop:browser-release',
   browserOpenRequested: 'nonead-dsh-desktop:browser-open-requested',
-  permissionQuery: 'nonead-dsh-desktop:permission-query', permissionRequest: 'nonead-dsh-desktop:permission-request', permissionSettings: 'nonead-dsh-desktop:permission-settings',
   material: 'nonead-dsh-desktop:material',
   locale: 'nonead-dsh-desktop:locale', localeRead: 'nonead-dsh-desktop:locale-read',
   nativeThemeSet: 'nonead-dsh-desktop:native-theme-set', windowsAppearance: 'nonead-dsh-desktop:windows-appearance', windowsMenu: 'nonead-dsh-desktop:windows-menu',

@@ -7,7 +7,7 @@ import { DesktopBackendController } from './backend-controller.ts'
 import { DesktopHostFatalError, DesktopHostProcess, type DesktopPlatformLoginRequest } from './host-process.ts'
 import { awaitHostStart } from './host-start-watchdog.ts'
 import { DesktopPreferenceStore, parsePreferences } from './desktop-preferences.ts'
-import { DEFAULT_FEATURES, NextProfiles } from './profiles.ts'
+import { NextProfiles } from './profiles.ts'
 import { DEFAULT_PREFERENCES, DEFAULT_PROFILE, SAFE_MODE_PREFERENCES, type DesktopBrowserLinks, type DesktopFailureStage, type DesktopPreferences, type DesktopState, type DesktopNotification } from './desktop-contract.ts'
 import { DesktopDiagnostics } from './diagnostics.ts'
 import { withEnvFiles, type EnvLayer } from './env-file.ts'
@@ -17,7 +17,6 @@ import { privateDirectory } from './private-files.ts'
 import { applyProfilePluginPatches } from './profile-plugin-patches.ts'
 import { DesktopLanHttpsRuntime } from './lan-https-runtime.ts'
 import type { DesktopLanHttpsCertificate } from './lan-https-certificate.ts'
-import type { DesktopPermission, DesktopPermissionAction, DesktopPermissionSnapshot } from './permissions.ts'
 import { SYSTEM_PROXY_ENV, type DesktopSystemProxyProbe } from './system-proxy.ts'
 import type { BundledPlugin } from './preinstall-plugins.ts'
 
@@ -47,7 +46,6 @@ interface RuntimeOptions {
   onRestart(): void
   onTerminal(): void
   onNotification(notification: DesktopNotification): void
-  onPermission?(action: DesktopPermissionAction, permission: DesktopPermission): Promise<DesktopPermissionSnapshot>
   onPlatformLogin?(request: DesktopPlatformLoginRequest): void
 }
 
@@ -125,7 +123,6 @@ export class NextDesktopRuntime {
         this.safeHome = mkdtempSync(join(this.recovery.directory, 'safe-runtime-'))
         const safe = new NextProfiles(this.safeHome)
         safe.ensure(DEFAULT_PROFILE)
-        safe.setFeatures(DEFAULT_PROFILE, { remoteControl: false, market: false })
       }
       if (this.safeMode) this.preferences = { ...SAFE_MODE_PREFERENCES }
       if (!this.safeMode) {
@@ -229,15 +226,13 @@ export class NextDesktopRuntime {
     }
   }
 
-  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'features' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs' | 'bundledPlugins' | 'bundledPluginIssue'> {
-    let features = { ...DEFAULT_FEATURES }
+  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs' | 'bundledPlugins' | 'bundledPluginIssue'> {
     let profiles: string[] = []
     let checkpoint: DesktopState['checkpoint'] = null
     let failure = this.failure
     try { profiles = this.profiles.list() } catch (error) { failure ||= maskSecrets(String(error)) }
-    if (!this.safeMode) try { features = this.profiles.features(this.selected) } catch (error) { failure ||= maskSecrets(String(error)) }
     try { const saved = this.recovery.latest(this.selected); if (saved) checkpoint = { created: saved.created } } catch { /* Recovery remains usable without backups. */ }
-    return { selected: this.selected, profiles, unavailableProfiles: profiles.filter(name => !this.profiles.selectable(name)), features, preferences: { ...this.preferences }, phase: this.recoveryMode ? 'recovery' : !this.auth && failure ? 'error' : this.backend.state.phase,
+    return { selected: this.selected, profiles, unavailableProfiles: profiles.filter(name => !this.profiles.selectable(name)), preferences: { ...this.preferences }, phase: this.recoveryMode ? 'recovery' : !this.auth && failure ? 'error' : this.backend.state.phase,
       busy: this.busy, failure, failureStage: this.failureStage, safeMode: this.safeMode, home: this.options.home,
       browserUrl: this.auth && this.preferences.browserAccess && !this.safeMode ? new URL(this.auth.url).origin : null,
       lan: this.lan?.snapshot() ?? null, checkpoint, logs: this.diagnostics.snapshot(),
@@ -318,7 +313,7 @@ export class NextDesktopRuntime {
         [SYSTEM_PROXY_ENV]: JSON.stringify(options.systemProxy?.() ?? {}),
         ...(this.safeMode ? { DSH_TELEMETRY_DISABLED: '1' } : {}) },
       onFailure, options.primaryRuntime, undefined, join(options.root, 'lib', 'host.js'), options.onRestart, options.onNotification,
-      (chunk, stream, pid) => this.diagnostics.hostChunk(chunk, stream, pid), options.onTerminal, options.onPermission, undefined, options.onPlatformLogin,
+      (chunk, stream, pid) => this.diagnostics.hostChunk(chunk, stream, pid), options.onTerminal, undefined, options.onPlatformLogin,
       input => { if (input.event === 'exit') this.diagnostics.hostClosed(input.pid); this.diagnostics.record(input) }, token)
     this.hostProcess = host
     return {

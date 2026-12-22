@@ -6,7 +6,6 @@ import { syncNativeTheme } from './preload-theme.ts'
 import { syncWindowsAppearance } from './preload-windows.ts'
 import { syncWindowMaterial } from './preload-material.ts'
 import { syncNativeLocale } from './preload-locale.ts'
-import { permissionBridge } from './preload-permissions.ts'
 import { onOpenSettings } from './preload-settings.ts'
 import { onDeepLink } from './preload-deep-link.ts'
 import { createDesktopKeyboardBridge } from './preload-keyboard.ts'
@@ -27,7 +26,6 @@ if (location.protocol === 'dsh-app:' && location.hostname === 'app') {
     finish: (profile: string, selection?: unknown) => ipcRenderer.invoke('dsh-desktop:setup-onboarding', { action: 'finish', profile, selection }),
   })
   contextBridge.exposeInMainWorld('desktopNext', {
-    permissions: permissionBridge(),
     onOpenSettings,
     onDeepLink,
     state: () => ipcRenderer.invoke(IPC.state),

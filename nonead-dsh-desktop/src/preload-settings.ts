@@ -7,7 +7,7 @@ export function onOpenSettings(listener: (page: DesktopSettingsPage) => void): (
   let disposed = false
   const receive = (): void => {
     void ipcRenderer.invoke(IPC.settingsTake).then((page: unknown) => {
-      if (!disposed && (page === 'general' || page === 'permissions')) listener(page)
+      if (!disposed && page === 'general') listener(page)
     }).catch(error => { if (!disposed) console.error('Could not open Desktop settings', error) })
   }
   ipcRenderer.on(IPC.settingsOpen, receive)

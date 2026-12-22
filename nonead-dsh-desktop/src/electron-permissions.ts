@@ -1,24 +1,7 @@
-/** Native controls for Computer Use and trusted renderer media access. */
-import { desktopCapturer, Menu, shell, systemPreferences, type BrowserWindow, type DesktopCapturerSource, type Session } from 'electron'
-import { NativePermissions } from './native-permissions.ts'
+/** Trusted renderer media access. */
+import { desktopCapturer, Menu, type BrowserWindow, type DesktopCapturerSource, type Session } from 'electron'
 import { APP_URL } from './ipc.ts'
 import { desktopText } from './desktop-i18n.ts'
-
-export function createNativePermissions(): NativePermissions {
-  return new NativePermissions({
-    platform: process.platform,
-    // AXIsProcessTrusted and Electron's screen-capture preflight answer only yes or no, so an ungranted screen or
-    // Accessibility grant reads as denied whether or not the person ever refused it.
-    status: permission => permission === 'accessibility'
-      ? process.platform === 'darwin' ? systemPreferences.isTrustedAccessibilityClient(false) ? 'granted' : 'denied' : 'unknown'
-      : systemPreferences.getMediaAccessStatus(permission),
-    microphone: () => systemPreferences.askForMediaAccess('microphone'),
-    // Enumeration triggers macOS consent when needed; zero-sized thumbnails avoid capturing images.
-    screen: async () => { await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } }) },
-    accessibility: async () => { systemPreferences.isTrustedAccessibilityClient(true) },
-    openSettings: url => shell.openExternal(url),
-  })
-}
 
 /** Use the existing native menu for systems without the macOS screen-sharing picker. */
 async function chooseScreen(window: BrowserWindow, language: string): Promise<DesktopCapturerSource | undefined> {

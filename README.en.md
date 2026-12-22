@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.5</code> · DSH runtime <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  Product <code>3.0.7</code> · DSH runtime <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,7 +80,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.5` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.7` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.3.0-rc.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
@@ -89,7 +89,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.88.3`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
-| Remote-control bridge | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` (upstream commit `aa12e7a`); optional `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
+| Agents Anywhere connection | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (bundles the AA 3.0 connector); an ordinary optional plugin managed on the official Plugins page; disabled by default in fresh Profiles and available from the wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.0 or later); Profiles that enabled the legacy bridge migrate automatically with enabled state preserved |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
 `upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.4` and `beta` to upstream `0.3.0-rc.4`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.4`. **Channel names describe runtime lines, not the release channel a workspace queries.**
@@ -121,7 +121,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Native desktop shell | Single-instance lock, native windows and menus, system tray, Dock icon; window materials are capability-gated (macOS accepts `off`/`transparent` and defaults to `transparent`, Linux accepts both but always resolves to `off`, Windows only `off`) |
 | Local Host management | The shell spawns the Host child process and owns its lifecycle: graceful shutdown first, `SIGTERM` after 10 s, `SIGKILL` after 5 more; installer updates require a graceful shutdown and are refused otherwise |
 | Official Web UI | Binds `127.0.0.1` only, ephemeral port by default; the shell generates a 32-byte random credential per Host generation and delivers it via `x-dsh-desktop-renderer` |
-| Profiles and first-run setup | Profile directories live at `$DSH_HOME/profiles/<name>`; an uninitialised profile first shows the Desktop Setup Wizard (Welcome, Plugin market, Remote control, Computer Use, Preinstalled plugins, Recovery — six steps; the Remote control page has a switch to enable remote control; the Preinstalled plugins page installs every bundled plugin with progress and per-plugin introductions, and Skip advances to Recovery without installing; completing the wizard also sets the sidebar layout to Icons in Settings → Cost → Display and enables 13 experimental plugins) before Host starts |
+| Profiles and first-run setup | Profiles live under `$DSH_HOME/profiles/<name>`; an uninitialized Profile first shows Desktop’s six-step Setup Wizard (Welcome, Plugin market, Computer use, Bundled plugins, Remote control, Recovery mode), localized into eight languages and following the installer language. `@agents-anywhere/dsh-agent-bridge` is an ordinary optional plugin and is disabled by default in fresh Profiles; enable it with the Remote control switch (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it and switching it off also disables it. Profiles that enabled the legacy bridge migrate with enabled state preserved. Bundled plugins installs the 27 shipped plugins in place with real progress; Skip installs nothing and goes directly to Recovery mode. Finishing or skipping starts the Host, after which official account onboarding takes over and its Desktop setup complete page shows the switchable Collaboration flow / Tips carousel |
 | Browser and LAN access | "Open in browser" only controls whether the system browser is launched and does not change exposure; LAN access is a separate opt-in that also shows the current LAN URL |
 | Built-in plugin market | DSH Community Market provides discovery / installable / installed / sources views with extensible catalog sources and reviewed adapters |
 | Brand skin | `dsh-nonead-client-skin` ships with the installer and is mounted by the Profile for every profile, with no separate installation |

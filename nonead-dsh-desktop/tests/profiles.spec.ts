@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 import { composeEntries, loadOverlayPatches, loadProfileDirectory } from '@deepseek-ai/dsh-app-boot'
 import { OPTIONAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
+import { COMMUNITY_MARKET_PACKAGE, CUA_BUNDLE_PACKAGE, DSH_MARKET_PACKAGE, FRESH_PROFILE_BUNDLES, loadNextProfile, NEXT_PACKAGE, NextProfiles, profileName, readNextProfilePatches, WEB_BUNDLES } from '../src/profiles.ts'
 import { ONBOARDING_COST_METER_SIDEBAR_STYLE, ONBOARDING_EXPERIMENTAL_BUNDLES } from '../src/profile-defaults.ts'
 import * as privateFiles from '../src/private-files.ts'
 import * as linkProjections from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
@@ -26,13 +26,25 @@ it('starts fresh homes with desktop and preserves an explicitly selected legacy 
   const legacy = manager.ensure('default')
   const original = readFileSync(join(legacy, 'package.json'), 'utf8')
   manager.ensure(manager.active)
-  expect(JSON.parse(readFileSync(join(manager.directory('desktop'), 'package.json'), 'utf8')).dsh.profile.bundles)
-    .not.toEqual(expect.arrayContaining([COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE, AA_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]))
+  const freshBundles = JSON.parse(readFileSync(join(manager.directory('desktop'), 'package.json'), 'utf8')).dsh.profile.bundles
+  expect(freshBundles).toEqual(FRESH_PROFILE_BUNDLES)
+  expect(freshBundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
+  expect(freshBundles).not.toEqual(expect.arrayContaining([COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE, AA_PACKAGE]))
   expect(manager.list()).toEqual(['default', 'desktop'])
   expect(readFileSync(join(legacy, 'package.json'), 'utf8')).toBe(original)
   manager.select('default')
   expect(new NextProfiles(manager.home).active).toBe('default')
   expect(manager.selectable('desktop')).toBe(true)
+})
+it('leaves AA3 off for newly created Profiles and never adds the retired bridge', () => {
+  const manager = profiles()
+  const dir = manager.create('fresh-aa3')
+  const bundles = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
+  expect(FRESH_PROFILE_BUNDLES).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
+  expect(bundles.filter((name: string) => name === AA_AGENT_BRIDGE_PACKAGE)).toHaveLength(0)
+  expect(bundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
+  expect(bundles).not.toContain(AA_PACKAGE)
+  expect(bundles).not.toContain(COMMUNITY_MARKET_PACKAGE)
 })
 it('opens an existing Web Profile without recording a Next bundle for other launchers', () => {
   const manager = profiles()
@@ -89,7 +101,7 @@ it('records onboarding per Profile together with its plugin choices and retains 
   manifest.custom = 'keep'
   writeFileSync(file, JSON.stringify(manifest))
   expect(manager.onboardingRequired('desktop')).toBe(true)
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   const reread = new NextProfiles(manager.home)
   reread.ensure('desktop')
   expect(reread.onboardingRequired('desktop')).toBe(false)
@@ -112,29 +124,15 @@ it('skips onboarding without changing current choices, while a recreated Profile
   const dir = manager.create('work')
   const patch = '# existing choice\n- id: computer-use-cua-driver-native\n  disabled: false\n'
   writeFileSync(join(dir, 'cordis.patch.yml'), patch)
-  manager.finishOnboarding('work')
+  manager.finishOnboarding('work', false)
   expect(manager.accountSetupPending('work')).toBe(false)
   expect(manager.onboardingRequired('work')).toBe(false)
-  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
   expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.desktopNextOnboarding.outcome).toBe('skipped')
   rmSync(dir, { recursive: true })
   manager.create('work')
   expect(manager.onboardingRequired('work')).toBe(true)
-})
-
-it.each([
-  { features: { market: true } },
-  { features: { remoteControl: 'yes' } },
-  { computerUse: true },
-  { features: { remoteControl: false }, extra: true },
-])('leaves onboarding incomplete and configuration untouched on invalid choices %j', value => {
-  const manager = profiles()
-  const file = join(manager.ensure('desktop'), 'package.json')
-  const original = readFileSync(file, 'utf8')
-  expect(() => manager.finishOnboarding('desktop', value)).toThrow()
-  expect(readFileSync(file, 'utf8')).toBe(original)
-  expect(manager.onboardingRequired('desktop')).toBe(true)
 })
 
 it('retires the desktop-era Computer Use bundle once and keeps the user patch byte-for-byte', () => {
@@ -163,7 +161,7 @@ it.each([': broken: [yaml', 'disabled: false\n'])('completes onboarding without 
   const manager = profiles()
   const dir = manager.ensure('desktop')
   writeFileSync(join(dir, 'cordis.patch.yml'), patch)
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toBe(patch)
   expect(manager.onboardingRequired('desktop')).toBe(false)
   expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toContain(DSH_MARKET_PACKAGE)
@@ -190,7 +188,7 @@ it('completes onboarding with Computer Use and the official plugin market switch
   manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, COMMUNITY_MARKET_PACKAGE]
   writeFileSync(file, JSON.stringify(manifest))
 
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
 
   const after = JSON.parse(readFileSync(file, 'utf8'))
   expect(after.dsh.desktopNextOnboarding).toMatchObject({ version: 1, outcome: 'completed' })
@@ -215,14 +213,17 @@ it('appends the Computer Use default once while keeping a hand-written patch int
   const patchPath = join(dir, 'cordis.patch.yml')
   const patch = '# crafted\n- id: ui-sidebar-browser\n  disabled: true\n- id: ui-cua\n  insert:\n    name: some-other-cua\n- id: ui-cua\n  name: some-other-cua\n  config:\n    enabled: false\n'
   writeFileSync(patchPath, patch)
-  manager.finishOnboarding('desktop', { features: { remoteControl: true } })
+  manager.finishOnboarding('desktop')
   const saved = readFileSync(patchPath, 'utf8')
   expect(saved.startsWith(patch.trimEnd())).toBe(true)
   expect(saved).toContain('id: ui-cua\n  name: "@deepseek-ai/dsh-cua"\n  config:\n    enabled: true')
   expect(saved.match(/name: "@deepseek-ai\/dsh-cua"/g)).toHaveLength(1)
-  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(expect.arrayContaining([DSH_MARKET_PACKAGE, AA_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]))
+  const bundles = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
+  expect(bundles).toContain(DSH_MARKET_PACKAGE)
+  expect(bundles).not.toContain(AA_PACKAGE)
+  expect(bundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
   // Completion cannot be repeated: a second finish would be a fresh write, never a duplicate override.
-  manager.finishOnboarding('desktop', { features: { remoteControl: true } })
+  manager.finishOnboarding('desktop')
   expect(readFileSync(patchPath, 'utf8').match(/name: "@deepseek-ai\/dsh-cua"/g)).toHaveLength(1)
 })
 
@@ -238,7 +239,7 @@ it('switches on the onboarding experimental bundles and icon cost-meter layout o
     custom: true,
   }))
 
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
 
   const bundles = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
   expect(bundles).toEqual(expect.arrayContaining([...ONBOARDING_EXPERIMENTAL_BUNDLES]))
@@ -250,7 +251,7 @@ it('switches on the onboarding experimental bundles and icon cost-meter layout o
     custom: true,
   })
 
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   const repeated = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles
   expect(repeated.filter((name: string) => ONBOARDING_EXPERIMENTAL_BUNDLES.includes(name)))
     .toHaveLength(ONBOARDING_EXPERIMENTAL_BUNDLES.length)
@@ -259,13 +260,13 @@ it('switches on the onboarding experimental bundles and icon cost-meter layout o
 it('creates the cost-meter icon layout on completion but leaves skipped onboarding untouched', () => {
   const skipped = profiles()
   const skippedDir = skipped.ensure('desktop')
-  skipped.finishOnboarding('desktop')
+  skipped.finishOnboarding('desktop', false)
   expect(existsSync(join(skipped.home, 'storages', 'cost-meter', 'ledger.json'))).toBe(false)
-  expect(JSON.parse(readFileSync(join(skippedDir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+  expect(JSON.parse(readFileSync(join(skippedDir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
 
   const manager = profiles()
   manager.ensure('desktop')
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   expect(JSON.parse(readFileSync(join(manager.home, 'storages', 'cost-meter', 'ledger.json'), 'utf8'))).toMatchObject({
     version: 1,
     config: { sidebarStyle: ONBOARDING_COST_METER_SIDEBAR_STYLE },
@@ -280,31 +281,56 @@ it('completes onboarding without overwriting a cost-meter ledger it cannot under
   mkdirSync(dirname(ledger), { recursive: true })
   writeFileSync(ledger, '{broken')
 
-  expect(() => manager.finishOnboarding('desktop', { features: { remoteControl: false } })).not.toThrow()
+  expect(() => manager.finishOnboarding('desktop')).not.toThrow()
   expect(readFileSync(ledger, 'utf8')).toBe('{broken')
   expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.desktopNextOnboarding.outcome).toBe('completed')
 })
 
-it('enrolls the current AA bridge when upgrading a profile that only enabled the v2 bridge', () => {
+it('upgrades a legacy AA v2 enrollment to the current AA bridge, keeps AA3, and never re-enables the old bridge', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
   const file = join(dir, 'package.json')
   const manifest = JSON.parse(readFileSync(file, 'utf8'))
-  manifest.dsh.desktopNextPlugins = 1
   manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, AA_PACKAGE]
   writeFileSync(file, JSON.stringify(manifest))
-  expect(manager.features('desktop')).toEqual({ remoteControl: true })
-
+  writeFileSync(join(dir, 'nonead-dsh-desktop.cordis.patch.json'), '[]\n')
+  writeFileSync(join(dir, 'nonead-dsh-desktop.features.json'), JSON.stringify({ remoteControl: true }))
+  writeFileSync(join(dir, 'compatibility.json'), JSON.stringify({
+    [`${AA_PACKAGE}@2.2.0`]: { exempt: true },
+    [`${AA_AGENT_BRIDGE_PACKAGE}@1.2.1`]: { keep: true },
+    'other-plugin@1.0.0': { keep: true },
+  }))
   manager.ensure('desktop')
-  const migrated = JSON.parse(readFileSync(file, 'utf8'))
-  expect(migrated.dsh.profile.bundles).toEqual(expect.arrayContaining([AA_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]))
-  expect(manager.features('desktop')).toEqual({ remoteControl: true })
-
-  manager.setFeatures('desktop', { remoteControl: false })
-  const disabled = JSON.parse(readFileSync(file, 'utf8'))
-  expect(disabled.dsh.profile.bundles).not.toContain(AA_PACKAGE)
-  expect(disabled.dsh.profile.bundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
-  expect(manager.features('desktop')).toEqual({ remoteControl: false })
+  const upgraded = JSON.parse(readFileSync(file, 'utf8'))
+  expect(upgraded.dsh.profile.bundles).not.toContain(AA_PACKAGE)
+  expect(upgraded.dsh.profile.bundles.filter((name: string) => name === AA_AGENT_BRIDGE_PACKAGE)).toHaveLength(1)
+  expect(existsSync(join(dir, 'nonead-dsh-desktop.cordis.patch.json'))).toBe(false)
+  expect(existsSync(join(dir, 'nonead-dsh-desktop.features.json'))).toBe(false)
+  expect(Object.keys(JSON.parse(readFileSync(join(dir, 'compatibility.json'), 'utf8'))))
+    .toEqual([`${AA_AGENT_BRIDGE_PACKAGE}@1.2.1`, 'other-plugin@1.0.0'])
+  const recoveryDir = join(manager.home, 'recovery')
+  const snapshots = readdirSync(recoveryDir).filter(entry => existsSync(join(recoveryDir, entry, 'snapshot.json')))
+  expect(snapshots.map(entry => JSON.parse(readFileSync(join(recoveryDir, entry, 'snapshot.json'), 'utf8')).reason))
+    .toEqual(['before-agents-anywhere-bridge-upgrade'])
+  // A later desktop start or onboarding save never duplicates AA3 or creates another migration backup.
+  manager.ensure('desktop')
+  manager.finishOnboarding('desktop')
+  const saved = JSON.parse(readFileSync(file, 'utf8')).dsh.profile.bundles
+  expect(saved).not.toContain(AA_PACKAGE)
+  expect(saved.filter((name: string) => name === AA_AGENT_BRIDGE_PACKAGE)).toHaveLength(1)
+  expect(readdirSync(recoveryDir).filter(entry => existsSync(join(recoveryDir, entry, 'snapshot.json')))).toEqual(snapshots)
+  // A Profile that already only carries AA3 keeps the user's choice; the legacy bridge is never added back.
+  const current = profiles()
+  const currentDir = current.ensure('desktop')
+  const currentFile = join(currentDir, 'package.json')
+  const currentManifest = JSON.parse(readFileSync(currentFile, 'utf8'))
+  currentManifest.dsh.profile.bundles = [...currentManifest.dsh.profile.bundles, AA_AGENT_BRIDGE_PACKAGE]
+  writeFileSync(currentFile, JSON.stringify(currentManifest))
+  current.ensure('desktop')
+  const kept = JSON.parse(readFileSync(currentFile, 'utf8')).dsh.profile.bundles
+  expect(kept).toContain(AA_AGENT_BRIDGE_PACKAGE)
+  expect(kept).not.toContain(AA_PACKAGE)
+  expect(existsSync(join(current.home, 'recovery'))).toBe(false)
 })
 
 it('leaves onboarding pending when completion cannot be saved and repeats idempotently', () => {
@@ -314,11 +340,11 @@ it('leaves onboarding pending when completion cannot be saved and repeats idempo
   const before = readFileSync(file, 'utf8')
   const write = vi.spyOn(privateFiles, 'atomicJson').mockImplementationOnce(() => { throw new Error('Cannot save manifest') })
   try {
-    expect(() => manager.finishOnboarding('desktop', { features: { remoteControl: false } })).toThrow('Cannot save manifest')
+    expect(() => manager.finishOnboarding('desktop')).toThrow('Cannot save manifest')
     expect(readFileSync(file, 'utf8')).toBe(before)
     expect(manager.onboardingRequired('desktop')).toBe(true)
   } finally { write.mockRestore() }
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   expect(manager.onboardingRequired('desktop')).toBe(false)
   expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8').match(/id: ui-cua/g)).toHaveLength(1)
   expect(JSON.parse(readFileSync(file, 'utf8')).dsh.profile.bundles).toContain(DSH_MARKET_PACKAGE)
@@ -345,7 +371,7 @@ it('recovers without parsing broken patches or deleting plugin packages and home
   manager.finishOnboarding('desktop')
   const backup = await manager.recover('desktop')
   expect(readFileSync(backup!, 'utf8')).toBe(broken)
-  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
   expect(manager.onboardingRequired('desktop')).toBe(false)
   expect(readFileSync(join(dir, 'node_modules', 'missing-third-party-plugin', 'keep'), 'utf8')).toBe('plugin')
   expect(readFileSync(join(manager.home, 'cordis.patch.yml'), 'utf8')).toContain('keep home patch')
@@ -371,13 +397,14 @@ it('composes optional Market bundles while retaining the official Web layout', (
   const dir = manager.ensure('desktop')
   const manifestPath = join(dir, 'package.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE]
+  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles, COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]
   writeFileSync(manifestPath, JSON.stringify(manifest))
   const profile = loadNextProfile(dir, manager.home)
   const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
   expect(rows.some(row => row.name === COMMUNITY_MARKET_PACKAGE && !row.disabled)).toBe(true)
   expect(rows.some(row => row.name === DSH_MARKET_PACKAGE && !row.disabled)).toBe(true)
-  expect(rows.some(row => row.name === AA_PACKAGE || row.name === AA_AGENT_BRIDGE_PACKAGE)).toBe(false)
+  expect(rows.some(row => row.name === AA_PACKAGE)).toBe(false)
+  expect(rows.some(row => row.name === AA_AGENT_BRIDGE_PACKAGE && !row.disabled)).toBe(true)
   expect(rows.some(row => row.id === 'ui-layout' && !row.disabled)).toBe(true)
   // Computer Use is the kernel optional bundle now: the Desktop patch mounts no provider of its own.
   expect(rows.some(row => row.name === '@deepseek-ai/dsh-computer-use')).toBe(false)
@@ -454,20 +481,23 @@ it('migrates legacy Next bundles once while preserving later official plugin sel
   expect(migrated).toMatchObject({ dependencies: manifest.dependencies, custom: 'keep' })
   expect(migrated.dsh.profile.bundles).not.toContain('nonead-dsh-desktop')
   expect(migrated.dsh.profile.bundles).not.toContain(AA_PACKAGE)
+  expect(migrated.dsh.profile.bundles).toContain(AA_AGENT_BRIDGE_PACKAGE)
   expect(migrated.dsh.profile.bundles).toContain(DSH_MARKET_PACKAGE)
   expect(loadProfileDirectory('stable', dir, NEXT_PACKAGE).layers.map(layer => layer.packageName))
     .not.toContain('nonead-dsh-desktop')
-  expect(readdirSync(join(manager.home, 'recovery'))).toHaveLength(1)
-  // Without the bridge in the bundle list the generated overlay stays empty.
+  // Two independent migrations ran on this legacy manifest: the Next bundle removal and the AA bridge upgrade.
+  expect(readdirSync(join(manager.home, 'recovery'))).toHaveLength(2)
+  // Once the user keeps only other bundles, no AA bridge rows or desktop AA overlay come back.
   migrated.dsh.profile.bundles = [...WEB_BUNDLES, COMMUNITY_MARKET_PACKAGE, DSH_MARKET_PACKAGE]
   writeFileSync(file, JSON.stringify(migrated))
   manager.ensure('desktop')
   const profile = loadNextProfile(dir, manager.home)
   const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
   expect(rows.some(row => row.name === COMMUNITY_MARKET_PACKAGE && !row.disabled)).toBe(true)
-  expect(JSON.parse(readFileSync(join(dir, 'nonead-dsh-desktop.cordis.patch.json'), 'utf8'))).toEqual([])
+  expect(rows.some(row => row.name === AA_PACKAGE || row.name === AA_AGENT_BRIDGE_PACKAGE)).toBe(false)
+  expect(existsSync(join(dir, 'nonead-dsh-desktop.cordis.patch.json'))).toBe(false)
   manager.create('work')
-  expect(JSON.parse(readFileSync(join(manager.directory('work'), 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+  expect(JSON.parse(readFileSync(join(manager.directory('work'), 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
 })
 
 it('keeps the recovery deselection ledger across onboarding and never reselects from it', () => {
@@ -479,7 +509,7 @@ it('keeps the recovery deselection ledger across onboarding and never reselects 
   manifest.dsh.desktopNextDeselectedBundles = ['my-plugin']
   writeFileSync(file, JSON.stringify(manifest))
 
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
 
   const after = JSON.parse(readFileSync(file, 'utf8'))
   expect(after.dsh.desktopNextDeselectedBundles).toEqual(['my-plugin'])
@@ -487,6 +517,7 @@ it('keeps the recovery deselection ledger across onboarding and never reselects 
   expect(after.dependencies['my-plugin']).toBe('1.0.0')
   expect(after.dsh.profile.bundles).toContain(DSH_MARKET_PACKAGE)
   expect(after.dsh.profile.bundles).not.toContain(AA_PACKAGE)
+  expect(after.dsh.profile.bundles).not.toContain(AA_AGENT_BRIDGE_PACKAGE)
   expect(after.dsh.profile.bundles).not.toContain(COMMUNITY_MARKET_PACKAGE)
 })
 
@@ -667,12 +698,12 @@ function commitLocks(directory: string, operation: () => void): string[] {
 it('holds the shared writer lock across every configuration read-modify-write', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   expect(manager.accountSetupPending('desktop')).toBe(true)
   const held = `package.json=${process.pid}`
   const writes = commitLocks(dir, () => {
     manager.dismissAccountSetup('desktop')
-    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+    manager.finishOnboarding('desktop')
   })
   expect(writes).toEqual([held, held])
   // The lock is released, so a finished shell write cannot block the Host.
@@ -698,7 +729,7 @@ it('holds the lock while `ensure` migrates the manifest it just read', () => {
 it('waits for another writer process instead of starting from a stale manifest', async () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
-  manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+  manager.finishOnboarding('desktop')
   expect(manager.accountSetupPending('desktop')).toBe(true)
   const scripts = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-writer-'))
   roots.push(scripts)

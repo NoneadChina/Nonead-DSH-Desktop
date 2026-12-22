@@ -109,11 +109,11 @@ for (const platform of ['darwin', 'win32', 'linux']) {
       requestedPage = 'permissions'
       listeners.get('nonead-dsh-desktop:settings-open')()
       await new Promise(resolve => setTimeout(resolve, 0))
-      assert.deepEqual(received, ['general', 'permissions'])
+      assert.deepEqual(received, ['general'], 'A removed settings page is not delivered')
       requestedPage = 'unsupported'
       listeners.get('nonead-dsh-desktop:settings-open')()
       await new Promise(resolve => setTimeout(resolve, 0))
-      assert.deepEqual(received, ['general', 'permissions'])
+      assert.deepEqual(received, ['general'])
       stop()
       assert.equal(listeners.has('nonead-dsh-desktop:settings-open'), false)
       // The official composer refuses dropped folders without this bridge and uploads every
@@ -135,14 +135,7 @@ for (const platform of ['darwin', 'win32', 'linux']) {
   assert.equal(typeof exposed.get('__DSH_HOST_PATHS__')?.pathFor, 'function')
   assert.equal(typeof exposed.get('desktopNext')?.command, 'function')
   assert.equal(typeof exposed.get('desktopNext')?.browserLinks, 'function')
-  const permissions = exposed.get('desktopNext').permissions
-  await permissions.query('microphone')
-  assert.equal(invocations.at(-1)[0], 'nonead-dsh-desktop:permission-query')
-  await assert.rejects(permissions.request('microphone'), /user gesture/)
-  userActivation.isActive = true
-  await permissions.request('microphone')
-  assert.deepEqual([...invocations.at(-1)], ['nonead-dsh-desktop:permission-request', 'microphone'])
-  await permissions.openSettings('screen')
-  assert.deepEqual([...invocations.at(-1)], ['nonead-dsh-desktop:permission-settings', 'screen'])
+  assert.equal('permissions' in exposed.get('desktopNext'), false, 'The removed system permissions bridge is not exposed')
+  assert.equal(invocations.some(args => String(args[0]).startsWith('nonead-dsh-desktop:permission-')), false)
 }
 console.log('Next frontend check passed: official 0.2.1-alpha.5 entry and independent sandboxed preloads for macOS, Windows and Linux.')

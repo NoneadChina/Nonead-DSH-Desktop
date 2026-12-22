@@ -1,6 +1,6 @@
 {
   "name": "nonead-dsh-desktop",
-  "version": "3.0.5",
+  "version": "3.0.7",
   "private": true,
   "desktopName": "nonead-dsh-desktop.desktop",
   "description": "Experimental upstream-inspired DSH Desktop with Profiles, recovery, remote control and Community Market",
@@ -20,6 +20,7 @@
     "verify:frontend": "node scripts/verify-frontend.mjs",
     "verify:window-controls": "node scripts/verify-window-controls.mjs",
     "verify:onboarding": "node scripts/verify-onboarding.mjs",
+    "verify:onboarding:locales": "node scripts/verify-onboarding-locales.mjs",
     "verify:protocol": "electron scripts/verify-protocol.mjs",
     "verify:plugin-frames": "node scripts/verify-plugin-frames.mjs",
     "verify:sidebar-browser": "electron scripts/verify-sidebar-browser.mjs",
@@ -43,7 +44,6 @@
   },
   "dependencies": {
     "@agents-anywhere/dsh-agent-bridge": "file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz",
-    "@agents-anywhere/dsh-bridge-next": "file:../vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.rc8cd0f3c.tgz",
     "@deepseek-ai/cordis": "4.2.0",
     "@deepseek-ai/cordis-plugin-group": "1.2.0",
     "@deepseek-ai/cordis-plugin-include": "1.2.0",
@@ -238,7 +238,7 @@
     "@modelcontextprotocol/sdk": "1.30.0",
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "file:../dsh-nonead-client-skin",
-    "dshmarket": "1.88.3",
+    "dshmarket": "1.88.8",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-string": "^4.0.0",
@@ -302,10 +302,6 @@
     ".": "./lib/extensions.js",
     "./client": "./lib/client.js",
     "./extensions": "./lib/extensions.js",
-    "./permissions": {
-      "types": "./src/permissions.ts",
-      "default": "./lib/permissions.js"
-    },
     "./package.json": "./package.json",
     "./webserver": "./lib/webserver.js"
   },
@@ -324,8 +320,7 @@
     "optionalBundles": [
       "dsh-community-market",
       "dshmarket",
-      "@agents-anywhere/dsh-agent-bridge",
-      "@agents-anywhere/dsh-bridge-next"
+      "@agents-anywhere/dsh-agent-bridge"
     ],
     "exclusiveBundles": [
       [
@@ -579,7 +574,6 @@
       "**/node_modules/@deepseek-ai/node-addon-system-*/bin/*",
       "**/node_modules/@deepseek-ai/libreoffice-kit-*/**/*",
       "**/node_modules/sherpa-onnx-*/**/*",
-      "**/node_modules/@agents-anywhere/dsh-bridge-next/lib/bundled-connector/**/*",
       "**/node_modules/@agents-anywhere/dsh-agent-bridge/**/*",
       "**/node_modules/@deepseek-ai/dsh-agent-preset/**/*",
       "**/node_modules/@deepseek-ai/dsh-skill-badge/**/*",

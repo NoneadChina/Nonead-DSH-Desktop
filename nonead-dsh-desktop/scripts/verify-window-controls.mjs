@@ -41,7 +41,7 @@ const host = new DesktopHostProcess(process.execPath, root, manager.directory('d
     // admits only while ordinary browser access is enabled for this Host generation.
     DSH_NONEAD_PREFERENCES: JSON.stringify({ browserAccess: true }) },
   undefined, undefined, undefined, join(root, 'lib', 'host.js'),
-  undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, credential)
+  undefined, undefined, undefined, undefined, undefined, undefined, undefined, credential)
 const shortcutPreferences = desktopKeybindings(home, 'macos', () => {})
 let browser
 let page
@@ -61,8 +61,9 @@ try {
   assert.equal(documentResponse.status, 200)
   const desktopDocument = await documentResponse.text()
   const browserChannel = process.env.DSH_NONEAD_TEST_BROWSER_CHANNEL ?? process.env.DSH_NEXT_TEST_BROWSER_CHANNEL
+  const browserExecutable = process.env.DSH_NONEAD_TEST_BROWSER_EXECUTABLE ?? process.env.DSH_NEXT_TEST_BROWSER_EXECUTABLE
   browser = await chromium.launch({ headless: true,
-    ...(browserChannel ? { channel: browserChannel } : {}),
+    ...(browserExecutable ? { executablePath: browserExecutable } : browserChannel ? { channel: browserChannel } : {}),
   })
   const context = await browser.newContext({ viewport: { width: 1280, height: 840 }, locale: 'zh-CN', colorScheme: 'dark' })
   const nativeBrowser = await browserFixture(context)
@@ -79,7 +80,6 @@ try {
     preferences: { closeToTray: true, macosMaterial: 'transparent', windowsMaterial: 'off', browserAccess: false,
       networkExposure: 'loopback', port: 0, lanPort: 0, logLevel: 'info', notifications: true,
       turnCompleted: true, turnFailed: true, jobCompleted: false, jobFailed: false },
-    features: { remoteControl: false },
     phase: 'ready', busy: false, failure: '', safeMode: false, home: '[temporary test home]', platform: 'darwin',
     version: '2.0.14-next', updates: { phase: 'idle', installable: true }, trayAvailable: true, notificationsAvailable: true, browserUrl: null, lan: null,
     recovery: { bundles: [{ bundleId: 'fixture-plugin', packageName: 'fixture-plugin', owner: 'profile', status: 'active', action: 'uninstall' }],
@@ -94,14 +94,6 @@ try {
       ? controlState.lan.addresses.map(address => `https://${address}:${controlState.lan.actualPort}/?token=${loginToken}`) : [],
   })
   await context.exposeFunction('__nextTestBrowserLinks', browserLinks)
-  const permissionActions = []
-  const permissionStates = { microphone: 'not-determined', screen: 'denied', accessibility: 'unknown' }
-  await context.exposeFunction('__nextTestPermission', (action, permission) => {
-    permissionActions.push({ action, permission })
-    if (action === 'request') permissionStates[permission] = 'granted'
-    const status = permissionStates[permission]
-    return { permission, status, canRequest: status === 'not-determined' || status === 'unknown', canOpenSettings: true }
-  })
   await context.exposeFunction('__nextTestCommand', command => {
     if (command.type === 'preferences' && rejectPreference) { rejectPreference = false; throw new Error('Fixture: preference save rejected') }
     controlCommands.push(command)
@@ -117,18 +109,12 @@ try {
     }
     if (command.type === 'switch') controlState.selected = command.name
     if (command.type === 'create') controlState.profiles.push(command.name)
-    if (command.type === 'features') controlState.features = command.features
   })
   await context.addInitScript(() => {
     window.desktopNext = { state: () => window.__nextTestState(), browserLinks: () => window.__nextTestBrowserLinks(), command: command => window.__nextTestCommand(command) }
     window.desktopNext.onOpenSettings = listener => {
       window.__nextTestOpenSettings = listener
       return () => { delete window.__nextTestOpenSettings }
-    }
-    window.desktopNext.permissions = {
-      query: permission => window.__nextTestPermission('query', permission),
-      request: permission => window.__nextTestPermission('request', permission),
-      openSettings: permission => window.__nextTestPermission('openSettings', permission),
     }
   })
   // Serve the Desktop document without the browser Host's inline injections.
@@ -173,7 +159,7 @@ try {
   page = await context.newPage()
   page.setDefaultTimeout(15_000)
   const errors = []
-  page.on('pageerror', error => errors.push(error.message))
+  page.on('pageerror', error => { errors.push(error.message); diagnostics.push(`pageerror: ${error.message}`) })
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) diagnostics.push(message.text()) })
   page.on('response', response => { if (response.status() >= 400) diagnostics.push(`${response.status()} ${new URL(response.url()).pathname}`) })
   await page.goto(streamBaseUrl)
@@ -306,30 +292,18 @@ try {
   const controls = page.locator('[data-next-plugin-controls]')
   assert.equal(await controls.count(), 0, 'The Desktop must not add its own plugin overview controls')
   // Bundles are managed on the official Plugins page: the two optional markets and the
-  // Agents Anywhere bridge stay selectable there.
-  for (const name of ['dsh-community-market', 'dshmarket', '@agents-anywhere/dsh-bridge-next']) {
+  // AA 3.0 bridge (dsh-agent-bridge) stay selectable there.
+  for (const name of ['dsh-community-market', 'dshmarket', '@agents-anywhere/dsh-agent-bridge']) {
     await page.locator(`[data-plugin-package="${name}"]`).waitFor()
   }
+  assert.equal(await page.locator('[data-plugin-package="@agents-anywhere/dsh-bridge-next"]').count(), 0,
+    'The retired AA v2 bridge is no longer a Desktop optional bundle')
   assert.equal(await page.locator('[data-plugin-item="nonead-dsh-desktop-computer-use"]').count(), 0)
   await page.screenshot({ path: join(screenshots, 'plugins-page.png'), animations: 'disabled' })
-  // Permissions stay reachable from the Desktop settings launcher.
+  // A removed settings page is ignored by the Desktop settings launcher and opens no permissions dialog.
   await page.evaluate(() => window.__nextTestOpenSettings('permissions'))
-  const permissionDialog = page.getByRole('dialog', { name: /^(系统权限|System permissions)$/ })
-  await permissionDialog.getByRole('group', { name: /屏幕录制|Screen recording/ }).getByText(/未授权|Not granted/).waitFor()
-  assert.equal(await permissionDialog.getByRole('group').count(), 3)
-  assert.ok(permissionActions.every(item => item.action === 'query'), 'Opening the dialog must never prompt for permissions')
-  await assertNoDragRow('Modal surfaces must not expose window drag regions')
-  await page.screenshot({ path: join(screenshots, 'plugin-permissions.png'), animations: 'disabled' })
-  await permissionDialog.press('Escape')
-  await permissionDialog.waitFor({ state: 'hidden' })
-  await page.evaluate(() => window.__nextTestOpenSettings('permissions'))
-  await permissionDialog.getByRole('group', { name: /屏幕录制|Screen recording/ }).getByText(/未授权|Not granted/).waitFor()
-  await page.evaluate(() => window.__nextTestOpenSettings('permissions'))
-  assert.equal(await permissionDialog.count(), 1)
+  assert.equal(await page.getByRole('dialog', { name: /^(系统权限|System permissions)$/ }).count(), 0)
   assert.equal(await context.pages().length, 1)
-  assert.ok(permissionActions.every(item => item.action === 'query'))
-  await permissionDialog.press('Escape')
-  await permissionDialog.waitFor({ state: 'hidden' })
   // The Plugins page has no conversation header; its chrome rows are checked by checkPluginHeader below.
   const refresh = page.getByRole('button', { name: /^(刷新|Refresh)$/ })
   await assertControlNotDraggable(refresh, 'The plugin refresh control stays clickable')
@@ -533,20 +507,10 @@ try {
   assert.equal(await settings.getByRole('spinbutton').count(), 0)
   const notifications = settings.getByRole('switch', { name: /启用桌面通知|Enable Desktop notifications/ })
   assert.equal(await settings.getByRole('switch', { name: /后台任务|Background job/ }).count(), 0)
-  const permissions = settings.getByRole('region', { name: /系统权限|System permissions/ })
-  await permissions.getByRole('button', { name: /^(授权设置|Permissions)$/ }).click()
-  const permissionSettings = page.getByRole('dialog', { name: /^(系统权限|System permissions)$/ })
-  const microphone = permissionSettings.getByRole('group', { name: /麦克风|Microphone/ })
-  await microphone.getByRole('button', { name: /请求授权|Request access/ }).waitFor()
-  await page.screenshot({ path: join(screenshots, 'desktop-permissions.png'), animations: 'disabled' })
-  assert.ok(permissionActions.every(item => item.action === 'query'), 'Rendering settings must never prompt for permissions')
-  await microphone.getByRole('button', { name: /请求授权|Request access/ }).click()
-  await microphone.getByText(/已允许|Allowed/).waitFor()
-  const screen = permissionSettings.getByRole('group', { name: /屏幕录制|Screen recording/ })
-  await screen.getByRole('button', { name: /打开系统设置|Open system settings/ }).click()
-  assert.ok(permissionActions.some(item => item.action === 'openSettings' && item.permission === 'screen'))
-  await screen.getByText(/未授权|Not granted/).waitFor()
-  await permissionSettings.getByRole('button', { name: /^(关闭|Close)$/ }).click()
+  assert.equal(await settings.getByRole('region', { name: /系统权限|System permissions/ }).count(), 0, 'The system permissions section is removed')
+  assert.equal(await settings.getByRole('button', { name: /^(授权设置|Permissions)$/ }).count(), 0, 'The permissions button is removed')
+  assert.equal(await settings.getByRole('heading', { name: /^(系统权限|System permissions|远程控制|Remote control|远程功能|Remote access)$/ }).count(), 0, 'The removed Desktop settings sections stay absent')
+  assert.equal(await settings.getByRole('switch', { name: /远程控制|Remote control|远程功能|Remote access/ }).count(), 0, 'The remote control switch is removed')
   await notifications.click()
   await page.waitForFunction(() => document.querySelector('[aria-labelledby="dsh-desktop-notifications-title"] [role="switch"]')?.getAttribute('aria-checked') === 'false')
   assert.equal(await settings.getByRole('switch', { name: /本轮任务完成|Current turn completed/ }).isDisabled(), true)

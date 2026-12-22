@@ -106,28 +106,6 @@ afterEach(async () => {
 })
 
 describe('desktop host process', () => {
-  it('returns Desktop permission snapshots over private child IPC', async () => {
-    const snapshot = { permission: 'screen' as const, status: 'denied' as const, canRequest: false, canOpenSettings: true }
-    const source = HTTP_HOST.replace('const server = createServer', 'let permissionResponse;\nconst server = createServer')
-      .replace("  if (request.url === '/fatal') {", `
-        if (request.url === '/permission') {
-          permissionResponse = response;
-          process.send({ type: 'permission', requestId: 7, action: 'query', permission: 'screen' }); return;
-        }
-        if (request.url === '/fatal') {`)
-      .replace("  if (message.type === 'browser-access') {", `
-        if (message.type === 'permission-result') { permissionResponse.end(JSON.stringify(message)); return; }
-        if (message.type === 'browser-access') {`)
-    const runtime = projectWithHost(source)
-    const permission = vi.fn(async () => snapshot)
-    const host = new DesktopHostProcess(process.execPath, runtime, runtime, undefined, process.env, undefined,
-      undefined, undefined, undefined, undefined, undefined, undefined, undefined, permission)
-    hosts.push(host)
-    const { url } = await host.start()
-    expect(await (await fetch(new URL('/permission', url))).json()).toEqual({ type: 'permission-result', requestId: 7, snapshot })
-    expect(permission).toHaveBeenCalledExactlyOnceWith('query', 'screen')
-  })
-
   it('delivers bounded user-turn previews over child IPC', async () => {
     const notification = { outcome: 'turn-completed', userMessage: 'Check my code', assistantMessage: 'Fixed the issue.' }
     const runtime = projectWithHost(HTTP_HOST.replace("  if (request.url === '/fatal') {", `
@@ -155,7 +133,7 @@ describe('desktop host process', () => {
       if (message.type === 'browser-access') {`))
     const diagnostic = vi.fn()
     const host = new DesktopHostProcess(process.execPath, runtime, runtime, undefined, process.env,
-      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, diagnostic)
+      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, diagnostic)
     hosts.push(host)
     await host.start()
     await Promise.all([host.setLogging({ developerLogging: true, logLevel: 'debug' }), host.setLogging({ developerLogging: false, logLevel: 'info' })])
@@ -324,7 +302,7 @@ describe('desktop host process', () => {
       "const readyExtras = () => { process.send({ type: 'platform-session', session: { origin: 'https://platform.deepseek.com', token: 'fixture-secret', embeddedPageDist: 'feat/test' } }) }"))
     const changed = vi.fn()
     const host = new DesktopHostProcess(process.execPath, runtime, runtime, undefined, process.env, undefined,
-      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, changed)
+      undefined, undefined, undefined, undefined, undefined, undefined, undefined, changed)
     hosts.push(host)
     await host.start()
     expect(changed).toHaveBeenCalledWith({ origin: 'https://platform.deepseek.com', token: 'fixture-secret', embeddedPageDist: 'feat/test' })
@@ -351,7 +329,7 @@ describe('desktop host process', () => {
       `const readyExtras = () => { process.send({ type: 'platform-login', action: 'open', url: '${url}' }); process.send({ type: 'platform-login', action: 'close', focus: true }) }`))
     const login = vi.fn()
     const host = new DesktopHostProcess(process.execPath, runtime, runtime, undefined, process.env, undefined,
-      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, login)
+      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, login)
     hosts.push(host)
     await host.start()
     expect(login.mock.calls).toEqual([[{ action: 'open', url }], [{ action: 'close', focus: true }]])
@@ -369,4 +347,3 @@ describe('desktop host process', () => {
     await expect(host.start()).rejects.toThrow('invalid IPC event')
   })
 })
-

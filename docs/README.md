@@ -2,7 +2,7 @@
 
 [English documentation](README.en.md)
 
-这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **2.2.6**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
+这里是 Nonead DSH Desktop 的产品与开发文档入口，对应产品版本 **3.0.7**。根目录的 [`README.md`](../README.md) 负责"这是什么、能做什么、怎么装"；本目录解释项目为什么存在、怎么用得更顺，以及如何为 Desktop 编写插件。版本变更见[更新日志](../CHANGELOG.md)。
 
 ## 按目标阅读
 
@@ -62,5 +62,5 @@
 - 窗口有三种模式：`compatibility`（兼容模式，在 Desktop 独立窗口框架里运行未修改的上游默认 Web 客户端）、`extended`（扩展模式，额外安装 Desktop 自己的 layout/sidebar surface，并在倒 L 布局里承载官方 occupant）、`advanced`（保留独立 root registration 与紧凑的内部 caption）。历史配置里的其他取值都按 `compatibility` 处理。
 - 原生材质按平台能力提供：macOS/Linux 接受 `off`/`transparent`，Windows 只接受 `off`（历史 `acrylic`/`mica` 一律读作 `off`）。
 - 插件市场 [`dsh-community-market`](../dsh-community-market/README.zh.md) 已内置，与 `dshmarket` 一起在 Profile 的 bundles 中由官方插件页管理，且两者互斥。
-- 远程控制由桌面端随包分发的 Agents Anywhere 桥接（`@agents-anywhere/dsh-bridge-next`）提供，并同时集成可选的 `@agents-anywhere/dsh-agent-bridge` 1.2.1。
+- 远程连接由随包提供的 `@agents-anywhere/dsh-agent-bridge` 1.2.1 提供（内置 AA 3.0 连接器）。它是普通可选插件，由官方插件页管理；全新 Profile 默认不启用，可在首次引导的「远程控制」页或官方插件页启用（要求 Agents Anywhere 3.0.0 及以上），关闭向导开关会一并停用插件；曾启用旧桥的 Profile 自动迁移并保留启用状态。桌面端不再内置独立的远程控制设置页。
 - 具体的实现缺口（`Resources/runtime` 解释器树未纳入封印、`runtime.json` 的 `payloadDigest` 只写不校验、Windows 安装包尚无密码学校验、Linux 不自动下载安装包等）集中写在[架构说明的"已知限制"](architecture.md#已知限制)与[更新日志的"已知问题"](../CHANGELOG.md#已知问题)里。

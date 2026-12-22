@@ -5,7 +5,7 @@ import { afterEach, expect, it } from 'vitest'
 import { DEFAULT_PREFERENCES, type DesktopState } from '../src/desktop-contract.ts'
 import { DesktopPreferenceStore, portsChanged, parsePreferences } from '../src/desktop-preferences.ts'
 import { DesktopDiagnostics } from '../src/diagnostics.ts'
-import { NextProfiles, WEB_BUNDLES } from '../src/profiles.ts'
+import { NextProfiles, FRESH_PROFILE_BUNDLES } from '../src/profiles.ts'
 import { NextRecovery } from '../src/recovery.ts'
 
 const homes: string[] = []
@@ -45,7 +45,7 @@ it('backs up a malformed manifest, repairs without deleting data, and restores t
   const backup = await profiles.recover('desktop')
   expect(readFileSync(backup!, 'utf8')).toBe('[broken: yaml')
   expect(readFileSync(join(checkpoint.directory, 'package.json'), 'utf8')).toBe(original)
-  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(WEB_BUNDLES)
+  expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).dsh.profile.bundles).toEqual(FRESH_PROFILE_BUNDLES)
   expect(readFileSync(join(home, 'credentials.json'), 'utf8')).toBe('do not change')
   expect(readFileSync(join(home, 'cordis.patch.yml'), 'utf8')).toBe('global broken')
   await recovery.restore('desktop')
@@ -93,7 +93,7 @@ it('exports only bounded redacted diagnostics, including secrets split across ch
   log.hostChunk('er private-token\nCookie: secret-cookie\n')
   log.append('debug information', 'debug')
   const data = log.export({ version: 'next-dev', platform: 'test', selected: 'desktop', profiles: [], unavailableProfiles: [], phase: 'error',
-    safeMode: false, failure: 'token=private-token', features: { remoteControl: false }, preferences: { ...DEFAULT_PREFERENCES },
+    safeMode: false, failure: 'token=private-token', preferences: { ...DEFAULT_PREFERENCES },
     trayAvailable: true, openAtLogin: false, browserUrl: null, lan: null, busy: false, home, notificationsAvailable: true, checkpoint: null, logs: '' } satisfies DesktopState)
   expect(data).not.toContain('private-token')
   expect(data).not.toContain('secret-cookie')

@@ -25,9 +25,9 @@ const runtime = new NextDesktopRuntime({ root, home, primaryRuntime: join(dirnam
 try {
   runtime.initialize()
   runtime.profiles.ensure('desktop')
-  // Computer Use is no longer a Desktop onboarding choice: the rc.3 kernel mounts it in the
-  // Web profile itself, so finishing setup only records the desktop features.
-  runtime.profiles.finishOnboarding('desktop', { features: { remoteControl: false } })
+  // Computer Use and remote control are no longer Desktop onboarding choices: finishing setup
+  // only records that onboarding completed for this Profile.
+  runtime.profiles.finishOnboarding('desktop')
   // The badge skill bundle is off by default; enabled, the Host loads its provider from the unpacked copy through the resolver.
   const manifestPath = join(runtime.profiles.directory('desktop'), 'package.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))

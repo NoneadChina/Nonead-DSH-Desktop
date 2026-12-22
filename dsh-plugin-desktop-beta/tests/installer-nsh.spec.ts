@@ -209,4 +209,24 @@ describe('Windows NSIS running-app handoff', () => {
     expect(guard).toBeGreaterThan(0)
     expect(preInitHook).toBeGreaterThan(guard)
   })
+
+  it('records the language used by Setup beside resources for the first-launch wizard', () => {
+    const script = readInstallerScript()
+    const installHook = script.indexOf('!macro customInstall')
+    expect(installHook).toBeGreaterThan(0)
+    const installBody = script.slice(installHook, script.indexOf('!macroend', installHook))
+    expect(installBody).toContain('!insertmacro dshInstallerLocaleCode')
+    expect(installBody).toContain('FileOpen $R8 "$INSTDIR\\installer-language.txt" w')
+    expect(installBody).toContain('FileWrite $R8 "$dshInstallerLocale$\\r$\\n"')
+    expect(installBody).toContain('FileClose $R8')
+
+    const codeHook = script.indexOf('!macro dshInstallerLocaleCode')
+    expect(codeHook).toBeGreaterThan(0)
+    const codeBody = script.slice(codeHook, script.indexOf('!macroend', codeHook))
+    for (const [lcid, locale] of [[2052, 'zh'], [1033, 'en'], [1041, 'ja'], [3082, 'es'], [1036, 'fr'], [1031, 'de'], [1049, 'ru'], [1046, 'pt']] as const) {
+      expect(codeBody).toContain(`$LANGUAGE == ${lcid}`)
+      expect(codeBody).toContain(`StrCpy $dshInstallerLocale "${locale}"`)
+    }
+    expect(codeBody).toMatch(/\$\{else\}\s+StrCpy \$dshInstallerLocale "en"/)
+  })
 })

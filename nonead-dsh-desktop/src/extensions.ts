@@ -6,7 +6,6 @@ import { basename, dirname, isAbsolute, join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import type { ProfilePnpmInvocation } from '@deepseek-ai/dsh-app-boot'
 import { installNotifications } from './notifications.ts'
-import { HostPermissions } from './host-permissions.ts'
 import { NEXT_PACKAGE, profileName } from './profiles.ts'
 import { PNPM_IGNORE_MINIMUM_RELEASE_AGE } from './pnpm-policy.ts'
 import { unpackedPath } from './asar-archive-policy.ts'
@@ -16,11 +15,6 @@ export const inject = ['profileContext']
 
 export function apply(ctx: Context): void {
   installHostLogging(ctx)
-  if (process.send) {
-    const permissions = new HostPermissions(process)
-    ctx.provide('desktopPermissions', permissions)
-    ctx.effect(() => permissions.dispose, 'Next Host permission bridge')
-  }
   if (process.send) installNotifications(ctx, notification => {
     if (process.connected) process.send?.({ type: 'notification', notification }, () => {})
   })

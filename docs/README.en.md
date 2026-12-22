@@ -2,7 +2,7 @@
 
 [中文文档](README.md)
 
-This directory is the product and developer documentation index for Nonead DSH Desktop, version **2.2.6**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
+This directory is the product and developer documentation index for Nonead DSH Desktop, version **3.0.7**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
 
 ## Read by goal
 
@@ -62,5 +62,5 @@ These pages distinguish **shipped behavior**, **platform limits** and **not-yet-
 - The window has three modes: `compatibility` (the unmodified upstream Web client inside an independent Desktop frame), `extended` (installs Desktop's own layout/sidebar surface on top and hosts official occupants in an inverted-L layout), and `advanced` (a separate root registration with compact internal captions). Any other persisted value is read as `compatibility`.
 - Native materials are capability-gated per platform: macOS/Linux accept `off`/`transparent`, Windows only accepts `off` (legacy `acrylic`/`mica` values all read as `off`).
 - The plugin markets [`dsh-community-market`](../dsh-community-market/README.md) and `dshmarket` ship built in, are managed on the official Plugins page, and are mutually exclusive in a profile's bundles.
-- Remote control is provided by the Agents Anywhere bridge shipped with the desktop app (`@agents-anywhere/dsh-bridge-next`); the optional `@agents-anywhere/dsh-agent-bridge` 1.2.1 is also bundled.
+- Remote connectivity is provided by `@agents-anywhere/dsh-agent-bridge` 1.2.1, bundled with the app and carrying the AA 3.0 connector. It is an ordinary optional plugin managed by the official Plugins page. It is disabled by default in brand-new profiles and can be enabled from the first-run wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.0 or later); turning the wizard switch off also disables the plugin. Profiles that enabled the legacy bridge migrate automatically with enabled state preserved. The desktop shell no longer ships a separate remote-control settings page.
 - Concrete implementation gaps (`Resources/runtime` interpreter tree outside the seal, `runtime.json` `payloadDigest` written but never verified, no cryptographic verification for Windows installers, no in-app installer download on Linux) are collected in [Architecture → Known limitations](architecture.en.md#known-limitations) and [Changelog → Known issues](../CHANGELOG.en.md#known-issues).

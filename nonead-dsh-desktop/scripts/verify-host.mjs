@@ -73,7 +73,7 @@ async function boot(name) {
     join(root, 'scripts', 'fixtures', 'isolated-user-host.mjs'), () => {},
     // The Host refuses to start without the renderer credential it reads from its private stdin
     // pipe, so this smoke hands one over even though it authenticates its own requests by cookie.
-    undefined, undefined, undefined, undefined, undefined, undefined, undefined,
+    undefined, undefined, undefined, undefined, undefined, undefined,
     rendererCredential)
   let timer
   const ready = await Promise.race([

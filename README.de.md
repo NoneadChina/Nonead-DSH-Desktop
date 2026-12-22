@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produkt <code>3.0.5</code> · DSH-Laufzeit <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  Produkt <code>3.0.7</code> · DSH-Laufzeit <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Mit einem Klick herunterladen, sofort einsatzbereit.</a></h3>
@@ -80,7 +80,7 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 
 | Punkt | Wert |
 | --- | --- |
-| Produktversion | `3.0.5` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
+| Produktversion | `3.0.7` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
 | Workspace des Stable-Kanals | `nonead-dsh-desktop` (Root-Skripte mit Suffix `:stable`) |
 | Workspace des Beta-Kanals | `dsh-plugin-desktop-beta` (Root-Skripte mit Suffix `:beta`) |
 | DSH-Laufzeit | `0.3.0-rc.4`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
@@ -89,7 +89,7 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 | Electron / Packager | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` gepatcht) |
 | Node / Yarn | Node `^24.22.3` oder `>=26.13.1`; Yarn `4.18.0` über Corepack (`nodeLinker: node-modules`) |
 | Plugin-Marktplatz | `dshmarket` `1.88.3`, dazu `dsh-community-market` `0.1.0-dev.0` aus diesem Repository |
-| Bridge zur Fernsteuerung | `@agents-anywhere/dsh-bridge-next` `2.2.0-desktop.caa12e7a2c181.rc8cd0f3c` (Upstream-Commit `aa12e7a`); zusätzlich optional die `@agents-anywhere/dsh-agent-bridge` `1.2.1` |
+| Agents-Anywhere-Verbindung | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (enthält den AA-3.0-Konnector); gewöhnliches optionales Plugin, verwaltet auf der offiziellen Seite „Plugins“; in neuen Profilen standardmäßig deaktiviert und über die Assistentenseite „Fernsteuerung“ oder die offizielle Seite „Plugins“ verfügbar (erfordert Agents Anywhere 3.0.0 oder neuer); Profile, die die alte Brücke aktiviert hatten, werden mit erhaltenem Aktivierungszustand automatisch migriert |
 | Marken-Skin | `dsh-nonead-client-skin` (wird mit dem Installationsprogramm ausgeliefert, pro Profil eingebunden) |
 
 `upstream.json` führt zwei vendored Laufzeitlinien: `stable` verweist auf Upstream `0.3.0-rc.4`, `beta` auf Upstream `0.3.0-rc.4`. Was tatsächlich in einem Installationsprogramm landet, ist die Linie, die ein Workspace exakt pinnt – derzeit pinnen beide Desktop-Workspaces `0.3.0-rc.4`. **Kanalnamen beschreiben Laufzeitlinien, nicht den Release-Kanal, den ein Workspace abfragt.**
@@ -121,7 +121,7 @@ Schritt-für-Schritt-Anleitung, Profile und Plugin-Befehle finden Sie im [Benutz
 | Native Desktop-Shell | Einzelinstanz-Sperre, native Fenster und Menüs, System-Tray, Dock-Symbol; die Fenstermaterialien sind an die Plattformfähigkeiten gebunden (macOS akzeptiert `off`/`transparent` und verwendet standardmäßig `transparent`, Linux akzeptiert beides, löst aber immer zu `off` auf, Windows nur `off`) |
 | Lokale Host-Verwaltung | Die Shell startet den Host-Kindprozess und verwaltet dessen Lebenszyklus: zuerst geordnetes Herunterfahren, `SIGTERM` nach 10 s, `SIGKILL` nach weiteren 5 s; die Installation eines Updates setzt ein geordnetes Herunterfahren voraus und wird sonst abgelehnt |
 | Offizielle Web UI | Bindet nur `127.0.0.1`, standardmäßig ein flüchtiger Port; die Shell erzeugt pro Host-Generation 32 zufällige Byte als Anmeldedaten und liefert sie über `x-dsh-desktop-renderer` aus |
-| Profile und Ersteinrichtung | Profilverzeichnisse liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den Desktop-Einrichtungsassistenten (Willkommen, Plugin-Marktplatz, Fernsteuerung, Computer Use, Vorinstallierte Plugins, Wiederherstellung – sechs Schritte; die Seite Fernsteuerung enthält einen Schalter zum Aktivieren der Fernsteuerung; die Seite Vorinstallierte Plugins installiert alle mitgelieferten Plugins mit Fortschritt und stellt jedes Plugin vor, und Weiter ohne Installieren führt zur Wiederherstellung; beim Abschluss setzt der Assistent außerdem das Seitenleisten-Layout in Einstellungen → Kosten → Anzeige auf „Symbole“ und aktiviert 13 experimentelle Plugins), bevor der Host startet |
+| Profile und Ersteinrichtung | Profile liegen unter `$DSH_HOME/profiles/<name>`; ein nicht initialisiertes Profil zeigt zuerst den sechsstufigen Desktop-Assistenten (Willkommen, Plugin-Markt, Computersteuerung, Mitgelieferte Plugins, Fernsteuerung, Wiederherstellung) in acht Sprachen und in der Installationssprache. `@agents-anywhere/dsh-agent-bridge` ist ein gewöhnliches optionales Plugin und in neuen Profilen standardmäßig deaktiviert; aktivieren Sie es über den Schalter „Fernsteuerung“ (erfordert Agents Anywhere 3.0.0 oder neuer), danach wird es auf der offiziellen Seite „Plugins“ verwaltet, und Ausschalten deaktiviert es ebenfalls. Profile mit aktivierter alter Brücke werden mit erhaltenem Zustand migriert. „Mitgelieferte Plugins“ installiert die 27 mitgelieferten Plugins direkt vor Ort mit echtem Fortschritt; „Überspringen“ installiert nichts und führt direkt zur Wiederherstellung. Nach Abschluss oder Überspringen startet der Host, danach übernimmt das offizielle Konto-Onboarding, dessen Abschlussseite das umschaltbare Karussell „Zusammenarbeit / Tipps“ zeigt |
 | Browser- und LAN-Zugriff | „Im Browser öffnen“ steuert nur, ob der Systembrowser gestartet wird, und ändert nichts an der Exposition; LAN-Zugriff ist eine separate Option, die zusätzlich die aktuelle LAN-URL anzeigt |
 | Integrierter Plugin-Marktplatz | DSH Community Market bietet die Ansichten Entdecken / Installierbar / Installiert / Quellen mit erweiterbaren Katalogquellen und geprüften Adaptern |
 | Marken-Skin | `dsh-nonead-client-skin` wird mit dem Installationsprogramm ausgeliefert und vom Profil für jedes Profil eingebunden, ohne separate Installation |

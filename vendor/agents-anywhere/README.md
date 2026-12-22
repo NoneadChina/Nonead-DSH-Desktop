@@ -1,5 +1,10 @@
 # Bundled Agents Anywhere (Beta)
 
+> Scope note: `nonead-dsh-desktop` ships `@agents-anywhere/dsh-agent-bridge` 1.2.1 (with the AA v3 Connector)
+> as an ordinary optional bundle managed on the official Plugins page; the old desktop remote-control switch
+> no longer enrolls it. The `dsh-bridge-next` tarball remains only for the legacy `dsh-plugin-desktop-beta`
+> workspace and the root release tooling.
+
 Desktop consumes `@agents-anywhere/dsh-bridge-next` as an external package. The
 pinned tarball is built from the AA v2 commit recorded in `provenance.json`;
 Desktop does not require an adjacent AA checkout at runtime. It includes the

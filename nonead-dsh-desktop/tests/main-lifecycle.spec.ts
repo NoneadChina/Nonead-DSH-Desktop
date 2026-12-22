@@ -16,13 +16,12 @@ const fixture = vi.hoisted(() => ({
   windows: [] as any[], trays: [] as any[], handlers: new Map<string, (...args: any[]) => any>(),
   load: vi.fn(), report: vi.fn(), plugin: vi.fn(), pluginDone: vi.fn(), diagnosticAppend: vi.fn(),
   terminalTarget: vi.fn(), openTerminal: vi.fn(), popup: vi.fn(),
-  stop: vi.fn(async () => {}),
+  stop: vi.fn(async () => {}), clearCache: vi.fn(async () => {}),
   close: vi.fn(async () => {}), start: vi.fn(async () => {}), preferences: { closeToTray: true },
   phase: 'ready' as 'ready' | 'error',
   needsOnboarding: false, corruptProfile: false, restart: vi.fn(),
   appPaths: new Map<string, string>(), lockPaths: [] as string[], ownsInstance: true,
   runtimeOptions: undefined as ConstructorParameters<typeof NextDesktopRuntime>[0] | undefined,
-  onPermission: undefined as ConstructorParameters<typeof NextDesktopRuntime>[0]['onPermission'],
 }))
 vi.mock('../src/desktop-runtime.ts', async () => { const { NextProfiles } = await import('../src/profiles.ts'); const { NextRecovery } = await import('../src/recovery.ts'); return { NextDesktopRuntime: class {
   preferences = { ...DEFAULT_PREFERENCES }
@@ -37,7 +36,7 @@ vi.mock('../src/desktop-runtime.ts', async () => { const { NextProfiles } = awai
   diagnostics = { append: fixture.diagnosticAppend, flush: vi.fn(), hostChunk: vi.fn(), record: fixture.diagnosticAppend, operation: vi.fn(() => vi.fn()), begin: vi.fn(), end: vi.fn(), pendingOperations: vi.fn(() => []) }
   constructor(options: ConstructorParameters<typeof NextDesktopRuntime>[0]) {
     fixture.runtimeOptions = options
-    fixture.preferences = this.preferences; fixture.onPermission = options.onPermission
+    fixture.preferences = this.preferences
     this.profiles = new NextProfiles(options.home)
     this.recovery = new NextRecovery(this.profiles)
     this.profiles.ensure('desktop')
@@ -121,7 +120,7 @@ vi.mock('electron', async () => {
     // Templates stay plain arrays for tray assertions; the popup spy is non-enumerable.
     Menu: { buildFromTemplate: (items: any) => Object.defineProperty(items, 'popup', { value: (options: unknown) => fixture.popup(items, options), configurable: true }), setApplicationMenu() {} },
     protocol: { registerSchemesAsPrivileged() {}, handle() {} },
-    session: { defaultSession: { webRequest: { onBeforeSendHeaders() {} }, setPermissionCheckHandler() {}, setPermissionRequestHandler() {}, setDisplayMediaRequestHandler() {}, on() {} } },
+    session: { defaultSession: { webRequest: { onBeforeSendHeaders() {} }, setPermissionCheckHandler() {}, setPermissionRequestHandler() {}, setDisplayMediaRequestHandler() {}, on() {}, clearCache: fixture.clearCache } },
     systemPreferences: { getMediaAccessStatus: () => 'not-determined', askForMediaAccess: vi.fn(async () => false), isTrustedAccessibilityClient: () => false },
     desktopCapturer: { getSources: vi.fn(async () => []) },
     ipcMain: { removeHandler: (name: string) => fixture.handlers.delete(name), handle: (name: string, action: (...args: any[]) => any) => fixture.handlers.set(name, action), on: (name: string, action: (...args: any[]) => any) => fixture.handlers.set(name, action) },
@@ -136,6 +135,7 @@ beforeEach(async () => {
   fixture.needsOnboarding = false; fixture.corruptProfile = false; fixture.restart.mockReset()
   fixture.plugin.mockReset(); fixture.pluginDone.mockReset().mockResolvedValue({ exitCode: 0 });
   fixture.load.mockReset(); fixture.report.mockReset(); fixture.diagnosticAppend.mockReset();
+  fixture.clearCache.mockClear()
   fixture.terminalTarget.mockReset(); fixture.openTerminal.mockClear(); fixture.popup.mockClear();
   fixture.stop.mockReset().mockResolvedValue(undefined); fixture.start.mockClear(); fixture.close.mockReset().mockResolvedValue(undefined)
   const { app, autoUpdater } = await import('electron')
@@ -168,6 +168,7 @@ it('starts Safe Mode with fresh desktop and Chromium state while preserving norm
     expect(existsSync(join(safeState, 'previous-session'))).toBe(false)
     expect(fixture.preferences).toEqual(SAFE_MODE_PREFERENCES)
     expect(fixture.windows[0].options.transparent).not.toBe(true)
+    expect(fixture.clearCache).toHaveBeenCalledOnce()
     const window = fixture.windows[0]
     const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     await expect(fixture.handlers.get('nonead-dsh-desktop:command')!(sender, { type: 'preferences', preferences: DEFAULT_PREFERENCES })).rejects.toThrow('固定')
@@ -462,13 +463,6 @@ it('retains the Host when hiding to tray, restores the window, keeps failed-Host
     expect(() => state({ ...sender, senderFrame: { url: 'dsh-app://app/' } })).toThrow('Rejected')
     expect(() => state({ sender: {}, senderFrame: { url: 'dsh-app://app/' } })).toThrow('Rejected')
     const browserLinks = fixture.handlers.get('nonead-dsh-desktop:browser-links')!
-    const permissionQuery = fixture.handlers.get('nonead-dsh-desktop:permission-query')!
-    expect(permissionQuery(sender, 'microphone').permission).toBe('microphone')
-    expect(() => permissionQuery(sender, 'camera')).toThrow('Unsupported')
-    expect(() => permissionQuery({ ...sender, senderFrame: {} }, 'screen')).toThrow('Rejected')
-    const permissionRequest = fixture.handlers.get('nonead-dsh-desktop:permission-request')!
-    window.webContents.executeJavaScript.mockResolvedValueOnce(false)
-    await expect(permissionRequest(sender, 'microphone')).rejects.toThrow('user gesture')
     expect(browserLinks(sender)).toEqual({ localUrl: null, lanUrls: [] })
     expect(() => browserLinks({ ...sender, senderFrame: { url: 'dsh-app://app/' } })).toThrow('Rejected')
     expect(() => browserLinks({ sender: {}, senderFrame: { url: 'dsh-app://app/' } })).toThrow('Rejected')
@@ -498,19 +492,8 @@ it('retains the Host when hiding to tray, restores the window, keeps failed-Host
     expect(tray.menu[0].label).toBe('打开 Nonead DSH Desktop')
     fixture.handlers.get('nonead-dsh-desktop:locale')!(sender, 'en')
     expect(tray.menu[0].label).toBe('Open Nonead DSH Desktop')
-    const { app, dialog, systemPreferences, desktopCapturer } = await import('electron')
-    const previousUrl = controls.webContents.mainFrame.url
-    expect((await fixture.onPermission!('query', 'screen')).status).not.toBe('granted')
-    expect(controls.webContents.mainFrame.url).toBe(previousUrl)
-    expect(takeSettings(sender)).toBeUndefined()
-    await fixture.onPermission!('request', 'screen')
-    expect(takeSettings(sender)).toBe('permissions')
-    await fixture.onPermission!('open-settings', 'microphone')
-    expect(takeSettings(sender)).toBe('permissions')
-    expect(controls.webContents.mainFrame.url).toBe(previousUrl)
+    const { app, dialog } = await import('electron')
     expect(fixture.windows).toHaveLength(2)
-    expect(systemPreferences.askForMediaAccess).not.toHaveBeenCalled()
-    expect(desktopCapturer.getSources).not.toHaveBeenCalled()
     vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
     await fixture.handlers.get('nonead-dsh-desktop:command')!(sender, { type: 'restart-recovery' })
     expect(fixture.close).not.toHaveBeenCalled()
@@ -762,32 +745,7 @@ it('persists a Profile switch and relaunches the app only after hiding windows a
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
 
-it('persists the Remote control switch and relaunches the desktop app instead of reloading the Host', async () => {
-  const home = mkdtempSync(join(tmpdir(), 'next-features-relaunch-'))
-  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
-  try {
-    await import('../src/main.ts')
-    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
-    const window = fixture.windows[0]
-    const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
-    const command = fixture.handlers.get('nonead-dsh-desktop:command')!
-    const { app, dialog } = await import('electron')
-    const loadsBefore = [...window.loadedUrls]
-    vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
-    await command(sender, { type: 'features', features: { remoteControl: true } })
-    expect(new NextProfiles(home).features('desktop')).toEqual({ remoteControl: false })
-    expect(app.quit).not.toHaveBeenCalled()
-    await command(sender, { type: 'features', features: { remoteControl: true } })
-    expect(new NextProfiles(home).features('desktop')).toEqual({ remoteControl: true })
-    expect(fixture.restart).not.toHaveBeenCalled()
-    expect(fixture.start).toHaveBeenCalledOnce()
-    expect(window.loadedUrls).toEqual(loadsBefore)
-    expect(app.quit).toHaveBeenCalledOnce()
-    await vi.waitFor(() => expect(app.relaunch).toHaveBeenCalledWith({ args: expect.any(Array) }))
-  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
-})
-
-it.each(['complete', 'skip'] as const)('continues first-run setup in the official app and saves before restarting on %s', async outcome => {
+it('continues first-run setup in the official app and saves before restarting', async () => {
   const home = mkdtempSync(join(tmpdir(), 'next-onboarding-'))
   vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
   fixture.needsOnboarding = true
@@ -803,14 +761,11 @@ it.each(['complete', 'skip'] as const)('continues first-run setup in the officia
     expect(await setup(sender, { action: 'read' })).toMatchObject({ required: true, edition: 'next' })
     await expect(setup({ ...sender, senderFrame: { url: 'dsh-app://app/' } }, { action: 'read' })).rejects.toThrow()
     await expect(setup(sender, { action: 'finish', profile: 'other' })).rejects.toThrow('unavailable')
-    await expect(setup(sender, { action: 'finish', profile: 'desktop', selection: { aaEnabled: 'invalid' } })).rejects.toThrow('Invalid setup choices')
     expect(manager.onboardingRequired('desktop')).toBe(true)
     fixture.restart.mockImplementationOnce(async () => {
       expect(manager.onboardingRequired('desktop')).toBe(false)
     })
-    await setup(sender, { action: 'finish', profile: 'desktop', ...(outcome === 'complete' ? {
-      selection: { aaEnabled: false },
-    } : {}) })
+    await setup(sender, { action: 'finish', profile: 'desktop' })
     expect(fixture.restart).toHaveBeenCalledOnce()
     expect(fixture.windows).toHaveLength(1)
     expect(window.loadedUrls).toEqual(['dsh-app://app/', 'dsh-app://app/'])
@@ -840,9 +795,9 @@ it('installs bundled plugins from the wizard page and can cancel them when the p
 
     const installing = command(sender, { type: 'onboarding-install-bundled', profile: 'desktop' })
     await vi.waitFor(() => expect(install).toHaveBeenCalledOnce())
-    expect(install.mock.calls[0]![0].manifest.count).toBe(25)
-    progress?.('installing', { done: 2, total: 26, current: '@example/plugin' })
-    await vi.waitFor(() => expect(readState().bundledPluginProgress).toEqual({ done: 2, total: 26, current: '@example/plugin' }))
+    expect(install.mock.calls[0]![0].manifest.count).toBe(27)
+    progress?.('installing', { done: 2, total: 27, current: '@example/plugin' })
+    await vi.waitFor(() => expect(readState().bundledPluginProgress).toEqual({ done: 2, total: 27, current: '@example/plugin' }))
     expect(readState().busy).toBe(true)
 
     const skipping = command(sender, { type: 'onboarding-skip-bundled', profile: 'desktop' })
@@ -864,7 +819,7 @@ it('reopens setup through a confirmed relaunch without resetting the Profile or 
     const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     const command = fixture.handlers.get('nonead-dsh-desktop:command')!
     const manager = new NextProfiles(home)
-    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+    manager.finishOnboarding('desktop')
     const { app, dialog } = await import('electron')
     window.visible = true
     vi.mocked(dialog.showMessageBox).mockResolvedValueOnce({ response: 1, checkboxChecked: false })
@@ -895,7 +850,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
   try {
     const manager = new NextProfiles(home)
     manager.ensure('desktop')
-    manager.finishOnboarding('desktop', { features: { remoteControl: false } })
+    manager.finishOnboarding('desktop')
     await import('../src/main.ts')
     await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
     const window = fixture.windows[0]
@@ -911,7 +866,7 @@ it.each(['complete', 'skip', 'close'] as const)('reopens a completed Profile wit
       expect(fixture.start).toHaveBeenCalledOnce()
     } else {
       await command(sender, outcome === 'skip' ? { type: 'onboarding-skip', profile: 'desktop' }
-        : { type: 'onboarding-complete', profile: 'desktop', features: { remoteControl: false } })
+        : { type: 'onboarding-complete', profile: 'desktop' })
       expect(fixture.start).toHaveBeenCalledOnce()
       expect(fixture.restart).toHaveBeenCalledOnce()
       expect(window.loadedUrls).toEqual(['dsh-app://app/', 'dsh-app://app/'])

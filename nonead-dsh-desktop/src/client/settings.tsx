@@ -4,7 +4,6 @@ import { DesktopSettingsSection, DesktopSettingsToggleRow } from '../../../dsh-p
 import { DesktopNativeActions } from '../../../dsh-plugin-desktop-beta/src/client/DesktopNativeActions.tsx'
 import type { DesktopCommand, DesktopState } from '../desktop-contract.ts'
 import { NextSettingsAdapter } from './settings-adapter.ts'
-import { DesktopPermissionsSection } from './permissions.tsx'
 import { useDesktopState } from './desktop-state.ts'
 import { NextUpdateSettings } from './updates.tsx'
 import { desktopText } from '../desktop-i18n.ts'
@@ -36,10 +35,7 @@ export function NextDesktopSettings({ adapter, language }: { adapter: NextSettin
     desktopSettings={adapter.desktopSettings} notificationSettings={adapter.notificationSettings}
     capabilities={{ logging: false, windowModes: false, pluginSelectors: false, updates: false, materialRequiresRestart: false, nativeLanConfirmation: true, jobNotifications: false }}
     browserActions={state && <NextBrowserActions adapter={adapter} state={state} language={language} />}
-    extraSections={<>
-      {adapter.bridge.permissions && <DesktopPermissionsSection service={adapter.bridge.permissions} language={language} />}
-      {state && <NextDesktopOptions adapter={adapter} state={state} language={language} />}
-    </>}
+    extraSections={state && <NextDesktopOptions adapter={adapter} state={state} language={language} />}
   /></div>
 }
 
@@ -85,10 +81,6 @@ function NextDesktopOptions({ adapter, state, language }: { adapter: NextSetting
     <section className="dshDesktopSettingsGroup"><h3>{t('后台运行', 'Background operation')}</h3>
       <DesktopSettingsToggleRow label={t('关闭窗口后保持后台运行', 'Keep running after closing the window')} checked={state.preferences.closeToTray} disabled={busy || state.busy || state.safeMode} onChange={closeToTray => { void run(() => adapter.savePreferences({ closeToTray })) }} />
       <p className="dshDesktopSettingsHint">{state.trayAvailable ? t('可从托盘重新打开窗口。', 'Reopen the window from the tray.') : t('系统托盘不可用，关闭主窗口将退出应用。', 'The tray is unavailable; closing the main window quits the application.')}</p>
-    </section>
-    <section className="dshDesktopSettingsGroup"><h3>{t('远程控制', 'Remote control')}</h3>
-      <DesktopSettingsToggleRow label={t('启用远程控制', 'Enable remote control')} checked={state.features.remoteControl} disabled={busy || state.busy || state.safeMode || state.phase !== 'ready'} onChange={remoteControl => { void run(() => adapter.command({ type: 'features', features: { remoteControl } })) }} />
-      <p className="dshDesktopSettingsHint">{t('通过 Agents Anywhere 在手机、平板或其他电脑上继续对话。开启后，侧边栏设置上方会出现“远程控制”入口；切换需要重启工作环境。', 'Use Agents Anywhere to keep the conversation going on your phone, tablet or another computer. When enabled, a “Remote control” entry appears above Settings in the sidebar; switching restarts the work environment.')}</p>
     </section>
     <section className="dshDesktopSettingsGroup"><h3>{t('桌面工具', 'Desktop tools')}</h3>
       <div className="dshDesktopSettingsDialogActions" style={{ flexWrap: 'wrap' }}>

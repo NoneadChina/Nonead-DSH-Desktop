@@ -5,10 +5,13 @@ const hooks = vi.hoisted(() => ({ values: [] as unknown[], setters: [] as Return
 // Vitest aliases these shared peers to Next's installed copies.
 vi.mock('react', async importOriginal => ({
   ...await importOriginal<typeof import('react')>(),
-  useState: () => {
+  useState: (initial?: unknown) => {
     const setter = vi.fn()
     hooks.setters.push(setter)
-    return [hooks.values.shift(), setter]
+    const value = hooks.values.length > 0
+      ? hooks.values.shift()
+      : typeof initial === 'function' ? (initial as () => unknown)() : initial
+    return [value, setter]
   },
   useEffect: (effect: () => unknown) => { hooks.effects.push(effect) },
 }))

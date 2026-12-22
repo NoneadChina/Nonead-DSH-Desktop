@@ -1,6 +1,6 @@
 {
   "schema": "nonead-dsh-desktop/plugin-bundle/v4",
-  "count": 25,
+  "count": 27,
   "plugins": [
     {
       "name": "@linxin666/dsh-client-ui-git-graph",
@@ -13,8 +13,8 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.31",
-      "file": "linxin666-dsh-client-ui-task-board-0.4.31.tgz",
+      "version": "0.4.33",
+      "file": "linxin666-dsh-client-ui-task-board-0.4.33.tgz",
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
@@ -31,8 +31,8 @@
     },
     {
       "name": "@michengai/dsh-agency-agents",
-      "version": "1.6.0",
-      "file": "michengai-dsh-agency-agents-1.6.0.tgz",
+      "version": "1.6.1",
+      "file": "michengai-dsh-agency-agents-1.6.1.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
@@ -57,15 +57,6 @@
       "descriptionEn": "DSH Code Review — 为 DeepSeek Harness 提供 Codex 风格代码审查、原生独立子 Agent、灵活范围选择和中英文报告 · Codex-style code review with native independent agents, flexible scope selection, and bilingual reports for DSH"
     },
     {
-      "name": "@michengai/dsh-skills-manager",
-      "version": "1.5.18",
-      "file": "michengai-dsh-skills-manager-1.5.18.tgz",
-      "category": "agent",
-      "author": "MichengAI",
-      "description": "技能管理：统一加载并安全管理本机 Agent 技能，支持从 GitHub 安装、预览更新与备份回退。适合把散落的技能收拢到一处维护。",
-      "descriptionEn": "DSH Skills Manager — 在 DeepSeek Harness 中统一加载并安全管理本机 Agent Skills · Load and safely manage local Agent Skills in DSH"
-    },
-    {
       "name": "@tt-a1i/archify-dsh",
       "version": "1.2.0",
       "file": "tt-a1i-archify-dsh-1.2.0.tgz",
@@ -76,8 +67,8 @@
     },
     {
       "name": "@wenaixi/dsh-superpower",
-      "version": "8.1.9",
-      "file": "wenaixi-dsh-superpower-8.1.9.tgz",
+      "version": "8.1.10",
+      "file": "wenaixi-dsh-superpower-8.1.10.tgz",
       "category": "agent",
       "author": "wenaixi",
       "description": "工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述中英双语可切换、每个都能单独开关。适合给日常开发加上成体系的方法约束。",
@@ -112,8 +103,8 @@
     },
     {
       "name": "dsh-config-manager",
-      "version": "0.16.0",
-      "file": "dsh-config-manager-0.16.0.tgz",
+      "version": "0.17.0",
+      "file": "dsh-config-manager-0.17.0.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
@@ -121,8 +112,8 @@
     },
     {
       "name": "dsh-context",
-      "version": "0.97.0",
-      "file": "dsh-context-0.97.0.tgz",
+      "version": "0.99.0",
+      "file": "dsh-context-0.99.0.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
@@ -165,6 +156,15 @@
       "descriptionEn": "Find DSH plugins across five community catalogs plus live GitHub and npm search, ranked by relevance × trust × freshness × popularity — not stars alone."
     },
     {
+      "name": "dsh-genui",
+      "version": "0.3.6",
+      "file": "dsh-genui-0.3.6.tgz",
+      "category": "workspace",
+      "author": "omdsh-dev",
+      "description": "生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。",
+      "descriptionEn": "GenUI for DeepSeek Harness: interactive charts, forms, calculators, dashboards, and mini apps rendered inline in assistant replies, with actions that flow back to the model."
+    },
+    {
       "name": "dsh-github-skills",
       "version": "0.2.1",
       "file": "dsh-github-skills-0.2.1.tgz",
@@ -174,9 +174,18 @@
       "descriptionEn": "GitHub workflow skills for DeepSeek Harness, adapted from OpenAI Codex GitHub workflow semantics."
     },
     {
+      "name": "dsh-hyperframes",
+      "version": "0.15.0",
+      "file": "dsh-hyperframes-0.15.0.tgz",
+      "category": "docs",
+      "author": "stardustlc",
+      "description": "HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。",
+      "descriptionEn": "HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings."
+    },
+    {
       "name": "dsh-mcp-connector",
-      "version": "0.2.131",
-      "file": "dsh-mcp-connector-0.2.131.tgz",
+      "version": "0.2.132",
+      "file": "dsh-mcp-connector-0.2.132.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
@@ -211,8 +220,8 @@
     },
     {
       "name": "dsh-prime-memory",
-      "version": "0.34.0",
-      "file": "dsh-prime-memory-0.34.0.tgz",
+      "version": "0.36.6",
+      "file": "dsh-prime-memory-0.36.6.tgz",
       "category": "core",
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
@@ -226,6 +235,15 @@
       "author": "stardustlc",
       "description": "视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。",
       "descriptionEn": "DeepSeek Harness React 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间线）、官方 Remotion 技能、工程检索、模板库、素材排序、Studio 预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。欢迎提交 issues 和 PR。"
+    },
+    {
+      "name": "dsh-skill-harbor",
+      "version": "0.9.101",
+      "file": "dsh-skill-harbor-0.9.101.tgz",
+      "category": "agent",
+      "author": "社区贡献者",
+      "description": "技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。",
+      "descriptionEn": "Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace."
     }
   ]
 }

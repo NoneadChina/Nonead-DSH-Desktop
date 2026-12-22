@@ -122,7 +122,7 @@ describe('renderer credential hand-off', () => {
   it('writes the credential to the child stdin instead of its environment', async () => {
     const runtime = hostPackage()
     const host = new DesktopHostProcess(process.execPath, runtime, runtime, undefined, process.env, undefined,
-      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
+      undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
       undefined, TOKEN)
     hosts.push(host)
 

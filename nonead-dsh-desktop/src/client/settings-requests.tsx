@@ -1,10 +1,7 @@
-/** Native settings actions reuse the official sidebar trigger and permission dialog. */
-import { useEffect, useState } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
-import { DesktopPermissionsDialog } from './permissions.tsx'
+/** Native menu and Host settings requests reuse the official sidebar trigger. */
+import { useEffect } from 'react'
 
-export function SettingsRequests({ t }: PropsLocale<'nonead-dsh-desktop'>) {
-  const [permissionsOpen, setPermissionsOpen] = useState(false)
+export function SettingsRequests(): null {
   useEffect(() => {
     let observer: MutationObserver | undefined
     let timer: number | undefined
@@ -13,13 +10,8 @@ export function SettingsRequests({ t }: PropsLocale<'nonead-dsh-desktop'>) {
       if (timer !== undefined) window.clearTimeout(timer)
       timer = undefined
     }
-    const dispose = window.desktopNext?.onOpenSettings?.(page => {
+    const dispose = window.desktopNext?.onOpenSettings?.(() => {
       stop()
-      if (page === 'permissions') {
-        if (!document.querySelector('.dshNextPermissionsDialog')) setPermissionsOpen(true)
-        return
-      }
-      setPermissionsOpen(false)
       // Target the official slot identity, independent of locale or sidebar width.
       let menuOpened = false
       const open = (): void => {
@@ -61,6 +53,5 @@ export function SettingsRequests({ t }: PropsLocale<'nonead-dsh-desktop'>) {
     })
     return () => { stop(); dispose?.() }
   }, [])
-  return <DesktopPermissionsDialog open={permissionsOpen} onClose={() => { setPermissionsOpen(false) }}
-    service={window.desktopNext?.permissions} language={t('language')} />
+  return null
 }

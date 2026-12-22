@@ -13,7 +13,7 @@ const manifest = JSON.parse(
 describe('bundled plugin descriptions', () => {
   it('covers every plugin shipped in plugin/manifest.json', () => {
     const names = manifest.plugins.map(plugin => plugin.name)
-    expect(names.length).toBe(25)
+    expect(names.length).toBe(27)
     expect(Object.keys(BUNDLED_PLUGIN_DESCRIPTIONS).sort()).toEqual([...names].sort())
   })
 

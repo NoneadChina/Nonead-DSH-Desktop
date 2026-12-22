@@ -1,9 +1,8 @@
 /** Next-owned profile state. Recovery works without importing any user plugin. */
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync } from 'node:fs'
-import { createRequire } from 'node:module'
+import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { getDshRuntimeVersion, initProfile, loadOverlayPatches, loadProfileDirectory, readProfilePatches, type Profile, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
+import { initProfile, loadOverlayPatches, loadProfileDirectory, readProfilePatches, type Profile, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
 import { PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
 import { withFileLock } from '@deepseek-ai/dsh-atomic-write'
 import { atomicJson, atomicText, isLinkedPath, linkedPathTarget, readPrivateFile, removeLinkedPath, sameResolvedPath } from './private-files.ts'
@@ -13,31 +12,31 @@ import { DEFAULT_PROFILE } from './desktop-contract.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
 import { applyOnboardingCostMeterLayout, applyOnboardingExperimentalBundles, computerUseEnabledPatch } from './profile-defaults.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
-import { insideArchive, unpackedPath } from './asar-archive-policy.ts'
+import { insideArchive } from './asar-archive-policy.ts'
 import { withProfileWriteLock } from './recovery-support.ts'
 
 export const NEXT_PACKAGE = fileURLToPath(new URL('../package.json', import.meta.url))
 export const WEB_BUNDLES = [...PROFILE_TEMPLATES.web!.bundles]
 const NEXT_BUNDLE_PATCH = fileURLToPath(new URL('../cordis.patch.yml', import.meta.url))
-export const AA_PACKAGE = '@agents-anywhere/dsh-bridge-next'
-/** The current AA bridge; replaces the retired v2 bundle for remote control. */
+/** Current AA bridge (AA v3 Connector), offered as an ordinary optional Desktop bundle. */
 export const AA_AGENT_BRIDGE_PACKAGE = '@agents-anywhere/dsh-agent-bridge'
-const AA_BRIDGE_PACKAGES = [AA_PACKAGE, AA_AGENT_BRIDGE_PACKAGE]
+/** AA v2 bridge earlier desktop releases enrolled; upgraded to the current bridge on load. */
+const LEGACY_AA_BUNDLE = '@agents-anywhere/dsh-bridge-next'
+/**
+ * Bundles enabled in a brand-new Profile: only the upstream Web composition.
+ * The AA v3 bridge ships as an optional bundle and is switched on by the
+ * onboarding remote-control page. Existing Profiles that already enabled it
+ * keep their selection.
+ */
+export const FRESH_PROFILE_BUNDLES = [...WEB_BUNDLES]
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
 export const DSH_MARKET_PACKAGE = 'dshmarket'
 /** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
 export const CUA_BUNDLE_PACKAGE = '@deepseek-ai/dsh-cua-bundle'
-/**
- * The desktop remote-control switch. Plugin markets are managed on the Plugins
- * page now, but early feature records still carry the removed market fields;
- * `parseFeatures` tolerates and ignores them when reading old Profiles.
- */
-export interface Features { remoteControl: boolean }
-export interface OnboardingChoices { features: Features }
-export const DEFAULT_FEATURES: Readonly<Features> = { remoteControl: false }
 
 interface ProfileManifest {
   dsh: {
+    /** Legacy feature-record marker written by earlier desktop releases. */
     desktopNextPlugins?: number
     /**
      * Scheduled Tasks migration step: 1 carried 0.1.7 Web-row choices onto the
@@ -55,29 +54,12 @@ interface ProfileManifest {
   [key: string]: unknown
 }
 
-function applyFeatures(manifest: ProfileManifest, features: Features): void {
-  manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => !AA_BRIDGE_PACKAGES.includes(name)),
-    ...(features.remoteControl ? AA_BRIDGE_PACKAGES : [])]
-  manifest.dsh.desktopNextPlugins = 1
-}
-
 export function profileName(value: unknown): string {
   if (typeof value !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/u.test(value)
     || /^(?:node_modules|con|prn|aux|nul|com[1-9]|lpt[1-9])$/iu.test(value)) {
     throw new Error('Profile 名称需为 1–64 个英文字母、数字、下划线或连字符，且不能是系统保留名称。')
   }
   return value
-}
-
-export function parseFeatures(value: unknown): Features {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('Invalid Next features')
-  const features = value as Record<string, unknown>
-  // `market`, `dshMarket` and `marketChoice` were dropped with the desktop market
-  // selector. They are still accepted here solely so old feature files parse; they
-  // never affect the Profile's bundles.
-  if (typeof features.remoteControl !== 'boolean'
-    || Object.keys(features).some(key => !['remoteControl', 'market', 'dshMarket', 'marketChoice'].includes(key))) throw new Error('Invalid Next features')
-  return { remoteControl: features.remoteControl }
 }
 
 /**
@@ -119,7 +101,6 @@ export class NextProfiles {
     try {
       const value = JSON.parse(readPrivateFile(join(this.directory(name), 'package.json')) ?? 'null') as { dsh?: { profile?: { bundles?: unknown } } } | null
       const bundles = value?.dsh?.profile?.bundles
-      this.features(name)
       return Array.isArray(bundles) && bundles.every(item => typeof item === 'string')
         && PROFILE_TEMPLATES.web!.bundles.every(bundle => bundles.includes(bundle))
     } catch { return false }
@@ -142,28 +123,20 @@ export class NextProfiles {
   /** Unlocked: the caller holds the Profile writer lock. */
   private writeEnsure(name: string, dir: string): string {
     const existing = existsSync(join(dir, 'package.json'))
-    if (!existing) initProfile(dir, WEB_BUNDLES)
+    if (!existing) initProfile(dir, FRESH_PROFILE_BUNDLES)
     if (existing) {
       const manifest = this.manifest(name)
       if (manifest.dsh.profile.bundles.includes('nonead-dsh-desktop')) {
         // Retire the former Next-specific selection from the shared manifest.
         // Other launchers must not inherit this application's capability.
         new NextRecovery(this).backup(name, 'before-next-bundle-removal')
-        this.writeMigrateFeatures(name)
         const migrated = this.manifest(name)
         migrated.dsh.profile.bundles = migrated.dsh.profile.bundles.filter(bundle => bundle !== 'nonead-dsh-desktop')
         atomicJson(join(dir, 'package.json'), migrated)
       }
-    } else this.writeFeatures(name, DEFAULT_FEATURES)
-    this.writeMigrateSchedule(name)
-    // Profiles upgraded from a release whose remote control used only the v2
-    // bridge keep that choice: enroll the current bridge alongside the legacy
-    // one. Toggling remote control off removes both.
-    if (existing) {
-      const current = this.manifest(name)
-      if (current.dsh.profile.bundles.includes(AA_PACKAGE)
-        && !current.dsh.profile.bundles.includes(AA_AGENT_BRIDGE_PACKAGE)) this.writeFeatures(name, { remoteControl: true })
+      this.writeMigrateAgentsAnywhere(name, dir)
     }
+    this.writeMigrateSchedule(name)
     return dir
   }
   create(name: string): string {
@@ -173,32 +146,29 @@ export class NextProfiles {
     // The directory exists before the lock is taken, so a concurrent manager
     // contends on this Profile instead of racing the initial manifest render.
     return withProfileWriteLock(dir, () => {
-      initProfile(dir, WEB_BUNDLES)
-      this.writeFeatures(name, DEFAULT_FEATURES)
+      initProfile(dir, FRESH_PROFILE_BUNDLES)
       this.writeMigrateSchedule(name)
       return dir
     })
   }
-  features(name: string): Features {
+  /**
+   * Upgrade Profiles that enabled the retired AA v2 bridge to the current AA
+   * bridge, which Desktop now offers as an ordinary optional bundle. The old
+   * desktop-generated overlay and feature files are removed; AA3 keeps its own
+   * bundle configuration and the official Plugins page owns later changes.
+   * Unlocked: the caller holds the Profile writer lock.
+   */
+  private writeMigrateAgentsAnywhere(name: string, dir: string): void {
     const manifest = this.manifest(name)
-    if (manifest.dsh.desktopNextPlugins === 1 || !manifest.dsh.profile.bundles.includes('nonead-dsh-desktop')) {
-      return { remoteControl: manifest.dsh.profile.bundles.some(name => AA_BRIDGE_PACKAGES.includes(name)) }
+    const bundles = manifest.dsh.profile.bundles
+    if (bundles.includes(LEGACY_AA_BUNDLE)) {
+      new NextRecovery(this).backup(name, 'before-agents-anywhere-bridge-upgrade')
+      manifest.dsh.profile.bundles = [...bundles.filter(bundle => bundle !== LEGACY_AA_BUNDLE),
+        ...(bundles.includes(AA_AGENT_BRIDGE_PACKAGE) ? [] : [AA_AGENT_BRIDGE_PACKAGE])]
+      atomicJson(join(dir, 'package.json'), manifest)
     }
-    const text = readPrivateFileWithLegacy(this.directory(name), 'nonead-dsh-desktop.features.json', LEGACY.features)
-    return text === undefined ? { ...DEFAULT_FEATURES } : parseFeatures(JSON.parse(text))
-  }
-  setFeatures(name: string, value: unknown): void {
-    const dir = this.directory(name)
-    withProfileWriteLock(dir, () => this.writeFeatures(name, value))
-  }
-  /** Unlocked: the caller holds the Profile writer lock. */
-  private writeFeatures(name: string, value: unknown): void {
-    const features = parseFeatures(value)
-    const dir = this.directory(name)
-    const manifest = this.manifest(name)
-    applyFeatures(manifest, features)
-    atomicJson(join(dir, 'package.json'), manifest)
-    syncAgentsAnywhereExemption(dir, manifest)
+    for (const file of ['nonead-dsh-desktop.cordis.patch.json', LEGACY.overlay, 'nonead-dsh-desktop.features.json', LEGACY.features]) rmSync(join(dir, file), { force: true })
+    withdrawLegacyAgentsAnywhereExemption(dir)
   }
   onboardingRequired(name: string): boolean {
     const saved = this.manifest(name).dsh.desktopNextOnboarding
@@ -217,22 +187,17 @@ export class NextProfiles {
     })
   }
   /** Save choices before completion. Skip preserves both bundles and the user's patch verbatim. */
-  finishOnboarding(name: string, value?: unknown): void {
+  finishOnboarding(name: string, completed = true): void {
     const dir = this.directory(name)
-    withProfileWriteLock(dir, () => this.writeOnboarding(name, dir, value))
+    withProfileWriteLock(dir, () => this.writeOnboarding(name, dir, completed))
   }
   /**
    * Unlocked: the caller holds the Profile writer lock, so the manifest read and
    * the commit cannot interleave with another writer.
    */
-  private writeOnboarding(name: string, dir: string, value?: unknown): void {
+  private writeOnboarding(name: string, dir: string, completed: boolean): void {
     const manifest = this.manifest(name)
-    if (value !== undefined) {
-      if (!value || typeof value !== 'object' || Array.isArray(value)
-        || Object.keys(value).some(key => key !== 'features')) throw new Error('Invalid onboarding choices')
-      const choices = value as Record<string, unknown>
-      const features = parseFeatures(choices.features)
-      applyFeatures(manifest, features)
+    if (completed) {
       // Completing the wizard silently switches on the two install defaults: the
       // official plugin market bundle (which displaces the exclusive community
       // market, exactly as enabling it on the Plugins page does) and Computer Use
@@ -252,22 +217,10 @@ export class NextProfiles {
       // simply repeats both writes on the next attempt.
       if (patch !== undefined) atomicText(patchPath, patch)
     }
-    manifest.dsh.desktopNextOnboarding = { version: 1, outcome: value === undefined ? 'skipped' : 'completed',
-      ...(value === undefined ? {} : { accountPending: true }) }
+    manifest.dsh.desktopNextOnboarding = { version: 1, outcome: completed ? 'completed' : 'skipped',
+      ...(completed ? { accountPending: true } : {}) }
     // Completion is the final write: a failed/interrupted save must never start the Host.
     atomicJson(join(dir, 'package.json'), manifest)
-    syncAgentsAnywhereExemption(dir, manifest)
-  }
-  /** Once per Profile, preserve the old remote-control choice without touching markets. */
-  migrateFeatures(name: string): void {
-    const dir = this.directory(name)
-    withProfileWriteLock(dir, () => this.writeMigrateFeatures(name))
-  }
-  /** Unlocked: the caller holds the Profile writer lock. */
-  private writeMigrateFeatures(name: string): void {
-    const manifest = this.manifest(name)
-    if (manifest.dsh.desktopNextPlugins === 1) return
-    this.writeFeatures(name, this.features(name))
   }
   /**
    * Once per Profile: upstream retired the Scheduled Tasks bundle and the Web
@@ -294,7 +247,6 @@ export class NextProfiles {
     manifest.dsh.profile.bundles = bundles
     manifest.dsh.desktopNextScheduleBundle = 3
     atomicJson(join(this.directory(name), 'package.json'), manifest)
-    syncAgentsAnywhereExemption(this.directory(name), manifest)
   }
   private manifest(name: string): ProfileManifest {
     const value = JSON.parse(readPrivateFile(join(this.directory(name), 'package.json')) ?? 'null')
@@ -314,12 +266,10 @@ export class NextProfiles {
       } catch { /* The original bytes have already been backed up. */ }
       // Keep installed dependencies, but remove malformed activation metadata.
       const onboarding = (manifest.dsh as Partial<ProfileManifest['dsh']> | undefined)?.desktopNextOnboarding
-      manifest.dsh = { profile: { bundles: WEB_BUNDLES },
+      manifest.dsh = { profile: { bundles: FRESH_PROFILE_BUNDLES },
         ...(onboarding?.version === 1 && ['completed', 'skipped'].includes(onboarding.outcome) ? { desktopNextOnboarding: onboarding } : {}) }
       atomicJson(join(dir, 'package.json'), manifest)
       atomicText(join(dir, 'cordis.patch.yml'), '[]\n')
-      // Already inside the writer lock taken above, so write through the unlocked helper.
-      this.writeFeatures(name, { remoteControl: false })
       return readPrivateFile(join(backup, 'cordis.patch.yml')) === undefined ? undefined : join(backup, 'cordis.patch.yml')
     })
   }
@@ -370,86 +320,27 @@ export function loadNextProfile(projectDir: string, home: string, installAnchor 
   const profile = loadProfileDirectory('nonead-dsh-desktop', projectDir, installAnchor)
   profile.layers.push({ packageName: 'nonead-dsh-desktop', packageDir: target,
     patchPaths: [NEXT_BUNDLE_PATCH], patches: loadOverlayPatches('nonead-dsh-desktop', NEXT_BUNDLE_PATCH) })
-  const overlay = agentsAnywhereOverlay(projectDir, home, installAnchor)
-  // Leave AA stateRoot unset to share its default credentials and device binding with Stable/Beta.
-  // Rewriting the generated overlay also removes the former per-Profile stateRoot on upgrade.
-  // The official manager still owns per-Profile bundle/row enablement.
-  atomicJson(join(projectDir, 'nonead-dsh-desktop.cordis.patch.json'), overlay)
   return profile
 }
 
 /**
- * The bridge's config row, or nothing when this Profile does not enable the bridge bundle: a
- * patch row for a bundle that is absent from `profile.bundles` applies to nothing, and upstream
- * logs `patch: entry "agents-anywhere-bridge-next" not found` on every start. The wizard and the
- * feature toggle put the bundle in place; the next launch then re-projects the row with the
- * redirects an archived installation needs.
- * @param projectDir - Profile directory holding the manifest.
- * @param home - Next home the bridge shares across Profiles.
- * @param installAnchor - Next's package.json, which decides the archived redirects.
- * @returns One overlay row, or an empty list.
+ * Withdraw runtime compatibility exemptions earlier desktop releases recorded for
+ * the retired AA v2 bridge. Other entries, including any for the current AA
+ * bridge, are left untouched.
  */
-function agentsAnywhereOverlay(projectDir: string, home: string, installAnchor: string):
-{ id: string; config: Record<string, string> }[] {
-  const manifest = JSON.parse(readPrivateFile(join(projectDir, 'package.json')) ?? 'null') as
-  { dsh?: { profile?: { bundles?: unknown } } } | null
-  const bundles = manifest?.dsh?.profile?.bundles
-  if (!Array.isArray(bundles) || !bundles.includes(AA_PACKAGE)) return []
-  return [{ id: 'agents-anywhere-bridge-next', config: { dshHome: home, ...archivedAgentsAnywhereConfig(installAnchor) } }]
-}
-
-/**
- * Refuse-to-load compatibility exemption for the AA bridge: the Profile grants the
- * running runtime version when the bridge is selected and withdraws it when the
- * bundle leaves the selection.
- * @param profileDir - Profile directory holding `compatibility.json`.
- * @param manifest - Profile manifest that already reflects the requested bundles.
- */
-function syncAgentsAnywhereExemption(profileDir: string, manifest: ProfileManifest): void {
-  let identity: string
-  try {
-    const manifestPath = createRequire(NEXT_PACKAGE).resolve(`${AA_PACKAGE}/package.json`)
-    const bridge = JSON.parse(readFileSync(manifestPath, 'utf8')) as { name?: unknown; version?: unknown }
-    if (typeof bridge.name !== 'string' || typeof bridge.version !== 'string') return
-    identity = `${bridge.name}@${bridge.version}`
-  } catch { return /* The bridge is optional; a missing installation needs no exemption. */ }
+function withdrawLegacyAgentsAnywhereExemption(profileDir: string): void {
   const file = join(profileDir, 'compatibility.json')
   const text = readPrivateFile(file)
-  let record: Record<string, unknown> = {}
-  if (text !== undefined) {
-    let parsed: unknown
-    try { parsed = JSON.parse(text) } catch { return /* The runtime asks the user to repair an unreadable record; never overwrite it. */ }
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return
-    record = parsed as Record<string, unknown>
-  }
-  const runtime = getDshRuntimeVersion()
-  const current = Array.isArray(record[identity]) ? record[identity] as unknown[] : []
-  const enabled = manifest.dsh.profile.bundles.includes(AA_PACKAGE)
-  if (enabled === current.includes(runtime)) return
-  const kept = current.filter(version => version !== runtime)
-  if (enabled) record[identity] = [...kept, runtime]
-  else if (kept.length === 0) delete record[identity]
-  else record[identity] = kept
+  if (text === undefined) return
+  let parsed: unknown
+  // The runtime asks the user to repair an unreadable record; never overwrite it.
+  try { parsed = JSON.parse(text) } catch { return }
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return
+  const record = parsed as Record<string, unknown>
+  const stale = Object.keys(record).filter(key => key.startsWith(`${LEGACY_AA_BUNDLE}@`))
+  if (stale.length === 0) return
+  for (const key of stale) delete record[key]
   atomicJson(file, record)
-}
-
-/**
- * Paths the AA bridge cannot derive once it runs from app.asar: it copies its bundled Connector
- * project with `fs.cp` and spawns uv, and both need the copies unpacked beside the archive.
- * @param installAnchor - Next's package.json.
- * @returns Overrides for an archived installation; empty for a physical one.
- */
-function archivedAgentsAnywhereConfig(installAnchor: string): { connectorSourceDir?: string; uvPath?: string } {
-  if (!insideArchive(installAnchor)) return {}
-  let packageDir: string
-  try { packageDir = dirname(createRequire(installAnchor).resolve(`${AA_PACKAGE}/package.json`)) }
-  catch { return {} /* The bridge is optional; without it there is nothing to redirect. */ }
-  const config: { connectorSourceDir: string; uvPath?: string } = { connectorSourceDir: unpackedPath(join(packageDir, 'lib', 'bundled-connector')) }
-  try {
-    const uv = dirname(createRequire(join(packageDir, 'package.json')).resolve(`@dataiku/uv-${process.platform}-${process.arch}/package.json`))
-    config.uvPath = unpackedPath(join(uv, 'bin', process.platform === 'win32' ? 'uv.exe' : 'uv'))
-  } catch { /* No bundled uv for this platform; the bridge searches PATH as before. */ }
-  return config
 }
 
 /** Recompose Next's own layer before user/global patches on every manager or HMR read. */

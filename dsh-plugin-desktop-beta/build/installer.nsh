@@ -299,6 +299,42 @@ LangString dshCannotCloseAppUninstallHint  1046 "Feche-o manualmente e execute o
 ; ---------------------------------------------------------------------------
 !ifndef BUILD_UNINSTALLER
 Var dshFreshInstall
+Var dshInstallerLocale
+
+; Persist the language actually used by this Setup run beside resources/. The packaged
+; main process reads it only until the user's own Profile or Settings choice exists, so
+; the first-launch wizard opens in the language just selected in Setup.
+!macro dshInstallerLocaleCode
+  ${if} $LANGUAGE == 2052
+    StrCpy $dshInstallerLocale "zh"
+  ${elseIf} $LANGUAGE == 1033
+    StrCpy $dshInstallerLocale "en"
+  ${elseIf} $LANGUAGE == 1041
+    StrCpy $dshInstallerLocale "ja"
+  ${elseIf} $LANGUAGE == 3082
+    StrCpy $dshInstallerLocale "es"
+  ${elseIf} $LANGUAGE == 1036
+    StrCpy $dshInstallerLocale "fr"
+  ${elseIf} $LANGUAGE == 1031
+    StrCpy $dshInstallerLocale "de"
+  ${elseIf} $LANGUAGE == 1049
+    StrCpy $dshInstallerLocale "ru"
+  ${elseIf} $LANGUAGE == 1046
+    StrCpy $dshInstallerLocale "pt"
+  ${else}
+    StrCpy $dshInstallerLocale "en"
+  ${endIf}
+!macroend
+
+!macro customInstall
+  !insertmacro dshInstallerLocaleCode
+  ClearErrors
+  FileOpen $R8 "$INSTDIR\installer-language.txt" w
+  ${if} $R8 != ""
+    FileWrite $R8 "$dshInstallerLocale$\r$\n"
+    FileClose $R8
+  ${endIf}
+!macroend
 
 !macro customFinishPage
   Function StartApp

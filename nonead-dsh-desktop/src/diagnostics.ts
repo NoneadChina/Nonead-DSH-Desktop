@@ -153,7 +153,7 @@ export class DesktopDiagnostics {
     return JSON.stringify({ format: 'nonead-dsh-desktop-diagnostics', version: 2, created: new Date().toISOString(), runId: this.runId,
       application: { version: state.version, platform: state.platform, versions: process.versions },
       runtime: sanitize({ profile: state.selected, profiles: state.profiles, phase: state.phase, safeMode: state.safeMode,
-        failure: state.failure, features: state.features, preferences: state.preferences,
+        failure: state.failure, preferences: state.preferences,
         trayAvailable: state.trayAvailable, browserUrl: state.browserUrl, lan: state.lan }),
       logging: { storageError: this.storageError ?? null, droppedRecords: this.droppedRecords }, pendingOperations: this.pendingOperations(), log: this.snapshot() }, null, 2) + '\n'
   }

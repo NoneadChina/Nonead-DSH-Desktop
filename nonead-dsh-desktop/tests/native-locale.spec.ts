@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
-import { NativeLocaleStore } from '../src/native-locale.ts'
+import { INSTALLER_LANGUAGE_FILE, NativeLocaleStore, readInstallerLocale } from '../src/native-locale.ts'
 
 const homes: string[] = []
 function fixture() {
@@ -39,4 +39,30 @@ it('uses system Chinese on the first failed boot and tolerates damaged cache fil
   expect(store.resolve('work', 'en')).toBe('zh')
   store.remember('work', 'not a language')
   expect(store.resolve('work', 'en')).toBe('zh')
+})
+
+it('opens a fresh install in the language chosen by Setup until the user chooses another', () => {
+  const { home, patch } = fixture()
+  const installed = new NativeLocaleStore(home, 'ja')
+  writeFileSync(patch, 'invalid: [')
+  expect(installed.resolve('work', 'zh-Hans-CN')).toBe('ja')
+  expect(new NativeLocaleStore(home).resolve('work', 'en')).toBe('en')
+
+  installed.remember('work', 'en')
+  expect(installed.resolve('work', 'ja')).toBe('en')
+
+  writeFileSync(patch, '- id: locale\n  config: { preference: de }\n')
+  expect(installed.resolve('work', 'en')).toBe('de')
+})
+
+it('accepts only a well-formed supported installer language marker', () => {
+  const { home } = fixture()
+  const marker = join(home, INSTALLER_LANGUAGE_FILE)
+  writeFileSync(marker, 'zh-CN\r\n')
+  expect(readInstallerLocale(marker)).toBe('zh')
+  writeFileSync(marker, 'ja\n')
+  expect(readInstallerLocale(marker)).toBe('ja')
+  writeFileSync(marker, 'klingon\n')
+  expect(readInstallerLocale(marker)).toBeUndefined()
+  expect(readInstallerLocale(join(home, 'missing.txt'))).toBeUndefined()
 })

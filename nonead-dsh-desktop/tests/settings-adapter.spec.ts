@@ -5,7 +5,6 @@ import { DEFAULT_PREFERENCES, type DesktopBridge, type DesktopBrowserLinks, type
 function fixture() {
   const state: DesktopState = {
     selected: 'desktop', profiles: ['desktop', 'work', 'broken'], unavailableProfiles: ['broken'],
-    features: { remoteControl: false },
     preferences: { ...DEFAULT_PREFERENCES },
     phase: 'ready', busy: false, failure: '', safeMode: false, home: '/fixture', platform: 'darwin', version: '0.1.0',
     trayAvailable: true, openAtLogin: false, notificationsAvailable: true, browserUrl: null, lan: null, checkpoint: null, logs: '',
