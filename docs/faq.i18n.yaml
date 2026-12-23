@@ -1,4 +1,4 @@
 # Bilingual-pair consistency record. Both languages carry equal authority.
 # Update both files and record their Git blob hashes after editing either side.
-faq.md: fdab3e8da28ec1c9ef279032a6301cb0bf20137a
-faq.en.md: da3a34811dee3bbb8c4213d023425341ed8bb4df
+faq.md: 3b59634b0f326931740f33019629af62545d8c02
+faq.en.md: 3204fb5e4f316a3ff75db284de0ca14951f43fe4

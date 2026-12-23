@@ -1,7 +1,6 @@
 /** General renderer state omits credentials; browser login links use a separate native operation. */
 import type { DesktopLanHttpsRuntimeSnapshot } from './lan-https-runtime.ts'
 import type { DesktopDeepLink } from './deep-link.ts'
-import type { BundledPlugin } from './preinstall-plugins.ts'
 
 export const NATIVE_ACCESS_HEADER = 'x-dsh-desktop-renderer'
 export const DEFAULT_PROFILE = 'desktop'
@@ -68,12 +67,6 @@ export interface DesktopState {
   /** The selected Profile needs Desktop setup in the running official client. */
   onboarding?: boolean
   /** Initial saved choice for setup; live state belongs to pluginManager. */
-  /** Plugins the installer carries; the setup wizard lists these and completion installs them. */
-  bundledPlugins?: readonly BundledPlugin[]
-  /** Why `bundledPlugins` came back empty, when a manifest was present but unusable. */
-  bundledPluginIssue?: string
-  /** Live install progress while the setup wizard finishes. */
-  bundledPluginProgress?: { readonly done: number; readonly total: number; readonly current?: string }
   home: string
   platform: string
   version: string
@@ -109,8 +102,6 @@ export type DesktopCommand =
   | { type: 'recovery-action'; action: string; id?: string }
   | { type: 'onboarding-complete'; profile: string }
   | { type: 'onboarding-skip'; profile: string }
-  | { type: 'onboarding-install-bundled'; profile: string }
-  | { type: 'onboarding-skip-bundled'; profile: string }
   | { type: 'open-browser-url' | 'copy-browser-url'; url: string }
   | { type: 'create' | 'switch' | 'delete'; name: string }
   | { type: 'preferences'; preferences: DesktopPreferences }

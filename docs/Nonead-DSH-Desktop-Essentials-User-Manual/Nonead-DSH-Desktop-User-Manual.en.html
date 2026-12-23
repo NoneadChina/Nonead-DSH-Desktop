@@ -36,10 +36,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
-          Applies to 3.0.9 (DSH runtime 0.3.0-rc.4)<br>
+          Applies to 3.0.10 (DSH runtime 0.3.0-rc.5)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
-          Includes 27 curated plugins · install them in the first-run wizard as needed (see Section 9)
+          Install plugins you choose · bundled third-party preinstalls removed (see Section 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">3.0.9 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.10 · DSH 0.3.0-rc.5</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop User Manual</h1>
       <p class="lede lead">This is an operations manual for everyday users. It does not assume you can write code, and it does not require Node.js, pnpm, or any development tool installed beforehand — the installer bundles the whole runtime, so it works as soon as you install it.</p>
       <div class="meta">
-        <div><strong>Applies to</strong>: 3.0.9 (DSH runtime 0.3.0-rc.4) · December 2026</div>
+        <div><strong>Applies to</strong>: 3.0.10 (DSH runtime 0.3.0-rc.5) · December 2026</div>
         <div><strong>For</strong>: users meeting this product for the first time; read the sections in order, or jump straight to the one you need</div>
       </div>
     </section>
@@ -86,13 +86,13 @@
       <ul>
         <li><strong>1 · What this is</strong> — three layers; everyday use touches only the top one.</li>
         <li><strong>2 · Installation</strong> — which package for each platform, and how to install it.</li>
-        <li><strong>3 · First launch</strong> — the six-step wizard and completion carousel, and "closing the window is not quitting".</li>
+<li><strong>3 · First launch</strong> — the five-step wizard and completion carousel, and "closing the window is not quitting".</li>
         <li><strong>4 · Main interface at a glance</strong> — what each of the four areas handles.</li>
         <li><strong>5 · Your first conversation</strong> — how to state a request clearly.</li>
         <li><strong>6 · Tray menu</strong> — every system-level entry point lives here.</li>
         <li><strong>7 · Settings page</strong> — what each section can change.</li>
         <li><strong>8 · Profiles</strong> — how to switch configurations and how failures fall back.</li>
-        <li><strong>9 · Plugins</strong> — what ships in the box, three ways to install, how to remove.</li>
+<li><strong>9 · Plugins</strong> — runtime built-ins and third-party plugins, ways to install, how to remove.</li>
         <li><strong>10 · Safe mode and recovery mode</strong> — how to rescue an app that a bad plugin stopped from starting.</li>
         <li><strong>11 · Updates</strong> — five stages and four reusable actions.</li>
         <li><strong>12 · Troubleshooting</strong> — a symptom table and the diagnostic export.</li>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.3.0-rc.4</code>.</p>
+      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.3.0-rc.5</code>.</p>
 
       <table>
         <thead>
@@ -160,18 +160,17 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>When an uninitialized Profile starts for the first time, Desktop first shows its six-step setup wizard; only after it is completed or skipped is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. Bundled plugins installs the 27 bundled plugins in place with real progress and localized per-plugin introductions, and its bottom hint recommends Skip to users who prefer to choose plugins themselves in the Plugin market. Skip installs nothing and advances directly to Recovery mode; Finish and start on that page ends the wizard. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
+      When an uninitialized Profile starts for the first time, Desktop first shows its five-step setup wizard; only after it is completed is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. The Bundled plugins page, its install progress, per-plugin introductions and Skip hint are removed, and the app and installer no longer ship third-party preinstalled plugins from the <code>plugin/</code> directory; install the third-party plugins you need yourself from the official Plugins page or Plugin market. Some official components built into the runtime, such as Computer Use, are still enabled by default policies when the wizard completes and can be toggled on the official Plugins page. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
       <table>
         <thead><tr><th class="w-20">Step</th><th class="w-46">What it introduces</th><th>How to continue</th></tr></thead>
         <tbody>
           <tr><td>1 Welcome</td><td>A welcome and an overview of the wizard</td><td>Click "Start setup"</td></tr>
           <tr><td>2 Plugin market</td><td>Introduces curated community plugins and the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
           <tr><td>3 Computer use</td><td>Explains the built-in Computer Use capability, its permission boundaries and how to stop it at any time</td><td>Click "Continue"</td></tr>
-          <tr><td>4 Bundled plugins</td><td>Installs the 27 bundled plugins in place with real progress and localized per-plugin introductions; Skip goes to Recovery without installing</td><td>Click "Install bundled plugins", then "Continue" when finished</td></tr>
-          <tr><td>5 Remote control</td><td>Introduces continuing conversations across devices with Agents Anywhere; its switch is off by default and enables the official optional AA 3.0 bridge when turned on</td><td>Turn the switch on or off as needed, then click "Continue"</td></tr>
-          <tr><td>6 Recovery mode</td><td>Explains how the Recovery Assistant helps inspect a Profile that cannot start normally and choose a repair</td><td>Click "Finish and start"</td></tr>
+          <tr><td>4 Remote control</td><td>Introduces continuing conversations across devices with Agents Anywhere; its switch is off by default and enables the official optional AA 3.0 bridge when turned on</td><td>Turn the switch on or off as needed, then click "Continue"</td></tr>
+          <tr><td>5 Recovery mode</td><td>Explains how the Recovery Assistant helps inspect a Profile that cannot start normally and choose a repair</td><td>Click "Finish and start"</td></tr>
         </tbody>
-        <caption>Table 2　The six pages of the first-launch wizard.</caption>
+        <caption>Table 2　The five pages of the first-launch wizard.</caption>
       </table>
       <p>After the wizard the Host starts and official account onboarding takes over. Its Desktop setup complete page shows a switchable, pausable Collaboration flow / Tips carousel below; animation and autoplay stop when reduced motion is enabled. <strong>Closing the window is not quitting the app</strong>: by default a close only puts the window in the tray, while the background service and any running tasks carry on. To quit for real, use "Quit" in the tray menu.</p>
     </section>
@@ -315,55 +314,20 @@
     </section>
 
     <section class="flow-block">
-      <h2>9. Plugins: what ships and how to install them</h2>
+      <h2>9. Plugins: built into the runtime and how to install more</h2>
 
-      <h3>9.1 What ships in the box</h3>
-      <p>The installer ships 27 bundled plugins in <code>plugin/</code> (including the URSim simulation plugin). They are installed on the Preinstalled plugins page of the first-start wizard; skipping that page leaves them uninstalled, and you can install them later from the Plugins page. The default Profile loads the following two official base components:</p>
+      <h3>9.1 What comes with the app</h3>
+      <p>The app and installer no longer ship third-party preinstalled plugins from the <code>plugin/</code> directory; users install the third-party plugins they need themselves from the official Plugins page or Plugin market. The default Profile created on first launch loads the following two official base components:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — the Host kernel: sessions, tools, file access, model connections.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — the web interface you see.</li>
       </ul>
-      <p>In other words, a fresh install gives you a desktop app that can hold a conversation, read and write files and run commands; the 27 bundled plugins add the plugin marketplace, expert teams, voice input, the task board, the code graph and more when installed from the wizard's Preinstalled plugins page, and each can be enabled or disabled later. What gets installed remains your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
+      <p>In other words, a fresh install gives you a desktop app that can hold a conversation, read and write files and run commands. Optional official components built into the runtime, such as the Plugin market and Computer Use, can be enabled on the official Plugins page; some are enabled by default when the wizard completes. Third-party plugins are installed from the Plugin market as needed, and every component can be enabled or disabled.</p>
 
-      <div class="callout">
-        The bundled plugins are those listed in <code>plugin/manifest.json</code> of the installer: 27 packages, including the URSim simulation plugin. To see what is on your machine, use the methods below.
-      </div>
+      <div class="callout">The app and installer no longer contain the <code>plugin/</code> preinstalled plugin directory or <code>plugin/manifest.json</code>. To see which plugins are on your machine, open Plugins in the sidebar and check Installed plugins.</div>
 
-      <!-- plugin-intros:start -->
-      <h3>9.2 Bundled plugins at a glance</h3>
-      <p>Here are the 27 bundled plugins and what each one does. The package names and order follow <code>plugin/manifest.json</code>, so you can look them up before or after installing.</p>
-      <ul>
-        <li><code>@linxin666/dsh-client-ui-git-graph</code> — Git graph: switch branches from a blank session, inspect a visual commit graph, and keep worktrees isolated. Git runs host-side with safety guards for multi-agent parallel work.</li>
-        <li><code>@linxin666/dsh-client-ui-task-board</code> — Task board: Host-managed cards run real DSH sessions, with cron scheduling and optional cross-platform idle-sleep protection for unattended reviews, checks and pipelines.</li>
-        <li><code>@memef1f1y/dsh-plugin-tts</code> — Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.</li>
-        <li><code>@michengai/dsh-agency-agents</code> — Agency: 331 summonable domain experts and five expert teams ready to take on specialized work, with customizable collaboration when you need a particular perspective.</li>
-        <li><code>@michengai/dsh-archive-manager</code> — Session archive: archive, restore, favorite and permanently delete sessions, and diagnose damaged session logs — useful for cleaning history or recovering conversations archived by mistake.</li>
-        <li><code>@michengai/dsh-code-review</code> — Code review: start a review in the current session and let an independent subagent inspect Git history, source, callers and tests, then bring the report back; reviews can be scoped or requested and support Chinese and English reports.</li>
-        <li><code>@tt-a1i/archify-dsh</code> — Archify skill bundle: bring Archify architecture-diagram capability into DSH as a skill-only package, so the model can generate architecture diagrams from descriptions — useful for mapping systems or presenting technical designs.</li>
-        <li><code>@wenaixi/dsh-superpower</code> — Engineering skill pack: 15 obra/superpowers engineering-discipline skills with switchable Chinese/English descriptions and a toggle for each skill — systematic method constraints for everyday development.</li>
-        <li><code>billion-context</code> — Context compression: folds long conversations into summaries so work fits in a smaller window with fewer tokens. Built for long jobs across agents, with claims of month-long single sessions and billions of tokens.</li>
-        <li><code>dsh-better-sidebar</code> — Better sidebar: brings the file tree, editor, diffs, tasks and side chat into one column, independently per session, and exposes sidebar-tab and file-viewer registration to other plugins — ideal for editing while chatting.</li>
-        <li><code>dsh-client-auto-continue</code> — Auto-continue: when a request is interrupted by a network error or another non-human cause, sends a localized continuation prompt; can also loop after successful turns for long unattended tasks.</li>
-        <li><code>dsh-config-manager</code> — Config manager: back up, restore, export, import, migrate and sync DSH configuration — settings, plugins, MCP, skills, agent presets and workspaces; supports moving to another machine and scheduled backups.</li>
-        <li><code>dsh-context</code> — Context insight and management: a dashboard shows what the context is made of and how it grows, with compression when needed; includes the /context command and a sidebar panel for tracking down what fills the window.</li>
-        <li><code>dsh-cost-meter</code> — Cost and quota dashboard: tracks token use and cost for the session, day and history, with 170+ models matched to prices; looks up quotas for 19 Coding Plan subscriptions and custom provider balances, and reminds before peak/off-peak price windows change.</li>
-        <li><code>dsh-excel-chat</code> — Excel chat: read, edit, clean and report on spreadsheets in natural language, rechecking formulas and repairing silent errors after every edit; core work needs no local Excel, good for bulk edits.</li>
-        <li><code>dsh-ffmpeg</code> — Audio and video processing: probes local FFmpeg, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs — for batch material handling or hitting delivery specs.</li>
-        <li><code>dsh-find-plugins</code> — Plugin discovery: searches five community catalogs plus live GitHub and npm, ranking by relevance, trust, freshness and popularity rather than stars alone — quickly see if a capability already has a plugin.</li>
-        <li><code>dsh-genui</code> — GenUI: renders interactive charts, forms, calculators, dashboards and mini apps right inside assistant replies, and sends what you click or fill in back to the model so the conversation continues. Useful for presenting data clearly, collecting structured input in one pass, or building a handy little tool on the spot.</li>
-        <li><code>dsh-github-skills</code> — GitHub workflow skills: OpenAI Codex-style GitHub workflow semantics adapted for DSH’s multiple providers, approval mechanisms and on-demand skill loading — for handling issues, PRs and Actions more rigorously.</li>
-        <li><code>dsh-hyperframes</code> — HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.</li>
-        <li><code>dsh-mcp-connector</code> — MCP connector: a marketplace of hundreds of connectors with unified authorization, cross-connection tool search and connection troubleshooting; supports OAuth, API keys and HTTP/stdio — for connecting enterprise data.</li>
-        <li><code>dsh-nonead-prompt-rewind</code> — Conversation rewind: jump back to any earlier user message in place, with that message refilled into the input. Also restores files modified by write tools without relying on git — useful when you need to start over.</li>
-        <li><code>dsh-nonead-ursim</code> — UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware.</li>
-        <li><code>dsh-ppt-master</code> — PPT generation workflow: turn content into editable PPTX, output SVG snapshots, fill native templates and enhance existing decks — quickly turn an outline or article into a presentation.</li>
-        <li><code>dsh-prime-memory</code> — Layered distilled memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), injecting relevant memories before every model step; stored locally in SQLite with vector search for long-running projects.</li>
-        <li><code>dsh-remotion</code> — Video workbench: turns React projects into video, with official Remotion skills, project search, templates, asset ordering, Studio preview and MP4 export — code-driven animated video.</li>
-        <li><code>dsh-skill-harbor</code> — Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.</li>
-      </ul>
-      <!-- plugin-intros:end -->
 
-      <h3>9.3 Three ways to install</h3>
+      <h3>9.2 Three ways to install</h3>
       <table>
         <thead>
           <tr><th class="w-20">Route</th><th class="w-34">Good for</th><th>How to use it</th></tr>
@@ -400,7 +364,7 @@
         </tbody>
       </table>
 
-      <h3>9.4 Restart after installing, and confirm it loaded</h3>
+      <h3>9.3 Restart after installing, and confirm it loaded</h3>
       <p>A newly installed plugin is loaded <strong>after a restart</strong> — when the installation finishes, the interface says "Installed; restart DSH to load it." To confirm it is really there:</p>
       <ol class="step-list">
         <li>Open the plugins page and check that it appears under "Installed plugins" and is enabled.</li>
@@ -408,14 +372,14 @@
         <li>If you are still unsure, open Settings → "Desktop tools", raise the log level and restart once; a failed load usually leaves an explicit error.</li>
       </ol>
 
-      <h3>9.5 Disabling and uninstalling</h3>
+      <h3>9.4 Disabling and uninstalling</h3>
       <ul>
 <li><strong>Disable first, uninstall second.</strong> Disabling only stops it loading next time: installed files and configuration stay, and you can turn it back on whenever. Uninstalling goes through <code>dsh plugin remove</code> and deletes the package; the interface asks “The features it provides disappear when it is uninstalled”. In the recovery assistant, “disable” is called “Disabled” — same thing.</li>
 <li>Components that plugin management itself needs (the Host, the web service, file access and so on) are marked "Plugin management needs it; it cannot be switched off or uninstalled." — that is what keeps you from uninstalling the app into a brick. Base components such as <code>dsh-base</code> and <code>dsh-web-app</code> never enter the manageable list at all.</li>
 <li>Profiles upgraded from older versions: a Profile that had the legacy Agents Anywhere bridge <code>@agents-anywhere/dsh-bridge-next</code> enabled migrates automatically to <code>@agents-anywhere/dsh-agent-bridge</code> (AA 3.0) with enabled state preserved; other old Profiles are not force-enabled, and brand-new Profiles also leave this ordinary optional plugin disabled by default. Turn it on from the first-run wizard’s Remote control page or later from the official Plugins page; turning the wizard switch off also disables it, and once enabled it is managed on the official Plugins page.</li>
 </ul>
 
-      <h3>9.6 When a plugin breaks the app</h3>
+      <h3>9.5 When a plugin breaks the app</h3>
       <p>You do not need to reinstall the system or delete the data directory. Use the recovery assistant from Section 10: first disable the plugin you added most recently under "Plugin management" and start again; if that is not enough, use "Roll back" to return to the last checkpoint that would start.</p>
     </section>
 
@@ -584,7 +548,7 @@
     <section class="flow-block">
       <h2>Acknowledgements</h2>
       <p>This product is built on the upstream DeepSeek Harness and on the open-source community: Electron, Node.js, pnpm, Python, and the Cordis plugin system with its official bundle ecosystem. Thanks to the upstream maintainers and to everyone who contributed.</p>
-      <p>Third-party plugin authors ship their information with their own plugins; you can find it on the plugins page or in a marketplace listing. This manual does not list individual versions and authors: the bundled plugin set is listed in <code>plugin/manifest.json</code>, while what is installed on your machine depends on your choices during setup.</p>
+      <p>Third-party plugin authors ship their information with their own plugins; you can find it on the Plugins page or in Plugin market details. This manual does not list individual versions and authors. Which third-party plugins are installed on your machine depends on your choices on the Plugins page or in the Plugin market.</p>
       <p class="small">The manual is updated with each release. If something does not match the version you are running, please open an issue on GitHub or GitCode.</p>
     </section>
 

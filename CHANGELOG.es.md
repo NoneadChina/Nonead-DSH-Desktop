@@ -13,14 +13,20 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
-## 3.0.9 — 2026-12-23
+## 3.0.10 — 2026-12-24
 
-Versión de mantenimiento y limpieza de la interfaz:
+Una versión de actualización del núcleo, simplificación de la configuración inicial y limpieza del instalador:
+
+- Runtime: DSH pasa a `0.3.0-rc.5` (upstream `42235f1263a2e7bd2e07617d27f498dcbb77a261`) con 444 paquetes en el runtime incluido; todas las dependencias `@deepseek-ai/dsh*` de ambos espacios de escritorio, `upstream.json`, `nonead-dsh-desktop/upstream-reference.json` y los `resolutions` raíz se sincronizan con esta versión, y el mercado incluido `dshmarket` sube a `1.88.8`.
+- Parches: los 27 parches de escritorio se rebasan sobre `@0.3.0-rc.5` y se validan en aplicación directa.
+- Plugins preinstalados eliminados: el repositorio ya no contiene el directorio de plugins preinstalados `plugin/` ni sus scripts de manifiesto, integridad, actualización y parches de compatibilidad. La aplicación y los instaladores ya no incluyen los plugins de terceros preinstalados de ese directorio ni una página de onboarding de plugins incluidos. Los componentes oficiales integrados en el runtime siguen incluidos; algunos se activan de forma predeterminada al completar la guía y pueden activarse o desactivarse en la página oficial de Plugins. Los usuarios instalan los plugins de terceros que necesitan desde el mercado de plugins; el puente opcional Agents Anywhere no cambia.
+- Componentes integrados: el mercado incluido `dsh-community-market` y el plugin Beta de escritorio `dsh-plugin-desktop-beta` se compilan y suministran para rc.5; ya no incluyen ni recomiendan plugins de terceros preinstalados.
+- Agents Anywhere: el puente se reconstruye para los peers de rc.5 como `2.2.0-desktop.caa12e7a2c181.r3b1ce87d`; los escritorios estable y Beta incluyen el mismo puente. El conector opcional incluido `@agents-anywhere/dsh-agent-bridge` se mantiene en `1.2.1`.
 
 - Interfaz de escritorio: ya no se muestra en la esquina inferior derecha el acceso «Diagnóstico de NodeJS y muestreo de CPU del Host», que podía tapar contenido. Las funciones de diagnóstico subyacentes siguen disponibles.
-- Configuración inicial: la página «Plugins incluidos» ahora indica: «Si puedes instalar los plugins que necesitas desde el mercado, o esta actualización no requiere cambiar los plugins ya instalados, haz clic». La indicación está traducida al chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués de Brasil. Si la actualización no requiere cambiar los plugins instalados, puedes pulsar «Omitir» directamente.
+- Configuración inicial: el asistente de cinco pasos de Desktop conserva Bienvenida, Mercado de plugins, Uso del equipo y Control remoto; se eliminan la página de Plugins incluidos, su progreso de instalación, las presentaciones por plugin y el aviso de Omitir, mientras que Recuperación sigue formando parte del asistente. La interfaz sigue localizada en chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués de Brasil. La elección de plugins de terceros se realiza ahora en el mercado de plugins: el asistente solo guía al usuario y ya no instala plugins de terceros preinstalados. Uso del equipo presenta la capacidad Computer Use integrada en el runtime; algunos componentes oficiales integrados en el runtime se activan de forma predeterminada al completar la guía y pueden activarse o desactivarse en la página oficial de Plugins. Al terminar o entrar en Recuperación, la guía oficial de la cuenta toma el relevo. El Control remoto, el modo Recuperación y el comportamiento en ocho idiomas se mantienen sin cambios.
 - Instalación y desinstalación en Windows: se siguen ofreciendo instaladores NSIS de archivo único para x64 y ARM64 (stable), con app-icon.png como logotipo del instalador y del desinstalador. Las instalaciones nuevas usan `C:\Program Files\Nonead DSH Desktop`; las existentes conservan su carpeta. Tanto la instalación como la desinstalación cierran primero cualquier Nonead DSH Desktop en ejecución. Si no puede cerrarse, muestran un mensaje localizado en ocho idiomas en lugar de un diálogo fijo en chino. El instalador sigue el idioma de Windows de forma predeterminada y solo pide elegir uno cuando no puede determinarlo.
-- Documentación y versiones: ambos espacios de escritorio pasan a 3.0.9, con README, registro de cambios, documentación y manual de usuario actualizados.
+- Documentación y versiones: ambos espacios de escritorio pasan a 3.0.10, con README, registro de cambios, documentación y manual de usuario actualizados.
 
 ## 3.0.7 — 2026-12-22
 

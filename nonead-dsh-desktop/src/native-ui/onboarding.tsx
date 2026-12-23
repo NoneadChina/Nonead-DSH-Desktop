@@ -1,9 +1,9 @@
-/** Six-step Desktop setup, following the approved warm-white and forest-green visual system. */
+/** Five-step Desktop setup, following the approved warm-white and forest-green visual system. */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, Bot, Check, ChevronLeft, CircleStop, Clock, Clock3, CodeXml, Download,
-  FileText, Folder, Info, Layers, LayoutGrid, LifeBuoy, Lightbulb, Link2, ListChecks,
-  LoaderCircle, MessageCircle, Monitor, MonitorSmartphone, MousePointer2, Package, Plug, Puzzle,
+  ArrowLeft, ArrowRight, Check, ChevronLeft, CircleStop, Clock, Clock3,
+  FileText, Folder, Info, LayoutGrid, LifeBuoy, Link2, ListChecks,
+  LoaderCircle, MessageCircle, Monitor, MonitorSmartphone, MousePointer2, Puzzle,
   Scan, Search, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Store, Tablet,
   TriangleAlert, Wifi, Zap,
 } from 'lucide-react'
@@ -13,15 +13,7 @@ import type { RemoteControl } from '../remote-control.ts'
 import './onboarding.css'
 import brandLogo from '../../build/app-icon.png'
 import { desktopTemplate, desktopText, type DesktopLocale } from '../desktop-i18n.ts'
-import { bundledPluginDescription } from './bundled-plugin-descriptions.ts'
-
-type BundledPluginSummary = NonNullable<DesktopState['bundledPlugins']>[number]
 type OnboardingState = Pick<DesktopState, 'selected'>
-  & Partial<Pick<DesktopState, 'bundledPlugins' | 'bundledPluginIssue' | 'bundledPluginProgress'>>
-interface BundledInstallReport {
-  readonly installed: readonly string[]
-  readonly failed: readonly { readonly name: string; readonly error: string }[]
-}
 type Copy = (zh: string, en: string, values?: Readonly<Record<string, string>>) => string
 interface PrimaryProps { t: Copy; disabled: boolean; busy: boolean; onPrimary(): void }
 const DESIGN_WIDTH = 1440
@@ -35,13 +27,6 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
   const [transitioning, setTransitioning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState('')
-  const [bundled, setBundled] = useState<readonly BundledPluginSummary[]>(state.bundledPlugins ?? [])
-  const [bundledLoading, setBundledLoading] = useState((state.bundledPlugins?.length ?? 0) === 0 && state.bundledPluginIssue === undefined)
-  const [issue, setIssue] = useState<string | undefined>(state.bundledPluginIssue)
-  const [installing, setInstalling] = useState(false)
-  // A settled attempt, including a partial failure, offers Continue rather than a retry.
-  const [installFinished, setInstallFinished] = useState(false)
-  const [progress, setProgress] = useState<DesktopState['bundledPluginProgress']>(state.bundledPluginProgress)
   const [remoteEnabled, setRemoteEnabled] = useState(false)
   const [remoteAvailable, setRemoteAvailable] = useState(true)
   const [remoteReady, setRemoteReady] = useState(false)
@@ -51,27 +36,13 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
   const slide = useRef<HTMLDivElement>(null)
   const navigationLock = useRef(false)
   const saving = useRef(false)
-  const installRun = useRef(0)
-  const installInFlight = useRef(false)
   const remoteInFlight = useRef(false)
   const mounted = useRef(true)
 
-  const steps = [t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('自动电脑操作', 'Computer use'), t('预装插件', 'Bundled plugins'), t('远程控制', 'Remote control'), t('恢复模式', 'Recovery')]
-  const bundledPage = 3
-  const remotePage = 4
+  const steps = [t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('自动电脑操作', 'Computer use'), t('远程控制', 'Remote control'), t('恢复模式', 'Recovery')]
+  const remotePage = 3
   const lastPage = steps.length - 1
-  const currentPlugin = progress?.current === undefined ? undefined : bundled.find(plugin => plugin.name === progress.current)
-  const percent = progress === undefined ? 0 : Math.min(100, Math.round((progress.done / Math.max(progress.total, 1)) * 100))
-  const currentDescription = currentPlugin === undefined
-    ? undefined
-    : bundledPluginDescription(currentPlugin.name, locale, currentPlugin.description, currentPlugin.descriptionEn)
-  const categoryLabel = currentPlugin?.category === undefined ? undefined : ({
-    core: t('记忆与上下文', 'Memory & context'), workspace: t('界面与工作区', 'Workspace & UI'), agent: t('智能体与技能', 'Agents & skills'),
-    docs: t('文档与媒体', 'Documents & media'), engineering: t('代码与工程', 'Code & engineering'), robot: t('机器人与仿真', 'Robotics & simulation'), integration: t('连接与自动化', 'Connections & automation'),
-  } as Record<string, string>)[currentPlugin.category]
-  const pluginCount = bundledLoading ? '…' : String(bundled.length)
   const navBusy = busy || transitioning || remoteBusy
-  const disabled = navBusy || (page === bundledPage && bundledLoading)
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => {
@@ -79,23 +50,6 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
     fit()
     window.addEventListener('resize', fit)
     return () => { window.removeEventListener('resize', fit) }
-  }, [])
-  useEffect(() => {
-    if (bundled.length > 0) return
-    const desktop = (globalThis as { desktopNext?: Pick<DesktopBridge, 'state'> }).desktopNext
-    if (desktop?.state === undefined) {
-      setIssue('desktop bridge unavailable in this window'); setBundledLoading(false); return
-    }
-    let cancelled = false
-    void desktop.state().then(snapshot => {
-      if (cancelled) return
-      if (Array.isArray(snapshot.bundledPlugins) && snapshot.bundledPlugins.length > 0) { setBundled(snapshot.bundledPlugins); setIssue(undefined) }
-      else setIssue(snapshot.bundledPluginIssue ?? 'the desktop process reported no bundled plugins')
-      setBundledLoading(false)
-    }).catch((error: unknown) => {
-      if (!cancelled) { setIssue(`desktop bridge failed: ${error instanceof Error ? error.message : String(error)}`); setBundledLoading(false) }
-    })
-    return () => { cancelled = true }
   }, [])
   useEffect(() => {
     if (!remoteControl) { setRemoteReady(true); setRemoteAvailable(false); return }
@@ -110,18 +64,6 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
     })
     return () => { cancelled = true }
   }, [remoteControl])
-  useEffect(() => {
-    if (!installing) return undefined
-    const desktop = (globalThis as { desktopNext?: Pick<DesktopBridge, 'state'> }).desktopNext
-    if (desktop?.state === undefined) return undefined
-    let cancelled = false
-    const poll = (): void => {
-      void desktop.state().then(snapshot => { if (!cancelled && snapshot.bundledPluginProgress !== undefined) setProgress(snapshot.bundledPluginProgress) }).catch(() => { /* The window reloads when setup finishes. */ })
-    }
-    poll()
-    const timer = setInterval(poll, 400)
-    return () => { cancelled = true; clearInterval(timer) }
-  }, [installing])
   useEffect(() => { if (page > 0) slide.current?.querySelector('h1')?.focus({ preventScroll: true }) }, [page])
 
   async function navigate(next: number): Promise<void> {
@@ -138,7 +80,7 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
   }
 
   async function finish(skip: boolean): Promise<void> {
-    if (saving.current || navigationLock.current || installInFlight.current || remoteInFlight.current) return
+    if (saving.current || navigationLock.current || remoteInFlight.current) return
     saving.current = true
     setBusy(true); setFailure('')
     try {
@@ -149,44 +91,9 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
     }
   }
 
-  async function installBundled(): Promise<void> {
-    if (installInFlight.current || saving.current || navigationLock.current) return
-    installInFlight.current = true
-    const run = ++installRun.current
-    setFailure(''); setInstalling(true); setProgress({ done: 0, total: bundled.length })
-    try {
-      const report = await bridge.command({ type: 'onboarding-install-bundled', profile: state.selected }) as BundledInstallReport | undefined
-      if (!mounted.current || run !== installRun.current) return
-      installInFlight.current = false; setInstallFinished(true); setInstalling(false)
-      if (report === undefined || report.failed.length > 0) {
-        setProgress(undefined)
-        const failed = report?.failed.map(item => item.name).join(', ')
-        setFailure(`${t('部分预装插件未安装', 'Some bundled plugins were not installed')}${failed ? `: ${failed}` : ''}`)
-        return
-      }
-      await navigate(remotePage)
-    } catch (error) {
-      if (!mounted.current || run !== installRun.current) return
-      installInFlight.current = false; setInstallFinished(true); setInstalling(false); setProgress(undefined)
-      setFailure(error instanceof Error ? error.message : String(error))
-    }
-  }
-
   function primaryAction(): void {
     if (page === lastPage) { void finish(false); return }
-    if (page === bundledPage) {
-      if (installFinished || bundled.length === 0) { void navigate(remotePage); return }
-      void installBundled(); return
-    }
     void navigate(page + 1)
-  }
-
-  function skipCurrentPage(): void {
-    installRun.current += 1
-    installInFlight.current = false
-    void bridge.command({ type: 'onboarding-skip-bundled', profile: state.selected }).catch(() => {})
-    setInstalling(false); setProgress(undefined); setFailure(''); setInstallFinished(false)
-    void navigate(remotePage)
   }
 
   async function toggleRemote(): Promise<void> {
@@ -204,26 +111,21 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
     }
   }
 
-  const back = page > 0 ? <button type="button" className="back-link" disabled={navBusy || installing} onClick={() => { void navigate(page - 1) }}><ArrowLeft className="icon" aria-hidden="true" />{t('上一步', 'Back')}</button> : null
+  const back = page > 0 ? <button type="button" className="back-link" disabled={navBusy} onClick={() => { void navigate(page - 1) }}><ArrowLeft className="icon" aria-hidden="true" />{t('上一步', 'Back')}</button> : null
   let footer: ReactNode = null
   if (page > 0) {
     footer = <footer className="footer">
       {back}
-      {page === bundledPage && <div className="right-tools">
-        <div className="skip-hint"><Lightbulb className="icon" aria-hidden="true" /><span>{t('如果你自己能在插件市场安装需要的插件，或此次是升级安装、不需要改动已安装的插件，请点击', 'If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click')}</span><ArrowRight className="icon" aria-hidden="true" /></div>
-        <button type="button" className="skip-btn" disabled={navBusy} onClick={skipCurrentPage}>{t('跳过', 'Skip')}<ArrowRight className="icon" aria-hidden="true" /></button>
-      </div>}
       {page === lastPage && <div className="right-tools"><span className="footer-note"><SlidersHorizontal className="icon" aria-hidden="true" />{t('进入应用后，所有设置都可以在「设置」中随时调整。', 'You can adjust every setting later in Settings.')}</span></div>}
     </footer>
   }
 
-  return <div className={`next-onboarding${embedded ? '' : ' is-native'}`} lang={locale} data-page={page} aria-busy={busy || installing || remoteBusy}>
-    <div className={`app page-${['welcome', 'market', 'computer', 'bundled', 'remote', 'recovery'][page]}${installing ? ' is-installing' : ''}`} style={{ transform: `scale(${String(scale)})` } as CSSProperties}>
+  return <div className={`next-onboarding${embedded ? '' : ' is-native'}`} lang={locale} data-page={page} aria-busy={busy || remoteBusy}>
+    <div className={`app page-${['welcome', 'market', 'computer', 'remote', 'recovery'][page]}`} style={{ transform: `scale(${String(scale)})` } as CSSProperties}>
       <div ref={slide} className="slide-area" key={page}>
         {page === 0 && <WelcomePage t={t} busy={busy} disabled={navBusy} onPrimary={() => { void navigate(1) }} />}
         {page === 1 && <MarketPage t={t} busy={busy} disabled={navBusy} onPrimary={() => { void navigate(2) }} />}
         {page === 2 && <ComputerPage t={t} busy={busy} disabled={navBusy} onPrimary={() => { void navigate(3) }} />}
-        {page === bundledPage && <BundledPage t={t} disabled={disabled} busy={busy} onPrimary={primaryAction} bundledCount={pluginCount} bundledLoading={bundledLoading} hasPlugins={bundled.length > 0} installing={installing} installFinished={installFinished} currentPlugin={currentPlugin} currentDescription={currentDescription} categoryLabel={categoryLabel} percent={percent} progress={progress} issue={issue} bundled={bundled} />}
         {page === remotePage && <RemotePage t={t} busy={busy} disabled={navBusy} onPrimary={() => { void navigate(lastPage) }} enabled={remoteEnabled} available={remoteAvailable} ready={remoteReady} saving={remoteBusy} issue={remoteIssue} canControl={remoteControl !== undefined} onToggle={() => { void toggleRemote() }} />}
         {page === lastPage && <RecoveryPage t={t} busy={busy} disabled={navBusy} onPrimary={() => { void finish(false) }} />}
       </div>
@@ -244,10 +146,10 @@ function TopBar({ t, page }: { t: Copy; page: number }) {
   return <>
     <header className="topbar">
       <div className="brand"><img src={brandLogo} alt="NONEAD" /><span className="brand-word">NONEAD</span><span className="brand-divider"></span><span className="brand-product">DSH Desktop</span></div>
-      <div className="top-meta"><span className="top-meta-dot"></span><span>{t('初始设置', 'Initial setup')}</span><span className="top-meta-sep"></span><span className="top-count">{String(page + 1).padStart(2, '0')} / 06</span></div>
+      <div className="top-meta"><span className="top-meta-dot"></span><span>{t('初始设置', 'Initial setup')}</span><span className="top-meta-sep"></span><span className="top-count">{String(page + 1).padStart(2, '0')} / 05</span></div>
     </header>
     <ol className="stepper" aria-label={t('设置进度', 'Setup progress')}>{[
-      t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('自动电脑操作', 'Computer use'), t('预装插件', 'Bundled plugins'), t('远程控制', 'Remote control'), t('恢复模式', 'Recovery'),
+      t('欢迎', 'Welcome'), t('插件市场', 'Plugin market'), t('自动电脑操作', 'Computer use'), t('远程控制', 'Remote control'), t('恢复模式', 'Recovery'),
     ].map((label, index) => <li key={label} className={`step${index === page ? ' active' : ''}${index < page ? ' done' : ''}`} aria-current={index === page ? 'step' : undefined}><span className="step-dot">{index < page ? <Check className="icon" aria-hidden="true" /> : index + 1}</span><span className="step-label">{label}</span></li>)}</ol>
   </>
 }
@@ -259,8 +161,8 @@ function WelcomePage({ t, busy, disabled, onPrimary }: PrimaryProps) {
       <div className="copy">
         <div className="eyebrow"><span className="eyebrow-dot"></span><span>{t('初次见面', 'Welcome')}</span></div>
         <h1 tabIndex={-1}><span className="title-line">{t('欢迎使用', 'Welcome to')}</span><span className="title-line brand-line">Nonead DSH Desktop</span></h1>
-        <p className="lede">{t('欢迎来到你的 AI 工作台。只需几步，完成基础设置。', 'Welcome to your AI workspace. A few quick steps to get set up.')}<br />{t('我们会带你认识插件市场、自动电脑操作与预装插件，', 'Explore the plugin market, computer use and bundled plugins,')}<br />{t('并准备好随时可用的恢复助手。', 'and get your recovery assistant ready when you need it.')}</p>
-        <Cta t={t} busy={busy} disabled={disabled} onPrimary={onPrimary} icon={<ArrowRight className="icon" aria-hidden="true" />} label={t('开始设置', 'Start setup')} meta={<span className="cta-meta"><Clock3 className="icon" aria-hidden="true" />{t('约5分钟，如果跳过预装插件 约 1分钟', 'About 5 minutes; about 1 minute if you skip bundled plugins')}</span>} busyLabel={t('请稍候…', 'One moment…')} />
+        <p className="lede">{t('欢迎来到你的 AI 工作台。只需几步，完成基础设置。', 'Welcome to your AI workspace. A few quick steps to get set up.')}<br />{t('我们会带你认识插件市场、自动电脑操作与远程控制，', 'Explore the plugin market, computer use and remote control,')}<br />{t('并准备好随时可用的恢复助手。', 'and get your recovery assistant ready when you need it.')}</p>
+        <Cta t={t} busy={busy} disabled={disabled} onPrimary={onPrimary} icon={<ArrowRight className="icon" aria-hidden="true" />} label={t('开始设置', 'Start setup')} meta={<span className="cta-meta"><Clock3 className="icon" aria-hidden="true" />{t('约1分钟即可完成', 'About 1 minute to get set up')}</span>} busyLabel={t('请稍候…', 'One moment…')} />
       </div>
       <section className="hero" aria-label="NONEAD DSH Desktop">
         <div className="hero-orbit"></div><span className="hero-spark s1"><Sparkles className="icon" aria-hidden="true" /></span><span className="hero-spark s2"><Sparkles className="icon" aria-hidden="true" /></span><span className="hero-spark s3"></span><span className="hero-spark s4"></span>
@@ -327,53 +229,6 @@ function ComputerPage({ t, busy, disabled, onPrimary }: PrimaryProps) {
   </>
 }
 
-function BundledPage({ t, disabled, busy, onPrimary, bundledCount, bundledLoading, hasPlugins, installing, installFinished, currentPlugin, currentDescription, categoryLabel, percent, progress, issue, bundled }: PrimaryProps & {
-  bundledCount: string; bundledLoading: boolean; hasPlugins: boolean; installing: boolean; installFinished: boolean; currentPlugin?: BundledPluginSummary; currentDescription?: string; categoryLabel?: string; percent: number; progress: DesktopState['bundledPluginProgress']; issue?: string; bundled: readonly BundledPluginSummary[]
-}) {
-  const categories = [
-    { icon: <Layers className="icon" aria-hidden="true" />, title: t('核心能力', 'Core tools'), count: 3, desc: t('联网搜索、用量统计、费用看板，', 'Search, usage stats and costs,') + '\n' + t('基础能力一步到位。', 'ready from day one.') },
-    { icon: <LayoutGrid className="icon" aria-hidden="true" />, title: t('记忆与工作台', 'Memory & workspace'), count: 8, desc: t('长期记忆、看板、文件与上下文管理，', 'Long-term memory, boards and files,') + '\n' + t('让工作更连贯。', 'so your work flows.') },
-    { icon: <Bot className="icon" aria-hidden="true" />, title: t('智能体', 'Agents'), count: 6, desc: t('多专家协作与提示词优化，', 'Expert collaboration and prompt tuning,') + '\n' + t('让灵感更快落地。', 'to turn ideas into results.') },
-    { icon: <FileText className="icon" aria-hidden="true" />, title: t('办公与效率', 'Office & productivity'), count: 4, desc: t('文档、表格、演示与定时任务，', 'Docs, sheets, slides and schedules,') + '\n' + t('覆盖日常高频场景。', 'for everyday work.') },
-    { icon: <CodeXml className="icon" aria-hidden="true" />, title: t('编程与扩展', 'Coding & extensibility'), count: 2, desc: t('代理编排、插件开发，', 'Orchestrate agents, build plugins,') + '\n' + t('开箱即用，为创作提速。', 'ready to speed up your builds.') },
-    { icon: <Monitor className="icon" aria-hidden="true" />, title: t('远程与桌面操作', 'Remote & desktop'), count: 1, desc: t('手机或网页远程操控桌面，', 'Control your desktop remotely,') + '\n' + t('离开时，任务也能继续。', 'so work continues when you step away.') },
-    { icon: <Plug className="icon" aria-hidden="true" />, title: t('集成与连接', 'Integrations'), count: 3, desc: t('接入 MCP、飞书与企业微信，', 'Connect MCP, Feishu and WeCom,') + '\n' + t('让工作流跨应用衔接。', 'and link workflows across apps.') },
-  ]
-  const installLabel = installFinished ? t('继续下一步', 'Continue') : t('安装预装插件', 'Install bundled plugins')
-  return <>
-    <TopBar t={t} page={3} />
-    <div className="slide">
-      <div className="copy">
-        <div className="eyebrow"><Package className="icon" aria-hidden="true" /><span>{t('预装插件', 'Bundled plugins')} · {t('共', '')} {bundledCount} {t('个', '')}</span></div>
-        <h1 tabIndex={-1}><span className="title-line">{t('开箱即用，', 'Ready out of the box.')}</span><span className="title-line">{t('常用能力已备好。', 'The essentials are built in.')}</span></h1>
-        <p className="lede">{t('我们内置了 {count} 个插件，涵盖记忆、办公、创作与自动化。', '{count} built-in plugins for memory, office work and automation.', { count: bundledCount })}<br />{t('点击「安装预装插件」，一次装好，省去逐个寻找。', 'Click “Install bundled plugins” to set everything up at once.')}</p>
-        {installing
-          ? <div className="install-panel" aria-live="polite" aria-busy="true">
-            <div className="install-head"><LoaderCircle className="icon spin" aria-hidden="true" />{t('正在安装预装插件', 'Installing bundled plugins')}</div>
-            {currentPlugin === undefined
-              ? <div className="install-name">{t('准备中……', 'Preparing…')}</div>
-              : <><div className="install-name">{currentPlugin.name}</div><div className="install-meta-row">{categoryLabel === undefined ? null : <span className="install-chip">{categoryLabel}</span>}<span>v{currentPlugin.version}</span>{currentPlugin.author === undefined ? null : <span>{t('作者', 'by')} {currentPlugin.author}</span>}</div>{currentDescription === undefined ? null : <p className="install-desc">{currentDescription}</p>}</>}
-            <p className="install-hint">{t('装好后可在左侧「插件」页或设置的插件市场里找到它。', 'Once installed, find it under Plugins in the sidebar or the plugin market in Settings.')}</p>
-            <div className="install-meter" role="progressbar" aria-label={t('预装插件安装进度', 'Bundled plugin install progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${String(percent)}%` }} /></div>
-            <p className="install-count">{progress === undefined ? t('准备中……', 'Preparing…') : `${String(progress.done)}/${String(progress.total)}`}</p>
-          </div>
-          : <Cta t={t} busy={busy} disabled={disabled || (bundled.length === 0)} onPrimary={onPrimary} icon={<Download className="icon" aria-hidden="true" />} iconFirst label={installLabel} meta={<span className="cta-meta"><Sparkles className="icon" aria-hidden="true" />{t('自动完成，无需逐个安装', 'Automatic — no one-by-one setup')}</span>} />}
-      </div>
-      <section className="bundle-card" aria-label={t('预装插件分类', 'Bundled plugin categories')}>
-        <div className="bundle-head"><div className="bundle-head-icon"><Package className="icon" aria-hidden="true" /></div><div><h2>{t('预装插件一览', 'Bundled plugins at a glance')}</h2><p className="head-sub">{t('共 {count} 个插件 · 7 大分类', '{count} plugins · 7 categories', { count: bundledCount })}</p></div><span className="bundle-badge"><Sparkles className="icon" aria-hidden="true" />{t('随安装包内置', 'Included in the installer')}</span></div>
-        {bundledLoading
-          ? <div className="bundled-loading"><LoaderCircle className="icon spin" aria-hidden="true" />{t('正在读取预装插件…', 'Loading bundled plugins…')}</div>
-          : !hasPlugins
-            ? <div className="bundled-empty"><p>{t('这个安装包没有附带插件。', 'This installer carries no plugins.')}</p>{issue === undefined ? null : <small>{issue}</small>}</div>
-            : <div className="categories">
-              {categories.map(category => <div className="cat" key={category.title}><div className="cat-icon">{category.icon}</div><div className="cat-main"><div className="cat-top"><span className="cat-title">{category.title}</span><span className="cat-count">{t(`${category.count} 个`, String(category.count))}</span></div><p className="cat-desc">{category.desc.split('\n').map((line, index) => <span key={index}>{index > 0 && <br />}{line}</span>)}</p></div></div>)}
-              <div className="cat callout"><div className="callout-icon"><Zap className="icon" aria-hidden="true" /></div><div><strong>{t('点一下，全部装好', 'One click. All set.')}</strong><span>{t('无需逐个寻找安装，', 'No hunting or installing one by one.')}<br />{t('常用能力即刻就绪。', 'Your essential tools are ready.')}</span></div></div>
-            </div>}
-      </section>
-    </div>
-  </>
-}
-
 function RemotePage({ t, busy, disabled, onPrimary, enabled, available, ready, saving, issue, canControl, onToggle }: PrimaryProps & {
   enabled: boolean; available: boolean; ready: boolean; saving: boolean; issue: string; canControl: boolean; onToggle(): void
 }) {
@@ -381,7 +236,7 @@ function RemotePage({ t, busy, disabled, onPrimary, enabled, available, ready, s
   const stateClass = !ready || saving ? 'saving' : enabled ? 'on' : 'off'
   const stateLabel = !ready ? t('读取中…', 'Loading…') : saving ? t('正在同步…', 'Syncing…') : !available ? t('当前不可用', 'Unavailable') : enabled ? t('已启用', 'Enabled') : t('默认关闭', 'Off by default')
   return <>
-    <TopBar t={t} page={4} />
+    <TopBar t={t} page={3} />
     <div className="slide">
       <div className="copy">
         <div className="eyebrow"><MonitorSmartphone className="icon" aria-hidden="true" /><span>{t('远程控制', 'Remote control')}</span></div>
@@ -398,7 +253,7 @@ function RemotePage({ t, busy, disabled, onPrimary, enabled, available, ready, s
         </section>
         {issue !== '' && <p className="remote-error" role="alert">{issue}</p>}
         {!canControl && <p className="remote-unavailable" role="status">{t('当前窗口无法修改远程控制，请从桌面应用打开初始化设置。', 'Remote control cannot be changed in this window. Open setup from the desktop app.')}</p>}
-        {canControl && ready && !available && issue === '' && <p className="remote-unavailable" role="status">{t('安装包中未找到 Agent 接入组件，请重新安装或检查随包插件。', 'Agent Bridge is missing from this installation. Reinstall or check the bundled plugins.')}</p>}
+        {canControl && ready && !available && issue === '' && <p className="remote-unavailable" role="status">{t('安装包中未找到 Agent 接入组件，请重新安装或检查随安装包提供的组件。', 'Agent Bridge is missing from this installation. Reinstall or check the components included with the installer.')}</p>}
         <div className="version-notice" role="note"><span className="version-notice-icon"><TriangleAlert className="icon" aria-hidden="true" /></span><div><span className="version-notice-title">{t('版本要求', 'Version requirement')}</span><p className="version-notice-text">{t('该版本只支持 ', 'This version supports ')}<strong>Agents Anywhere 3.0.0 {t('以上版本', 'or later')}</strong>。</p></div></div>
         <Cta t={t} busy={busy} disabled={disabled || saving || !ready} onPrimary={onPrimary} icon={<ArrowRight className="icon" aria-hidden="true" />} label={t('下一步', 'Continue')} meta={<span className="cta-meta"><Link2 className="icon" aria-hidden="true" /><span>{t('完成后，在侧边栏的「远程控制」中登录并配对。', 'After setup, sign in and pair from Remote control in the sidebar.')}</span></span>} />
       </div>
@@ -421,7 +276,7 @@ function RemotePage({ t, busy, disabled, onPrimary, enabled, available, ready, s
 
 function RecoveryPage({ t, busy, disabled, onPrimary }: PrimaryProps) {
   return <>
-    <TopBar t={t} page={5} />
+    <TopBar t={t} page={4} />
     <div className="slide">
       <div className="copy">
         <div className="eyebrow"><LifeBuoy className="icon" aria-hidden="true" /><span>{t('恢复模式', 'Recovery')}</span></div>

@@ -18,7 +18,6 @@ import { applyProfilePluginPatches } from './profile-plugin-patches.ts'
 import { DesktopLanHttpsRuntime } from './lan-https-runtime.ts'
 import type { DesktopLanHttpsCertificate } from './lan-https-certificate.ts'
 import { SYSTEM_PROXY_ENV, type DesktopSystemProxyProbe } from './system-proxy.ts'
-import type { BundledPlugin } from './preinstall-plugins.ts'
 
 interface RuntimeOptions {
   home: string
@@ -27,10 +26,6 @@ interface RuntimeOptions {
   root: string
   /** Bundled interpreter payload for this CPU; a development tree without one runs without Office skills. */
   primaryRuntime?: string
-  /** Plugins this build ships, listed by the setup wizard before they are installed. */
-  bundledPlugins?: readonly BundledPlugin[]
-  /** Why that list is empty, when the bundle manifest exists but cannot be used. */
-  bundledPluginIssue?: string
   executable: string
   addresses(): string[]
   /** The system proxy main probed at startup; the Host decides whether it applies. */
@@ -64,8 +59,6 @@ export class NextDesktopRuntime {
   failure = ''
   failureStage: DesktopFailureStage = 'host-boot'
   startup: Promise<void> = Promise.resolve()
-  /** Live bundled-plugin install progress, read by the setup wizard's progress bar. */
-  bundledPluginProgress: { done: number; total: number; current?: string } | undefined
   /** Main-process transport only; never copied into a DesktopState. */
   auth: { url: string; browserUrl?: string | undefined; cookie: string; token: string; injections: readonly unknown[] } | undefined
   lan: DesktopLanHttpsRuntime | undefined
@@ -226,7 +219,7 @@ export class NextDesktopRuntime {
     }
   }
 
-  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs' | 'bundledPlugins' | 'bundledPluginIssue'> {
+  state(): Pick<DesktopState, 'selected' | 'profiles' | 'unavailableProfiles' | 'preferences' | 'phase' | 'busy' | 'failure' | 'failureStage' | 'safeMode' | 'home' | 'browserUrl' | 'lan' | 'checkpoint' | 'logs'> {
     let profiles: string[] = []
     let checkpoint: DesktopState['checkpoint'] = null
     let failure = this.failure
@@ -235,10 +228,7 @@ export class NextDesktopRuntime {
     return { selected: this.selected, profiles, unavailableProfiles: profiles.filter(name => !this.profiles.selectable(name)), preferences: { ...this.preferences }, phase: this.recoveryMode ? 'recovery' : !this.auth && failure ? 'error' : this.backend.state.phase,
       busy: this.busy, failure, failureStage: this.failureStage, safeMode: this.safeMode, home: this.options.home,
       browserUrl: this.auth && this.preferences.browserAccess && !this.safeMode ? new URL(this.auth.url).origin : null,
-      lan: this.lan?.snapshot() ?? null, checkpoint, logs: this.diagnostics.snapshot(),
-      bundledPlugins: this.options.bundledPlugins ?? [],
-      ...(this.options.bundledPluginIssue === undefined ? {} : { bundledPluginIssue: this.options.bundledPluginIssue }),
-      ...(this.bundledPluginProgress === undefined ? {} : { bundledPluginProgress: this.bundledPluginProgress }) }
+      lan: this.lan?.snapshot() ?? null, checkpoint, logs: this.diagnostics.snapshot() }
   }
 
   browserLinks(): DesktopBrowserLinks {

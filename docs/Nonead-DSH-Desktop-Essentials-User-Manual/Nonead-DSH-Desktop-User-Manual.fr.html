@@ -36,10 +36,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">De l'installation à l'usage quotidien : ce manuel explique comment faire, où chercher, et que faire en cas de problème.</p>
         <div class="cover-meta">
-          Version applicable 3.0.9 (runtime DSH 0.3.0-rc.4)<br>
+          Version applicable 3.0.10 (runtime DSH 0.3.0-rc.5)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 pris en charge<br>
           Édité par Tuode Technology (NONEAD) · décembre 2026<br>
-          Comprend 27 plugins sélectionnés · installez-les selon vos besoins dans l'assistant de première utilisation (voir section 9)
+          Installez les plugins de votre choix · plugins tiers préinstallés embarqués supprimés (voir section 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site web</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Télécharger</a>
-          <span class="badge badge-ver">3.0.9 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.10 · DSH 0.3.0-rc.5</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -74,7 +74,7 @@
       <h1>Manuel utilisateur de Nonead DSH Desktop</h1>
       <p class="lede lead">Ce manuel s'adresse aux utilisateurs ordinaires. Il ne suppose aucune connaissance de la programmation, ni l'installation préalable de Node.js, pnpm ou d'un quelconque outil de développement : l'installeur embarque déjà tout l'environnement d'exécution, et l'application fonctionne dès l'installation.</p>
       <div class="meta">
-        <div><strong>Version applicable</strong> : 3.0.9 (runtime DSH 0.3.0-rc.4) · décembre 2026</div>
+        <div><strong>Version applicable</strong> : 3.0.10 (runtime DSH 0.3.0-rc.5) · décembre 2026</div>
         <div><strong>Public visé</strong> : utilisateurs découvrant ce produit ; lisez dans l'ordre, ou allez directement à la section voulue</div>
       </div>
     </section>
@@ -85,13 +85,13 @@
       <ul>
         <li><strong>1 · Qu'est-ce que c'est</strong> — une structure en trois couches ; au quotidien, seule la plus haute est sollicitée.</li>
         <li><strong>2 · Installation</strong> — quel paquet pour quelle plateforme, et comment installer.</li>
-        <li><strong>3 · Première ouverture</strong> — l'assistant en six étapes et le carrousel de fin, et « fermer ne veut pas dire quitter ».</li>
+<li><strong>3 · Première ouverture</strong> — l'assistant en cinq étapes et le carrousel de fin, et « fermer ne veut pas dire quitter ».</li>
         <li><strong>4 · Panorama de l'interface</strong> — ce que gère chacune des quatre zones.</li>
         <li><strong>5 · Première conversation</strong> — comment formuler clairement la demande.</li>
         <li><strong>6 · Menu du plateau</strong> — toutes les entrées au niveau système sont ici.</li>
         <li><strong>7 · Page des réglages</strong> — ce que l'on change dans chaque section.</li>
         <li><strong>8 · Profils</strong> — comment basculer entre plusieurs configurations et revenir en arrière en cas d'échec.</li>
-        <li><strong>9 · Plugins</strong> — ce qui est livré d'usine, les trois voies d'installation, la désinstallation.</li>
+<li><strong>9 · Plugins</strong> — composants officiels intégrés et plugins tiers, voies d'installation, désinstallation.</li>
         <li><strong>10 · Mode sans échec et mode de récupération</strong> — comment s'en sortir quand l'application ne démarre plus.</li>
         <li><strong>11 · Mise à jour</strong> — cinq phases et quatre opérations réutilisables.</li>
         <li><strong>12 · En cas de problème</strong> — tableau des symptômes fréquents et export de diagnostic.</li>
@@ -135,7 +135,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 et le runtime DSH <code>0.3.0-rc.4</code>.</p>
+      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 et le runtime DSH <code>0.3.0-rc.5</code>.</p>
 
       <table>
         <thead>
@@ -159,18 +159,17 @@
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier démarrage d’un Profile non initialisé, le bureau affiche d’abord son assistant de configuration en six étapes ; ce n’est qu’une fois celui-ci terminé ou ignoré que le Profile par défaut est préparé et que le Host ainsi que l’interface web officielle DSH démarrent. Les étapes sont Bienvenue, Boutique de plugins, Utilisation de l’ordinateur, Plugins inclus, Contrôle à distance et Récupération, traduites en huit langues et alignées sur la langue de l’installation. Utilisation de l’ordinateur présente la fonction Computer Use intégrée au cœur. Plugins inclus installe les 27 plugins fournis directement dans l’assistant, avec progression réelle et présentations localisées de chaque plugin ; le rappel en bas conseille de cliquer sur Passer à ceux qui préfèrent choisir eux-mêmes dans la Boutique de plugins. Passer n’installe rien et mène directement à Récupération ; le bouton de fin de cette page termine l’assistant. Le pont Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, contenant le connecteur officiel AA 3.0) est un plugin optionnel ordinaire, désactivé par défaut dans les nouveaux Profiles : activez l’interrupteur sur Contrôle à distance (Agents Anywhere 3.0.0 ou version ultérieure requis), puis la page officielle Plugins le gère ; couper l’interrupteur le désactive aussi. Seuls les Profiles qui avaient activé l’ancien pont migrent en conservant l’activation.</p>
+      Au premier démarrage d’un Profile non initialisé, le bureau affiche d’abord son assistant de configuration en cinq étapes ; ce n’est qu’une fois celui-ci terminé que le Profile par défaut est préparé et que le Host ainsi que l’interface web officielle DSH démarrent. Les étapes sont Bienvenue, Boutique de plugins, Utilisation de l’ordinateur, Contrôle à distance et Récupération, traduites en huit langues et alignées sur la langue de l’installation. Utilisation de l’ordinateur présente la fonction Computer Use intégrée au cœur. La page « Plugins inclus », sa progression d’installation, les présentations par plugin et l’indication Passer sont supprimées ; l’application et l’installateur ne fournissent plus de plugins tiers préinstallés depuis le dossier <code>plugin/</code>. Les plugins tiers dont vous avez besoin s’installent vous-même depuis la page officielle Plugins ou la Boutique de plugins. Certains composants officiels intégrés au runtime, comme Computer Use, restent activés par défaut à la fin de l’assistant et peuvent être activés ou désactivés sur la page officielle Plugins. Le pont Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, contenant le connecteur officiel AA 3.0) est un plugin optionnel ordinaire, désactivé par défaut dans les nouveaux Profiles : activez l’interrupteur sur Contrôle à distance (Agents Anywhere 3.0.0 ou version ultérieure requis), puis la page officielle Plugins le gère ; couper l’interrupteur le désactive aussi. Seuls les Profiles qui avaient activé l’ancien pont migrent en conservant l’activation.</p>
       <table>
         <thead><tr><th class="w-20">Étape</th><th class="w-46">Ce qu'elle présente</th><th>Pour continuer</th></tr></thead>
         <tbody>
           <tr><td>1 Bienvenue</td><td>Souhaite la bienvenue et présente le parcours de l’assistant</td><td>Cliquez sur « Commencer la configuration »</td></tr>
           <tr><td>2 Boutique de plugins</td><td>Présente des plugins communautaires sélectionnés et les deux marchés fournis, DSH Community Market et dshmarket</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>3 Utilisation de l’ordinateur</td><td>Explique Computer Use intégré, ses limites d’autorisation et comment l’arrêter à tout moment</td><td>Cliquez sur « Continuer »</td></tr>
-          <tr><td>4 Plugins inclus</td><td>Installe les 27 plugins fournis dans l’assistant avec progression réelle et présentations localisées ; Passer mène à Récupération sans rien installer</td><td>Installez, puis cliquez sur « Continuer » une fois terminé</td></tr>
-          <tr><td>5 Contrôle à distance</td><td>Présente la poursuite des conversations entre appareils avec Agents Anywhere ; l’interrupteur est désactivé par défaut et active le pont optionnel officiel AA 3.0 lorsqu’on l’allume</td><td>Activez ou désactivez selon votre besoin, puis cliquez sur « Continuer »</td></tr>
-          <tr><td>6 Récupération</td><td>Explique comment l’assistant de récupération aide à examiner un Profile qui ne démarre pas normalement et à choisir une réparation</td><td>Cliquez sur « Terminer et commencer »</td></tr>
+          <tr><td>4 Contrôle à distance</td><td>Présente la poursuite des conversations entre appareils avec Agents Anywhere ; l’interrupteur est désactivé par défaut et active le pont optionnel officiel AA 3.0 lorsqu’on l’allume</td><td>Activez ou désactivez selon votre besoin, puis cliquez sur « Continuer »</td></tr>
+          <tr><td>5 Récupération</td><td>Explique comment l’assistant de récupération aide à examiner un Profile qui ne démarre pas normalement et à choisir une réparation</td><td>Cliquez sur « Terminer et commencer »</td></tr>
         </tbody>
-        <caption>Tableau 2　Les six pages de l'assistant au premier démarrage.</caption>
+        <caption>Tableau 2　Les cinq pages de l'assistant au premier démarrage.</caption>
       </table>
       <p>À la fin de l’assistant, le Host démarre et l’accompagnement officiel du compte prend le relais. Sa page de configuration du bureau terminée affiche en bas un carrousel commutable et pausable Flux de collaboration / Astuces ; les animations et la lecture automatique s’arrêtent lorsque « réduire les animations » est activé. <strong>Fermer la fenêtre ne veut pas dire quitter l'application</strong> : par défaut, la fermeture ne fait que replier la fenêtre dans le plateau système, tandis que le service d'arrière-plan et les tâches en cours continuent de tourner ; pour quitter réellement, utilisez « Quitter » dans le menu du plateau.</p>
     </section>
@@ -315,55 +314,20 @@
     </section>
 
     <section class="flow-block">
-      <h2>9. Plugins : état d'usine et méthode d'installation</h2>
+      <h2>9. Plugins : intégrés au runtime et méthodes d’installation</h2>
 
-      <h3>9.1 Ce qui est livré d'usine</h3>
-      <p>L'installeur fournit 27 plugins embarqués dans <code>plugin/</code> (dont le plugin de simulation URSim). Ils s'installent dans la page « Plugins préinstallés » de l'assistant de premier démarrage ; si vous passez cette page, ils ne sont pas installés automatiquement et vous pouvez les installer plus tard depuis la page des plugins. Le profil par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
+      <h3>9.1 Ce qui est intégré à l’application</h3>
+      <p>L’application et l’installateur ne fournissent plus de plugins tiers préinstallés dans <code>plugin/</code> ; les utilisateurs installent les plugins tiers nécessaires depuis la page officielle Plugins ou la Boutique de plugins. Le Profile par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — le cœur du Host : sessions, outils, accès aux fichiers, connexion aux modèles.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — l'interface web que vous voyez.</li>
       </ul>
-      <p>Autrement dit, juste après l'installation vous obtenez une application de bureau capable de dialoguer, de lire et écrire des fichiers et d'exécuter des commandes ; les 27 plugins embarqués ajoutent le marché des plugins, les équipes d'experts, la saisie vocale, le tableau des tâches, le graphe de code et davantage lorsqu'ils sont installés depuis la page « Plugins préinstallés » de l'assistant, et chacun peut être activé ou désactivé plus tard. Ce qui est installé reste votre décision, et en cas de problème il est facile de remonter au « dernier installé ».</p>
+      <p>Une nouvelle installation offre donc une application de bureau capable de dialoguer, lire et écrire des fichiers et exécuter des commandes. Les composants officiels optionnels intégrés au runtime, comme la Boutique de plugins et Computer Use, s’activent depuis la page officielle Plugins ; certains sont activés par défaut à la fin de l’assistant. Les plugins tiers s’installent dans la Boutique de plugins selon vos besoins et chaque composant peut être activé ou désactivé.</p>
 
-      <div class="callout">
-        Les plugins embarqués sont ceux listés dans <code>plugin/manifest.json</code> de l'installeur : 27 paquets, dont le plugin de simulation URSim. Pour savoir ce qui est installé chez vous, utilisez la méthode ci-dessous.
-      </div>
+      <div class="callout">L’application et l’installateur ne contiennent plus le dossier <code>plugin/</code> de plugins préinstallés ni <code>plugin/manifest.json</code>. Pour voir les plugins installés, ouvrez Plugins dans la barre latérale puis Plugins installés.</div>
 
-      <!-- plugin-intros:start -->
-      <h3>9.2 Les plugins embarqués en un coup d'œil</h3>
-      <p>Voici les 27 plugins embarqués et une brève présentation de chacun. Les noms de paquets et leur ordre correspondent à <code>plugin/manifest.json</code>, pour vous y retrouver avant ou après l'installation.</p>
-      <ul>
-        <li><code>@linxin666/dsh-client-ui-git-graph</code> — Graphe Git : changez de branche depuis une session vide, consultez le graphe visuel des commits et isolez les worktrees. Les opérations Git s’exécutent côté hôte avec des garde-fous, pour le développement parallèle multi-agent.</li>
-        <li><code>@linxin666/dsh-client-ui-task-board</code> — Tableau des tâches : les cartes sont gérées par l’hôte et lancent de vraies sessions DSH, avec planification cron et protection optionnelle contre la veille pour les revues, vérifications et pipelines non surveillés.</li>
-        <li><code>@memef1f1y/dsh-plugin-tts</code> — Lecture à voix haute : sept moteurs TTS (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), lecture automatique ou de la sélection uniquement, découpage fluide des longs textes, lancement des services locaux et détection des modèles installés.</li>
-        <li><code>@michengai/dsh-agency-agents</code> — Bibliothèque d’experts : 331 agents spécialisés invocables et cinq équipes d’experts à répartir selon leurs compétences, avec des modes de collaboration personnalisables quand vous avez besoin d’un point de vue précis.</li>
-        <li><code>@michengai/dsh-archive-manager</code> — Archives de sessions : archivez, restaurez, marquez comme favorites ou supprimez définitivement des sessions, et diagnostiquez les journaux endommagés — pratique pour nettoyer l’historique ou retrouver une conversation archivée par erreur.</li>
-        <li><code>@michengai/dsh-code-review</code> — Revue de code : lancez une revue dans la session en cours ; un sous-agent indépendant examine Git, le code, les appelants et les tests, puis renvoie le rapport. Revue par périmètre ou à la demande, rapports en chinois et en anglais.</li>
-        <li><code>@tt-a1i/archify-dsh</code> — Compétence de diagrammes d’architecture : intègre Archify à DSH sous forme de paquet de compétences uniquement, afin que le modèle génère des diagrammes d’architecture à partir d’une description — utile pour cartographier un système ou présenter une solution technique.</li>
-        <li><code>@wenaixi/dsh-superpower</code> — Pack de compétences d’ingénierie : 15 compétences de discipline d’obra/superpowers, avec descriptions en chinois et en anglais interchangeables et un interrupteur par compétence — des méthodes structurées pour le développement quotidien.</li>
-        <li><code>billion-context</code> — Compression de contexte : replie les longues conversations en résumés pour travailler avec une fenêtre plus petite et moins de jetons. Conçu pour les tâches de longue durée, avec des sessions d’un mois et des milliards de jetons annoncés.</li>
-        <li><code>dsh-better-sidebar</code> — Barre latérale améliorée : regroupe l’arborescence des fichiers, l’éditeur, les modifications, les tâches et le chat latéral dans une seule colonne, indépendante par session, et expose aux autres plugins des services d’onglets et de visionneuse — idéal pour modifier des fichiers en discutant.</li>
-        <li><code>dsh-client-auto-continue</code> — Reprise automatique : si une requête est interrompue par une erreur réseau ou une autre cause non humaine, envoie une invite de continuation localisée ; peut aussi boucler après un tour réussi pour les tâches longues sans surveillance.</li>
-        <li><code>dsh-config-manager</code> — Gestionnaire de configuration : sauvegardez, restaurez, exportez, importez, migrez et synchronisez la configuration DSH — paramètres, plugins, MCP, compétences, préréglages d’agents et espaces de travail ; migration vers une autre machine et sauvegardes planifiées.</li>
-        <li><code>dsh-context</code> — Analyse et gestion du contexte : un tableau de bord montre de quoi il est composé et comment il grandit, avec compression au besoin ; commande /context et panneau latéral pour identifier ce qui remplit la fenêtre.</li>
-        <li><code>dsh-cost-meter</code> — Tableau de bord des coûts et quotas : suit les jetons et le coût de la session, du jour et de l’historique, avec plus de 170 modèles associés aux tarifs ; consulte les quotas de 19 abonnements Coding Plan et les soldes de fournisseurs personnalisés, et alerte avant le changement heures pleines/heures creuses.</li>
-        <li><code>dsh-excel-chat</code> — Chat Excel : lire, modifier, nettoyer des feuilles de calcul et produire des rapports en langage naturel, en revérifiant les formules et en corrigeant les erreurs silencieuses après chaque modification ; le cœur du travail ne nécessite pas Excel en local, pratique pour les modifications en lot.</li>
-        <li><code>dsh-ffmpeg</code> — Traitement audio et vidéo : détecte FFmpeg local, puis coupe, transcode, incruste des sous-titres, extrait des images et exporte des GIF — pour traiter des médias en lot ou respecter un format de livraison.</li>
-        <li><code>dsh-find-plugins</code> — Découverte de plugins : recherche dans cinq catalogues communautaires et en direct sur GitHub et npm, en classant par pertinence, confiance, fraîcheur et popularité plutôt que par étoiles — pour savoir vite si une capacité a déjà un plugin.</li>
-        <li><code>dsh-genui</code> — GenUI : affiche directement dans les réponses de l’assistant des graphiques, formulaires, calculatrices, tableaux de bord et mini-applications interactifs ; vos clics et saisies reviennent au modèle pour que la conversation se poursuive. Utile pour présenter clairement des données, recueillir des informations structurées en une seule fois ou créer un petit outil sur-le-champ.</li>
-        <li><code>dsh-github-skills</code> — Compétences de workflow GitHub : adapte la sémantique GitHub d’OpenAI Codex aux fournisseurs multiples, mécanismes d’approbation et chargement de compétences à la demande de DSH — pour traiter issues, PR et Actions plus rigoureusement.</li>
-        <li><code>dsh-hyperframes</code> — Atelier de création vidéo HTML : console de réalisation multipiste physique OP-DSH intégrée (moniteur en direct, matrice de 24 LED et timeline multipiste explorable), compétences officielles HyperFrames, recherche de projets, bibliothèque de modèles, tri des médias, aperçu dans le navigateur et export MP4 local ; 13 styles clairs et 8 associations de polices à double couche chinois-anglais.</li>
-        <li><code>dsh-mcp-connector</code> — Connecteur MCP : marché de centaines de connecteurs avec autorisation unifiée, recherche d’outils inter-connexions et dépannage ; prend en charge OAuth, clés d’API et HTTP/stdio — pour relier les données d’entreprise.</li>
-        <li><code>dsh-nonead-prompt-rewind</code> — Retour arrière dans la conversation : revenez sur place à n’importe quel message utilisateur antérieur, réinjecté dans le champ de saisie ; restaure aussi les fichiers modifiés par les outils d’écriture sans dépendre de git — utile pour repartir de zéro.</li>
-        <li><code>dsh-nonead-ursim</code> — Simulation hors ligne UR : préparez et validez les mouvements de robots Universal Robots en simulation, sans robot physique. Le canal robot réel est désactivé par défaut et doit être activé explicitement. Idéal pour valider trajectoires et logique avant le matériel réel.</li>
-        <li><code>dsh-ppt-master</code> — Flux de génération PPT : transforme du contenu en PPTX modifiable, produit des aperçus SVG, remplit des modèles natifs et améliore des présentations existantes — pour passer vite d’un plan ou d’un article à une présentation.</li>
-        <li><code>dsh-prime-memory</code> — Mémoire distillée par couches : capture chaque session (L0), extrait des souvenirs atomiques (L1), consolide des blocs de scénarios (L2) et distille un profil (L3), puis injecte les souvenirs pertinents avant chaque étape du modèle ; stockage local en SQLite avec recherche vectorielle pour les projets au long cours.</li>
-        <li><code>dsh-remotion</code> — Atelier vidéo : transforme des projets React en vidéo, avec compétences officielles Remotion, recherche de projets, modèles, tri des médias, aperçu Studio et export MP4 — pour des vidéos animées pilotées par le code.</li>
-        <li><code>dsh-skill-harbor</code> — Port de compétences : un panneau tout-en-un de gestion des compétences qui découvre celles des agents locaux, signale les compétences masquées, conserve une piste d’audit, installe depuis un lien glissé et permet d’apercevoir, d’installer, de mettre à jour ou de désinstaller les compétences du marché intégré.</li>
-      </ul>
-      <!-- plugin-intros:end -->
 
-      <h3>9.3 Trois voies d'installation</h3>
+      <h3>9.2 Trois voies d'installation</h3>
       <table>
         <thead>
           <tr><th class="w-20">Voie</th><th class="w-34">Pour quoi</th><th>Comment</th></tr>
@@ -400,7 +364,7 @@
         </tbody>
       </table>
 
-      <h3>9.4 Redémarrer après l'installation, vérifier après l'installation</h3>
+      <h3>9.3 Redémarrer après l'installation, vérifier après l'installation</h3>
       <p>Un plugin installé n'est chargé qu'<strong>après redémarrage de l'application</strong> — à la fin de l'installation, l'interface affiche « Installé ; redémarrez DSH pour le charger. » Pour vérifier qu'il est bien là :</p>
       <ol class="step-list">
         <li>Ouvrez la page des plugins et regardez s'il figure dans « Plugins installés » et s'il est activé.</li>
@@ -408,14 +372,14 @@
         <li>En cas de doute, ouvrez Paramètres → Outils du bureau, augmentez le niveau de journalisation et redémarrez une fois : un échec de chargement laisse en général une erreur explicite.</li>
       </ol>
 
-      <h3>9.5 Désactiver et désinstaller</h3>
+      <h3>9.4 Désactiver et désinstaller</h3>
       <ul>
 <li><strong>Désactiver d’abord, désinstaller ensuite</strong> : désactiver empêche seulement le chargement au prochain démarrage ; fichiers et configuration restent, réactivables à tout moment. Désinstaller passe par <code>dsh plugin remove</code> et supprime le paquet ; l’interface demande « Ce qu’il fournit disparaît à la désinstallation ». Dans l’assistant de récupération, « désactiver » s’appelle « Désactivé » : c’est la même chose.</li>
 <li>Les composants dont la gestion des plugins a besoin (le Host, le service web, l'accès aux fichiers, etc.) portent la mention « Nécessaire à la gestion des plugins ; ne peut pas être désactivé ni désinstallé », ce qui évite de rendre l'application inutilisable. En revanche, des composants de base comme <code>dsh-base</code> et <code>dsh-web-app</code> n'entrent jamais dans la liste gérable.</li>
 <li>Profiles mis à niveau depuis une version antérieure : un Profile où l’ancien pont Agents Anywhere <code>@agents-anywhere/dsh-bridge-next</code> était activé migre automatiquement vers <code>@agents-anywhere/dsh-agent-bridge</code> (AA 3.0) en conservant l’activation ; les autres anciens Profiles ne sont pas activés de force, et les nouveaux Profiles laissent eux aussi ce plugin optionnel ordinaire désactivé par défaut. Activez-le depuis la page Contrôle à distance du premier assistant ou plus tard sur la page officielle « Plugins » ; couper l’interrupteur de l’assistant désactive aussi le plugin, et une fois activé il se gère sur la page officielle « Plugins ».</li>
 </ul>
 
-      <h3>9.6 Que faire si un plugin casse l'application</h3>
+      <h3>9.5 Que faire si un plugin casse l'application</h3>
       <p>Pas besoin de réinstaller le système ni de supprimer le répertoire de données. Passez par l'assistant de récupération de la section 10 : désactivez d'abord, dans « Gestion des plugins », celui que vous venez d'installer, puis démarrez ; en dernier recours, « Retour en arrière » ramène au dernier point de contrôle qui démarrait.</p>
     </section>
 
@@ -585,7 +549,7 @@
     <section class="flow-block">
       <h2>Remerciements</h2>
       <p>Ce produit repose sur DeepSeek Harness en amont et sur la communauté open source : Electron, Node.js, pnpm, Python, ainsi que le système de plugins Cordis et l'écosystème des bundles officiels. Merci aux mainteneurs en amont et à toutes les personnes qui y contribuent.</p>
-      <p>Les informations sur les auteurs des plugins tiers accompagnent chaque plugin et se consultent dans la page des plugins ou dans les détails du marché ; ce manuel n'énumère pas les versions et auteurs individuels : l'ensemble des plugins embarqués figure dans <code>plugin/manifest.json</code>, tandis que ce qui est installé sur votre machine dépend de vos choix dans l'assistant.</p>
+      <p>Les informations sur les auteurs des plugins tiers accompagnent chaque plugin et se consultent sur la page Plugins ou dans les détails de la Boutique de plugins ; ce manuel n’énumère pas les versions ni auteurs individuels. Les plugins tiers installés sur votre machine dépendent de vos choix sur la page Plugins ou dans la Boutique de plugins.</p>
       <p class="small">Le manuel suit les versions. Si vous constatez un écart avec la version actuelle, ouvrez une issue sur GitHub / GitCode.</p>
     </section>
 

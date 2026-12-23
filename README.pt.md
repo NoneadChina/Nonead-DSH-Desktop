@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.4-4B32C3" alt="DSH runtime 0.3.0-rc.4">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produto <code>3.0.9</code> · runtime do DSH <code>0.3.0-rc.4</code> · Electron 44 · Licença MIT
+  Produto <code>3.0.10</code> · runtime do DSH <code>0.3.0-rc.5</code> · Electron 44 · Licença MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Download em um clique, pronto para usar.</a></h3>
@@ -80,19 +80,19 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 
 | Item | Valor |
 | --- | --- |
-| Versão do produto | `3.0.9` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
+| Versão do produto | `3.0.10` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
 | Workspace do canal estável | `nonead-dsh-desktop` (os scripts da raiz usam o sufixo `:stable`) |
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
-| Runtime do DSH | `0.3.0-rc.4`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
-| Runtime vendorizado | `vendor/dsh-runtime/0.3.0-rc.4/` (vários diretórios de versões históricas são mantidos) |
-| Pin upstream | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
+| Runtime do DSH | `0.3.0-rc.5`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
+| Runtime vendorizado | `vendor/dsh-runtime/0.3.0-rc.5/` (vários diretórios de versões históricas são mantidos) |
+| Pin upstream | `42235f1263a2e7bd2e07617d27f498dcbb77a261` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
-| Mercado de plugins | `dshmarket` `1.88.3`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
+| Mercado de plugins | `dshmarket` `1.88.8`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
 | Conexão Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (inclui o conector AA 3.0); plugin opcional comum gerenciado na página oficial de Plugins; desativado por padrão em perfis novos e disponível na página Controle remoto do assistente ou na página oficial de Plugins (requer Agents Anywhere 3.0.0 ou superior); perfis que ativaram a ponte antiga migram automaticamente mantendo o estado ativo |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
-O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.3.0-rc.4` e `beta` para o upstream `0.3.0-rc.4`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.3.0-rc.4`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
+O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.3.0-rc.5` e `beta` para o upstream `0.3.0-rc.5`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.3.0-rc.5`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
 
 <a id="download"></a>
 
@@ -121,7 +121,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Shell desktop nativo | Bloqueio de instância única, janelas e menus nativos, bandeja do sistema, ícone no Dock; os materiais da janela dependem da capacidade da plataforma (o macOS aceita `off`/`transparent` e usa `transparent` por padrão, o Linux aceita ambos mas sempre resolve para `off`, o Windows apenas `off`) |
 | Gerenciamento local do Host | O shell cria o processo filho Host e controla seu ciclo de vida: encerramento gracioso primeiro, `SIGTERM` após 10 s, `SIGKILL` após mais 5; instalar atualizações exige encerramento gracioso e é recusado caso contrário |
 | Interface Web oficial | Vincula apenas `127.0.0.1`, porta efêmera por padrão; o shell gera uma credencial aleatória de 32 bytes por geração do Host e a entrega via `x-dsh-desktop-renderer` |
-| Perfis e configuração inicial | Os perfis ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente do Desktop em seis etapas (Boas-vindas, Mercado de plugins, Uso do computador, Plugins incluídos, Controle remoto e Recuperação), localizado em oito idiomas e alinhado ao idioma do instalador. `@agents-anywhere/dsh-agent-bridge` é um plugin opcional comum desativado por padrão em perfis novos; ative-o pelo interruptor de Controle remoto (requer Agents Anywhere 3.0.0 ou superior), depois a página oficial de Plugins passa a gerenciá-lo e desligar o interruptor também desativa o plugin. Perfis que ativaram a ponte antiga migram mantendo o estado ativo. Plugins incluídos instala ali mesmo os 27 plugins fornecidos com progresso real; Pular não instala nada e vai direto para Recuperação. Ao concluir ou pular, o Host inicia e a configuração oficial da conta assume, exibindo em sua página de conclusão o carrossel alternável Fluxo de colaboração / Dicas de uso |
+| Perfis e configuração inicial | Os perfis ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente do Desktop em cinco etapas (Boas-vindas, Mercado de plugins, Uso do computador, Controle remoto e Recuperação), localizado em oito idiomas e alinhado ao idioma do instalador. O assistente não tem mais uma página de Plugins incluídos, e nem o aplicativo nem os instaladores incluem plugins de terceiros pré-instalados de `plugin/`; componentes oficiais integrados ao runtime continuam incluídos, alguns são ativados por padrão ao concluir o assistente e podem ser gerenciados na página oficial de Plugins; os usuários instalam os plugins de terceiros de que precisam no Mercado de plugins. `@agents-anywhere/dsh-agent-bridge` é um plugin opcional comum desativado por padrão em perfis novos; ative-o pelo interruptor de Controle remoto (requer Agents Anywhere 3.0.0 ou superior), depois a página oficial de Plugins passa a gerenciá-lo e desligar o interruptor também desativa o plugin. Perfis que ativaram a ponte antiga migram mantendo o estado ativo. Ao concluir o assistente, o Host inicia e a configuração oficial da conta assume, exibindo em sua página de conclusão o carrossel alternável Fluxo de colaboração / Dicas de uso |
 | Acesso pelo navegador e pela LAN | “Abrir no navegador” só controla se o navegador do sistema é aberto e não muda a exposição; o acesso pela LAN é uma opção separada que também mostra a URL atual da LAN |
 | Mercado de plugins integrado | O DSH Community Market oferece as visualizações de descoberta / instaláveis / instalados / fontes, com fontes de catálogo extensíveis e adaptadores revisados |
 | Skin da marca | `dsh-nonead-client-skin` acompanha o instalador e é montada pelo Perfil para cada perfil, sem instalação separada |
@@ -296,7 +296,7 @@ O upstream fornece as capacidades centrais de agente, o sistema de plugins, a in
 - Empacotamento do aplicativo desktop (processo principal do Electron, janelas, bandeja, menus, materiais)
 - Iniciar, parar e recuperar o serviço Host local, incluindo fallbacks para falhas
 - Perfis e camadas de patch, o assistente de primeira execução, controle de acesso pelo navegador e pela LAN
-- Distribuir a skin da marca dentro do instalador; os plugins são instalados pelo mercado
+- Distribuir a skin da marca dentro do instalador; os plugins de terceiros são instalados pelo mercado (os componentes oficiais do runtime continuam incluídos no aplicativo)
 - Builds, assinatura e fluxo de lançamento para Windows / macOS / Linux, e atualização automática
 
 Se você só quer usar o DeepSeek Harness pela linha de comando, ou quer trabalhar no núcleo dele, vá ao repositório upstream.
@@ -309,6 +309,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
+| `3.0.10` | 2026-12-24 | Runtime atualizado para DSH `0.3.0-rc.5` (upstream `42235f12`, 444 pacotes) e os 27 patches desktop rebaseados; configuração inicial simplificada para cinco etapas (Boas-vindas, Mercado de plugins, Uso do computador, Controle remoto e Recuperação), com a página de Plugins incluídos, os plugins de terceiros pré-instalados do aplicativo e dos instaladores e seus scripts de manutenção removidos, pois agora os plugins de terceiros vêm do mercado, enquanto os componentes oficiais integrados ao runtime são mantidos; textos em 8 idiomas, fechamento antes de instalar/desinstalar, reutilização do diretório de instalação e logotipo mantidos |
 | `3.0.5` | 2026-12-18 | Runtime elevado para DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 pacotes); todos os 26 patches de desktop rebaseados e validados; 5 plugins pré-instalados atualizados para as versões mais recentes e validados no rc.4; ponte AA reconstruída como `rc8cd0f3c`; fechamento de processos pelo instalador/desinstalador, interface e mensagens em 8 idiomas, reutilização do diretório de instalação e comportamento do logo inalterados |
 | `3.0.3` | 2026-12-17 | Runtime atualizado para DSH `0.3.0-rc.3` (upstream `181d6850`, 444 pacotes); os 26 patches de desktop rebaseados e validados; `dshmarket` sobe para 1.88.3; plugins pré-instalados atualizados e validados; ponte AA `r943e2da9`; Computer Use passa a vir do kernel; seletor de loja e entradas antigas do desktop removidos; o assistente de 6 páginas é traduzido em 8 idiomas (a página de plugins pré-instalados é restaurada, com instalação no assistente, progresso e apresentações localizadas por plugin; Pular avança para a recuperação sem instalar); fechamento de processos e seleção de 8 idiomas do instalador/desinstalador corrigidos; também inclui a ponte AA opcional `1.2.1`, o assistente inicial habilita `dshmarket` e `ui-cua` por padrão e corrige a página de plugins em branco e a extração da configuração do assistente CUA |
 | `2.3.8` | 2026-12-06 | Runtime elevado para DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 pacotes); os 25 patches de desktop são rebaseados linha a linha e validados na aplicação direta; `cordis`, `schemastery` e a família de plugins cordis vão para alpha.3 para acompanhar as faixas declaradas pelo kernel; o `dshmarket` empacotado sobe para 1.86.1 com o patch migrado para o novo contexto de manifesto; a ponte AA é reconstruída para os peers do alpha.4 como `r19879698`; corrigido o erro `agent-preset/invalid` dos presets de agente após a instalação — as cópias duplicadas do fechamento de execução são deduplicadas por digest e as visões de arquivo recorrem à cópia física |

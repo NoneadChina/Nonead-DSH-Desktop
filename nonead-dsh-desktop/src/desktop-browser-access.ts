@@ -1,5 +1,6 @@
 /** Generation-scoped capability separating Electron from ordinary browsers. */
 
+import type {} from '@deepseek-ai/cordis'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import type { IncomingHttpHeaders } from 'node:http'
 import { NATIVE_ACCESS_HEADER } from './desktop-contract.ts'

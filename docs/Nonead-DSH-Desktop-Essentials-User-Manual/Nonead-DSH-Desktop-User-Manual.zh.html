@@ -36,10 +36,10 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">从安装到日常使用，一册讲清怎么用、去哪里找、出问题怎么办。</p>
         <div class="cover-meta">
-          适用版本 3.0.9（DSH 运行时 0.3.0-rc.4）<br>
+          适用版本 3.0.10（DSH 运行时 0.3.0-rc.5）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓德科技（NONEAD）出品 · 2026 年 12 月<br>
-          预装 27 个精选插件 · 在首次向导中按需安装（见第九节）
+          插件由你自选安装 · 移除随包的第三方预装插件（见第九节）
         </div>
       </div>
       <div class="cover-foot">
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">官网</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">下载</a>
-          <span class="badge badge-ver">3.0.9 · DSH 0.3.0-rc.4</span>
+          <span class="badge badge-ver">3.0.10 · DSH 0.3.0-rc.5</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop 用户使用手册</h1>
       <p class="lede lead">这是一份给普通使用者的操作手册。它不要求你会写代码，也不需要事先安装 Node.js、pnpm 或任何开发工具——安装包里已经带好了全部运行环境，装完就能用。</p>
       <div class="meta">
-        <div><strong>适用版本</strong>：3.0.9（DSH 运行时 0.3.0-rc.4） · 2026 年 12 月</div>
+        <div><strong>适用版本</strong>：3.0.10（DSH 运行时 0.3.0-rc.5） · 2026 年 12 月</div>
         <div><strong>适用对象</strong>：第一次接触本产品的使用者；按章节顺序读，或直接跳到需要的那一节</div>
       </div>
     </section>
@@ -86,13 +86,13 @@
       <ul>
         <li><strong>一 · 这是什么</strong>——三层结构，日常只碰最上面那一层。</li>
         <li><strong>二 · 安装</strong>——三个平台各取哪个包、怎么装。</li>
-        <li><strong>三 · 第一次打开</strong>——六步向导、完成页轮播，以及「关闭不等于退出」。</li>
+<li><strong>三 · 第一次打开</strong>——五步向导、完成页轮播，以及「关闭不等于退出」。</li>
         <li><strong>四 · 主界面速览</strong>——四个区域各自管什么。</li>
         <li><strong>五 · 第一次对话</strong>——怎么把需求说清楚。</li>
         <li><strong>六 · 托盘菜单</strong>——系统级入口都在这里。</li>
         <li><strong>七 · 设置页</strong>——每个分区能改什么。</li>
         <li><strong>八 · Profile</strong>——多套配置怎么切换、失败怎么回退。</li>
-        <li><strong>九 · 插件</strong>——出厂自带什么、三条安装途径、怎么卸载。</li>
+<li><strong>九 · 插件</strong>——内核自带与第三方插件、安装途径、怎么卸载。</li>
         <li><strong>十 · 安全模式与恢复模式</strong>——装坏插件、起不来时怎么救。</li>
         <li><strong>十一 · 更新</strong>——五个阶段与四个可复用操作。</li>
         <li><strong>十二 · 遇到问题</strong>——常见现象对照表与诊断导出。</li>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>二、安装</h2>
-      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14，以及 DSH 运行时 <code>0.3.0-rc.4</code>。</p>
+      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14，以及 DSH 运行时 <code>0.3.0-rc.5</code>。</p>
 
       <table>
         <thead>
@@ -160,18 +160,17 @@
 
     <section class="flow-block">
       <h2>三、第一次打开</h2>
-      <p>未初始化的 Profile 首次启动时，先显示 Desktop 的六步设置向导，完成或跳过后才准备默认 Profile，并启动 Host 与官方 DSH Web 界面。向导依次为欢迎、插件市场、自动电脑操作、预装插件、远程控制和恢复模式；界面文案覆盖八种语言并跟随安装器语言。「自动电脑操作」介绍内核自带的 Computer Use 能力；「预装插件」页在向导内安装随包的 27 个插件，显示真实进度与逐插件本地化介绍，底部提示：如果自己能在插件市场安装所需插件，或此次是升级安装、无需改动已安装插件，请点击「跳过」。点击「跳过」不会安装并直接进入恢复模式，在恢复模式页点「完成并开始」才结束向导。<code>@agents-anywhere/dsh-agent-bridge</code>（内置 AA 3.0 连接器）是普通可选插件，全新 Profile 默认不启用：可在「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上），之后由官方「插件」页管理，关闭开关也会停用插件；只有曾启用旧桥的 Profile 会迁移并保留启用状态。</p>
+      未初始化的 Profile 首次启动时，先显示 Desktop 的五步设置向导，完成后才准备默认 Profile，并启动 Host 与官方 DSH Web 界面。向导依次为欢迎、插件市场、自动电脑操作、远程控制和恢复模式；界面文案覆盖八种语言并跟随安装器语言。「自动电脑操作」介绍内核自带的 Computer Use 能力；向导不再包含「预装插件」页、安装进度或跳过提示，应用与安装包也不再随附 <code>plugin/</code> 目录中的第三方预装插件，所需第三方插件由你在官方「插件」页或插件市场自行安装。部分内核自带的官方组件仍会在向导完成时按默认策略启用（如 Computer Use），可在官方「插件」页启停。 <code>@agents-anywhere/dsh-agent-bridge</code>（内置 AA 3.0 连接器）是普通可选插件，全新 Profile 默认不启用：可在「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上），之后由官方「插件」页管理，关闭开关也会停用插件；只有曾启用旧桥的 Profile 会迁移并保留启用状态。</p>
       <table>
         <thead><tr><th class="w-20">步骤</th><th class="w-46">这一页介绍什么</th><th>怎么继续</th></tr></thead>
         <tbody>
           <tr><td>1 欢迎</td><td>欢迎使用，概览向导将涵盖的内容</td><td>点「开始设置」</td></tr>
           <tr><td>2 插件市场</td><td>介绍社区精选插件以及两个随包提供的市场</td><td>点「下一步」</td></tr>
           <tr><td>3 自动电脑操作</td><td>介绍内核自带的 Computer Use 能力、授权边界与随时停止</td><td>点「下一步」</td></tr>
-          <tr><td>4 预装插件</td><td>就地安装随包的 27 个插件，显示真实进度与逐个插件介绍；也可点「跳过」直接前往恢复模式</td><td>点「安装预装插件」，装好后点「继续下一步」</td></tr>
-          <tr><td>5 远程控制</td><td>介绍 Agents Anywhere 跨设备续聊；开关默认关闭，开启时启用官方可选插件 AA 3.0 桥</td><td>按需打开或关闭开关，再点「下一步」</td></tr>
-          <tr><td>6 恢复模式</td><td>说明 Profile 无法正常启动时，恢复助手如何帮助检查并选择修复方式</td><td>了解后点「完成并开始」</td></tr>
+          <tr><td>4 远程控制</td><td>介绍 Agents Anywhere 跨设备续聊；开关默认关闭，开启时启用官方可选插件 AA 3.0 桥</td><td>按需打开或关闭开关，再点「下一步」</td></tr>
+          <tr><td>5 恢复模式</td><td>说明 Profile 无法正常启动时，恢复助手如何帮助检查并选择修复方式</td><td>了解后点「完成并开始」</td></tr>
         </tbody>
-        <caption>表 2　首次启动向导的六页。</caption>
+        <caption>表 2　首次启动向导的五页。</caption>
       </table>
       <p>向导完成后 Host 启动，并由官方账号引导接管；其「桌面设置已完成」页下方会显示可切换、可暂停的「协作流程／使用诀窍」轮播，开启减少动态效果时停用动画与自动轮播。<strong>关闭窗口不等于退出应用</strong>：默认关闭只是把窗口收进托盘，后台服务与正在跑的任务继续运行；要真正退出，请用托盘菜单里的「退出」。</p>
     </section>
@@ -315,55 +314,20 @@
     </section>
 
     <section class="flow-block">
-      <h2>九、插件：出厂状态与安装方法</h2>
+      <h2>九、插件：内核自带与安装方法</h2>
 
-      <h3>9.1 出厂自带什么</h3>
-      <p>安装包在 <code>plugin/</code> 中随附 27 个预装插件（含 URSim 仿真插件），并在首次启动向导的「预装插件」页安装；跳过该页不会自动安装，之后可在插件页按需安装。首次启动时创建的默认 Profile 加载以下两个官方基础组件：</p>
+      <h3>9.1 内核自带什么</h3>
+      <p>应用与安装包不再随附 <code>plugin/</code> 目录中的第三方预装插件；所需第三方插件由用户从官方「插件」页或插件市场自行安装。首次启动时创建的默认 Profile 加载以下两个官方基础组件：</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code>——Host 内核：会话、工具、文件访问、模型接入。</li>
         <li><code>@deepseek-ai/dsh-web-app</code>——你看到的 Web 界面。</li>
       </ul>
-      <p>也就是说，刚装好时你得到的是一个能对话、能读写文件、能跑命令的桌面应用；27 个随包插件会在向导的「预装插件」页安装，为它补上插件市场、专家团、语音输入、任务看板、代码图谱等能力，之后每项都可以启用或停用。装什么仍由你决定，出问题也容易定位到「最近装的那个」。</p>
+      <p>也就是说，刚装好时你得到的是一个能对话、能读写文件、能跑命令的桌面应用。内核自带的可选官方组件（如插件市场、Computer Use 等）可在官方「插件」页启用；部分组件会在向导完成时默认启用。第三方插件由你按需从插件市场安装，每一项都可以启用或停用。</p>
 
-      <div class="callout">
-        安装包在 <code>plugin/manifest.json</code> 中列出随包插件：共 27 个，包括 URSim 仿真插件。你机器上装了什么，用下面的方法查看。
-      </div>
+      <div class="callout">应用与安装包已不再包含 <code>plugin/</code> 预装插件目录或 <code>plugin/manifest.json</code>。你机器上装了哪些插件，可在左侧「插件」页的「已安装插件」中查看。</div>
 
-      <!-- plugin-intros:start -->
-      <h3>9.2 预装插件一览</h3>
-      <p>下面是随包提供的 27 个预装插件及用途简介。包名与排列顺序同 <code>plugin/manifest.json</code>，方便你在安装前后对照查阅。</p>
-      <ul>
-        <li><code>@linxin666/dsh-client-ui-git-graph</code>——Git 图谱：在空白会话中切换分支，查看可视化提交图与 worktree 隔离。Git 操作在宿主进程执行并带安全守卫，适合多 Agent 并行开发。</li>
-        <li><code>@linxin666/dsh-client-ui-task-board</code>——任务看板：由 Host 托管卡片并真实开启 DSH 会话执行，支持 cron 定时与跨平台休眠抑制，让审查、巡检和定时流水线无人值守地运行。</li>
-        <li><code>@memef1f1y/dsh-plugin-tts</code>——朗读回复：支持 Edge、Google Cloud、RVC、Index-TTS2、Breeze TTS 2、CosyVoice、GPT-SoVITS 七种 TTS 后端，可自动朗读或仅朗读选中内容，长文本无缝分段，并支持启动本地服务与发现已安装模型。</li>
-        <li><code>@michengai/dsh-agency-agents</code>——专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务；也支持自定义协作方式，需要专业视角时可直接点名。</li>
-        <li><code>@michengai/dsh-archive-manager</code>——会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志，适合清理历史记录或找回误归档的对话。</li>
-        <li><code>@michengai/dsh-code-review</code>——代码审查：在当前会话发起审查，由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话；可按范围或要求审查，报告支持中英文。</li>
-        <li><code>@tt-a1i/archify-dsh</code>——架构图技能：以纯技能包形式把 Archify 架构图能力接入 DSH，让模型按描述生成架构图；适合梳理系统结构或表达技术方案。</li>
-        <li><code>@wenaixi/dsh-superpower</code>——工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述支持中英双语切换，每个技能都能单独开关；适合给日常开发加上成体系的方法约束。</li>
-        <li><code>billion-context</code>——上下文压缩插件：把长会话折叠成摘要，用更小的上下文窗口和更少的 token 跑完。官方称可支撑数月长的单次会话、累计数十亿 token，适合长时间连续作业。</li>
-        <li><code>dsh-better-sidebar</code>——增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。</li>
-        <li><code>dsh-client-auto-continue</code>——自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。</li>
-        <li><code>dsh-config-manager</code>——配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。</li>
-        <li><code>dsh-context</code>——上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩；提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。</li>
-        <li><code>dsh-cost-meter</code>——费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查询 19 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。</li>
-        <li><code>dsh-excel-chat</code>——Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。</li>
-        <li><code>dsh-ffmpeg</code>——音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。</li>
-        <li><code>dsh-find-plugins</code>——插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。</li>
-        <li><code>dsh-genui</code>——生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。</li>
-        <li><code>dsh-github-skills</code>——GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。</li>
-        <li><code>dsh-hyperframes</code>——HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。</li>
-        <li><code>dsh-mcp-connector</code>——MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。</li>
-        <li><code>dsh-nonead-prompt-rewind</code>——对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。</li>
-        <li><code>dsh-nonead-ursim</code>——UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机；真机通道默认关闭，需要时显式开启。适合先把轨迹与逻辑跑通，再上真机执行。</li>
-        <li><code>dsh-ppt-master</code>——PPT 生成工作流：按内容生成可编辑的 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。适合把大纲或文章快速变成演示文稿。</li>
-        <li><code>dsh-prime-memory</code>——分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。</li>
-        <li><code>dsh-remotion</code>——视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。</li>
-        <li><code>dsh-skill-harbor</code>——技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。</li>
-      </ul>
-      <!-- plugin-intros:end -->
 
-      <h3>9.3 三条安装途径</h3>
+      <h3>9.2 三条安装途径</h3>
       <table>
         <thead>
           <tr><th class="w-20">途径</th><th class="w-34">适合装什么</th><th>怎么用</th></tr>
@@ -400,7 +364,7 @@
         </tbody>
       </table>
 
-      <h3>9.4 装完要重启，装完要确认</h3>
+      <h3>9.3 装完要重启，装完要确认</h3>
       <p>装完插件后<strong>重启应用</strong>才会加载——安装完成时界面会提示「已安装，请重启 DSH 加载它」。确认是否装上：</p>
       <ol class="step-list">
         <li>打开插件页，看它是否出现在「已安装插件」里、是否处于启用状态。</li>
@@ -408,14 +372,14 @@
         <li>仍不确定就打开「设置 → 桌面工具」，把日志级别调高后重启一次，加载失败通常会有明确报错。</li>
       </ol>
 
-      <h3>9.5 停用与卸载</h3>
+      <h3>9.4 停用与卸载</h3>
       <ul>
 <li><strong>先停用、再卸载</strong>：停用只让它下次启动不加载，安装文件和配置都还在，随时能开回来；卸载会走 <code>dsh plugin remove</code> 把包删掉，界面会问一句「卸载后它提供的功能会消失」。恢复助手里把「停用」叫作「禁用」，是同一件事。</li>
 <li>插件管理器本身需要的组件（Host、Web 服务、文件访问等）会标着「插件管理所需，不能停用或卸载」——这是防止把应用卸成砖。而 <code>dsh-base</code>、<code>dsh-web-app</code> 这类内置基础组件根本不进可管理列表。</li>
 <li>从旧版升级上来的 Profile：已启用旧 Agents Anywhere 桥 <code>@agents-anywhere/dsh-bridge-next</code> 的 Profile 会自动迁移到 <code>@agents-anywhere/dsh-agent-bridge</code>（AA 3.0），并保留启用状态；其他旧 Profile 不会被强制启用，全新 Profile 也默认停用这个普通可选插件。需要时可在首次引导的「远程控制」页打开开关，或之后在官方「插件」页启用；关闭向导开关会一并停用插件，启用后可在官方「插件」页管理。</li>
 </ul>
 
-      <h3>9.6 插件把应用装坏了怎么办</h3>
+      <h3>9.5 插件把应用装坏了怎么办</h3>
       <p>不用重装系统，也不用删数据目录。走第十节的恢复助手：先在「插件管理」里禁用最近装的那个，再启动；实在不行用「回滚」退回到上一个能启动的检查点。</p>
     </section>
 
@@ -584,7 +548,7 @@
     <section class="flow-block">
       <h2>致谢</h2>
       <p>本产品建立在上游 DeepSeek Harness 与开源社区之上：Electron、Node.js、pnpm、Python，以及 Cordis 插件体系与官方 bundle 生态。感谢上游维护者与所有贡献者。</p>
-      <p>第三方插件的作者信息随各自插件分发，可在插件页或插件市场的详情里查看；本手册不逐个罗列具体版本与作者：随包插件集合以 <code>plugin/manifest.json</code> 为准，你机器上实际安装了什么则取决于设置向导里的选择。</p>
+      <p>第三方插件的作者信息随各自插件分发，可在插件页或插件市场的详情里查看；本手册不逐个罗列具体版本与作者。你机器上实际安装了哪些第三方插件，取决于你从插件页或插件市场的选择。</p>
       <p class="small">手册随版本更新。发现与当前版本不符之处，欢迎通过 GitHub / GitCode 提 issue。</p>
     </section>
 

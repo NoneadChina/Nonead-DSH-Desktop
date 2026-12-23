@@ -2,7 +2,7 @@
 
 [中文文档](README.md)
 
-This directory is the product and developer documentation index for Nonead DSH Desktop, version **3.0.9**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
+This directory is the product and developer documentation index for Nonead DSH Desktop, version **3.0.10**. The root [`README.en.md`](../README.en.md) covers what the product is, what it can do and how to install it; these pages explain why the project exists, how to get more out of it, and how to build plugins for it. Version history lives in the [changelog](../CHANGELOG.en.md).
 
 ## Read by goal
 
@@ -53,7 +53,7 @@ The outer repository has two formal product READMEs plus one legacy compatibilit
 
 `dsh-plugin-desktop-beta/README.md` and `dsh-plugin-desktop-beta/README.zh.md` ship with the npm package and are the more technical package reference. `nonead-dsh-desktop/README.md` and `nonead-dsh-desktop/README.zh.md` describe the Nonead DSH Desktop workspace. `dsh-plugin-desktop-beta/docs/` contains stable API contracts rather than marketing copy. `.agents/notes/implemented/` contains dated maintainer decision records and does not replace user documentation.
 
-`deepseek-harness/` is the pinned upstream submodule: its active channel is `beta`; both `beta` and `stable` are currently pinned to DSH `0.3.0-rc.4` (`22a53e17f6b4c38096bfa655da76c46f2f9887b3`), sharing the vendored runtime at `vendor/dsh-runtime/0.3.0-rc.4/`. The root `upstream.json` records both channels. Normal builds, typecheck and tests do **not** need that submodule; only `corepack yarn upstream:*` does. Its README and `docs/` belong to the upstream project and are not Desktop documentation.
+`deepseek-harness/` is the pinned upstream submodule: its active channel is `beta`; both `beta` and `stable` are currently pinned to DSH `0.3.0-rc.5` (`42235f1263a2e7bd2e07617d27f498dcbb77a261`), sharing the vendored runtime at `vendor/dsh-runtime/0.3.0-rc.5/`. The root `upstream.json` records both channels. Normal builds, typecheck and tests do **not** need that submodule; only `corepack yarn upstream:*` does. Its README and `docs/` belong to the upstream project and are not Desktop documentation.
 
 ## Status convention
 

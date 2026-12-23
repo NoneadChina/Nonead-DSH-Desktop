@@ -1,5 +1,6 @@
 /** Generation-scoped owner for the optional Desktop LAN HTTPS edge. */
 
+import type {} from '@deepseek-ai/cordis'
 import type { DesktopLanHttpsCertificate } from './lan-https-certificate.ts'
 import {
   LanHttpsIngress,

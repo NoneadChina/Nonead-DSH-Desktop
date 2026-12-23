@@ -18,6 +18,7 @@ assert.ok(html.includes('<style id="nonead-dsh-desktop-loading-style">'), 'Next 
 assert.ok(html.includes(SPLASH_SENTINEL_OPEN) && html.includes(SPLASH_SENTINEL_CLOSE),
   'The pre-paint splash must be a strip-marked block')
 assert.equal(html.replace(/<style id="nonead-dsh-desktop-loading-style">[\s\S]*?<\/style>/u, '')
+  .replace(/<style id="nonead-dsh-desktop-chrome-style">[\s\S]*?<\/style>/u, '')
   .replace(BOOT_ERROR_SCRIPT, '')
   .replace(/<!--nonead-dsh-desktop-splash-->[\s\S]*?<!--\/nonead-dsh-desktop-splash-->/u, '')
   .replace(APP_BOOT_SCRIPT, ''), official)
