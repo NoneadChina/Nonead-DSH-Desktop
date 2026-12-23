@@ -13,6 +13,15 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
+## 3.0.9 — 2026-12-23
+
+Eine Wartungsversion mit Bereinigungen der Oberfläche:
+
+- Desktop-Oberfläche: Die Schaltfläche „NodeJS-Diagnose und Host-CPU-Sampling“ unten rechts wird nicht mehr angezeigt und kann keine Inhalte mehr verdecken. Die zugrunde liegenden Diagnosefunktionen bleiben erhalten.
+- Ersteinrichtung: Die Seite „Mitgelieferte Plugins“ zeigt nun den Hinweis „Wenn Sie die benötigten Plugins selbst aus dem Plugin-Markt installieren können oder bei diesem Upgrade die installierten Plugins unverändert lassen möchten, klicken Sie“. Der Hinweis ist in vereinfachtem Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und brasilianischem Portugiesisch verfügbar. Bei einem Upgrade ohne Änderungen an installierten Plugins können Sie direkt „Überspringen“ wählen.
+- Windows-Installation und -Deinstallation: Für x64 und ARM64 (stable) werden weiterhin einteilige NSIS-Installer mit app-icon.png als Logo für Installer und Uninstaller bereitgestellt. Neue Installationen verwenden standardmäßig `C:\Program Files\Nonead DSH Desktop`; vorhandene Installationen behalten ihr Verzeichnis. Sowohl Setup als auch Deinstallation beenden zuerst ein laufendes Nonead DSH Desktop. Kann es nicht beendet werden, erscheint eine in acht Sprachen lokalisierte Meldung statt eines fest codierten chinesischen Dialogs. Der Installer folgt standardmäßig der Windows-Anzeigesprache und fragt nur dann nach einer Auswahl, wenn sie nicht erkannt werden kann.
+- Dokumentation und Versionen: Beide Desktop-Arbeitsbereiche wechseln auf 3.0.9; README, Änderungsprotokoll, Dokumentation und Benutzerhandbuch wurden abgeglichen.
+
 ## 3.0.7 — 2026-12-22
 
 Ein Release rund um die Ersteinrichtung, Fernsteuerung und die Abschlussseite:

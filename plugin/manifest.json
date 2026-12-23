@@ -1,5 +1,5 @@
 {
-  "schema": "nonead-dsh-desktop/plugin-bundle/v4",
+  "schema": "nonead-dsh-desktop/plugin-bundle/v5",
   "count": 27,
   "plugins": [
     {
@@ -9,7 +9,8 @@
       "category": "engineering",
       "author": "linxin666",
       "description": "Git 图谱：在空白会话里切换分支，并查看可视化提交图与 worktree 隔离。Git 操作在宿主进程中执行并带安全守卫，适合多 Agent 并行开发。",
-      "descriptionEn": "External dsh web GUI plugin: a blank-session git branch selector + Git graph, with real host-side git operations and guards, as a dsh profile bundle"
+      "descriptionEn": "External dsh web GUI plugin: a blank-session git branch selector + Git graph, with real host-side git operations and guards, as a dsh profile bundle",
+      "integrity": "sha512-x75rWmqFwH1WjAKHJ7EyNI9u/N0FVobhzuJ6aBM5paCDet7+kEDyo79RcwH6cZn1LNqG2oqC88fXQ6l1tx7QVA=="
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
@@ -18,7 +19,8 @@
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
-      "descriptionEn": "Host-authoritative task board for the DSH Web GUI with real session execution, Host cron scheduling, and optional cross-platform idle-sleep protection; mounted without DSH source changes."
+      "descriptionEn": "Host-authoritative task board for the DSH Web GUI with real session execution, Host cron scheduling, and optional cross-platform idle-sleep protection; mounted without DSH source changes.",
+      "integrity": "sha512-oabHcN8NFFhpmzkzqGVacbVg/oF7V8ondoNBKpOcYCOQQt9ly0rEa/JNdOx3fpTC4lkg+2fuzK2Q5VLVlAT03g=="
     },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
@@ -27,7 +29,8 @@
       "category": "workspace",
       "author": "memef1f1y",
       "description": "Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.",
-      "descriptionEn": "Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery."
+      "descriptionEn": "Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.",
+      "integrity": "sha512-p7bcnON+mvDCBw49zOhzhhHVwZPRxFz+Z3w76TMgNaW3q6RK0cjjYKQCl/igUCDhZRlA0wZkkxEgw25VxEzv8Q=="
     },
     {
       "name": "@michengai/dsh-agency-agents",
@@ -36,7 +39,8 @@
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
-      "descriptionEn": "DSH Agency Agents — 为 DeepSeek Harness 提供 331 名可召唤的专业智能体 · 331 summonable domain experts for DeepSeek Harness"
+      "descriptionEn": "DSH Agency Agents — 为 DeepSeek Harness 提供 331 名可召唤的专业智能体 · 331 summonable domain experts for DeepSeek Harness",
+      "integrity": "sha512-UOy61Bmi8PGtgxBj82VWPhcwY7MX20Kc0XG9IYixz6ttlbQSlU8azne2C0DoebPMM+mKXEOePGgR8FXqiKsjOA=="
     },
     {
       "name": "@michengai/dsh-archive-manager",
@@ -45,7 +49,8 @@
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
-      "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs."
+      "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
+      "integrity": "sha512-HVsp2Yp9/fapGgKFfQUD6QttCGNc3vQNnswUBBG4MoPJEfSDj197bGXsLoQsfdLz5NN1WHSFnrFqQNuSYIfJOA=="
     },
     {
       "name": "@michengai/dsh-code-review",
@@ -54,7 +59,8 @@
       "category": "engineering",
       "author": "MichengAI",
       "description": "代码审查：在当前会话发起审查，由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话。可按范围或要求审查，报告支持中英文。",
-      "descriptionEn": "DSH Code Review — 为 DeepSeek Harness 提供 Codex 风格代码审查、原生独立子 Agent、灵活范围选择和中英文报告 · Codex-style code review with native independent agents, flexible scope selection, and bilingual reports for DSH"
+      "descriptionEn": "DSH Code Review — 为 DeepSeek Harness 提供 Codex 风格代码审查、原生独立子 Agent、灵活范围选择和中英文报告 · Codex-style code review with native independent agents, flexible scope selection, and bilingual reports for DSH",
+      "integrity": "sha512-NRExmNgBxPsEC8Y2YykQkxOLt0dCbzAOXhJH8MvAfhQ8fg1w6RBWOGL1+tNxtrrI0gn3x1sr8refeWDmgY8cDg=="
     },
     {
       "name": "@tt-a1i/archify-dsh",
@@ -63,7 +69,8 @@
       "category": "agent",
       "author": "tt-a1i",
       "description": "架构图技能：以纯技能包的形式把 Archify 架构图能力接入 DSH，让模型能按描述生成架构图。适合梳理系统结构或表达技术方案。",
-      "descriptionEn": "Opt-in DeepSeek Harness Skill-only bundle for the Archify architecture-diagram skill."
+      "descriptionEn": "Opt-in DeepSeek Harness Skill-only bundle for the Archify architecture-diagram skill.",
+      "integrity": "sha512-zsS5PQjyx89OVMO/m9PexrmW/0sUxxscG16OrSpDYJ3prfWTYDc+NXj1cGqPn9JTK/LHaEmzIjWRFLpxuwT+ew=="
     },
     {
       "name": "@wenaixi/dsh-superpower",
@@ -72,7 +79,8 @@
       "category": "agent",
       "author": "wenaixi",
       "description": "工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述中英双语可切换、每个都能单独开关。适合给日常开发加上成体系的方法约束。",
-      "descriptionEn": "DeepSeek Harness plugin: 15 obra/superpowers engineering skills, bilingual descriptions, per-skill toggles | DeepSeek Harness 插件：15 个 obra/superpowers 工程纪律技能，技能描述中英双语自由切换，每一个技能本身自由开关"
+      "descriptionEn": "DeepSeek Harness plugin: 15 obra/superpowers engineering skills, bilingual descriptions, per-skill toggles | DeepSeek Harness 插件：15 个 obra/superpowers 工程纪律技能，技能描述中英双语自由切换，每一个技能本身自由开关",
+      "integrity": "sha512-YBRqocBhCxBgVutZNbn/SU/pE1uKt0xvIGf5qmqE2lCF9AHk0ftd4PF5f7hGnhZnkuML2u0bBu3jrfjrYWhITA=="
     },
     {
       "name": "billion-context",
@@ -81,7 +89,8 @@
       "category": "core",
       "author": "ranxianglei",
       "description": "上下文压缩插件：把长会话折叠成摘要，用更小的上下文窗口和更少的 token 跑完。官方称可支撑数月长的单次会话、累计数十亿 token，适合长时间连续作业。",
-      "descriptionEn": "A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all you need."
+      "descriptionEn": "A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all you need.",
+      "integrity": "sha512-Ax/9CVu3ktR2Iva+lmquFxu2XBHM1oQhAwRkG8c/au/fSRv13+VGo8vruOVnZB+Jzyk/EySP502XcE8PFm394Q=="
     },
     {
       "name": "dsh-better-sidebar",
@@ -90,7 +99,8 @@
       "category": "workspace",
       "author": "社区贡献者",
       "description": "增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。",
-      "descriptionEn": "A genuinely better sidebar & bottom workbench for DeepSeek Harness — an out-of-the-box dev workbench, deeply customizable in Settings → Side card with one-click fallback to official tabs."
+      "descriptionEn": "A genuinely better sidebar & bottom workbench for DeepSeek Harness — an out-of-the-box dev workbench, deeply customizable in Settings → Side card with one-click fallback to official tabs.",
+      "integrity": "sha512-rpAIr0m0sAMsH4ZnxDM8qoHbOmzc4DbpjGxr6kk497eyZsVmhH8hsn4kSUT8L96fTJ45aeHHZ8peWeTDFSJPXw=="
     },
     {
       "name": "dsh-client-auto-continue",
@@ -99,7 +109,8 @@
       "category": "workspace",
       "author": "社区贡献者",
       "description": "自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。",
-      "descriptionEn": "Automatically resume interrupted DSH conversations, with an optional autonomous loop."
+      "descriptionEn": "Automatically resume interrupted DSH conversations, with an optional autonomous loop.",
+      "integrity": "sha512-5hLa+NkatO8Uf19sRxWXj8Aav9kn5SwzXeHwmGjN1ayMNZniaZZJv5ge0AxOXeg/DckTBRpNHOGvyP4H+SovAw=="
     },
     {
       "name": "dsh-config-manager",
@@ -108,7 +119,8 @@
       "category": "integration",
       "author": "社区贡献者",
       "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
-      "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。"
+      "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。",
+      "integrity": "sha512-k4rtn4hFJUXKN6TxOIhGZ7yZIHUqyLzK+2FXpTVA9++9OWmAuHvehs5H5raz1KRLzvoKHoJ6Cs77cPVUJfqkOA=="
     },
     {
       "name": "dsh-context",
@@ -117,7 +129,8 @@
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
-      "descriptionEn": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves."
+      "descriptionEn": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
+      "integrity": "sha512-ktP2UOdIUiAag5juzYxt236ZsH/NQGjKtL4OpWhTQIBuzPQ0Cfm8+BCHgvaYj/f4zbNYMzQh9AjlnRacw5/uEA=="
     },
     {
       "name": "dsh-cost-meter",
@@ -126,7 +139,8 @@
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查 16 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
-      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 170+ 模型 ID 价格目录与自动匹配)、主流 Coding Plan 订阅额度查询与显示(19 家,含 OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 本地 Credits 计量与火山方舟 Coding Plan 与 Agent Plan 独立额度、千问 Token Plan 阿里云 AccessKey 查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (built-in 170+ model-ID catalog with auto-matching), Coding Plan quota queries & display for 19 providers (including OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, local credits metering for the SCNet Token Plan and separate Volcano Ark Coding Plan and Agent Plan quotas, plus Qwen Token Plan via Alibaba Cloud AccessKey), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI."
+      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 170+ 模型 ID 价格目录与自动匹配)、主流 Coding Plan 订阅额度查询与显示(19 家,含 OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 本地 Credits 计量与火山方舟 Coding Plan 与 Agent Plan 独立额度、千问 Token Plan 阿里云 AccessKey 查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (built-in 170+ model-ID catalog with auto-matching), Coding Plan quota queries & display for 19 providers (including OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, local credits metering for the SCNet Token Plan and separate Volcano Ark Coding Plan and Agent Plan quotas, plus Qwen Token Plan via Alibaba Cloud AccessKey), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI.",
+      "integrity": "sha512-ZdJ6s+v2r7xOrmOZtI0rv4ceXQgg4zPciocm8+Q3KADz0FI5epgu1rczQBEQUv0NQtNVKYLMPp3Q6F0t3JbG/g=="
     },
     {
       "name": "dsh-excel-chat",
@@ -135,7 +149,8 @@
       "category": "docs",
       "author": "社区贡献者",
       "description": "Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。",
-      "descriptionEn": "Talk to Excel in DeepSeek Harness: read, edit, clean and report on spreadsheets by conversation. Re-checks every formula after each edit, repairs silent errors, and needs no local Excel for the core work (charts and PDF export use Windows Excel)."
+      "descriptionEn": "Talk to Excel in DeepSeek Harness: read, edit, clean and report on spreadsheets by conversation. Re-checks every formula after each edit, repairs silent errors, and needs no local Excel for the core work (charts and PDF export use Windows Excel).",
+      "integrity": "sha512-B7dFW9LGx/o7/Sbelz/9aY2wciKeAjZ9UbeGFyRg7yxfUPiYqcIXyNCIkZILERjZJ1E28FFS86TqXYCTLED21w=="
     },
     {
       "name": "dsh-ffmpeg",
@@ -144,7 +159,8 @@
       "category": "docs",
       "author": "stardustlc",
       "description": "音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。",
-      "descriptionEn": "Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec."
+      "descriptionEn": "Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.",
+      "integrity": "sha512-d64GE8l7kZA1bRp1KwdYB1ixk9uGtWIg5iT5ygKhL/lAP5vdiLR3JdxpBI84Cl0PmFMWFxAvN/2NnzyoKFxM2A=="
     },
     {
       "name": "dsh-find-plugins",
@@ -153,7 +169,8 @@
       "category": "workspace",
       "author": "Eray114514",
       "description": "插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。",
-      "descriptionEn": "Find DSH plugins across five community catalogs plus live GitHub and npm search, ranked by relevance × trust × freshness × popularity — not stars alone."
+      "descriptionEn": "Find DSH plugins across five community catalogs plus live GitHub and npm search, ranked by relevance × trust × freshness × popularity — not stars alone.",
+      "integrity": "sha512-Foy4YQsybWQUiPz/AfbJrJLeuBwGxAfUzZCdIcnOUBZunOifSPfiqdsa6fK4NMf+pb4DTv0g1AClGG7caQsrEA=="
     },
     {
       "name": "dsh-genui",
@@ -162,7 +179,8 @@
       "category": "workspace",
       "author": "omdsh-dev",
       "description": "生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。",
-      "descriptionEn": "GenUI for DeepSeek Harness: interactive charts, forms, calculators, dashboards, and mini apps rendered inline in assistant replies, with actions that flow back to the model."
+      "descriptionEn": "GenUI for DeepSeek Harness: interactive charts, forms, calculators, dashboards, and mini apps rendered inline in assistant replies, with actions that flow back to the model.",
+      "integrity": "sha512-q0cRfJMoVVnjvJekmCjUIhItY6y0+uY6J7kPFU3IqFr+yFpOWjOQHRtA8hvywnQgTDI6seO6MbIkwT9e6ooxFQ=="
     },
     {
       "name": "dsh-github-skills",
@@ -171,7 +189,8 @@
       "category": "agent",
       "author": "社区贡献者",
       "description": "GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。",
-      "descriptionEn": "GitHub workflow skills for DeepSeek Harness, adapted from OpenAI Codex GitHub workflow semantics."
+      "descriptionEn": "GitHub workflow skills for DeepSeek Harness, adapted from OpenAI Codex GitHub workflow semantics.",
+      "integrity": "sha512-RrR+p1q1+3CPtVwvbYPQpD5O7V2+AdM7nhr9xDNk1Fy9YpS43zgccwXNDq2aEppzaNimiuPWlkOXYBC01dPoAQ=="
     },
     {
       "name": "dsh-hyperframes",
@@ -180,7 +199,8 @@
       "category": "docs",
       "author": "stardustlc",
       "description": "HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。",
-      "descriptionEn": "HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings."
+      "descriptionEn": "HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.",
+      "integrity": "sha512-FqCkYAGJ8Jmt5basKK2xi6Dj5ei7ZZby5rLMD5WT0peNfQMbYWR1cZbLJfmWuhjyNyTHJwE03W5ig0YUWg0kqw=="
     },
     {
       "name": "dsh-mcp-connector",
@@ -189,7 +209,8 @@
       "category": "integration",
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
-      "descriptionEn": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio."
+      "descriptionEn": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio.",
+      "integrity": "sha512-RbCbJT9GX37OzvfYqmGDktj0qgqefCbau2IiDsc7O3FNnjxskPVFPxCgTEzntm6xtBthx63tFFimsqdq/gpyLQ=="
     },
     {
       "name": "dsh-nonead-prompt-rewind",
@@ -198,7 +219,8 @@
       "category": "integration",
       "author": "拓德科技",
       "description": "对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。",
-      "descriptionEn": "In-window conversation rewind with workspace file restore"
+      "descriptionEn": "In-window conversation rewind with workspace file restore",
+      "integrity": "sha512-fFEoIEbG74on8mQQ4RNNYmwoh1kfEPAfBOTPPXs7FEs7n7SZ+oaBruII59ng+GSmVHBJoFY3xzxMe8grwATWGw=="
     },
     {
       "name": "dsh-nonead-ursim",
@@ -207,7 +229,8 @@
       "category": "robot",
       "author": "拓德科技",
       "description": "UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机。适合先把轨迹与逻辑跑通，再上真机执行。",
-      "descriptionEn": "UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware."
+      "descriptionEn": "UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware.",
+      "integrity": "sha512-kNNGcNF/RMGKyJz+uJECTc1ChXjJ7SvJq2fJ4q38FYw6VwMUB1DXPt58BjXqdmntj9+STC6f/xf++XKpAo2viw=="
     },
     {
       "name": "dsh-ppt-master",
@@ -216,7 +239,8 @@
       "category": "agent",
       "author": "社区贡献者",
       "description": "PPT 生成工作流：按内容生成可编辑的 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。适合把大纲或文章快速变成演示文稿。",
-      "descriptionEn": "PPT Master skill for DeepSeek Harness: AI-driven presentation workflow for generating editable PPTX decks, SVG snapshots, native template filling, and PPTX enhancement."
+      "descriptionEn": "PPT Master skill for DeepSeek Harness: AI-driven presentation workflow for generating editable PPTX decks, SVG snapshots, native template filling, and PPTX enhancement.",
+      "integrity": "sha512-YGXkX9iXpuYHbu+SafT8eqqtSAUUWqNJj3qd+vgvXdRlSAIcUPpCMrjF28jzhzbsrK/AcDLiNmpvlzogdfol0g=="
     },
     {
       "name": "dsh-prime-memory",
@@ -225,7 +249,8 @@
       "category": "core",
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
-      "descriptionEn": "Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions."
+      "descriptionEn": "Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.",
+      "integrity": "sha512-dhcYKANDSf1SzJFv6+kDN/kjMV/GHYqX9VIaNecNqNVQsE+tp8+bILBP86sFH/qAkWgsokEQ1qfYAkyARgXcfQ=="
     },
     {
       "name": "dsh-remotion",
@@ -234,7 +259,8 @@
       "category": "docs",
       "author": "stardustlc",
       "description": "视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。",
-      "descriptionEn": "DeepSeek Harness React 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间线）、官方 Remotion 技能、工程检索、模板库、素材排序、Studio 预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。欢迎提交 issues 和 PR。"
+      "descriptionEn": "DeepSeek Harness React 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间线）、官方 Remotion 技能、工程检索、模板库、素材排序、Studio 预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。欢迎提交 issues 和 PR。",
+      "integrity": "sha512-62g9BlzvKLHVZUQuyPTk99lfAhWuFkaOgbAsnjVd9WlgvKkjr1gYQGgt8z90CqeIVsS6BEPxmvqSFwRdSrs2NA=="
     },
     {
       "name": "dsh-skill-harbor",
@@ -243,7 +269,8 @@
       "category": "agent",
       "author": "社区贡献者",
       "description": "技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。",
-      "descriptionEn": "Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace."
+      "descriptionEn": "Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.",
+      "integrity": "sha512-U6NClIbHNLMuwxeUbIN2OSNrO+9xBUELUK6e1g+ugfnAUtCgYIb54nc0IB0rItm/VjF+8gxME8Oyc4aRqK5POw=="
     }
   ]
 }

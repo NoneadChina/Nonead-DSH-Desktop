@@ -256,7 +256,7 @@ describe('profile materializer', () => {
     const child = fakeChild()
     const spawn = vi.fn(() => child as unknown as ChildProcess) as unknown as ProfileMaterializerSpawn
     const controller = new AbortController()
-    const resultPromise = materializeProfile({ ...options(spawn), signal: controller.signal })
+    const resultPromise = materializeProfile({ ...options(spawn), signal: controller.signal, terminateTree: child => { child.kill('SIGTERM') } })
     controller.abort()
     expect(child.kill).toHaveBeenCalled()
     child.emit('close', null, 'SIGTERM')

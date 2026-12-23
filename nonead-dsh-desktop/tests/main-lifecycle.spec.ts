@@ -204,7 +204,7 @@ it.each([false, true])('does not create or reset safe desktop state owned by ano
   } finally { process.argv.splice(0, process.argv.length, ...argv); vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
 
-it('preserves safe desktop state and blocks relaunch when final Host shutdown fails', async () => {
+it('preserves safe desktop state and still relaunches after a requested mode switch when final Host shutdown fails', async () => {
   const home = mkdtempSync(join(tmpdir(), 'next-safe-close-failure-'))
   vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
   const argv = [...process.argv]
@@ -219,7 +219,7 @@ it('preserves safe desktop state and blocks relaunch when final Host shutdown fa
     await fixture.handlers.get('nonead-dsh-desktop:command')!(sender, { type: 'normal-mode' })
     const { app } = await import('electron')
     await vi.waitFor(() => expect(app.exit).toHaveBeenCalledWith(1))
-    expect(app.relaunch).not.toHaveBeenCalled()
+    expect(app.relaunch).toHaveBeenCalledOnce()
     expect(existsSync(join(home, 'electron-user-data', 'safe-mode'))).toBe(true)
   } finally {
     logError.mockRestore()

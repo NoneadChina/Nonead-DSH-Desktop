@@ -743,6 +743,22 @@ export class DesktopProfileCheckpoint {
       (_, index) => !fileEqual(snapshot.manifest.files[index]!, current[index]!),
     )
     const previousMarker = this.readSkipMarker()
+    const markerPath = join(this.profileRoot, SKIP_MARKER_FILENAME)
+    let previousMarkerBytes: Buffer | undefined
+    try { previousMarkerBytes = readFileSync(markerPath) } catch (cause) { if (!isENOENT(cause)) throw cause }
+    // Capture the complete pre-restore target so a mid-apply failure (permissions, disk full,
+    // a concurrent removal) can put back every file instead of leaving a mixed Profile.
+    const originals: { target: string; bytes?: Buffer; mode?: number }[] = names.map(name => {
+      const target = targetPath(this.profileDir, this.homeDir, name)
+      try {
+        const item = lstatSync(target)
+        if (isLinkedPath(target) || !item.isFile()) fail(`cannot preserve unsafe profile entry during restore: ${name}`)
+        return { target, bytes: readFileSync(target), mode: item.mode & 0o777 }
+      } catch (cause) {
+        if (isENOENT(cause)) return { target }
+        throw cause
+      }
+    })
     const dependencyMaterializationRequired = previousMarker?.dependencyMaterializationPending === true
       || changedFiles.some(name => name === 'package.json'
         || name === 'pnpm-lock.yaml' || name === 'pnpm-workspace.yaml')
@@ -751,32 +767,46 @@ export class DesktopProfileCheckpoint {
     // startup to overwrite the selected recovery point accidentally. The
     // materialization bit also makes a failed packaged-pnpm pass retryable even
     // after the declarative files already match the selected checkpoint.
-    writeDurable(join(this.profileRoot, SKIP_MARKER_FILENAME), Buffer.from(`${JSON.stringify({
-      version: SKIP_MARKER_VERSION,
-      restoredSlotId: resolvedSlot,
-      restoredAt: new Date(this.now()).toISOString(),
-      dependencyMaterializationPending: dependencyMaterializationRequired,
-    } satisfies SkipHealthyMarker)}\n`, 'utf8'))
-
     for (const name of names) assertTargetParent(this.profileDir, this.homeDir, name)
-
-    for (let index = 0; index < names.length; index += 1) {
-      const name = names[index]!
-      const record = snapshot.manifest.files[index]!
-      const target = targetPath(this.profileDir, this.homeDir, name)
-      if (record.present) {
-        const bytes = readFileSync(filePath(snapshot.directory, name))
-        if (hash(bytes) !== record.sha256 || bytes.byteLength !== record.size) fail(`checkpoint changed during restore: ${name}`)
-        writeDurable(target, bytes, record.mode)
-      } else {
-        try {
-          const item = lstatSync(target)
-          if (isLinkedPath(target) || !item.isFile()) fail(`cannot remove unsafe profile entry: ${name}`)
-          unlinkSync(target)
-        } catch (cause) {
-          if (!isENOENT(cause)) throw cause
+    try {
+      writeDurable(markerPath, Buffer.from(`${JSON.stringify({
+        version: SKIP_MARKER_VERSION,
+        restoredSlotId: resolvedSlot,
+        restoredAt: new Date(this.now()).toISOString(),
+        dependencyMaterializationPending: dependencyMaterializationRequired,
+      } satisfies SkipHealthyMarker)}\n`, 'utf8'))
+      for (let index = 0; index < names.length; index += 1) {
+        const name = names[index]!
+        const record = snapshot.manifest.files[index]!
+        const target = originals[index]!.target
+        if (record.present) {
+          const bytes = readFileSync(filePath(snapshot.directory, name))
+          if (hash(bytes) !== record.sha256 || bytes.byteLength !== record.size) fail(`checkpoint changed during restore: ${name}`)
+          writeDurable(target, bytes, record.mode)
+        } else {
+          try {
+            const item = lstatSync(target)
+            if (isLinkedPath(target) || !item.isFile()) fail(`cannot remove unsafe profile entry: ${name}`)
+            unlinkSync(target)
+          } catch (cause) {
+            if (!isENOENT(cause)) throw cause
+          }
         }
       }
+    } catch (cause) {
+      const rollbackErrors: unknown[] = []
+      for (const original of [...originals].reverse()) {
+        try {
+          if (original.bytes !== undefined) writeDurable(original.target, original.bytes, original.mode)
+          else try { unlinkSync(original.target) } catch (error) { if (!isENOENT(error)) throw error }
+        } catch (error) { rollbackErrors.push(error) }
+      }
+      try {
+        if (previousMarkerBytes !== undefined) writeDurable(markerPath, previousMarkerBytes)
+        else try { unlinkSync(markerPath) } catch (error) { if (!isENOENT(error)) throw error }
+      } catch (error) { rollbackErrors.push(error) }
+      if (rollbackErrors.length > 0) throw new AggregateError([cause, ...rollbackErrors], 'checkpoint restore failed and left partial changes')
+      throw cause
     }
     return {
       status: 'restored',

@@ -86,7 +86,7 @@ try {
   await context.exposeFunction('__readSetup', () => {
     if (rejectRead) { rejectRead = false; throw new Error('Fixture: setup state unavailable') }
     return { required, accountPending: false, edition: 'next', profile: 'desktop',
-      input: { ...selection, appVersion: '3.0.7', platform: 'win32', profileName: 'desktop' } }
+      input: { ...selection, appVersion: '3.0.9', platform: 'win32', profileName: 'desktop' } }
   })
   await context.exposeFunction('__finishSetup', async (profile, value) => {
     if (rejectSave) { rejectSave = false; throw new Error('Fixture: could not save Profile') }
@@ -190,7 +190,7 @@ try {
   assert.equal(await surface.locator('.cat.callout').count(), 1)
   assert.match(await surface.locator('.cta').innerText(), /安装预装插件/)
   const hint = surface.locator('.skip-hint'), skip = surface.locator('.skip-btn')
-  assert.match(await hint.innerText(), /如果你想自己在插件市场安装需要的插件，请点击/)
+  assert.match(await hint.innerText(), /如果你自己能在插件市场安装需要的插件，或此次是升级安装、不需要改动已安装的插件，请点击/)
   const hintBox = await hint.boundingBox(), skipBox = await skip.boundingBox()
   assert.ok(hintBox && skipBox && hintBox.x + hintBox.width <= skipBox.x + 1, 'The hint sits immediately beside the Skip button')
   assert.ok(hintBox.y >= 0 && hintBox.y + hintBox.height <= 900 && skipBox.y >= 0 && skipBox.y + skipBox.height <= 900, 'Hint and Skip stay on screen')

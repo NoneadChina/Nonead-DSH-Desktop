@@ -73,7 +73,7 @@ try {
     await context.exposeFunction('__bootFailed', message => { errors.push(message) })
     await context.exposeFunction('__readSetup', () => ({
       required: true, accountPending: false, edition: 'next', profile: 'desktop',
-      input: { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback', market: 'disabled', notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false }, appVersion: '3.0.7', platform: 'win32', profileName: 'desktop' },
+      input: { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback', market: 'disabled', notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false }, appVersion: '3.0.9', platform: 'win32', profileName: 'desktop' },
     }))
     await context.exposeFunction('__finishSetup', async () => {})
     await context.exposeFunction('__desktopState', () => ({ bundledPlugins }))

@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>3.0.7</code> · DSH 运行时 <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  产品版本 <code>3.0.9</code> · DSH 运行时 <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `3.0.7`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `3.0.9`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.3.0-rc.4`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |

@@ -37,6 +37,9 @@ it('serves the Web entry and assets without starting or contacting a Host', asyn
   expect(html.indexOf('id="dsh-boot-splash"')).toBeGreaterThan(html.indexOf('<body>'))
   expect(html.indexOf('id="dsh-boot-splash"')).toBeLessThan(html.indexOf('assets/entry.js'))
   expect(html).toContain('正在启动…')
+  // The desktop hides the upstream inspector trigger but keeps the Node inspector diagnostic.
+  expect(html).toContain('nonead-dsh-desktop-chrome-style')
+  expect(html).toContain('button[aria-haspopup="menu"][class$="_launcher"] { display: none !important; }')
   const asset = await serveWebDocument(new Request('dsh-app://app/assets/entry.js'), root)
   expect(asset.headers.get('cache-control')).toBe('no-store')
   expect(await asset.text()).toContain('entryLoaded')

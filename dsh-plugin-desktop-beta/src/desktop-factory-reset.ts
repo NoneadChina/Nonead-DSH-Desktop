@@ -91,24 +91,43 @@ export async function resetDesktopDataDirectory(
   // Startup always recreates desktop, even when it was removed before reset.
   const profiles = new Set(['desktop', ...await readdir(join(target, 'profiles'))])
   await options.trashItem(target)
-  // Profile identity is path-based, so rebuilding the same Home would otherwise
-  // restore preferences from before reset into the clean settings document.
-  for (const name of profiles) {
-    const profileDir = join(target, 'profiles', name)
-    await clearDesktopProfilePreferences(userDataDir, profileDir)
-    await clearDesktopSetupWizardState(userDataDir, profileDir)
-    clearDesktopProfileCheckpoint(userDataDir, profileDir)
-    // Staging/dependency entries can exist here but cannot own plugin state.
-    try { assertDesktopProfileName(name) } catch { continue }
-    options.clearProfileUsageHistory?.(profileDir)
-    await clearDesktopProfilePluginState(join(userDataDir, 'plugin-management', 'state.json'), name)
+  const cleanupErrors: unknown[] = []
+  // The Home is now in the OS trash. Finish cleanup even when one unrelated state store fails,
+  // and recreate an initialized Home so retrying the reset is idempotent instead of failing on
+  // a half-reset directory that no longer looks like a DSH Home.
+  try {
+    // Profile identity is path-based, so rebuilding the same Home would otherwise
+    // restore preferences from before reset into the clean settings document.
+    for (const name of profiles) {
+      const profileDir = join(target, 'profiles', name)
+      for (const clear of [
+        () => clearDesktopProfilePreferences(userDataDir, profileDir),
+        () => clearDesktopSetupWizardState(userDataDir, profileDir),
+        async () => clearDesktopProfileCheckpoint(userDataDir, profileDir),
+      ]) {
+        try { await clear() } catch (error) { cleanupErrors.push(error) }
+      }
+      // Staging/dependency entries can exist here but cannot own plugin state.
+      try { assertDesktopProfileName(name) } catch { continue }
+      try { options.clearProfileUsageHistory?.(profileDir) } catch (error) { cleanupErrors.push(error) }
+      try { await clearDesktopProfilePluginState(join(userDataDir, 'plugin-management', 'state.json'), name) } catch (error) { cleanupErrors.push(error) }
+    }
+    // A fresh Profile imports this legacy machine-level selection on first boot.
+    try { await selectDesktopMarketProvider(userDataDir, 'disabled') } catch (error) { cleanupErrors.push(error) }
+  } finally {
+    try {
+      await mkdir(target, { recursive: false, mode: DIRECTORY_MODE })
+      // A retried reset must recognize the recreated target as an initialized Home. Healthy
+      // resets keep the original contract: startup creates `profiles` itself.
+      if (cleanupErrors.length > 0) await mkdir(join(target, 'profiles'), { recursive: false, mode: DIRECTORY_MODE })
+    } catch (error) { cleanupErrors.push(error) }
   }
-  // A fresh Profile imports this legacy machine-level selection on first boot.
-  await selectDesktopMarketProvider(userDataDir, 'disabled')
-  await mkdir(target, { recursive: false, mode: DIRECTORY_MODE })
   const recreated = lstatSync(target)
   if (!recreated.isDirectory() || isLinkedPath(target)) {
     throw new Error(`${DESKTOP_PACKAGE_NAME}: factory-reset data directory could not be recreated safely`)
+  }
+  if (cleanupErrors.length > 0) {
+    throw new AggregateError(cleanupErrors, `${DESKTOP_PACKAGE_NAME}: the data directory was moved to trash and recreated, but some associated state could not be cleaned; retry the reset`)
   }
   return target
 }

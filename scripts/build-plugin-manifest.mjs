@@ -11,11 +11,12 @@
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import { parsePluginIntegrityLock, pluginIntegrity, verifyPluginIntegrity } from './plugin-integrity.mjs'
 
 const root = join(import.meta.dirname, '..')
 const pluginDir = join(root, 'plugin')
 const ARCHIVE = /\.(?:tgz|tar\.gz)$/u
-const SCHEMA = 'nonead-dsh-desktop/plugin-bundle/v4'
+const SCHEMA = 'nonead-dsh-desktop/plugin-bundle/v5'
 
 /** Minimal ustar reader: returns the UTF-8 contents of one member, or undefined. */
 function readTarMember(archive, target) {
@@ -177,21 +178,41 @@ const DESCRIPTION_EN = {
 }
 
 const plugins = []
+const archiveRecords = []
 const skipped = []
 const uncategorised = []
-for (const entry of readdirSync(pluginDir).filter(name => ARCHIVE.test(name)).sort()) {
+const archiveFiles = readdirSync(pluginDir).filter(name => ARCHIVE.test(name)).sort()
+let pinnedArchives
+try {
+  pinnedArchives = parsePluginIntegrityLock(readFileSync(join(pluginDir, 'integrity.json'), 'utf8')).archives
+} catch (error) {
+  console.error(`错误：无法读取 plugin/integrity.json：${error instanceof Error ? error.message : String(error)}`)
+  pinnedArchives = {}
+}
+const integrityErrors = Object.keys(pinnedArchives).filter(file => !archiveFiles.includes(file))
+  .map(file => `${file}: integrity.json 登记了不存在的归档`)
+for (const entry of archiveFiles) {
   let decoded
   try {
+    const archiveBytes = readFileSync(join(pluginDir, entry))
     const raw = readTarMember(join(pluginDir, entry), 'package/package.json')
     if (raw === undefined) throw new Error('archive has no package/package.json')
     decoded = JSON.parse(raw)
     if (typeof decoded.name !== 'string' || decoded.name.length === 0) throw new Error('package.json has no name')
     if (typeof decoded.version !== 'string' || decoded.version.length === 0) throw new Error('package.json has no version')
+    const integrity = pluginIntegrity(archiveBytes)
+    const pinned = pinnedArchives[entry]
+    if (pinned === undefined) throw new Error('integrity.json 中没有该归档的审核摘要')
+    verifyPluginIntegrity(archiveBytes, pinned)
+    if (pinned !== integrity) throw new Error('integrity.json 摘要格式不一致')
+    archiveRecords.push({ entry, decoded, integrity })
   } catch (error) {
     skipped.push(`${entry}: ${error instanceof Error ? error.message : String(error)}`)
     continue
   }
+}
 
+for (const { entry, decoded, integrity } of archiveRecords) {
   // A missing category is a hard build error: the wizard groups the bundle by category, and a
   // silent fallback would ship an entry it cannot place after a future archive update.
   const category = CATEGORY_BY_NAME[decoded.name]
@@ -219,6 +240,7 @@ for (const entry of readdirSync(pluginDir).filter(name => ARCHIVE.test(name)).so
     author: resolveAuthor(decoded.name, decoded),
     description,
     descriptionEn,
+    integrity,
   })
 }
 
@@ -234,6 +256,11 @@ if (uncategorised.length > 0) {
 if (skipped.length > 0) {
   console.error(`\n跳过 ${skipped.length} 个归档，已停止写入 plugin/manifest.json：`)
   for (const line of skipped) console.error(`  ${line}`)
+  process.exitCode = 1
+}
+if (integrityErrors.length > 0) {
+  console.error(`\nplugin/integrity.json 与归档不一致，已停止写入 plugin/manifest.json：`)
+  for (const line of integrityErrors) console.error(`  ${line}`)
   process.exitCode = 1
 }
 if (process.exitCode === undefined) {

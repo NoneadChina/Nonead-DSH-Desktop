@@ -455,7 +455,13 @@ function createWindow(preload: string, primary = false): BrowserWindow {
     })
   }
   const openExternal = (url: string): void => {
-    try { if (['https:', 'http:', 'mailto:'].includes(new URL(url).protocol)) void shell.openExternal(url).catch(error => runtime.report(error)) } catch { /* Ignore malformed external links. */ }
+    try {
+      if (['https:', 'http:', 'mailto:'].includes(new URL(url).protocol)) {
+        // Failing to hand a link to the OS is a recoverable diagnostic. It must never enter
+        // the fatal Host-failure route, which destroys the main window and stops the Host.
+        void shell.openExternal(url).catch(error => runtime.diagnostics.append(`Could not open external link: ${String(error)}`, 'warn'))
+      }
+    } catch { /* Ignore malformed external links. */ }
   }
   window.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' } })
   window.webContents.on('will-navigate', (event, url) => {
@@ -552,7 +558,12 @@ function handleDeepLink(link: DesktopDeepLink): void {
   if (link.action === 'settings') {
     const page = link.segments[0] ?? link.params.page
     if (page === 'general' || page === undefined) openSettings('general')
-    else if (page === 'profiles' || page === 'create-profile' || page === 'tools' || page === 'recovery') openControls(page)
+    else if (page === 'profiles' || page === 'create-profile' || page === 'tools') openControls(page)
+    else if (page === 'recovery') {
+      // The URL scheme is callable by any local process. Recovery stops the Host and destroys the
+      // main window, so it stays reachable only from the in-app controls, never an external link.
+      runtime.diagnostics.append('Ignored external deep link to recovery mode', 'warn')
+    }
   }
   openMain()
   const owner = mainWindow
@@ -1707,7 +1718,16 @@ app.on('before-quit', event => {
     // competes with the installer for the application files it is replacing.
     if (relaunch && !installingUpdate) relaunchApp(app, relaunch)
     app.quit()
-  }).catch(error => { if (finish()) { runtime.diagnostics.record({ source: 'electron', event: 'shutdown.failed', level: 'error', error }); runtime.diagnostics.end(false); app.exit(1) } })
+  }).catch(error => {
+    if (finish()) {
+      runtime.diagnostics.record({ source: 'electron', event: 'shutdown.failed', level: 'error', error })
+      runtime.diagnostics.end(false)
+      // The grace bound must not discard an explicitly requested restart just because cleanup
+      // rejected; mirror the timeout path before exiting the old process.
+      if (relaunch) relaunchApp(app, relaunch)
+      app.exit(1)
+    }
+  })
 })
 if (ownsInstance) {
   process.on('uncaughtExceptionMonitor', (error, origin) => {

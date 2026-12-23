@@ -13,6 +13,15 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
 
+## 3.0.9 — 2026-12-23
+
+Version de maintenance et de nettoyage de l’interface :
+
+- Interface de bureau : le bouton « Diagnostics NodeJS et échantillonnage CPU du Host » en bas à droite n’est plus affiché, afin qu’il ne masque plus le contenu. Les diagnostics sous-jacents restent disponibles.
+- Configuration initiale : la page « Plugins inclus » indique désormais : « Si vous pouvez installer vous-même les plugins nécessaires depuis la boutique, ou si cette mise à niveau ne modifie pas les plugins installés, cliquez ». L’indication est traduite en chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais du Brésil. Lors d’une mise à niveau qui n’exige aucun changement des plugins installés, vous pouvez choisir directement « Passer ».
+- Installation et désinstallation sous Windows : des programmes NSIS monolingues sont toujours fournis pour x64 et ARM64 (stable), avec app-icon.png comme logo de l’installateur et du désinstalleur. Une nouvelle installation utilise `C:\Program Files\Nonead DSH Desktop` ; une installation existante conserve son dossier. L’installation comme la désinstallation ferment d’abord toute instance de Nonead DSH Desktop en cours d’exécution. Si elle ne peut pas être fermée, un message localisé en huit langues s’affiche au lieu d’une boîte de dialogue codée en dur en chinois. L’installateur suit la langue d’affichage de Windows par défaut et ne propose un choix que s’il ne peut pas la déterminer.
+- Documentation et versions : les deux espaces de bureau passent à 3.0.9, avec README, journal des modifications, documentation et manuel utilisateur synchronisés.
+
 ## 3.0.7 — 2026-12-22
 
 Une version consacrée à l’assistant de premier démarrage, au contrôle à distance et à l’écran de fin :

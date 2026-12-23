@@ -210,7 +210,7 @@ export function Onboarding({ state, locale, bridge, renderNavigation: _renderNav
     footer = <footer className="footer">
       {back}
       {page === bundledPage && <div className="right-tools">
-        <div className="skip-hint"><Lightbulb className="icon" aria-hidden="true" /><span>{t('如果你想自己在插件市场安装需要的插件，请点击', 'To install different plugins yourself from the plugin market, click')}</span><ArrowRight className="icon" aria-hidden="true" /></div>
+        <div className="skip-hint"><Lightbulb className="icon" aria-hidden="true" /><span>{t('如果你自己能在插件市场安装需要的插件，或此次是升级安装、不需要改动已安装的插件，请点击', 'If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click')}</span><ArrowRight className="icon" aria-hidden="true" /></div>
         <button type="button" className="skip-btn" disabled={navBusy} onClick={skipCurrentPage}>{t('跳过', 'Skip')}<ArrowRight className="icon" aria-hidden="true" /></button>
       </div>}
       {page === lastPage && <div className="right-tools"><span className="footer-note"><SlidersHorizontal className="icon" aria-hidden="true" />{t('进入应用后，所有设置都可以在「设置」中随时调整。', 'You can adjust every setting later in Settings.')}</span></div>}

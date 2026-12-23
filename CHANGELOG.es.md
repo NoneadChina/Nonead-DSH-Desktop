@@ -13,6 +13,15 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 3.0.9 — 2026-12-23
+
+Versión de mantenimiento y limpieza de la interfaz:
+
+- Interfaz de escritorio: ya no se muestra en la esquina inferior derecha el acceso «Diagnóstico de NodeJS y muestreo de CPU del Host», que podía tapar contenido. Las funciones de diagnóstico subyacentes siguen disponibles.
+- Configuración inicial: la página «Plugins incluidos» ahora indica: «Si puedes instalar los plugins que necesitas desde el mercado, o esta actualización no requiere cambiar los plugins ya instalados, haz clic». La indicación está traducida al chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués de Brasil. Si la actualización no requiere cambiar los plugins instalados, puedes pulsar «Omitir» directamente.
+- Instalación y desinstalación en Windows: se siguen ofreciendo instaladores NSIS de archivo único para x64 y ARM64 (stable), con app-icon.png como logotipo del instalador y del desinstalador. Las instalaciones nuevas usan `C:\Program Files\Nonead DSH Desktop`; las existentes conservan su carpeta. Tanto la instalación como la desinstalación cierran primero cualquier Nonead DSH Desktop en ejecución. Si no puede cerrarse, muestran un mensaje localizado en ocho idiomas en lugar de un diálogo fijo en chino. El instalador sigue el idioma de Windows de forma predeterminada y solo pide elegir uno cuando no puede determinarlo.
+- Documentación y versiones: ambos espacios de escritorio pasan a 3.0.9, con README, registro de cambios, documentación y manual de usuario actualizados.
+
 ## 3.0.7 — 2026-12-22
 
 Una versión centrada en la configuración inicial, el control remoto y la pantalla de finalización:

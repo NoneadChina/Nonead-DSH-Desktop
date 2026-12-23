@@ -203,10 +203,26 @@ export class NextRecovery {
       })
       // Snapshot the state being replaced first, so this rollback is undoable too.
       this.backup(name, 'before-rollback')
-      for (const [file, text] of contents) {
-        const path = join(dir, file)
-        if (text !== undefined) atomicText(path, text)
-        else if (readPrivateFile(path) !== undefined) unlinkSync(path)
+      const originals = FILES.map(file => [file, readPrivateFile(join(dir, file))] as const)
+      try {
+        for (const [file, text] of contents) {
+          const path = join(dir, file)
+          if (text !== undefined) atomicText(path, text)
+          else if (readPrivateFile(path) !== undefined) unlinkSync(path)
+        }
+      } catch (cause) {
+        // A rollback is itself a multi-file write. If a later file fails (for example the disk
+        // fills), restore the files already replaced rather than leaving a mixed configuration.
+        const rollbackErrors: unknown[] = []
+        for (const [file, text] of originals) {
+          const path = join(dir, file)
+          try {
+            if (text !== undefined) atomicText(path, text)
+            else try { unlinkSync(path) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+          } catch (error) { rollbackErrors.push(error) }
+        }
+        if (rollbackErrors.length > 0) throw new AggregateError([cause, ...rollbackErrors], 'Recovery restore failed and could not restore every original configuration file')
+        throw cause
       }
     })
   }

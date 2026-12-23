@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.7</code> · DSH runtime <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  Product <code>3.0.9</code> · DSH runtime <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,7 +80,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.7` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.9` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.3.0-rc.4`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |

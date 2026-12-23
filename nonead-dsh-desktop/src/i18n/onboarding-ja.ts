@@ -17,7 +17,7 @@ export const onboardingJa: DesktopDictionary = {
   "Connections & automation": "連携と自動化",
   "Some bundled plugins were not installed": "一部の同梱プラグインはインストールされませんでした",
   "Back": "戻る",
-  "To install different plugins yourself from the plugin market, click": "プラグインマーケットから別のプラグインをご自身でインストールする場合は、",
+  "If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click": "ご自身でプラグインマーケットから導入する場合、または今回のアップグレードで既存プラグインを変更しない場合は、クリックしてください",
   "Skip": "スキップ",
   "You can adjust every setting later in Settings.": "すべての設定は、後から「設定」で変更できます。",
   "Needs attention": "確認が必要です",

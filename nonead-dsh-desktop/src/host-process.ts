@@ -534,7 +534,17 @@ export class DesktopHostProcess {
     if (!graceful) { this.diagnostic({ source: 'host.process', event: 'shutdown.escalate', level: 'warn', pid: child.pid, fields: { signal: 'SIGTERM' } }); child.kill('SIGTERM') }
     if (!await exitsWithin(exited, 5_000)) {
       this.diagnostic({ source: 'host.process', event: 'shutdown.escalate', level: 'warn', pid: child.pid, fields: { signal: 'SIGKILL' } })
-      child.kill('SIGKILL')
+      // On Windows child.kill() terminates only the Host root; its plugin/tool subprocesses keep
+      // running and can retain Profile files or ports. taskkill /T /F owns the whole tree.
+      if (process.platform === 'win32' && child.pid !== undefined) {
+        await new Promise<void>(resolve => {
+          let done = false
+          const finish = (): void => { if (!done) { done = true; resolve() } }
+          const killer = spawn('taskkill.exe', ['/pid', String(child.pid), '/t', '/f'], { windowsHide: true, stdio: 'ignore' })
+          killer.once('error', () => { try { child.kill('SIGKILL') } catch { /* It already exited. */ } finish() })
+          killer.once('exit', finish)
+        })
+      } else child.kill('SIGKILL')
       if (!await exitsWithin(exited, 5_000)) {
         throw new Error('dsh desktop host did not exit after SIGKILL')
       }

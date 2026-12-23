@@ -173,6 +173,13 @@ export class NextUpdates {
         // A skipped release is never downloaded, even if an action was armed before the skip.
         if (result.status !== 'update-available' || this.skipped === result.latestVersion) { this.offer(result); return }
         const platform = this.options.platform as 'darwin' | 'win32'
+        // A counted download is only trusted when the version service names the exact bytes.
+        // The shared downloader treats the digest as optional for shape-only callers; both
+        // product update paths must refuse a release that omits it.
+        const expectedSha256 = result.installerSha256?.[platform]
+        if (expectedSha256 === undefined) {
+          throw new Error(`the stable release publishes no installer digest for ${platform}; refusing to download it`)
+        }
         const cache = join(this.options.userData, 'next-updates'); privateDirectory(cache)
         if (this.directory) await rm(this.directory, { recursive: true, force: true })
         const directory = this.directory = await mkdtemp(join(cache, 'download-'))
@@ -181,7 +188,7 @@ export class NextUpdates {
         let lastProgress = 0
         const path = await downloadDesktopUpdate({ platform, version: result.latestVersion, channel: 'stable',
           destinationPath: join(directory, desktopUpdateFilename(platform, result.latestVersion, 'stable')),
-          request: this.options.artifactRequest, expectedSha256: result.installerSha256?.[platform],
+          request: this.options.artifactRequest, expectedSha256,
           signal: AbortSignal.any([signal, AbortSignal.timeout(60 * 60_000)]), onProgress: (received, total) => {
             if (Date.now() - lastProgress < 250 && received !== total) return
             lastProgress = Date.now(); this.set({ received, total })

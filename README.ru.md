@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Версия продукта <code>3.0.7</code> · среда выполнения DSH <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  Версия продукта <code>3.0.9</code> · среда выполнения DSH <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Скачайте в один клик — готово к работе.</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop объединяет локальный Web UI, службу 
 
 | Пункт | Значение |
 | --- | --- |
-| Версия продукта | `3.0.7` (`nonead-dsh-desktop` и `dsh-plugin-desktop-beta` синхронно) |
+| Версия продукта | `3.0.9` (`nonead-dsh-desktop` и `dsh-plugin-desktop-beta` синхронно) |
 | Рабочее пространство стабильного канала | `nonead-dsh-desktop` (корневые скрипты с суффиксом `:stable`) |
 | Рабочее пространство бета-канала | `dsh-plugin-desktop-beta` (корневые скрипты с суффиксом `:beta`) |
 | Среда выполнения DSH | `0.3.0-rc.4`, все зависимости `@deepseek-ai/dsh*` закреплены точно, среда выполнения хранится в репозитории (vendored) |

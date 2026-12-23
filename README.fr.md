@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>3.0.7</code> · Runtime DSH <code>0.3.0-rc.4</code> · Electron 44 · Licence MIT
+  Version du produit <code>3.0.9</code> · Runtime DSH <code>0.3.0-rc.4</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -80,7 +80,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `3.0.7` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `3.0.9` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
 | Runtime DSH | `0.3.0-rc.4`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |

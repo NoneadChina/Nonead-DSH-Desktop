@@ -13,6 +13,15 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 3.0.9 — 2026-12-23
+
+A maintenance and interface-cleanup release:
+
+- Desktop interface: the bottom-right “NodeJS diagnostics and Host CPU sampling” launcher is no longer shown, so it cannot cover content. The underlying diagnostics remain available.
+- First-run setup: the Bundled plugins page now says, “If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click”. The hint is localized into Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Brazilian Portuguese. During an upgrade that does not need changes to installed plugins, you can go straight to Skip.
+- Windows install and uninstall: single-file NSIS installers continue to be built for both x64 and ARM64 (stable), with app-icon.png as the installer and uninstaller logo. Fresh installs default to `C:\Program Files\Nonead DSH Desktop`; existing installs keep their directory. Both setup and uninstall actively close a running Nonead DSH Desktop first. If it cannot be closed, setup and uninstall each show a localized message in eight languages instead of a hard-coded Chinese dialog. The installer follows the Windows display language by default and only prompts for a choice when it cannot determine one.
+- Documentation and versions: both desktop workspaces move to 3.0.9, with synchronized README, changelog, documentation and user manual updates.
+
 ## 3.0.7 — 2026-12-22
 
 A release focused on first-run setup, remote control and the completion page:

@@ -17,7 +17,7 @@ export const onboardingDe: DesktopDictionary = {
   "Connections & automation": "Verbindungen und Automatisierung",
   "Some bundled plugins were not installed": "Einige mitgelieferte Plugins wurden nicht installiert",
   "Back": "Zurück",
-  "To install different plugins yourself from the plugin market, click": "Um selbst andere Plugins aus dem Plugin-Markt zu installieren, klicken Sie auf",
+  "If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click": "Wenn Sie benötigte Plugins selbst aus dem Plugin-Markt installieren können oder bei diesem Upgrade die installierten Plugins unverändert lassen möchten, klicken Sie",
   "Skip": "Überspringen",
   "You can adjust every setting later in Settings.": "Alle Einstellungen lassen sich später in den Einstellungen anpassen.",
   "Needs attention": "Prüfung erforderlich",

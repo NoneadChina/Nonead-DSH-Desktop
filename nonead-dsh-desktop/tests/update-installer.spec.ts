@@ -6,6 +6,10 @@ vi.mock('electron', () => ({ autoUpdater: { on: vi.fn() } }))
 const control = vi.hoisted(() => ({
   calls: [] as { script: string; env: NodeJS.ProcessEnv | undefined }[],
   launchFailure: undefined as (Error & { stderr?: string }) | undefined,
+  signature: {
+    InstallerStatus: 'Valid', InstallerSubject: 'CN=Nonead Test Publisher, O=Nonead',
+    InstalledStatus: 'Valid', InstalledSubject: 'CN=Nonead Test Publisher, O=Nonead',
+  } as Record<string, unknown>,
 }))
 vi.mock('node:child_process', () => ({
   execFile: vi.fn((_file: string, args: readonly string[], options: { env?: NodeJS.ProcessEnv }, callback: (error: Error | null, result?: { stdout: string; stderr: string }) => void) => {
@@ -14,15 +18,16 @@ vi.mock('node:child_process', () => ({
     control.calls.push({ script, env: options.env })
     if (!script.includes('Start-Process')) {
       // `prepare` reads the version resource; the callback shape is what promisify(execFile) awaits.
-      callback(null, { stdout: JSON.stringify({ ProductName: 'Nonead DSH Desktop', ProductVersion: '2.0.18-next.1' }), stderr: '' })
+      callback(null, { stdout: JSON.stringify({ VersionInfo: { ProductName: 'Nonead DSH Desktop', ProductVersion: '2.0.18-next.1' }, ...control.signature }), stderr: '' })
       return
     }
     callback(control.launchFailure ?? null, { stdout: '', stderr: control.launchFailure?.stderr ?? '' })
   }),
 }))
-import { NextUpdateInstaller, assertNextMacBundle, assertNextWindowsInstaller, nextInstallerArguments } from '../src/update-installer.ts'
+import { NextUpdateInstaller, assertNextMacBundle, assertNextWindowsInstaller, assertNextWindowsSignature, nextInstallerArguments } from '../src/update-installer.ts'
 
-beforeEach(() => { vi.clearAllMocks(); control.calls.length = 0; control.launchFailure = undefined })
+beforeEach(() => { vi.clearAllMocks(); control.calls.length = 0; control.launchFailure = undefined
+  Object.assign(control.signature, { InstallerStatus: 'Valid', InstallerSubject: 'CN=Nonead Test Publisher, O=Nonead', InstalledStatus: 'Valid', InstalledSubject: 'CN=Nonead Test Publisher, O=Nonead' }) })
 
 const VERSION = '2.0.18-next.1'
 const INSTALLER = 'C:/cache/download-1/Nonead-DSH-Desktop-Setup.exe'
@@ -87,6 +92,16 @@ it('starts the Windows installer through the shell without forcing elevation', a
   // into the PowerShell program itself.
   expect(launch!.env?.DSH_UPDATE_INSTALLER).toBe(INSTALLER)
   expect(launch!.env?.DSH_UPDATE_ARGS).toBe('--updated')
+})
+it('requires the downloaded installer and installed application to share a trusted Authenticode publisher', async () => {
+  const installer = new NextUpdateInstaller({ platform: 'win32', executable: 'C:/app/Nonead DSH Desktop.exe', log: vi.fn() })
+  await expect(installer.prepare(INSTALLER, VERSION, 'C:/cache/download-1', new AbortController().signal)).resolves.toBeUndefined()
+  const command = control.calls.at(-1)
+  expect(command?.script).toContain('Get-AuthenticodeSignature')
+  expect(command?.env?.DSH_INSTALLED_EXE).toBe('C:/app/Nonead DSH Desktop.exe')
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Publisher', InstalledStatus: 'Valid', InstalledSubject: 'CN=Other' })).toThrow('does not match')
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'Valid', InstalledSubject: 'CN=Publisher' })).toThrow('downloaded installer')
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Other', InstalledStatus: 'NotSigned', InstalledSubject: 'CN=Other' })).toThrow('installed application')
 })
 
 it('starts the Windows installer once when the shutdown handoff launches it again', async () => {

@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>3.0.7</code> · DSH ランタイム <code>0.3.0-rc.4</code> · Electron 44 · MIT License
+  製品バージョン <code>3.0.9</code> · DSH ランタイム <code>0.3.0-rc.4</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `3.0.7`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `3.0.9`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
 | DSH ランタイム | `0.3.0-rc.4`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |

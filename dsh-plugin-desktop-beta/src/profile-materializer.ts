@@ -30,6 +30,8 @@ export interface ProfileMaterializerOptions {
   readonly updateLockfile?: boolean
   /** Injectable only for headless tests; production scrubs the parent environment. */
   readonly scrubParent?: () => NodeJS.ProcessEnv
+  /** Injectable only for platform-neutral termination tests; production kills the whole tree. */
+  readonly terminateTree?: (child: ChildProcess, force?: boolean) => void
   /** Injectable only for headless tests; production uses node:child_process.spawn. */
   readonly spawn?: ProfileMaterializerSpawn
 }
@@ -179,6 +181,15 @@ function assertPositiveFinite(label: string, value: number): void {
 
 function killProcessTree(child: ChildProcess, force = false): void {
   const signal: NodeJS.Signals = force ? 'SIGKILL' : 'SIGTERM'
+  if (process.platform === 'win32' && child.pid !== undefined) {
+    // Node's child.kill() on Windows terminates only the root Electron process; pnpm and install
+    // scripts continue as orphaned processes. taskkill /T /F owns the complete Windows tree.
+    try {
+      const killer = childSpawn('taskkill.exe', ['/pid', String(child.pid), '/t', '/f'], { windowsHide: true, stdio: 'ignore' })
+      killer.once('error', () => { try { child.kill(signal) } catch { /* It already exited. */ } })
+      return
+    } catch { /* Fall through to the direct child kill. */ }
+  }
   try {
     if (process.platform !== 'win32' && child.pid !== undefined) {
       process.kill(-child.pid, signal)
@@ -253,6 +264,7 @@ export async function materializeProfile(
     npm_config_disturl: ELECTRON_HEADERS_URL,
   }
   const spawn = options.spawn ?? childSpawn
+  const terminateTree = options.terminateTree ?? killProcessTree
   const child = spawn(options.appExecutable, argv.slice(1), {
     cwd: options.profileDir,
     env: environment,
@@ -262,7 +274,7 @@ export async function materializeProfile(
     windowsHide: true,
   })
   if (child.stdout === null || child.stderr === null) {
-    killProcessTree(child)
+    terminateTree(child)
     throw new ProfileMaterializationError('profile materializer subprocess did not expose piped output')
   }
   const stdout = child.stdout
@@ -281,8 +293,8 @@ export async function materializeProfile(
     const terminate = (cause: Error): void => {
       if (failure !== undefined) return
       failure = cause
-      killProcessTree(child)
-      terminationTimer = setTimeout(() => { killProcessTree(child, true) }, TERMINATION_GRACE_MS)
+      terminateTree(child)
+      terminationTimer = setTimeout(() => { terminateTree(child, true) }, TERMINATION_GRACE_MS)
       terminationTimer.unref()
     }
     const acceptStdout = (chunk: Buffer | string): void => {

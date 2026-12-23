@@ -1,0 +1,32 @@
+{
+  "schema": "nonead-dsh-desktop/plugin-integrity/v1",
+  "archives": {
+    "billion-context-0.1.219.tgz": "sha512-Ax/9CVu3ktR2Iva+lmquFxu2XBHM1oQhAwRkG8c/au/fSRv13+VGo8vruOVnZB+Jzyk/EySP502XcE8PFm394Q==",
+    "dsh-better-sidebar-0.35.1.tgz": "sha512-rpAIr0m0sAMsH4ZnxDM8qoHbOmzc4DbpjGxr6kk497eyZsVmhH8hsn4kSUT8L96fTJ45aeHHZ8peWeTDFSJPXw==",
+    "dsh-client-auto-continue-0.24.1.tgz": "sha512-5hLa+NkatO8Uf19sRxWXj8Aav9kn5SwzXeHwmGjN1ayMNZniaZZJv5ge0AxOXeg/DckTBRpNHOGvyP4H+SovAw==",
+    "dsh-config-manager-0.17.0.tgz": "sha512-k4rtn4hFJUXKN6TxOIhGZ7yZIHUqyLzK+2FXpTVA9++9OWmAuHvehs5H5raz1KRLzvoKHoJ6Cs77cPVUJfqkOA==",
+    "dsh-context-0.99.0.tgz": "sha512-ktP2UOdIUiAag5juzYxt236ZsH/NQGjKtL4OpWhTQIBuzPQ0Cfm8+BCHgvaYj/f4zbNYMzQh9AjlnRacw5/uEA==",
+    "dsh-cost-meter-1.9.120.tgz": "sha512-ZdJ6s+v2r7xOrmOZtI0rv4ceXQgg4zPciocm8+Q3KADz0FI5epgu1rczQBEQUv0NQtNVKYLMPp3Q6F0t3JbG/g==",
+    "dsh-excel-chat-0.47.0.tgz": "sha512-B7dFW9LGx/o7/Sbelz/9aY2wciKeAjZ9UbeGFyRg7yxfUPiYqcIXyNCIkZILERjZJ1E28FFS86TqXYCTLED21w==",
+    "dsh-ffmpeg-0.7.24.tgz": "sha512-d64GE8l7kZA1bRp1KwdYB1ixk9uGtWIg5iT5ygKhL/lAP5vdiLR3JdxpBI84Cl0PmFMWFxAvN/2NnzyoKFxM2A==",
+    "dsh-find-plugins-0.3.1.tgz": "sha512-Foy4YQsybWQUiPz/AfbJrJLeuBwGxAfUzZCdIcnOUBZunOifSPfiqdsa6fK4NMf+pb4DTv0g1AClGG7caQsrEA==",
+    "dsh-genui-0.3.6.tgz": "sha512-q0cRfJMoVVnjvJekmCjUIhItY6y0+uY6J7kPFU3IqFr+yFpOWjOQHRtA8hvywnQgTDI6seO6MbIkwT9e6ooxFQ==",
+    "dsh-github-skills-0.2.1.tgz": "sha512-RrR+p1q1+3CPtVwvbYPQpD5O7V2+AdM7nhr9xDNk1Fy9YpS43zgccwXNDq2aEppzaNimiuPWlkOXYBC01dPoAQ==",
+    "dsh-hyperframes-0.15.0.tgz": "sha512-FqCkYAGJ8Jmt5basKK2xi6Dj5ei7ZZby5rLMD5WT0peNfQMbYWR1cZbLJfmWuhjyNyTHJwE03W5ig0YUWg0kqw==",
+    "dsh-mcp-connector-0.2.132.tgz": "sha512-RbCbJT9GX37OzvfYqmGDktj0qgqefCbau2IiDsc7O3FNnjxskPVFPxCgTEzntm6xtBthx63tFFimsqdq/gpyLQ==",
+    "dsh-nonead-prompt-rewind-0.6.10.tgz": "sha512-fFEoIEbG74on8mQQ4RNNYmwoh1kfEPAfBOTPPXs7FEs7n7SZ+oaBruII59ng+GSmVHBJoFY3xzxMe8grwATWGw==",
+    "dsh-nonead-ursim-0.3.24.tgz": "sha512-kNNGcNF/RMGKyJz+uJECTc1ChXjJ7SvJq2fJ4q38FYw6VwMUB1DXPt58BjXqdmntj9+STC6f/xf++XKpAo2viw==",
+    "dsh-ppt-master-6.1.0.tgz": "sha512-YGXkX9iXpuYHbu+SafT8eqqtSAUUWqNJj3qd+vgvXdRlSAIcUPpCMrjF28jzhzbsrK/AcDLiNmpvlzogdfol0g==",
+    "dsh-prime-memory-0.36.6.tgz": "sha512-dhcYKANDSf1SzJFv6+kDN/kjMV/GHYqX9VIaNecNqNVQsE+tp8+bILBP86sFH/qAkWgsokEQ1qfYAkyARgXcfQ==",
+    "dsh-remotion-0.14.0.tgz": "sha512-62g9BlzvKLHVZUQuyPTk99lfAhWuFkaOgbAsnjVd9WlgvKkjr1gYQGgt8z90CqeIVsS6BEPxmvqSFwRdSrs2NA==",
+    "dsh-skill-harbor-0.9.101.tgz": "sha512-U6NClIbHNLMuwxeUbIN2OSNrO+9xBUELUK6e1g+ugfnAUtCgYIb54nc0IB0rItm/VjF+8gxME8Oyc4aRqK5POw==",
+    "linxin666-dsh-client-ui-git-graph-0.4.14.tgz": "sha512-x75rWmqFwH1WjAKHJ7EyNI9u/N0FVobhzuJ6aBM5paCDet7+kEDyo79RcwH6cZn1LNqG2oqC88fXQ6l1tx7QVA==",
+    "linxin666-dsh-client-ui-task-board-0.4.33.tgz": "sha512-oabHcN8NFFhpmzkzqGVacbVg/oF7V8ondoNBKpOcYCOQQt9ly0rEa/JNdOx3fpTC4lkg+2fuzK2Q5VLVlAT03g==",
+    "memef1f1y-dsh-plugin-tts-0.13.0.tgz": "sha512-p7bcnON+mvDCBw49zOhzhhHVwZPRxFz+Z3w76TMgNaW3q6RK0cjjYKQCl/igUCDhZRlA0wZkkxEgw25VxEzv8Q==",
+    "michengai-dsh-agency-agents-1.6.1.tgz": "sha512-UOy61Bmi8PGtgxBj82VWPhcwY7MX20Kc0XG9IYixz6ttlbQSlU8azne2C0DoebPMM+mKXEOePGgR8FXqiKsjOA==",
+    "michengai-dsh-archive-manager-1.10.3.tgz": "sha512-HVsp2Yp9/fapGgKFfQUD6QttCGNc3vQNnswUBBG4MoPJEfSDj197bGXsLoQsfdLz5NN1WHSFnrFqQNuSYIfJOA==",
+    "michengai-dsh-code-review-1.0.23.tgz": "sha512-NRExmNgBxPsEC8Y2YykQkxOLt0dCbzAOXhJH8MvAfhQ8fg1w6RBWOGL1+tNxtrrI0gn3x1sr8refeWDmgY8cDg==",
+    "tt-a1i-archify-dsh-1.2.0.tgz": "sha512-zsS5PQjyx89OVMO/m9PexrmW/0sUxxscG16OrSpDYJ3prfWTYDc+NXj1cGqPn9JTK/LHaEmzIjWRFLpxuwT+ew==",
+    "wenaixi-dsh-superpower-8.1.10.tgz": "sha512-YBRqocBhCxBgVutZNbn/SU/pE1uKt0xvIGf5qmqE2lCF9AHk0ftd4PF5f7hGnhZnkuML2u0bBu3jrfjrYWhITA=="
+  }
+}

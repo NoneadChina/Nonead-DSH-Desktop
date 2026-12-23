@@ -13,6 +13,15 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) e no log de commits.
 
+## 3.0.9 — 2026-12-23
+
+Versão de manutenção e limpeza da interface:
+
+- Interface para desktop: o botão “Diagnóstico do NodeJS e amostragem de CPU do Host” no canto inferior direito não é mais exibido, evitando que cubra o conteúdo. Os recursos de diagnóstico subjacentes continuam disponíveis.
+- Configuração inicial: a página “Plugins incluídos” agora informa: “Se você mesmo puder instalar os plugins necessários do mercado, ou se esta atualização não exigir alterações nos plugins já instalados, clique em”. O aviso está traduzido para chinês simplificado, inglês, japonês, espanhol, francês, alemão, russo e português do Brasil. Em uma atualização que não precise alterar os plugins instalados, você pode clicar diretamente em “Pular”.
+- Instalação e desinstalação no Windows: continuam sendo fornecidos instaladores NSIS de arquivo único para x64 e ARM64 (stable), com app-icon.png como logotipo do instalador e do desinstalador. Instalações novas usam `C:\Program Files\Nonead DSH Desktop` por padrão; instalações existentes mantêm a própria pasta. Tanto o instalador quanto o desinstalador fecham primeiro qualquer Nonead DSH Desktop em execução. Se não for possível fechá-lo, exibem uma mensagem localizada em oito idiomas em vez de uma caixa de diálogo fixa em chinês. O instalador segue o idioma de exibição do Windows por padrão e só pede uma escolha quando não consegue identificá-lo.
+- Documentação e versões: os dois workspaces para desktop passam para 3.0.9, com README, registro de alterações, documentação e manual do usuário sincronizados.
+
 ## 3.0.7 — 2026-12-22
 
 Uma versão dedicada à configuração inicial, ao controle remoto e à tela de conclusão:

@@ -364,11 +364,17 @@ export async function deleteDesktopProfile(
     if (!stagedInfo.isDirectory() || isLinkedPath(staging)) {
       throw new Error(`${BIN_NAME}: profile deletion staging entry is unsafe`)
     }
-    rmSync(staging, { recursive: true, force: false })
   } catch (cause) {
-    // A failed cleanup or final removal leaves the user's profile recoverable.
+    // Everything before the recursive removal is reversible: nothing has been deleted yet.
     try { renameSync(staging, target) } catch { /* preserve the original failure */ }
     throw cause
+  }
+  try {
+    rmSync(staging, { recursive: true, force: false })
+  } catch (cause) {
+    // Recursive removal is the commit point. Once it has started some entries may already be
+    // gone, so renaming the remainder back would present a half-deleted Profile as usable.
+    throw new Error(`${BIN_NAME}: profile ${JSON.stringify(name)} was detached but its remaining files could not all be deleted at ${staging}`, { cause })
   }
 }
 

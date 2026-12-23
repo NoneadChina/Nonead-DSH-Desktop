@@ -18,6 +18,12 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { PINNED } from './plugin-pins.mjs'
+import {
+  parsePluginIntegrityLock,
+  pluginIntegrity,
+  renderPluginIntegrityLock,
+  verifyPluginIntegrity,
+} from './plugin-integrity.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const pluginDir = join(root, 'plugin')
@@ -60,6 +66,15 @@ function archivedIdentity(file) {
   return { name: decoded.name, version: decoded.version }
 }
 
+/** Corrupt target archives are treated as missing so the verified download can replace them. */
+function readableIdentity(file) {
+  try {
+    return archivedIdentity(file)
+  } catch {
+    return undefined
+  }
+}
+
 async function packageMeta(name) {
   const pinned = PINNED[name]
   const path = name.replace('/', '%2F')
@@ -76,6 +91,25 @@ async function packageMeta(name) {
 }
 
 const manifest = JSON.parse(readFileSync(join(pluginDir, 'manifest.json'), 'utf8'))
+const lockPath = join(pluginDir, 'integrity.json')
+let pinnedArchives
+try {
+  pinnedArchives = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8')).archives
+} catch (error) {
+  if (error?.code !== 'ENOENT') throw error
+  pinnedArchives = {}
+}
+/** Whether the bytes currently on disk match the digest committed for review. */
+function matchesLock(file) {
+  const pinned = pinnedArchives[file]
+  if (pinned === undefined) return false
+  try {
+    verifyPluginIntegrity(readFileSync(join(pluginDir, file)), pinned)
+    return true
+  } catch {
+    return false
+  }
+}
 const report = []
 
 for (const plugin of manifest.plugins) {
@@ -84,8 +118,8 @@ for (const plugin of manifest.plugins) {
     const pinned = PINNED[plugin.name]
     if (pinned !== undefined) {
       const pinnedFile = archiveName(plugin.name, pinned)
-      const existingPinned = existsSync(join(pluginDir, pinnedFile)) ? archivedIdentity(pinnedFile) : undefined
-      if (existingPinned && existingPinned.name === plugin.name && existingPinned.version === pinned) {
+      const existingPinned = existsSync(join(pluginDir, pinnedFile)) ? readableIdentity(pinnedFile) : undefined
+      if (existingPinned && existingPinned.name === plugin.name && existingPinned.version === pinned && matchesLock(pinnedFile)) {
         entry.to = pinned
         entry.action = 'pinned'
         report.push(entry)
@@ -97,8 +131,9 @@ for (const plugin of manifest.plugins) {
     entry.to = meta.version
     const targetFile = archiveName(meta.name ?? plugin.name, meta.version)
     const targetPath = join(pluginDir, targetFile)
-    const existing = existsSync(targetPath) ? archivedIdentity(targetFile) : undefined
-    if (existing && existing.name === plugin.name && existing.version === meta.version) {
+    const existing = existsSync(targetPath) ? readableIdentity(targetFile) : undefined
+    const existingBytesMatch = existing && matchesLock(targetFile)
+    if (existing && existing.name === plugin.name && existing.version === meta.version && existingBytesMatch) {
       entry.action = 'present'
       report.push(entry)
       continue
@@ -107,14 +142,22 @@ for (const plugin of manifest.plugins) {
     if (typeof url !== 'string') throw new Error('latest has no dist.tarball')
     const response = await fetch(url, { signal: AbortSignal.timeout(300_000) })
     if (!response.ok) throw new Error(`tarball HTTP ${response.status}`)
+    const bytes = Buffer.from(await response.arrayBuffer())
+    // Verify before writing anything into plugin/, so a mismatched or unsigned download cannot
+    // leave a candidate archive behind for the manifest builder to pick up.
+    verifyPluginIntegrity(bytes, meta.dist?.integrity)
     const temporary = `${targetPath}.download`
-    writeFileSync(temporary, Buffer.from(await response.arrayBuffer()))
+    writeFileSync(temporary, bytes)
     const identity = archivedIdentity(`${targetFile}.download`)
     if (!identity || identity.name !== plugin.name || identity.version !== meta.version) {
       unlinkSync(temporary)
       throw new Error(`downloaded archive identity mismatch (${JSON.stringify(identity)})`)
     }
+    // The downloaded bytes already matched registry SRI. Replacing a same-name corrupt archive
+    // is intentional: without removing it first, rename cannot repair the on-disk copy.
+    if (existsSync(targetPath)) unlinkSync(targetPath)
     renameSync(temporary, targetPath)
+    pinnedArchives[targetFile] = pluginIntegrity(bytes)
     const unreadable = []
     for (const file of readdirSync(pluginDir).filter(name => ARCHIVE.test(name) && name !== targetFile)) {
       let other
@@ -126,9 +169,13 @@ for (const plugin of manifest.plugins) {
         unreadable.push(`${file} (${cause instanceof Error ? cause.message : String(cause)})`)
         continue
       }
-      if (other && other.name === plugin.name) unlinkSync(join(pluginDir, file))
+      if (other && other.name === plugin.name) {
+        unlinkSync(join(pluginDir, file))
+        delete pinnedArchives[file]
+      }
     }
     entry.action = entry.from === meta.version ? 'refreshed' : 'updated'
+    if (existing && !existingBytesMatch) entry.note = '磁盘归档与审核摘要不符，已从 npm 按 SRI 重新下载'
     if (unreadable.length > 0) {
       entry.note = `${unreadable.length} 个同目录归档无法识别身份，未删除：${unreadable.join('; ')}`
       console.warn(`警告：${plugin.name} ${entry.note}`)
@@ -140,6 +187,11 @@ for (const plugin of manifest.plugins) {
     report.push(entry)
   }
 }
+
+const renderedLock = renderPluginIntegrityLock(pinnedArchives)
+const lockTemporary = `${lockPath}.tmp`
+writeFileSync(lockTemporary, renderedLock)
+renameSync(lockTemporary, lockPath)
 
 const width = Math.max(...report.map(row => row.name.length))
 for (const row of report) {

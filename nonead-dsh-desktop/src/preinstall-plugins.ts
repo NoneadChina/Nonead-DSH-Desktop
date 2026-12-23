@@ -6,8 +6,10 @@
  * uses, so pnpm mutation and bundle reconciliation stay in one place and the Market's
  * "installed" tab sees a normal Profile dependency it can disable or remove.
  */
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
+import reviewedArchives from '../../plugin/integrity.json' with { type: 'json' }
 import { runPluginCommand } from '@deepseek-ai/dsh-plugin-manager/operations'
 import { bundledPnpmEntry } from './extensions.ts'
 import { NEXT_PACKAGE } from './profiles.ts'
@@ -26,16 +28,23 @@ export interface BundledPlugin {
   readonly author?: string
   /** The package's own English description, shown alongside the localized one. */
   readonly descriptionEn?: string
+  /** Reviewed SHA-512 SRI of the archive bytes; required by manifest schema v5. */
+  readonly integrity?: string
 }
 
 /**
  * Manifest schemas this reader understands. v3 predates `category`/`author`/`descriptionEn`;
- * v4 adds them but keeps every v3 field, so both are readable and the new fields stay optional.
+ * v4 adds them; v5 adds the reviewed archive digest. Older manifests remain readable so a
+ * wizard can still describe an existing bundle, while installation always requires v5 digests.
  */
 const SUPPORTED_SCHEMAS = new Set([
   'nonead-dsh-desktop/plugin-bundle/v3',
   'nonead-dsh-desktop/plugin-bundle/v4',
+  'nonead-dsh-desktop/plugin-bundle/v5',
 ])
+const REQUIRE_INTEGRITY_SCHEMA = 'nonead-dsh-desktop/plugin-bundle/v5'
+const SHA512_SRI = /^sha512-[A-Za-z0-9+/]{86}==$/u
+const ARCHIVE_NAME = /^[A-Za-z0-9@._+-]+\.(?:tgz|tar\.gz)$/u
 
 export interface BundledPluginManifest {
   readonly count: number
@@ -69,6 +78,7 @@ function isBundledPlugin(value: unknown): value is BundledPlugin {
     && isOptionalText(record.category)
     && isOptionalText(record.author)
     && isOptionalText(record.descriptionEn)
+    && isOptionalText(record.integrity)
 }
 
 /**
@@ -90,7 +100,8 @@ export function readBundledPlugins(file: string): BundledPluginManifest {
     }
     const plugins = record.plugins
     if (!Array.isArray(plugins)) return { count: 0, plugins: [], issue: 'manifest has no plugins array' }
-    const valid = plugins.filter(isBundledPlugin)
+    const valid = plugins.filter(plugin => isBundledPlugin(plugin)
+      && (schema !== REQUIRE_INTEGRITY_SCHEMA || (typeof plugin.integrity === 'string' && SHA512_SRI.test(plugin.integrity))))
     const malformed = plugins.length - valid.length
     return {
       count: valid.length,
@@ -112,6 +123,35 @@ export function bundledPluginSpecs(pluginDir: string, manifest: BundledPluginMan
     name: plugin.name,
     spec: `file:${join(pluginDir, plugin.file)}`,
   }))
+}
+
+/**
+ * Verify a bundled archive against the digest recorded in the shipped application manifest.
+ * Runs before pnpm sees the archive, so a locally modified tarball cannot be installed merely
+ * because its file name and embedded package identity still look right.
+ * @param pluginDir - Directory holding the bundled archives.
+ * @param plugin - Manifest entry naming the archive and its pinned SHA-512 SRI.
+ */
+export function verifyBundledPluginArchive(pluginDir: string, plugin: BundledPlugin): void {
+  if (!ARCHIVE_NAME.test(plugin.file)) throw new Error(`unsafe bundled archive name: ${plugin.file}`)
+  if (typeof plugin.integrity !== 'string' || !SHA512_SRI.test(plugin.integrity)) {
+    throw new Error(`bundled archive has no pinned sha512 integrity: ${plugin.file}`)
+  }
+  const reviewed = reviewedArchives.archives[plugin.file as keyof typeof reviewedArchives.archives]
+  if (reviewed !== plugin.integrity) {
+    throw new Error(`bundled archive integrity differs from the reviewed lock: ${plugin.file}`)
+  }
+  let bytes: Buffer
+  try {
+    bytes = readFileSync(join(pluginDir, plugin.file))
+  } catch (error) {
+    throw new Error(`cannot read bundled archive ${plugin.file}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  const expected = Buffer.from(plugin.integrity.slice('sha512-'.length), 'base64')
+  const actual = createHash('sha512').update(bytes).digest()
+  if (expected.byteLength !== actual.byteLength || !timingSafeEqual(expected, actual)) {
+    throw new Error(`bundled archive does not match pinned sha512 integrity: ${plugin.file}`)
+  }
 }
 
 /** Structured counts behind the setup wizard's progress bar. */
@@ -235,6 +275,9 @@ export async function installBundledPlugins(options: InstallBundledPluginsOption
     options.signal?.throwIfAborted()
     options.onProgress?.(`installing ${entry.name}`, { done: index, total: entries.length, current: entry.name })
     try {
+      const plugin = options.manifest.plugins[index]
+      if (plugin === undefined) throw new Error(`manifest entry missing for ${entry.name}`)
+      verifyBundledPluginArchive(options.pluginDir, plugin)
       const single = await addPlugins(options, [entry.spec])
       if (profileDependencies(options.profileDir).has(entry.name)) {
         installed.push(entry.name)

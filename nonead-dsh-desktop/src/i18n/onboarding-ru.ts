@@ -17,7 +17,7 @@ export const onboardingRu: DesktopDictionary = {
   "Connections & automation": "Интеграции и автоматизация",
   "Some bundled plugins were not installed": "Некоторые встроенные плагины не установлены",
   "Back": "Назад",
-  "To install different plugins yourself from the plugin market, click": "Чтобы установить другие плагины из магазина самостоятельно, нажмите",
+  "If you can install the plugins you need from the Plugin Market yourself, or this upgrade does not require changing installed plugins, click": "Если вы можете сами установить нужные плагины в магазине или это обновление не требует изменений уже установленных плагинов, нажмите",
   "Skip": "Пропустить",
   "You can adjust every setting later in Settings.": "Все настройки можно изменить позже в разделе «Настройки».",
   "Needs attention": "Требует внимания",

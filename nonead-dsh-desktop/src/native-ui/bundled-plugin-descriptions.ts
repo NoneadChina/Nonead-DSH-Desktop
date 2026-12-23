@@ -273,7 +273,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     de: 'Skill-Hafen: Ein zentrales Skill-Management-Panel, das Skills lokaler Agenten findet, verdeckte Skills kennzeichnet, ein Audit-Protokoll führt, Installation per hineingezogenem Link ermöglicht und Skills im integrierten Marktplatz vorab anzeigt, installiert, aktualisiert oder deinstalliert.',
     ru: 'Порт навыков: единая панель управления навыками, которая находит навыки локальных агентов, помечает перекрытые, ведёт журнал аудита, устанавливает по перетащенной ссылке, а также позволяет просматривать, устанавливать, обновлять и удалять навыки из встроенного маркета.',
     pt: 'Porto de habilidades: um painel completo de gestão de habilidades que descobre as habilidades dos agentes locais, sinaliza as encobertas, mantém uma trilha de auditoria, instala a partir de links arrastados e permite visualizar, instalar, atualizar ou desinstalar habilidades do mercado integrado.',
-    ko: '스킬 하버: 로컬 에이전트의 스킬을 한곳에서 찾아 가려진 스킬을 표시하고 감사 기록을 남기는 올인원 스킬 관리 패널입니다. 링크를 끌어다 놓아 설치할 수 있으며, 내장 마켓에서 미리보기·설치·업데이트·삭제까지 지원합니다.',
   },
 }
 

@@ -35,6 +35,34 @@ export function assertNextWindowsInstaller(info: { ProductName?: unknown; Produc
   }
 }
 
+/** Authenticode evidence collected for the downloaded installer and the running application. */
+export interface WindowsSignatureEvidence {
+  InstallerStatus?: unknown
+  InstallerSubject?: unknown
+  InstalledStatus?: unknown
+  InstalledSubject?: unknown
+}
+
+/**
+ * Require the downloaded installer to carry the same trusted Authenticode publisher as the
+ * installed application. Matching the subject (not a leaf thumbprint) keeps certificate renewal
+ * working; comparing against the installed executable avoids shipping a separate publisher
+ * allowlist in source.
+ */
+export function assertNextWindowsSignature(evidence: WindowsSignatureEvidence): void {
+  const usable = (status: unknown, subject: unknown): subject is string =>
+    status === 'Valid' && typeof subject === 'string' && subject.trim().length > 0
+  if (!usable(evidence.InstalledStatus, evidence.InstalledSubject)) {
+    throw new Error('The installed application does not have a trusted Authenticode signature')
+  }
+  if (!usable(evidence.InstallerStatus, evidence.InstallerSubject)) {
+    throw new Error('The downloaded installer does not have a trusted Authenticode signature')
+  }
+  if (evidence.InstallerSubject.trim().toUpperCase() !== evidence.InstalledSubject.trim().toUpperCase()) {
+    throw new Error('The installer Authenticode publisher does not match the installed application')
+  }
+}
+
 /**
  * Arguments for the downloaded installer.
  *
@@ -60,11 +88,13 @@ export class NextUpdateInstaller {
   async prepare(path: string, version: string, directory: string, signal: AbortSignal): Promise<void> {
     this.prepared = undefined; this.nativeReady = false; this.launchTask = undefined
     if (this.options.platform === 'win32') {
-      const script = '$ErrorActionPreference="Stop"; (Get-Item -LiteralPath $env:DSH_UPDATE_INSTALLER).VersionInfo | Select-Object ProductName,ProductVersion | ConvertTo-Json -Compress'
+      const script = '$ErrorActionPreference="Stop"; $i=Get-AuthenticodeSignature -LiteralPath $env:DSH_UPDATE_INSTALLER; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; [pscustomobject]@{ VersionInfo=((Get-Item -LiteralPath $env:DSH_UPDATE_INSTALLER).VersionInfo | Select-Object ProductName,ProductVersion); InstallerStatus=[string]$i.Status; InstallerSubject=[string]$i.SignerCertificate.Subject; InstalledStatus=[string]$a.Status; InstalledSubject=[string]$a.SignerCertificate.Subject } | ConvertTo-Json -Compress -Depth 4'
       const info = await execute(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe'),
         ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')],
-        { signal, timeout: 30_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: path }, maxBuffer: 16_384 })
-      assertNextWindowsInstaller(JSON.parse(info.stdout.replace(/^\uFEFF/, '')), version)
+        { signal, timeout: 30_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: path, DSH_INSTALLED_EXE: this.options.executable }, maxBuffer: 16_384 })
+      const evidence = JSON.parse(info.stdout.replace(/^\uFEFF/, '')) as WindowsSignatureEvidence & { VersionInfo?: { ProductName?: unknown; ProductVersion?: unknown } }
+      assertNextWindowsInstaller(evidence.VersionInfo ?? {}, version)
+      assertNextWindowsSignature(evidence)
       this.prepared = { path, version }; return
     }
     if (this.options.platform !== 'darwin') throw new Error('Unsupported update platform')

@@ -155,8 +155,16 @@ export function appRequestHeaders(
   return headers
 }
 
+// The upstream inspector launcher is a floating bug button pinned to the bottom-right corner.
+// Desktop keeps Node's inspector available in diagnostics, but the always-visible launcher covers
+// desktop content and looks like part of the shell. Its hashed CSS-module class always ends in
+// `_launcher`; pair that with the menu trigger so the rule follows upstream rebuilds.
+const DESKTOP_CHROME_STYLE = `<style id="nonead-dsh-desktop-chrome-style">
+button[aria-haspopup="menu"][class$="_launcher"] { display: none !important; }
+</style>`
+
 /** Markers injected into the application index, in the order the renderer must see them. */
-const INDEX_MARKERS = LOADING_STYLE + BOOT_ERROR_SCRIPT + APP_BOOT_SCRIPT
+const INDEX_MARKERS = LOADING_STYLE + DESKTOP_CHROME_STYLE + BOOT_ERROR_SCRIPT + APP_BOOT_SCRIPT
 
 /**
  * Insert the boot markers where the document can actually see them. The previous version replaced

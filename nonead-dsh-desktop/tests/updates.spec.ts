@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -15,8 +16,9 @@ afterEach(async () => { for (const owner of owners.splice(0)) await owner.dispos
 async function fixture(overrides: Partial<NextUpdateOptions> = {}) {
   const home = await mkdtemp(join(tmpdir(), 'next-updates-test-')); roots.push(home)
   const artifact = Buffer.alloc(1024); artifact.write('koly', 512)
+  const digest = createHash('sha256').update(artifact).digest('hex')
   const request = vi.fn<UpdateRequest>(async url => url.includes('/version')
-    ? Response.json({ version: '2.1.4', channel: 'stable' }) : new Response(artifact, { headers: { 'content-length': '1024' } }))
+    ? Response.json({ version: '2.1.4', channel: 'stable', sha256: { windows: digest, mac: digest } }) : new Response(artifact, { headers: { 'content-length': '1024' } }))
   const artifactRequest = vi.fn<UpdateArtifactRequest>(async (url, init) => ({ response: await request(url, init), finalUrl: url }))
   const options: NextUpdateOptions = { userData: home, version: '2.1.3', platform: 'darwin', packaged: true,
     request, artifactRequest, prepare: vi.fn(async path => { expect(await readFile(path)).toEqual(artifact) }), install: vi.fn(async () => {}),
@@ -59,6 +61,14 @@ it('allows checks in development, but never downloads or replaces the developmen
   await updates.check(); await updates.download()
   expect(updates.snapshot()).toMatchObject({ installable: false, error: 'development' })
   expect(request).toHaveBeenCalledOnce(); expect(options.prepare).not.toHaveBeenCalled()
+})
+it('refuses to download a stable release that publishes no installer digest', async () => {
+  const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable' }))
+  const { updates, options, artifactRequest } = await fixture({ request })
+  await updates.download()
+  expect(updates.snapshot()).toMatchObject({ phase: 'error', error: 'download' })
+  expect(artifactRequest).not.toHaveBeenCalled()
+  expect(options.prepare).not.toHaveBeenCalled()
 })
 it('rechecks the selected version before downloading, and preserves preparation failures for retry', async () => {
   const { updates, options } = await fixture({ prepare: async () => { throw new Error('Signature mismatch') } })
@@ -125,7 +135,8 @@ it('shows progress and an actionable downloaded state in both languages', () => 
 it('downloads a Next installer through the injected artifact transport', async () => {
   const cdn = 'https://cdn-lfs-cn-1.modelscope.cn/prod/lfs-objects/next.dmg'
   const artifact = Buffer.alloc(1024); artifact.write('koly', 512)
-  const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable' }))
+  const digest = createHash('sha256').update(artifact).digest('hex')
+  const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable', sha256: { mac: digest } }))
   const artifactRequest = vi.fn<UpdateArtifactRequest>(async () => ({ response: new Response(artifact), finalUrl: cdn }))
   const { updates, options } = await fixture({ request, artifactRequest })
   await updates.download()
@@ -149,7 +160,9 @@ it('publishes release notes with the offered release and drops them with the nex
 it('keeps the offered release notes after the update downloads', async () => {
   const notes = '本次更新修复了若干稳定性问题。'
   const notesUrl = 'https://www.nonead.com/software/ndsh-desktop/releases/2.1.4'
-  const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable', notes, notesUrl }))
+  const artifact = Buffer.alloc(1024); artifact.write('koly', 512)
+  const digest = createHash('sha256').update(artifact).digest('hex')
+  const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable', notes, notesUrl, sha256: { mac: digest } }))
   const { updates } = await fixture({ request })
   await updates.check()
   await updates.download()
