@@ -14,22 +14,19 @@ const nodes = (value: unknown): Node[] => Array.isArray(value) ? value.flatMap(n
   : value && typeof value === 'object' && 'type' in value && 'props' in value
     ? [value as Node, ...nodes((value as Node).props.children)] : []
 const component = (tree: Node, name: string): Node | undefined => nodes(tree).find(node => typeof node.type === 'function' && node.type.name === name)
-const render = (node: Node): Node => (node.type as (props: Node['props']) => Node)(node.props)
-  /** 0.2.2-alpha.2 起的 EnableSwitch 渲染成 span，真正的开关是内部带 onChange 的节点。 */
-  const switchOf = (node: Node): Node => nodes(render(node)).find(child => typeof child.props.onChange === 'function')!
-/** Group ids on the list page; dsh 0.2.1-alpha.2 splits official cards into basic and extensions. */
-const groups = (tree: Node): string[] => nodes(tree).filter(node => node.props['data-plugin-group']).map(node => node.props['data-plugin-group'])
-/** Cards on the list page; the official count badge is gone since 0.2.1-alpha.2. */
-const cardCount = (tree: Node): number => nodes(tree).filter(node => typeof node.type === 'function' && ['PackageCard', 'ItemCard'].includes(node.type.name)).length
+const workspace = (tree: Node): Node => component(tree, 'MyPluginsWorkspace')!
+const groups = (tree: Node): string[] => workspace(tree).props.groups.filter((group: any) => group.entries.length > 0).map((group: any) => group.id)
+const visibleEntries = (tree: Node): any[] => workspace(tree).props.groups.flatMap((group: any) => group.entries)
 
-/** Execute the installed official page, replacing only its external services and React hook scheduler. */
+/** Execute the installed official page, replacing only its external services and React hooks. */
 function fixture() {
   const hookState: unknown[] = []
+  const refs: { current: unknown }[] = []
   let cursor = 0
   let Page: (props: Record<string, unknown>) => Node
   let navigation: any
   let apply: (context: unknown) => void
-  const source = readFileSync(createRequire(import.meta.url).resolve('@deepseek-ai/dsh-client-ui-plugin-manager/client'), 'utf8')
+  const source = createRequire(import.meta.url).resolve('@deepseek-ai/dsh-client-ui-plugin-manager/client')
   const require = (id: string) => {
     if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' }
     if (id === 'react') return {
@@ -38,8 +35,8 @@ function fixture() {
         if (!(index in hookState)) hookState[index] = initial
         return [hookState[index], (value: unknown) => { hookState[index] = value }]
       },
-      useEffect() {}, useId: () => 'description', useRef: () => ({ current: null }),
-      /** 0.2.3-alpha.4 的官方页面用 useCallback/useMemo 缓存回调，测试里按直通实现即可。 */
+      useEffect() {}, useLayoutEffect() {}, useId: () => 'description',
+      useRef(initial: unknown) { const index = cursor++; return refs[index] ??= { current: initial } },
       useCallback: (callback: unknown) => callback, useMemo: (factory: () => unknown) => factory(),
     }
     if (id === 'react-dom') return {}
@@ -49,32 +46,24 @@ function fixture() {
       createSnapshotStore: (state: unknown) => ({ getSnapshot: () => state, subscribe: () => () => {}, set: () => {} }),
       defineStore: ({ init, actions }: any) => ({ create: () => {
         let state = init()
-        return {
-          getSnapshot: () => state,
-          subscribe: () => () => {},
-          set: (next: unknown) => { state = next },
-          actions: Object.fromEntries(Object.entries(actions).map(([name, action]) =>
-            [name, (...args: unknown[]) => (action as any)(state, ...args)]))
-        }
+        return { getSnapshot: () => state, subscribe: () => () => {}, set: (next: unknown) => { state = next },
+          actions: Object.fromEntries(Object.entries(actions).map(([name, action]) => [name, (...args: unknown[]) => (action as any)(state, ...args)])) }
       } }),
     }
     throw new Error(`Unexpected browser dependency: ${id}`)
   }
-  // 0.2.2-alpha.2 起的官方客户端会通过 require.asset 解析资源引用（真实 loader 默认原样返回）。
   Object.assign(require, { asset: (reference: string) => reference })
-  runInNewContext(source, { window: { __ModuleLoader__: { load: (entry: { factory: (require: unknown) => { apply: typeof apply } }) => { apply = entry.factory(require).apply } } } })
+  runInNewContext(readFileSync(source, 'utf8'), {
+    window: { __ModuleLoader__: { load: (entry: { factory: (require: unknown) => { apply: typeof apply } }) => { apply = entry.factory(require).apply } } },
+    document: { baseURI: 'http://localhost/' },
+  })
   const noop = () => () => {}
   const ctx: any = { effect: (effect: () => void) => effect(), provide: noop, on: noop,
-    // 0.2.2-alpha.2 起的官方 client 通过 remoteAccess.whenAccess 注册远程入口，产出是 disposer。
-    remoteAccess: { whenAccess: (_name: string, generator: () => Generator<unknown>) => {
-      for (const step of generator()) void step
-      return () => {}
-    } },
+    remoteAccess: { whenAccess: (_name: string, generator: () => Generator<unknown>) => { for (const step of generator()) void step; return () => {} } },
     locale: { register: noop, bind: () => (key: string) => key, resolveText: (text: unknown) => String(text) }, remote: { $on: noop },
     layout: { panelInfo: { subscribe: noop }, selectPanel: vi.fn() }, reflect: { provide: noop },
-    configForms: { describe: () => ({ getSnapshot: () => ({}), subscribe: noop }), get: () => undefined },
-    get: () => undefined,
-    slots: { inject: (_name: string, register: () => unknown) => {
+    configForms: { describe: () => ({ getSnapshot: () => ({}), subscribe: noop }), get: () => undefined }, get: () => undefined,
+    slots: { registerFactory: () => () => {}, inject: (_name: string, register: () => unknown) => {
       const result = register()
       if (result && typeof result === 'object' && Symbol.iterator in result) [...result as Iterable<unknown>]
     }, register: (options: { name: string; store?: any }, view: typeof Page) => {
@@ -82,185 +71,83 @@ function fixture() {
       return () => {}
     } },
   }
-  // alpha.3 的插页面板用 ctx.inject([...服务名], scope => …) 延迟取服务；测试里直接把 ctx 当 scope 传下去。
   ctx.inject = (_dependencies: unknown, callback: (scope: typeof ctx) => void) => {
     callback({ ...ctx, inputTriggers: { register: noop, registerSource: noop() }, uiConversation: { userText: { register: noop } } })
     return noop()
   }
   apply!(ctx)
-  const remote = { name: '@example/community-bundle', enabled: true, installed: false, optional: true, official: true,
-    version: '0.1.0', description: 'Community bundle', rows: [{ entryId: undefined as string | undefined, rowId: 'bundle', moduleName: 'bundle', enabled: true, phase: 'active' }] }
+  const remote = { name: '@example/community-bundle', enabled: true, installed: false, optional: true, official: true, version: '0.1.0', description: 'Community bundle',
+    rows: [{ entryId: undefined as string | undefined, rowId: 'bundle', moduleName: 'bundle', enabled: true, phase: 'active' }] }
   const official = { ...remote, name: 'official-team', rows: [] }
-  const state = { status: 'ready', packages: [official, remote], busy: [] as string[], notice: null, highlight: null, confirm: null,
-    // 0.2.2-alpha.2 起的卡片从 state.versions 读每包的可更新版本。
-    versions: {},
-    update: null,
-    install: { open: false } }
+  const state = { status: 'ready', packages: [official, remote], busy: [] as string[], notice: null, highlight: null, confirm: null, versions: {}, update: null, install: { open: false } }
   const item = { id: 'nonead-dsh-desktop-computer-use', label: 'Computer Use' }
   const ledger = { items: [item], bundles: new Set([remote.name]), rows: new Set(), sections: [] as { module: string }[],
     hiddenBundles: new Set([remote.name]), hiddenItems: new Set([item.id]) }
-  let overview: { onOpenBundle(name: string): void; onOpenItem(id: string): void }
   const setEnabled = vi.fn()
   const setRowEnabled = vi.fn()
   const props = {
     useStore: (select: (state: unknown) => unknown) => select(navigation.getSnapshot()), actions: navigation.actions,
     t: (key: string) => key, ensure: vi.fn(), resolveText: (text: string) => text,
-    useConfigurations: () => [], usePluginManager: () => state, useConfigLedger: () => ledger, setEnabled, setRowEnabled,
-    // 0.2.1-alpha.5 binds the contributed plugin tabs as usePluginTabs; this fixture contributes none.
-    usePluginTabs: () => [],
-    // 0.2.2-alpha.2 通过 useBundleDetails 取 bundle 详情快照；测试替身给空快照。
-    useBundleDetails: (select: (snapshot: unknown) => unknown) => select({}),
-    // 0.2.2-alpha.2 起的页面还通过 useLocale 读当前语言快照。
-    useLocale: (select: (snapshot: unknown) => unknown) => select({ active: "en", available: [] }),
-    // 0.2.3-alpha.1 起页面通过 ClientSyncFace 读客户端同步快照（syncing/failures 两字段）。
-    useClientSync: (select: (snapshot: unknown) => unknown) => select({ syncing: false, failures: [] }),
-    retryClient: () => {},
-    // 0.2.3-alpha.3 起官方页面从渲染选项目里取 Portal / 媒体查询 / 主题。
-    useDocumentPortal: () => ({ children }: any) => children,
-    useMediaQuery: () => false,
+    useConfigurations: (select: (snapshot: unknown) => unknown) => select({ view: { namespaces: [] } }),
+    usePluginManager: (select: (snapshot: unknown) => unknown) => select(state),
+    useConfigLedger: (select: (snapshot: unknown) => unknown) => select(ledger), setEnabled, setRowEnabled,
+    useSections: (select: (snapshot: unknown) => unknown) => select([]), usePluginTabs: (select: (snapshot: unknown) => unknown) => select([]),
+    useBundleDetails: (select: (snapshot: unknown) => unknown) => select({}), useLocale: (select: (snapshot: unknown) => unknown) => select({ active: 'en', available: [] }),
+    useClientSync: (select: (snapshot: unknown) => unknown) => select({ syncing: false, failures: [] }), retryClient: () => {},
+    useDocumentPortal: () => ({ children }: any) => children, useMediaQuery: () => false,
     useTheme: (select: (snapshot: unknown) => unknown) => select({ active: { colorScheme: 'dark' } }),
-    renderSlot: (name: string, owner: Record<string, unknown>, options?: unknown) => {
-      if (name === 'plugins.overview') overview = owner as typeof overview
-      return jsx('slot', { name, owner, options })
-    },
+    renderSlot: (name: string, owner: Record<string, unknown>, options?: unknown) => jsx('slot', { name, owner, options }),
+    renderFactorySlot: (name: string, owner: Record<string, unknown>, options?: unknown) => jsx('factory', { name, owner, options }),
   }
-  return { state, remote, item, ledger, setEnabled, setRowEnabled,
-    page: () => { cursor = 0; try { return Page!(props) } catch (error) { console.log("PAGE-ERR", String((error as Error).stack).slice(0, 1200)); throw error } }, overview: () => overview!,
-  }
+  return { state, remote, official, item, ledger, setEnabled, setRowEnabled, navigation,
+    page: () => { cursor = 0; return Page!(props) } }
 }
 
-it('opens an overview-owned bundle through the official detail with native header actions, switch, settings and component rows', () => {
+it('hides ledger-owned bundles and items from the alpha workspace without unloading their packages', () => {
   const app = fixture()
-  const list = app.page()
-  expect(groups(list)).toEqual(['extensions'])
-  expect(cardCount(list)).toBe(1)
-  app.overview().onOpenBundle(app.remote.name)
-  const page = app.page()
-  expect(nodes(page).some(node => node.props['data-plugin-group'])).toBe(false)
-  const detail = component(page, 'PackageDetail')!
-  expect(detail.props.pkg.name).toBe(app.remote.name)
-  const body = render(detail)
-  const top = component(body, 'DetailTop')!
-  const header = render(top)
-  expect(nodes(header).some(node => Array.isArray(node.props.children) && node.props.children.includes(top.props.actions))).toBe(true)
-  expect(nodes(top.props.actions).some(node => node.props.name === 'plugins.detail.actions')).toBe(true)
-  const toggle = switchOf(component(top.props.actions, 'EnableSwitch')!)
-  toggle.props.onChange(false)
-  expect(app.setEnabled).toHaveBeenCalledWith(app.remote.name, false)
-  expect(nodes(body).some(node => node.props.name === 'plugins.bundle.config')).toBe(true)
-  expect(component(body, 'RowsSection')?.props.rows).toEqual(app.remote.rows)
-  top.props.onBack()
-  expect(nodes(app.page()).some(node => node.props.name === 'plugins.overview')).toBe(true)
+  const hidden = app.page()
+  expect(groups(hidden)).toEqual(['experimental'])
+  expect(visibleEntries(hidden).map(entry => entry.id)).toEqual(['experimental:official-team'])
+  expect(app.state.packages.map(pkg => pkg.name)).toContain(app.remote.name)
+  expect(app.ledger.hiddenBundles.has(app.remote.name)).toBe(true)
+  expect(app.ledger.hiddenItems.has(app.item.id)).toBe(true)
+
+  app.ledger.hiddenBundles.clear()
+  app.ledger.hiddenItems.clear()
+  const visible = app.page()
+  expect(groups(visible)).toEqual(['builtin', 'experimental'])
+  expect(visibleEntries(visible).map(entry => entry.id)).toEqual([
+    `item:${app.item.id}`,
+    'experimental:official-team',
+    `experimental:${app.remote.name}`,
+  ])
 })
 
-it('uses the official item detail without adding Computer Use to the basic group or changing the card count', () => {
-  const app = fixture()
-  app.page()
-  app.overview().onOpenItem(app.item.id)
-  const detail = component(app.page(), 'ItemDetail')!
-  const body = render(detail)
-  const top = component(body, 'DetailTop')!
-  const action = nodes(top.props.actions).find(node => node.props.name === 'plugins.detail.actions')!
-  expect(action.props.owner.subject).toEqual({ kind: 'item', id: app.item.id })
-  expect(nodes(body).some(node => node.props.name === 'plugins.item' && node.props.owner.view === 'page')).toBe(true)
-  top.props.onBack()
-  expect(groups(app.page())).toEqual(['extensions'])
-  expect(cardCount(app.page())).toBe(1)
-  app.overview().onOpenItem('missing')
-  expect(component(app.page(), 'ItemDetail')).toBeUndefined()
-  app.overview().onOpenBundle('missing')
-  expect(component(app.page(), 'PackageDetail')).toBeUndefined()
-})
-
-it('preserves ordinary official cards and their navigation when no overview entries are hidden', () => {
+it('navigates from the workspace to the official bundle detail and preserves the native enable action', () => {
   const app = fixture()
   app.ledger.hiddenBundles.clear()
   app.ledger.hiddenItems.clear()
-  const list = app.page()
-  expect(groups(list)).toEqual(['basic', 'extensions'])
-  expect(cardCount(list)).toBe(3)
-  const card = nodes(list).find(node => typeof node.type === 'function' && node.type.name === 'PackageCard' && node.props.pkg.name === 'official-team')!
-  /** 0.2.3-alpha.4 的 PackageCard 把 pkg 交给 onOpen(pkg)，不再是零参回调。 */
-  card.props.onOpen(card.props.pkg)
-  expect(component(app.page(), 'PackageDetail')?.props.pkg.name).toBe('official-team')
+  workspace(app.page()).props.onSelect('experimental:official-team')
+  const detail = component(app.page(), 'PackageDetail')!
+  expect(detail.props.pkg.name).toBe('official-team')
+  detail.props.onSetEnabled(false)
+  expect(app.setEnabled).toHaveBeenCalledWith('official-team', false)
+  app.navigation.actions.setView({ kind: 'list' })
+  expect(workspace(app.page()).props.selected).toBeUndefined()
+  expect(groups(app.page())).toEqual(['builtin', 'experimental'])
 })
 
-it('places keyed bundle actions before the native switch without sharing the card navigation target', () => {
+it('excludes hidden bundles and items from direct detail lookup as well as the workspace', () => {
   const app = fixture()
-  const card = component(app.page(), 'PackageCard')!
-  const head = component(render(card), 'CardHead')!
-  const controls = nodes(head.props.end)
-  const actionIndex = controls.findIndex(node => node.props.name === 'plugins.bundle.actions')
-  const toggleIndex = controls.findIndex(node => typeof node.type === 'function' && node.type.name === 'EnableSwitch')
-  expect(actionIndex).toBeGreaterThan(-1)
-  expect(toggleIndex).toBeGreaterThan(actionIndex)
-  expect(controls[actionIndex]!.props.options).toEqual({ entryKey: card.props.pkg.name })
-  expect(controls[actionIndex]!.props.owner.subject.pkg.name).toBe(card.props.pkg.name)
-  const rendered = render(head)
-  const openButton = nodes(rendered).find(node => node.props.onClick === head.props.onOpen)!
-  expect(openButton).toBeDefined()
-  expect(nodes(openButton).some(node => node.props.name === 'plugins.bundle.actions')).toBe(false)
-})
+  app.navigation.actions.setView({ kind: 'package', name: app.remote.name })
+  expect(component(app.page(), 'PackageDetail')).toBeUndefined()
+  app.navigation.actions.setView({ kind: 'item', id: app.item.id })
+  expect(component(app.page(), 'ItemDetail')).toBeUndefined()
 
-it('keeps an official optional bundle in the extensions group with its artwork, badge, native switches and component details', () => {
-  const app = fixture()
-  const name = '@deepseek-ai/dsh-experimental-inspector-profile'
-  const { meta } = JSON.parse(readFileSync(createRequire(import.meta.url).resolve(`${name}/locale/zh.json`), 'utf8'))
-  const inspector = { ...app.remote, name, enabled: false, meta: { ...meta, icon: '/inspector/icon.svg' },
-    rows: [{ rowId: 'session-inspector', moduleName: '@deepseek-ai/dsh-experimental-session-inspector', entryId: 'include:session-inspector', enabled: false, phase: 'disabled' }] }
-  app.state.packages.push(inspector)
-  const findCard = () => nodes(app.page()).find(node => typeof node.type === 'function' && node.type.name === 'PackageCard' && node.props.pkg.name === name)!
-  /** 0.2.2-alpha.2 把 inspector 收进 MORE_BUNDLES：主列表只给「更多」入口，卡片在 more 视图。 */
-  const openMore = () => {
-    const button = nodes(app.page()).find(node => Array.isArray(node.props.children) && node.props.children.includes('moreAction'))
-    if (button === undefined) throw new Error('未找到扩展组的更多入口')
-    button.props.onClick()
-  }
-  expect(groups(app.page())).toEqual(['extensions'])
-  expect(cardCount(app.page())).toBe(1)
-  openMore()
-  const card = findCard()
-  expect(card).toBeDefined()
-  const head = component(render(card), 'CardHead')!
-  expect(head.props.title).toBe('开发者工具')
-  expect(head.props.description).toBe(meta.description)
-  expect(head.props.icon.props.src).toBe('/inspector/icon.svg')
-  expect(nodes(head.props.tags).some(node => node.props.children === 'statusBeta')).toBe(true)
-  const toggle = switchOf(component(head.props.end, 'EnableSwitch')!)
-  expect(toggle.props.checked).toBe(false)
-  toggle.props.onChange(true)
-  expect(app.setEnabled).toHaveBeenCalledExactlyOnceWith(name, true)
-  inspector.enabled = true
-  const activeHead = component(render(findCard()), 'CardHead')!
-  expect(switchOf(component(activeHead.props.end, 'EnableSwitch')!).props.checked).toBe(true)
-  card.props.onOpen(card.props.pkg)
-  const detail = render(component(app.page(), 'PackageDetail')!)
-  expect(component(detail, 'RowsSection')?.props.rows).toEqual(inspector.rows)
-  const top = component(detail, 'DetailTop')!
-  switchOf(component(top.props.actions, 'EnableSwitch')!).props.onChange(false)
-  expect(app.setEnabled).toHaveBeenLastCalledWith(name, false)
-})
-
-
-it('lets composite item details reuse the official component list, live state and row toggles', () => {
-  const app = fixture()
-  const schedule = { rowId: 'schedule', entryId: 'include:schedule', moduleName: '@deepseek-ai/dsh-schedule', enabled: true, phase: 'active' }
-  const unrelated = { entryId: undefined, rowId: 'other', moduleName: 'other-plugin', enabled: true, phase: 'active' }
-  app.state.packages.push({ ...app.remote, name: '@deepseek-ai/dsh-web-app', rows: [schedule, unrelated] })
-  app.page()
-  app.overview().onOpenItem(app.item.id)
-  const body = render(component(app.page(), 'ItemDetail')!)
-  // ItemDetail 渲染两个 plugins.item 插槽：summary（无 renderComponents）与 page（带组件清单）。
-  const pageSlot = nodes(body).filter(node => node.props.name === 'plugins.item').find(node => typeof node.props.owner?.renderComponents === 'function')!
-  const rows = pageSlot.props.owner.renderComponents(['@deepseek-ai/dsh-schedule']) as Node
-  expect(typeof rows.type === 'function' && rows.type.name).toBe('RowsSection')
-  expect(rows.props.rows).toEqual([schedule])
-  rows.props.toggle.onSetEnabled(schedule, false)
-  expect(app.setRowEnabled).toHaveBeenCalledWith('include:schedule', false)
-  app.state.busy.push('row:include:schedule')
-  expect(rows.props.toggle.busy(schedule)).toBe(true)
-  schedule.enabled = false
-  const updatedBody = render(component(app.page(), 'ItemDetail')!)
-  const updatedSlot = nodes(updatedBody).find(node => node.props.name === 'plugins.item' && node.props.owner.view === 'page')!
-  expect(updatedSlot.props.owner.renderComponents(['@deepseek-ai/dsh-schedule']).props.rows[0].enabled).toBe(false)
+  app.ledger.hiddenBundles.clear()
+  app.ledger.hiddenItems.clear()
+  app.navigation.actions.setView({ kind: 'package', name: app.remote.name })
+  expect(component(app.page(), 'PackageDetail')?.props.pkg.name).toBe(app.remote.name)
+  app.navigation.actions.setView({ kind: 'item', id: app.item.id })
+  expect(component(app.page(), 'ItemDetail')?.props.item.id).toBe(app.item.id)
 })

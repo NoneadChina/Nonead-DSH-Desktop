@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produto <code>3.0.9</code> · runtime do DSH <code>0.3.0-rc.5</code> · Electron 44 · Licença MIT
+  Produto <code>4.0.1</code> · runtime do DSH <code>0.4.0-alpha.1</code> · Electron 44 · Licença MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Download em um clique, pronto para usar.</a></h3>
@@ -80,11 +80,11 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 
 | Item | Valor |
 | --- | --- |
-| Versão do produto | `3.0.9` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
+| Versão do produto | `4.0.1` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
 | Workspace do canal estável | `nonead-dsh-desktop` (os scripts da raiz usam o sufixo `:stable`) |
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
-| Runtime do DSH | `0.3.0-rc.5`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
-| Runtime vendorizado | `vendor/dsh-runtime/0.3.0-rc.5/` (vários diretórios de versões históricas são mantidos) |
+| Runtime do DSH | `0.4.0-alpha.1`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
+| Runtime vendorizado | `vendor/dsh-runtime/0.4.0-alpha.1/` (vários diretórios de versões históricas são mantidos) |
 | Pin upstream | `42235f1263a2e7bd2e07617d27f498dcbb77a261` (`channels.beta` no `upstream.json`, replicado em `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 | Conexão Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (inclui o conector AA 3.0); plugin opcional comum gerenciado na página oficial de Plugins; desativado por padrão em perfis novos e disponível na página Controle remoto do assistente ou na página oficial de Plugins (requer Agents Anywhere 3.0.0 ou superior); perfis que ativaram a ponte antiga migram automaticamente mantendo o estado ativo |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
-O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.3.0-rc.5` e `beta` para o upstream `0.3.0-rc.5`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.3.0-rc.5`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
+O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.4.0-alpha.1` e `beta` para o upstream `0.4.0-alpha.1`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.4.0-alpha.1`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | Núcleo atualizado para DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 pacotes), com patches desktop e clientes oficiais adaptados aos novos slots; plugins incluídos, plugin Beta desktop e mercado incluído atualizados para compatibilidade; verificação de tipos e todos os testes dos workspaces passam, e README, changelog e manual do usuário são sincronizados com `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime atualizado para DSH `0.3.0-rc.5` (upstream `42235f12`, 444 pacotes) e os 27 patches desktop rebaseados; os 27 plugins incluídos em `plugin/` são atualizados para a versão mais recente e verificados um a um por instalação real no rc.5; o aplicativo e os instaladores continuam incluindo-os e a configuração inicial mantém a página de Plugins incluídos; textos em oito idiomas, fechamento antes de instalar/desinstalar, reutilização da pasta e logotipo permanecem |
 | `3.0.5` | 2026-12-18 | Runtime elevado para DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 pacotes); todos os 26 patches de desktop rebaseados e validados; 5 plugins pré-instalados atualizados para as versões mais recentes e validados no rc.4; ponte AA reconstruída como `rc8cd0f3c`; fechamento de processos pelo instalador/desinstalador, interface e mensagens em 8 idiomas, reutilização do diretório de instalação e comportamento do logo inalterados |
 | `3.0.3` | 2026-12-17 | Runtime atualizado para DSH `0.3.0-rc.3` (upstream `181d6850`, 444 pacotes); os 26 patches de desktop rebaseados e validados; `dshmarket` sobe para 1.88.3; plugins pré-instalados atualizados e validados; ponte AA `r943e2da9`; Computer Use passa a vir do kernel; seletor de loja e entradas antigas do desktop removidos; o assistente de 6 páginas é traduzido em 8 idiomas (a página de plugins pré-instalados é restaurada, com instalação no assistente, progresso e apresentações localizadas por plugin; Pular avança para a recuperação sem instalar); fechamento de processos e seleção de 8 idiomas do instalador/desinstalador corrigidos; também inclui a ponte AA opcional `1.2.1`, o assistente inicial habilita `dshmarket` e `ui-cua` por padrão e corrige a página de plugins em branco e a extração da configuração do assistente CUA |

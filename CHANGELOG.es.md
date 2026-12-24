@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 4.0.1 — 2026-12-24
+
+Esta versión se centra en la actualización del núcleo y su adaptación:
+
+- Runtime: DSH pasa a `0.4.0-alpha.1` (upstream `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`), con 442 paquetes en el runtime incluido; las dependencias, `upstream.json` y las fijaciones de parches de ambos espacios de escritorio se sincronizan con la nueva versión.
+- Parches e interfaz: los parches de escritorio se rebasan sobre `0.4.0-alpha.1`; la bienvenida de cuenta, las entradas ocultas del gestor de plugins, la exploración de directorios y los primitivos compartidos se adaptan a las nuevas ranuras oficiales, conservando la configuración inicial, la página de plugins incluidos y el control remoto.
+- Plugins y componentes: los plugins de `plugin/`, el mercado incluido, el plugin Beta de escritorio y el puente Agents Anywhere usan sus últimas versiones compatibles. La configuración inicial sigue instalando los 27 plugins incluidos desde su página.
+- Verificación y versiones: la comprobación de tipos y todas las pruebas de los espacios de trabajo raíz pasan; ambos espacios de escritorio suben a `4.0.1` y se actualizan README, registro de cambios y manual de usuario en ocho idiomas.
+
+- Configuración de escritorio: el asistente nativo de primera ejecución de las compilaciones empaquetadas ahora se renderiza mediante el portal del documento; la extensión de incorporación de cuenta ya no abre una pantalla en blanco y, al completar la configuración, se entra normalmente en la aplicación.
 ## 3.0.9 — 2026-12-24
 
 Una versión de actualización del núcleo y de los plugins preinstalados:

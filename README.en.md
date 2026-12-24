@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.9</code> · DSH runtime <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  Product <code>4.0.1</code> · DSH runtime <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,11 +80,11 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.9` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `4.0.1` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.3.0-rc.5`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.3.0-rc.5/` (several historical version directories are kept) |
+| DSH runtime | `0.4.0-alpha.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.4.0-alpha.1/` (several historical version directories are kept) |
 | Upstream pin | `42235f1263a2e7bd2e07617d27f498dcbb77a261` (`channels.beta` in `upstream.json`, mirrored in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Agents Anywhere connection | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (bundles the AA 3.0 connector); an ordinary optional plugin managed on the official Plugins page; disabled by default in fresh Profiles and available from the wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.0 or later); Profiles that enabled the legacy bridge migrate automatically with enabled state preserved |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.3.0-rc.5` and `beta` to upstream `0.3.0-rc.5`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.3.0-rc.5`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.4.0-alpha.1` and `beta` to upstream `0.4.0-alpha.1`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.4.0-alpha.1`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | Core upgraded to DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 packages), with desktop patches and official clients adapted to the new slots; bundled plugins, the desktop Beta plugin and bundled market are updated for compatibility; typecheck and all workspace tests pass, and README, changelog and user manual are synchronized to `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime upgraded to DSH `0.3.0-rc.5` (upstream `42235f12`, 444 packages) and all 27 desktop patches rebased; all 27 bundled plugins in `plugin/` are updated to their latest versions and individually verified by real installation on rc.5; the app and installers keep bundling them and first-run setup retains the Bundled plugins page; eight-language copy, closing before install/uninstall, install-directory reuse and logo behavior remain intact |
 | `3.0.5` | 2026-12-18 | Runtime raised to DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 packages); all 26 desktop patches rebased and validated; 5 preinstalled plugins updated to their latest versions and validated on rc.4; AA bridge rebuilt as `rc8cd0f3c`; installer/uninstaller process closing, 8-language UI and messages, install-directory reuse, and logo behavior unchanged |
 | `3.0.3` | 2026-12-17 | Runtime raised to DSH `0.3.0-rc.3` (upstream `181d6850`, 444 packages); all 26 desktop patches rebased and validated; `dshmarket` moves to 1.88.3; preinstalled plugins updated and validated; AA bridge `r943e2da9`; Computer Use now ships in the kernel; desktop market toggle and old entries removed; the six-page wizard is localised in 8 languages (the preinstalled-plugins page is restored with in-wizard installation, progress, and localized per-plugin introductions; Skip advances to Recovery without installing); installer/uninstaller process closing and 8-language selection fixed; also bundles the optional AA Bridge `1.2.1`, onboarding default-enables `dshmarket` and `ui-cua`, and fixes the blank plugin page and CUA helper unpack |

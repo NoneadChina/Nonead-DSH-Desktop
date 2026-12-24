@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 4.0.1 — 2026-12-24
+
+A runtime upgrade and compatibility release:
+
+- Runtime: DSH moves to `0.4.0-alpha.1` (upstream `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`) with 442 packages in the vendored runtime; dependencies, `upstream.json` and patch pins in both desktop workspaces are synchronized with the new release.
+- Patches and UI: desktop patches are rebased onto `0.4.0-alpha.1`; account onboarding, hidden plugin-manager entries, directory browsing and shared primitives are adapted to the new official slots while retaining first-run setup, the bundled-plugins page and remote control.
+- Plugins and components: the `plugin/` set, bundled market, desktop Beta plugin and Agents Anywhere bridge use their latest compatible versions. First-run setup continues to install all 27 bundled plugins from the Bundled plugins page.
+- Verification and versions: root-workspace typecheck and all tests pass; both desktop workspaces move to `4.0.1`, with README, changelog and the eight-language user manual updated together.
+
+- Desktop setup: the native first-run wizard in packaged builds is now rendered through the document portal, so the account onboarding extension no longer opens blank and completed setup enters the app normally.
 ## 3.0.9 — 2026-12-24
 
 A runtime-upgrade and preinstalled-plugin release:

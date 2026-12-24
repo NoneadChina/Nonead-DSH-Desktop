@@ -14,12 +14,16 @@ export function installHostDeveloperLogging(ctx: Context): void {
   ctx.on('internal/status', fiber => {
     if (developerLoggingEnabled() && fiber.entry) void recordOfficialPluginInventory(ctx, diagnosticLog, fiber.entry.id)
   })
-  ctx.on('agent/request-error', async ({ agent, turn, step, provider, failure }, next) => {
-    diagnosticLog({ source: 'host.llm', event: 'request.attempt-failed', level: 'warn', fields: {
-      sessionId: String(agent.id), turn, step, provider, failureCode: failure.code }, developer: true })
+  ctx.on('agent/request-finish', async ({ agent, turn, step, config, reason }, next) => {
+    if (reason.kind === 'error') {
+      diagnosticLog({ source: 'host.llm', event: 'request.attempt-failed', level: 'warn', fields: {
+        sessionId: String(agent.id), turn, step, provider: config.provider, failureCode: reason.failure.code }, developer: true })
+    }
     const action = await next()
-    diagnosticLog({ source: 'host.llm', event: 'request.retry-decision', fields: { sessionId: String(agent.id), turn, step,
-      retry: action?.kind === 'retry' }, developer: true })
+    if (reason.kind === 'error') {
+      diagnosticLog({ source: 'host.llm', event: 'request.retry-decision', fields: { sessionId: String(agent.id), turn, step,
+        retry: action?.kind === 'retry' }, developer: true })
+    }
     return action
   })
   ctx.on('llm/stream', async function* (options, next) {

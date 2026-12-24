@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>3.0.9</code> · DSH 运行时 <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  产品版本 <code>4.0.1</code> · DSH 运行时 <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,11 +80,11 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `3.0.9`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `4.0.1`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.3.0-rc.5`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.3.0-rc.5/`（另有若干历史版本目录保留） |
+| DSH 运行时 | `0.4.0-alpha.1`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.4.0-alpha.1/`（另有若干历史版本目录保留） |
 | 上游 pin | `42235f1263a2e7bd2e07617d27f498dcbb77a261`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
@@ -92,7 +92,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | Agents Anywhere 连接 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（内置 AA 3.0 连接器）；普通可选插件，由官方插件页管理；全新 Profile 默认不启用，可在首次引导的「远程控制」页或官方插件页启用（要求 Agents Anywhere 3.0.0 及以上）；曾启用旧桥的 Profile 自动迁移并保留启用状态 |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.3.0-rc.5`，`beta` 对应上游 `0.3.0-rc.5`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.3.0-rc.5`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.4.0-alpha.1`，`beta` 对应上游 `0.4.0-alpha.1`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.4.0-alpha.1`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | 内核升级至 DSH `0.4.0-alpha.1`（上游 `e018ed8b`，442 个包），桌面补丁与官方客户端适配新版槽位；预装插件、桌面 Beta 插件与随包市场同步适配；类型检查与全部工作区测试通过，README、更新日志与用户手册同步至 `4.0.1` |
 | `3.0.9` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；`plugin/` 下 27 个预装插件全部更新到最新版本并逐个完成 rc.5 真实安装验证，应用与安装包继续随附并在首次引导保留「预装插件」页；八语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
 | `3.0.5` | 2026-12-18 | 运行时升级到 DSH `0.3.0-rc.4`（上游 `22a53e17`，444 个包），26 个桌面补丁重定基并通过校验，5 个预装插件更新到最新版本并在 rc.4 上验证，AA 桥重建为 `rc8cd0f3c`；安装/卸载关进程、8 语言界面与提示、安装目录沿用及 logo 行为保持不变 |
 | `3.0.3` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 6 页支持 8 种语言（恢复预装插件页并支持页内安装、进度与本地化插件介绍，跳过不安装并进入恢复模式），安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |

@@ -13,6 +13,16 @@ Conventions de maintenance :
 - Les entrées ne décrivent que les changements perceptibles par l’utilisateur et les changements de limite que les responsables de maintenance doivent connaître ; les refactorisations pures ne font pas l’objet d’une entrée.
 - L’historique plus ancien se trouve dans les étiquettes Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) et dans le journal des commits.
 
+## 4.0.1 — 2026-12-24
+
+Cette version est consacrée à la mise à niveau du noyau et à son adaptation :
+
+- Runtime : DSH passe à `0.4.0-alpha.1` (amont `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`) avec 442 paquets dans le runtime embarqué ; les dépendances, `upstream.json` et les épinglages de correctifs des deux espaces de travail sont synchronisés avec la nouvelle version.
+- Correctifs et interface : les correctifs de bureau sont rebasés sur `0.4.0-alpha.1` ; l’accueil du compte, les entrées masquées du gestionnaire de plugins, la navigation dans les répertoires et les primitives partagées s’adaptent aux nouveaux emplacements officiels, tout en conservant la configuration initiale, la page des plugins inclus et le contrôle à distance.
+- Plugins et composants : les plugins de `plugin/`, la boutique embarquée, le plugin Beta de bureau et le pont Agents Anywhere utilisent leurs dernières versions compatibles. La configuration initiale installe toujours les 27 plugins inclus depuis leur page dédiée.
+- Vérification et versions : la vérification de types et tous les tests de l’espace racine passent ; les deux espaces de bureau passent à `4.0.1`, avec README, journal des modifications et manuel utilisateur en huit langues mis à jour.
+
+- Configuration du bureau : l’assistant natif de premier démarrage des versions empaquetées est désormais rendu via le portail du document ; l’extension d’intégration du compte n’ouvre plus un écran vide et l’application s’ouvre normalement une fois la configuration terminée.
 ## 3.0.9 — 2026-12-24
 
 Une version de mise à niveau du noyau et des plugins préinstallés :

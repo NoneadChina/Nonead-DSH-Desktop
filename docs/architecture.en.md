@@ -2,7 +2,7 @@
 
 DSH Desktop is a desktop product built around the **unmodified DeepSeek Harness upstream**: an Electron shell plus a Host process that runs the official Web application, with the upstream renderer as the front end. This repository does not change upstream semantics; it fills in what a desktop form factor needs at the process boundary, in profile composition, packaging and the release channel.
 
-This document describes the code as it stands (HEAD, product version 3.0.9, DSH runtime `0.3.0-rc.5`). Where it disagrees with the code, the code wins.
+This document describes the code as it stands (HEAD, product version 4.0.1, DSH runtime `0.4.0-alpha.1`). Where it disagrees with the code, the code wins.
 
 ## Overview
 
@@ -29,7 +29,7 @@ There are two shells in this repository and they are **two different implementat
 | Control channel | Private RPC (`{ kind, id, method, args }`) | Node named IPC messages (`process.send`) |
 | Renderer credential | 32 bytes per generation, base64url, same HTTP header | Same header, constant lives in `src/desktop-contract.ts` |
 
-Both shells are at version 3.0.9 and their feature sets largely match, but their Host lifecycles are entirely different. Before relying on any statement below, check which shell it applies to.
+Both shells are at version 4.0.1 and their feature sets largely match, but their Host lifecycles are entirely different. Before relying on any statement below, check which shell it applies to.
 
 ## Startup order
 
@@ -183,8 +183,8 @@ Four boundaries:
 
 | Channel | Vendored runtime | Upstream commit | Workspace package |
 | --- | --- | --- | --- |
-| stable | `0.3.0-rc.5` | `42235f1263a2e7bd2e07617d27f498dcbb77a261` | `nonead-dsh-desktop` |
-| beta | `0.3.0-rc.5` | `42235f1263a2e7bd2e07617d27f498dcbb77a261` | `dsh-plugin-desktop-beta` |
+| stable | `0.4.0-alpha.1` | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4` | `nonead-dsh-desktop` |
+| beta | `0.4.0-alpha.1` | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4` | `dsh-plugin-desktop-beta` |
 
 Two boundaries to keep straight:
 

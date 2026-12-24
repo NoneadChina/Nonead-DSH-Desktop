@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Producto <code>3.0.9</code> · runtime de DSH <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  Producto <code>4.0.1</code> · runtime de DSH <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Descarga con un clic, listo para usar.</a></h3>
@@ -80,11 +80,11 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 
 | Elemento | Valor |
 | --- | --- |
-| Versión del producto | `3.0.9` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
+| Versión del producto | `4.0.1` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
 | Espacio de trabajo del canal estable | `nonead-dsh-desktop` (los scripts de la raíz usan el sufijo `:stable`) |
 | Espacio de trabajo del canal Beta | `dsh-plugin-desktop-beta` (los scripts de la raíz usan el sufijo `:beta`) |
-| Runtime de DSH | `0.3.0-rc.5`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
-| Runtime vendored | `vendor/dsh-runtime/0.3.0-rc.5/` (se conservan varios directorios de versiones anteriores) |
+| Runtime de DSH | `0.4.0-alpha.1`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
+| Runtime vendored | `vendor/dsh-runtime/0.4.0-alpha.1/` (se conservan varios directorios de versiones anteriores) |
 | Pin upstream | `42235f1263a2e7bd2e07617d27f498dcbb77a261` (`channels.beta` en `upstream.json`, replicado en `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / empaquetador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` con parche) |
 | Node / Yarn | Node `^24.22.3` o `>=26.13.1`; Yarn `4.18.0` mediante Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 | Conexión Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (incluye el conector AA 3.0); plugin opcional común gestionado en la página oficial de Plugins; desactivado por defecto en perfiles nuevos y disponible desde la página Control remoto del asistente o la página oficial de Plugins (requiere Agents Anywhere 3.0.0 o posterior); los perfiles que activaron el puente antiguo migran automáticamente conservando su estado |
 | Skin de marca | `dsh-nonead-client-skin` (se distribuye en el instalador y se monta por perfil) |
 
-`upstream.json` registra dos líneas de runtime vendored: `stable` corresponde al upstream `0.3.0-rc.5` y `beta` al upstream `0.3.0-rc.5`. Lo que realmente se incluye en un instalador es la línea que el espacio de trabajo fija con pin exacto; actualmente ambos espacios de escritorio fijan `0.3.0-rc.5`. **Los nombres de canal describen líneas de runtime, no el canal de publicación que consulta un espacio de trabajo.**
+`upstream.json` registra dos líneas de runtime vendored: `stable` corresponde al upstream `0.4.0-alpha.1` y `beta` al upstream `0.4.0-alpha.1`. Lo que realmente se incluye en un instalador es la línea que el espacio de trabajo fija con pin exacto; actualmente ambos espacios de escritorio fijan `0.4.0-alpha.1`. **Los nombres de canal describen líneas de runtime, no el canal de publicación que consulta un espacio de trabajo.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ El historial completo está en el [registro de cambios](CHANGELOG.es.md) ([中�
 
 | Versión | Fecha | Aspectos destacados |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | Núcleo actualizado a DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 paquetes), con parches de escritorio y clientes oficiales adaptados a las nuevas ranuras; plugins incluidos, plugin Beta de escritorio y mercado incluido actualizados para compatibilidad; verificación de tipos y todas las pruebas de los espacios de trabajo pasan, y README, registro de cambios y manual de usuario se sincronizan con `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime actualizado a DSH `0.3.0-rc.5` (upstream `42235f12`, 444 paquetes) y los 27 parches de escritorio rebasados; los 27 plugins incluidos de `plugin/` se actualizan a su última versión y se verifican uno a uno mediante instalación real en rc.5; la aplicación y los instaladores los siguen incluyendo y la configuración inicial conserva la página de Plugins incluidos; el texto en ocho idiomas, el cierre antes de instalar/desinstalar, la reutilización del directorio y el logotipo se mantienen |
 | `3.0.5` | 2026-12-18 | Runtime elevado a DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 paquetes); los 26 parches de escritorio rebasados y validados; 5 plugins preinstalados actualizados a sus últimas versiones y validados en rc.4; puente AA reconstruido como `rc8cd0f3c`; cierre de procesos en instalador/desinstalador, interfaz y mensajes en 8 idiomas, reutilización del directorio de instalación y comportamiento del logo sin cambios |
 | `3.0.3` | 2026-12-17 | Runtime actualizado a DSH `0.3.0-rc.3` (upstream `181d6850`, 444 paquetes); los 26 parches de escritorio rebasados y validados; `dshmarket` pasa a 1.88.3; plugins preinstalados actualizados y validados; puente AA `r943e2da9`; Computer Use pasa al kernel; se eliminan el selector de mercado y las entradas antiguas; el asistente de 6 páginas se localiza en 8 idiomas (se restaura la página de plugins preinstalados con instalación en el propio asistente, progreso y presentaciones localizadas por plugin; Omitir pasa a recuperación sin instalar); se corrigen el cierre de procesos y la selección de 8 idiomas del instalador/desinstalador; además incluye el puente AA opcional `1.2.1`, el asistente inicial habilita `dshmarket` y `ui-cua` por defecto y corrige la página de plugins en blanco y la extracción de la configuración del asistente CUA |

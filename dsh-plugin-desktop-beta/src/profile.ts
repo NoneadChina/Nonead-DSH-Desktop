@@ -942,7 +942,9 @@ function loadRecoveryFilteredProfile(
   aaEnabled: boolean,
 ): RecoveryFilteredProfile {
   if (!existsSync(join(profileDir, 'package.json'))) {
-    const template = PROFILE_TEMPLATES[profileName]
+    const template = Object.hasOwn(PROFILE_TEMPLATES, profileName)
+      ? PROFILE_TEMPLATES[profileName as keyof typeof PROFILE_TEMPLATES]
+      : undefined
     if (template === undefined) {
       throw new Error(`${BIN_NAME}: profile ${JSON.stringify(profileName)} does not exist`)
     }

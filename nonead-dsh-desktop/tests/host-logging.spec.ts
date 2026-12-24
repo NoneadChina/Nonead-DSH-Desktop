@@ -85,12 +85,24 @@ it('keeps failed tool outcomes and errors visible when developer logging is disa
   expect(JSON.stringify(records())).not.toContain('should be hidden')
 })
 
-it('records the retry decision while delegating the official request-error waterfall exactly once', async () => {
+it('records a failed finished request and retry decision while delegating the official waterfall exactly once', async () => {
   const { ctx, records, dispatch } = await environment()
   const next = vi.fn(async () => ({ kind: 'retry' }))
-  const action = await dispatch('agent/request-error', { agent: { id: 'session-a' }, turn: 1, step: 2, provider: 'test', failure: { code: 'RATE_LIMIT' } }, next)
+  const action = await dispatch('agent/request-finish', { agent: { id: 'session-a' }, turn: 1, step: 2,
+    config: { provider: 'test' }, reason: { kind: 'error', failure: { code: 'RATE_LIMIT' } } }, next)
   expect(action).toEqual({ kind: 'retry' }); expect(next).toHaveBeenCalledOnce()
-  expect(records().at(-1)).toMatchObject({ event: 'request.retry-decision', fields: { sessionId: 'session-a', turn: 1, step: 2, retry: true } })
+  const llm = records().filter(record => record.source === 'host.llm')
+  expect(llm[0]).toMatchObject({ event: 'request.attempt-failed', fields: { sessionId: 'session-a', turn: 1, step: 2, provider: 'test', failureCode: 'RATE_LIMIT' } })
+  expect(llm.at(-1)).toMatchObject({ event: 'request.retry-decision', fields: { sessionId: 'session-a', turn: 1, step: 2, retry: true } })
+})
+
+it('delegates successful request completion without logging a failure decision', async () => {
+  const { ctx, records, dispatch } = await environment()
+  const next = vi.fn(async () => ({ kind: 'retry' }))
+  const action = await dispatch('agent/request-finish', { agent: { id: 'session-a' }, turn: 1, step: 2,
+    config: { provider: 'test' }, reason: { kind: 'stop' } }, next)
+  expect(action).toEqual({ kind: 'retry' }); expect(next).toHaveBeenCalledOnce()
+  expect(records().filter(record => record.source === 'host.llm')).toHaveLength(0)
 })
 
 it('correlates metadata with canonical Session Log sequence and time without recording its payloads', async () => {

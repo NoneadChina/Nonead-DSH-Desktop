@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>3.0.9</code> · DSH ランタイム <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  製品バージョン <code>4.0.1</code> · DSH ランタイム <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -80,11 +80,11 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `3.0.9`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `4.0.1`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.3.0-rc.5`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.3.0-rc.5/`（過去バージョンのディレクトリもいくつか保持） |
+| DSH ランタイム | `0.4.0-alpha.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.4.0-alpha.1/`（過去バージョンのディレクトリもいくつか保持） |
 | 上流の pin | `42235f1263a2e7bd2e07617d27f498dcbb77a261`（`upstream.json` の `channels.beta`、`nonead-dsh-desktop/upstream-reference.json` にも記録） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
@@ -92,7 +92,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | Agents Anywhere 接続 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（AA 3.0 コネクターを内蔵）。公式プラグインページで管理する通常のオプションプラグインで、新しいプロファイルでは既定で無効です。初回ウィザードの［リモート操作］ページまたは公式プラグインページから有効化でき、Agents Anywhere 3.0.0 以降が必要です。旧ブリッジを有効にしていたプロファイルは有効状態を保って自動移行します |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.3.0-rc.5`、`beta` は上流 `0.3.0-rc.5` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.3.0-rc.5` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.4.0-alpha.1`、`beta` は上流 `0.4.0-alpha.1` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.4.0-alpha.1` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | コアを DSH `0.4.0-alpha.1`（上流 `e018ed8b`、442 パッケージ）へ更新し、デスクトップパッチと公式クライアントを新しいスロットへ適合。同梱プラグイン、デスクトップ Beta プラグイン、同梱マーケットも互換更新済み。型チェックと全ワークスペースのテストに合格し、README、更新履歴、ユーザーマニュアルを `4.0.1` に同期 |
 | `3.0.9` | 2026-12-24 | ランタイムを DSH `0.3.0-rc.5`（上流 `42235f12`、444 パッケージ）へ更新し、デスクトップ用 27 パッチを再適用。`plugin/` の同梱プラグイン 27 個をすべて最新版へ更新し、rc.5 上で 1 個ずつ実際にインストールして検証。アプリとインストーラーは引き続き同梱し、初回セットアップに「同梱プラグイン」ページを維持。8 言語の文言、インストール/アンインストール前の終了、既存ディレクトリの沿用、ロゴの動作も維持 |
 | `3.0.5` | 2026-12-18 | ランタイムを DSH `0.3.0-rc.4`（上流 `22a53e17`、444 パッケージ）へ更新；デスクトップ用 26 パッチを再適用・検証；プリインストールプラグイン 5 個を最新版へ更新し rc.4 で検証；AA ブリッジを `rc8cd0f3c` で再ビルド；インストーラー/アンインストーラーのプロセス終了、8 言語 UI・メッセージ、インストール先の再利用、ロゴの挙動は維持 |
 | `3.0.3` | 2026-12-17 | ランタイムを DSH `0.3.0-rc.3`（上流 `181d6850`、444 パッケージ）へ更新し、デスクトップ用 26 パッチを再適用・検証、`dshmarket` を 1.88.3 へ、プリインストールプラグインを更新・適応、AA ブリッジを `r943e2da9` に。Computer Use はカーネル内蔵へ、デスクトップのマーケット切替と旧入口を削除、6 ページのウィザードを 8 言語化（プリインストールプラグインページを復元し、ウィザード内インストール・進捗・ローカライズされたプラグイン紹介に対応。スキップ時はインストールせずリカバリーへ）。インストーラー/アンインストーラーのプロセス終了と 8 言語選択を修正。オプションの AA ブリッジ `1.2.1` を同梱し、初回オンボーディングで `dshmarket` と `ui-cua` を既定で有効化。プラグインページの空白と CUA ヘルパー設定の展開を修正 |

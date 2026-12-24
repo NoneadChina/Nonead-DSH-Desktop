@@ -197,7 +197,7 @@ if (mode === 'dir') {
 } else if (mode === 'win') {
   assertCurrentInstallerAssets()
   await prepareInterpreters()
-  packageWindowsInstaller({ ...createWindowsPackageOptions(), desktopRoot, workspaceRoot, run, prepareRuntime,
+  packageWindowsInstaller({ ...createWindowsPackageOptions(), desktopRoot, workspaceRoot, workspacePackage: 'nonead-dsh-desktop', run, prepareRuntime,
     verifier: join(desktopRoot, 'scripts/verify-win-installer.ts') })
 } else if (mode === 'linux') {
   await packageLinuxArtifacts()

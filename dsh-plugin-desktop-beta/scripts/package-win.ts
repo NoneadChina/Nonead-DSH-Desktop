@@ -101,6 +101,8 @@ export interface WindowsPackageOptions {
   readonly workspaceRoot: string
   /** Desktop package root containing electron-builder configuration. */
   readonly desktopRoot: string
+  /** Yarn workspace whose Windows package gate must pass before electron-builder runs. */
+  readonly workspacePackage?: string
   /** Absolute native Windows command interpreter. */
   readonly commandShell: string
   /** Absolute electron-builder CLI module. */
@@ -224,7 +226,7 @@ export function packageWindowsArtifact(
         '/d',
         '/s',
         '/c',
-        'corepack yarn workspace dsh-plugin-desktop-beta check:win-package',
+        `corepack yarn workspace ${options.workspacePackage ?? 'dsh-plugin-desktop-beta'} check:win-package`,
       ],
       options.workspaceRoot,
       cleanEnvironment,

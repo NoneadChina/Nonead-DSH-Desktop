@@ -22,6 +22,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, parse } from 'node:path'
 
 const MARKER = 'DSH-LOCAL running uninstaller stub copy'
+const LAUNCH_MARKER = 'DSH-LOCAL direct makensis executable'
 
 const STOCK = [
   '            const wineVm = new WineVm_1.WineVmManager((_a = packager.config.toolsets) === null || _a === void 0 ? void 0 : _a.wine);',
@@ -86,6 +87,33 @@ const PATCHED = [
   '            builder_util_1.log.info({ file: uninstallerPath, size: lastSize }, "DSH-LOCAL uninstaller stub produced the uninstaller");',
 ].join('\n')
 
+const STOCK_LAUNCH = [
+  '        const { stdout, stderr } = await (0, builder_util_1.spawnAndWriteWithOutput)(makensis.path, args, script, {',
+  '            env: { ...process.env, ...((_b = makensis.env) !== null && _b !== void 0 ? _b : {}) },',
+  '            cwd: nsisUtil_1.nsisTemplatesDir,',
+  '        });',
+].join('\n')
+
+const PATCHED_LAUNCH = [
+  '        // DSH-LOCAL direct makensis executable: the bundled Windows entrypoint is a .cmd wrapper which loses the',
+  '        // embedded quotes in version metadata arguments. Invoke its sibling executable directly.',
+  '        let makensisPath = makensis.path;',
+  '        let makensisEnv = { ...process.env, ...((_b = makensis.env) !== null && _b !== void 0 ? _b : {}) };',
+  '        if (process.platform === "win32" && makensisPath.toLowerCase().endsWith(".cmd")) {',
+  '            const bundleDir = path.dirname(makensisPath);',
+  '            const directExe = path.resolve(bundleDir, "windows", "makensis.exe");',
+  '            if (!fs.existsSync(directExe)) {',
+  '                throw new Error(`DSH-LOCAL: direct makensis executable not found at ${directExe}`);',
+  '            }',
+  '            makensisPath = directExe;',
+  '            makensisEnv = { ...makensisEnv, NSISDIR: path.resolve(bundleDir, "windows") };',
+  '        }',
+  '        const { stdout, stderr } = await (0, builder_util_1.spawnAndWriteWithOutput)(makensisPath, args, script, {',
+  '            env: makensisEnv,',
+  '            cwd: nsisUtil_1.nsisTemplatesDir,',
+  '        });',
+].join('\n')
+
 const TARGET_FILE = join('app-builder-lib', 'out', 'targets', 'nsis', 'NsisTarget.js')
 
 /** Find the `app-builder-lib` copy electron-builder will actually load from `builderCli`. */
@@ -113,17 +141,32 @@ export function ensureNsisStubFix(builderCli: string, log: (message: string) => 
   const target = locateTarget(builderCli)
   if (target === undefined) return 'skipped'
   const source = readFileSync(target, 'utf8')
-  if (source.includes(MARKER)) {
+  const hasStubFix = source.includes(MARKER)
+  const hasLaunchFix = source.includes(LAUNCH_MARKER)
+  if (hasStubFix && hasLaunchFix) {
     log(`NSIS uninstaller stub fix already applied: ${target}`)
     return 'already patched'
   }
-  if (!source.includes(STOCK)) {
-    throw new Error(
-      `DSH-LOCAL: ${target} neither carries the NSIS stub fix nor the stock call it replaces. `
-        + 'Re-check the fix against the installed app-builder-lib version before packaging.',
-    )
+  let patched = source
+  if (!hasStubFix) {
+    if (!patched.includes(STOCK)) {
+      throw new Error(
+        `DSH-LOCAL: ${target} neither carries the NSIS stub fix nor the stock call it replaces. `
+          + 'Re-check the fix against the installed app-builder-lib version before packaging.',
+      )
+    }
+    patched = patched.replace(STOCK, PATCHED)
   }
-  writeFileSync(target, source.replace(STOCK, PATCHED), 'utf8')
-  log(`Applied the NSIS uninstaller stub fix to ${target}`)
+  if (!hasLaunchFix) {
+    if (!patched.includes(STOCK_LAUNCH)) {
+      throw new Error(
+        `DSH-LOCAL: ${target} neither carries the direct NSIS launch fix nor the stock call it replaces. `
+          + 'Re-check the fix against the installed app-builder-lib version before packaging.',
+      )
+    }
+    patched = patched.replace(STOCK_LAUNCH, PATCHED_LAUNCH)
+  }
+  writeFileSync(target, patched, 'utf8')
+  log(`Applied NSIS runtime fixes (stub launch and direct makensis executable) to ${target}`)
   return 'patched'
 }

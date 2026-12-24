@@ -18,6 +18,7 @@ import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parsePluginIntegrityLock, pluginIntegrity, renderPluginIntegrityLock } from './plugin-integrity.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const pluginDir = join(root, 'plugin')
@@ -50,6 +51,25 @@ function __registerUpdatesCompat(ctx, participant) {
 const HOST_IMPORT = "import { registerUpdates } from '@stardustlc/dsh-updates';\n"
 const CLIENT_ROOT = 'host.root || host'
 const CLIENT_ROOT_FIX = "host[Symbol.for('cordis.root')] || host"
+const ALPHA_RUNTIME = '0.4.0-alpha.1'
+
+/**
+ * Latest published archives whose manifests still exclude the bundled Alpha runtime.
+ * Each entry is an archive version inspected against Alpha; the declared ranges gain only
+ * that exact runtime, never an open-ended future major. Runtime loading is verified separately.
+ */
+const ALPHA_MANIFEST_TARGETS = new Map([
+  ['@wenaixi/dsh-superpower@8.1.10', 'engines'],
+  ['dsh-client-auto-continue@0.24.1', 'engines'],
+  ['dsh-config-manager@0.17.0', 'engines'],
+  ['dsh-excel-chat@0.47.2', 'peers'],
+  ['dsh-find-plugins@0.3.1', 'engines'],
+  ['dsh-genui@0.3.6', 'engines'],
+  ['dsh-nonead-prompt-rewind@0.6.10', 'engines'],
+  ['dsh-nonead-ursim@0.3.24', 'engines'],
+  ['dsh-prime-memory@0.36.8', 'engines'],
+  ['dsh-skill-harbor@0.9.101', 'engines'],
+])
 
 const TARGETS = [
   {
@@ -79,8 +99,9 @@ const TARGETS = [
 ]
 
 function run(args) {
-  const result = spawnSync(tar, args, { cwd: pluginDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  if (result.status !== 0) throw new Error(`tar ${args.join(' ')} failed: ${result.stderr || result.stdout}`)
+  const result = spawnSync(tar, args, { cwd: pluginDir, stdio: 'inherit' })
+  if (result.error) throw result.error
+  if (result.status !== 0) throw new Error(`tar ${args.join(' ')} failed with status ${result.status}`)
   return result.stdout
 }
 
@@ -132,4 +153,70 @@ for (const target of TARGETS) {
   } finally {
     rmSync(work, { recursive: true, force: true })
   }
+}
+
+const manifestPath = join(pluginDir, 'manifest.json')
+const manifestEntries = JSON.parse(readFileSync(manifestPath, 'utf8')).plugins
+const lockPath = join(pluginDir, 'integrity.json')
+const lock = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8'))
+const patchedArchives = new Set()
+
+function includeAlpha(range) {
+  if (typeof range !== 'string' || range.trim() === '') throw new Error('需要扩展的版本范围为空')
+  return range.split('||').map(part => part.trim()).includes(ALPHA_RUNTIME) ? range : `${range} || ${ALPHA_RUNTIME}`
+}
+
+for (const entry of manifestEntries) {
+  const identity = `${entry.name}@${entry.version}`
+  const target = ALPHA_MANIFEST_TARGETS.get(identity)
+  if (target === undefined) continue
+  const archive = join(pluginDir, entry.file)
+  const work = mkdtempSync(join(tmpdir(), 'nonead-plugin-alpha-compat-'))
+  try {
+    run(['-xzf', archive, '-C', work])
+    const packageFile = join(work, 'package', 'package.json')
+    const originalText = readFileSync(packageFile, 'utf8')
+    const pkg = JSON.parse(originalText)
+    if (`${pkg.name}@${pkg.version}` !== identity) {
+      throw new Error(`${entry.file}: 归档身份 ${pkg.name}@${pkg.version} 与清单 ${identity} 不一致`)
+    }
+    let changed = false
+    if (target === 'engines') {
+      if (typeof pkg.engines?.dsh !== 'string') throw new Error(`${identity}: 缺少 engines.dsh，拒绝猜测修改`)
+      const next = includeAlpha(pkg.engines.dsh)
+      changed = next !== pkg.engines.dsh
+      pkg.engines.dsh = next
+    } else {
+      const peers = Object.entries(pkg.peerDependencies ?? {}).filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
+      if (peers.length === 0) throw new Error(`${identity}: 缺少 dsh peerDependencies，拒绝猜测修改`)
+      for (const [name, range] of peers) {
+        const next = includeAlpha(range)
+        changed ||= next !== range
+        pkg.peerDependencies[name] = next
+      }
+    }
+    if (changed) {
+      writeFileSync(packageFile, `${JSON.stringify(pkg, null, 2)}\n`)
+      const temporary = `${archive}.compat-tmp`
+      try {
+        run(['-czf', temporary, '-C', work, 'package'])
+        renameSync(temporary, archive)
+      } finally {
+        if (existsSync(temporary)) rmSync(temporary, { force: true })
+      }
+      patchedArchives.add(entry.file)
+    }
+    console.log(`${entry.file}: Alpha 兼容范围 ${target === 'engines' ? pkg.engines.dsh : ALPHA_RUNTIME}`)
+    console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
+  } finally {
+    rmSync(work, { recursive: true, force: true })
+  }
+}
+
+if (patchedArchives.size > 0) {
+  for (const file of patchedArchives) lock.archives[file] = pluginIntegrity(readFileSync(join(pluginDir, file)))
+  writeFileSync(lockPath, renderPluginIntegrityLock(lock.archives))
+  const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
+  if (rebuilt.error) throw rebuilt.error
+  if (rebuilt.status !== 0) process.exit(rebuilt.status ?? 1)
 }

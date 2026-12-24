@@ -23,7 +23,12 @@ if (mode !== '--write' && mode !== '--check') {
 }
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
-const writeJson = (path, value) => writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
+import { renameSync } from 'node:fs'
+const writeJson = (path, value) => {
+  const temporary = `${path}.atomic-tmp`
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`)
+  try { renameSync(temporary, path) } catch (error) { console.error(`sync-vendored-runtime: atomic replace failed for ${path}`, error); throw error }
+}
 const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const isDshPackage = name => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-')
 const isDshResolution = selector => selector === '@deepseek-ai/dsh'

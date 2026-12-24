@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.3.0--rc.5-4B32C3" alt="DSH runtime 0.3.0-rc.5">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produkt <code>3.0.9</code> · DSH-Laufzeit <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  Produkt <code>4.0.1</code> · DSH-Laufzeit <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Mit einem Klick herunterladen, sofort einsatzbereit.</a></h3>
@@ -80,11 +80,11 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 
 | Punkt | Wert |
 | --- | --- |
-| Produktversion | `3.0.9` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
+| Produktversion | `4.0.1` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
 | Workspace des Stable-Kanals | `nonead-dsh-desktop` (Root-Skripte mit Suffix `:stable`) |
 | Workspace des Beta-Kanals | `dsh-plugin-desktop-beta` (Root-Skripte mit Suffix `:beta`) |
-| DSH-Laufzeit | `0.3.0-rc.5`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
-| Vendored Laufzeit | `vendor/dsh-runtime/0.3.0-rc.5/` (mehrere historische Versionsverzeichnisse bleiben erhalten) |
+| DSH-Laufzeit | `0.4.0-alpha.1`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
+| Vendored Laufzeit | `vendor/dsh-runtime/0.4.0-alpha.1/` (mehrere historische Versionsverzeichnisse bleiben erhalten) |
 | Upstream-Pin | `42235f1263a2e7bd2e07617d27f498dcbb77a261` (`channels.beta` in `upstream.json`, gespiegelt in `nonead-dsh-desktop/upstream-reference.json`) |
 | Electron / Packager | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` gepatcht) |
 | Node / Yarn | Node `^24.22.3` oder `>=26.13.1`; Yarn `4.18.0` über Corepack (`nodeLinker: node-modules`) |
@@ -92,7 +92,7 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 | Agents-Anywhere-Verbindung | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (enthält den AA-3.0-Konnector); gewöhnliches optionales Plugin, verwaltet auf der offiziellen Seite „Plugins“; in neuen Profilen standardmäßig deaktiviert und über die Assistentenseite „Fernsteuerung“ oder die offizielle Seite „Plugins“ verfügbar (erfordert Agents Anywhere 3.0.0 oder neuer); Profile, die die alte Brücke aktiviert hatten, werden mit erhaltenem Aktivierungszustand automatisch migriert |
 | Marken-Skin | `dsh-nonead-client-skin` (wird mit dem Installationsprogramm ausgeliefert, pro Profil eingebunden) |
 
-`upstream.json` führt zwei vendored Laufzeitlinien: `stable` verweist auf Upstream `0.3.0-rc.5`, `beta` auf Upstream `0.3.0-rc.5`. Was tatsächlich in einem Installationsprogramm landet, ist die Linie, die ein Workspace exakt pinnt – derzeit pinnen beide Desktop-Workspaces `0.3.0-rc.5`. **Kanalnamen beschreiben Laufzeitlinien, nicht den Release-Kanal, den ein Workspace abfragt.**
+`upstream.json` führt zwei vendored Laufzeitlinien: `stable` verweist auf Upstream `0.4.0-alpha.1`, `beta` auf Upstream `0.4.0-alpha.1`. Was tatsächlich in einem Installationsprogramm landet, ist die Linie, die ein Workspace exakt pinnt – derzeit pinnen beide Desktop-Workspaces `0.4.0-alpha.1`. **Kanalnamen beschreiben Laufzeitlinien, nicht den Release-Kanal, den ein Workspace abfragt.**
 
 <a id="download"></a>
 
@@ -309,6 +309,7 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 
 | Version | Datum | Highlights |
 | --- | --- | --- |
+| `4.0.1` | 2026-12-24 | Kern auf DSH `0.4.0-alpha.1` aktualisiert (Upstream `e018ed8b`, 442 Pakete), Desktop-Patches und offizielle Clients an die neuen Slots angepasst; mitgelieferte Plugins, Desktop-Beta-Plugin und mitgelieferter Markt kompatibel aktualisiert; Typprüfung und alle Workspace-Tests bestanden, README, Änderungsprotokoll und Benutzerhandbuch auf `4.0.1` synchronisiert |
 | `3.0.9` | 2026-12-24 | Laufzeit auf DSH `0.3.0-rc.5` aktualisiert (Upstream `42235f12`, 444 Pakete) und alle 27 Desktop-Patches rebasiert; die 27 mitgelieferten Plugins in `plugin/` werden auf ihre neueste Version aktualisiert und einzeln durch echte Installation unter rc.5 geprüft; App und Installer liefern sie weiterhin mit, und die Ersteinrichtung behält die Seite „Mitgelieferte Plugins“; Oberfläche in acht Sprachen, Beenden vor Installation/Deinstallation, Wiederverwendung des Installationsordners und Logo bleiben erhalten |
 | `3.0.5` | 2026-12-18 | Laufzeit auf DSH `0.3.0-rc.4` (Upstream `22a53e17`, 444 Pakete) gehoben; alle 26 Desktop-Patches rebasiert und geprüft; 5 vorinstallierte Plugins auf ihre neuesten Versionen aktualisiert und auf rc.4 validiert; AA-Brücke als `rc8cd0f3c` neu gebaut; Schließen laufender Prozesse durch Installer/Deinstaller, 8-Sprachen-Oberfläche und -Meldungen, Wiederverwendung des Installationsverzeichnisses sowie Logo-Verhalten unverändert |
 | `3.0.3` | 2026-12-17 | Laufzeit auf DSH `0.3.0-rc.3` (Upstream `181d6850`, 444 Pakete) gehoben; alle 26 Desktop-Patches rebasiert und geprüft; `dshmarket` auf 1.88.3; vorinstallierte Plugins aktualisiert und validiert; AA-Brücke `r943e2da9`; Computer Use kommt aus dem Kernel; Markt-Umschalter und alte Desktop-Einträge entfernt; der 6-seitige Assistent ist in 8 Sprachen lokalisiert (die Seite der vorinstallierten Plugins kehrt mit Installation im Assistenten, Fortschritt und lokalisierten Plugin-Vorstellungen zurück; Weiter ohne Installieren führt zur Wiederherstellung); Prozessbeendigung und 8-Sprachen-Auswahl von Installer/Deinstaller korrigiert; enthält zusätzlich die optionale AA-Brücke `1.2.1`, aktiviert beim ersten Assistenten standardmäßig `dshmarket` und `ui-cua` und behebt die leere Plugins-Seite sowie das Entpacken der CUA-Hilfskonfiguration |

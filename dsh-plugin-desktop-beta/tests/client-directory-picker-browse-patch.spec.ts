@@ -11,15 +11,16 @@ const patch = readFileSync(new URL(
   import.meta.url,
 ), 'utf8')
 
-// 0.2.2-rc.3 ships the compiled client as one minified line, so the upstream text this patch
-// anchors on carries no spaces between tokens; declarations stay formatted and keep theirs.
-describe('0.1.3 alpha.2 browse directory-picker client patch', () => {
+// The alpha client ships as one minified line, so the upstream text this patch
+// anchors on carries no spaces between tokens; declarations stay formatted.
+describe('0.4.0-alpha.1 browse directory-picker client patch', () => {
   it('publishes the Windows bridge through the compiled flow and declarations', () => {
     for (const marker of [
       '__DSH_DESKTOP_PICK_DIRECTORY__',
       '__DSH_DESKTOP_VALIDATE_DIRECTORY__',
-      'pickNativeDirectory?: () => Promise<string | null>;',
-      'validateDirectory?: (path: string) => Promise<boolean>;',
+      'pickNativeDirectory?: (() => Promise<string | null>) | undefined;',
+      'validateDirectory?: ((path: string) => Promise<boolean>) | undefined;',
+      'readonly nativePicker: string;',
       '"browser.nativePicker":`使用 Windows 选择文件夹`',
       '"browser.nativePicker":`Choose with Windows`',
       'icon:(0,react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.IconFolderOpenRegular,{size:14}),',
@@ -33,7 +34,7 @@ describe('0.1.3 alpha.2 browse directory-picker client patch', () => {
   it('validates native and browser choices while keeping cancellation and busy work in the panel', () => {
     for (const marker of [
       'const parentInert=busy||folderDraft!==null||nativePicking||validatingDirectory;',
-      'if(!parentInert)onClose()',
+      'if(folderDraft===null&&!busy&&!nativePicking&&!validatingDirectory)onClose()',
       '"aria-busy":nativePicking||void 0,',
       'disabled:parentInert,',
       'if(path!==null)openDirectory(path)',

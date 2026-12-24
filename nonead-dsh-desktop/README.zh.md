@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-基于固定版本上游 DeepSeek Harness **0.3.0-rc.5** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.3.0-rc.5/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
+基于固定版本上游 DeepSeek Harness **0.4.0-alpha.1** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.4.0-alpha.1/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
 
 包名为 `nonead-dsh-desktop`，产品名为 **Nonead DSH Desktop**，应用 id 为 `ai.deepseek.dsh.desktop`。早期版本以 `dsh-desktop-next`／`DSH NEXT` 发布同一个壳，本文仍沿用简称 **Next**。改名覆盖产品名、包名与目录名、`nonead-dsh-desktop:*` IPC 通道、临时目录前缀、`DSH_NONEAD_*` 环境变量前缀，以及日志与数据文件名。`src/legacy-names.ts` 让存量安装跨过改名继续可用：每个读取点先找新文件名，找不到再回退一次旧名；在拥有该文件的写入方以新名保存之前，不做任何隐式改写。
 

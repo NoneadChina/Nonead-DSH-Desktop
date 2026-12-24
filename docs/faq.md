@@ -1,6 +1,6 @@
 # Nonead DSH Desktop 常见问题
 
-本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 3.0.9。功能范围以[最新 GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
+本页回答安装、平台、运行环境、插件、更新与网络相关的常见疑问，针对当前版本 4.0.1。功能范围以[最新 GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest)和[用户指南](user-guide.md)为准；具体的界面操作与限制在用户指南里写得更细。
 
 ## Nonead DSH Desktop 是什么？
 
@@ -16,7 +16,7 @@ Nonead DSH Desktop 是面向 Windows、macOS 与 Linux 的开源 DeepSeek Harnes
 
 ## 需要先安装 Node.js、pnpm 或 DSH 吗？
 
-不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.3.0-rc.5`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
+不需要。安装包已经包含 Electron、Node.js、pnpm 和固定版本的 DSH 运行时（当前为 DSH `0.4.0-alpha.1`）。下载安装后即可启动，Desktop 也不会修改系统全局 PATH 或用户的 shell 配置。
 
 ## 首次启动需要联网下载运行环境吗？
 
@@ -24,7 +24,7 @@ Nonead DSH Desktop 是面向 Windows、macOS 与 Linux 的开源 DeepSeek Harnes
 
 ## 会修改官方 Harness 吗？
 
-不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（stable 与 Beta 通道的 pin 均为 `42235f1263a2e7bd2e07617d27f498dcbb77a261`，对应 DSH `0.3.0-rc.5`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
+不会。仓库以一个固定的上游 commit 原样引入未修改的官方 Harness（stable 与 Beta 通道的 pin 均为 `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`，对应 DSH `0.4.0-alpha.1`，记录在根 `upstream.json`）。兼容模式在独立桌面框下运行上游默认 Web 客户端；扩展窗口与增强模式通过插件与 Profile 组合的边界安装桌面侧自己的根注册，并继续承载官方占用者。所有模式都不直接修改上游源码。
 
 ## 数据保存在本地吗？
 

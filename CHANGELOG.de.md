@@ -13,6 +13,16 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
+## 4.0.1 — 2026-12-24
+
+Diese Version widmet sich dem Laufzeit-Upgrade und der Anpassung an den neuen Kern:
+
+- Laufzeit: DSH wechselt auf `0.4.0-alpha.1` (Upstream `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`) mit 442 Paketen in der mitgelieferten Laufzeit; Abhängigkeiten, `upstream.json` und Patch-Fixierungen beider Desktop-Workspaces werden auf den neuen Stand gebracht.
+- Patches und Oberfläche: Die Desktop-Patches werden auf `0.4.0-alpha.1` rebasiert; Kontoeinstieg, ausgeblendete Einträge des Plugin-Managers, Verzeichnisnavigation und gemeinsame Primitiven werden an die neuen offiziellen Slots angepasst. Ersteinrichtung, Seite der mitgelieferten Plugins und Fernsteuerung bleiben erhalten.
+- Plugins und Komponenten: Die Plugins in `plugin/`, der mitgelieferte Markt, das Desktop-Beta-Plugin und die Agents-Anywhere-Brücke verwenden ihre neuesten kompatiblen Versionen. Die Ersteinrichtung installiert weiterhin alle 27 mitgelieferten Plugins auf der zugehörigen Seite.
+- Prüfung und Versionen: Typprüfung und alle Tests des Root-Workspace bestehen; beide Desktop-Workspaces wechseln auf `4.0.1`, README, Änderungsprotokoll und das Benutzerhandbuch in acht Sprachen werden aktualisiert.
+
+- Desktop-Einrichtung: Der native Erststart-Assistent in paketierten Builds wird jetzt über das Dokument-Portal gerendert; die Konto-Onboarding-Erweiterung öffnet keinen leeren Bildschirm mehr und nach Abschluss der Einrichtung gelangt man normal in die Anwendung.
 ## 3.0.9 — 2026-12-24
 
 Eine Veröffentlichung mit Laufzeit-Upgrade und aktualisierten vorinstallierten Plugins:
