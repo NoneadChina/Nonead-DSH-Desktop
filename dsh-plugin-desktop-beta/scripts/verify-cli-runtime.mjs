@@ -156,8 +156,16 @@ function verifyLifecycleEnvironment(stateRoot, installation, env) {
 }
 
 function runPackagedPnpmShim() {
-  const stateRoot = mkdtempSync(join(tmpdir(), 'dsh-desktop-pnpm-smoke-'))
+  // Keep the smoke's state under the workspace, not the user temp directory: an
+  // enterprise DLP/AV policy can deny an unsigned Electron dev build writes to
+  // %TEMP% (plain Node and the signed application stay allowed), which surfaces
+  // as a SQLite `unable to open database file` the moment pnpm opens its store
+  // index. A `.tmp_*` directory inside the workspace is git-ignored at any depth
+  // and writable on every supported runner; the store lives inside it so the run
+  // stays hermetic and the `rmSync` in the finally clause reclaims everything.
+  const stateRoot = mkdtempSync(join(fileURLToPath(packageRoot), '.tmp-pnpm-smoke-'))
   const env = cleanEnvironment()
+  env.npm_config_store_dir = join(stateRoot, 'store')
   let installation
   try {
     installation = installDesktopPnpmRuntime({
