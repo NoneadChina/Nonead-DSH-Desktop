@@ -30,6 +30,9 @@ dsh-plugin-desktop-beta/.desktop-build/
 .tmp_*
 /.tmp-*/
 .pnpm-store/
+/.tmp/
+/.pnpm-cache/
+/.yarn-local/
 GitLab.lnk
 debug.log
 
