@@ -9,6 +9,7 @@ const control = vi.hoisted(() => ({
   signature: {
     InstallerStatus: 'Valid', InstallerSubject: 'CN=Nonead Test Publisher, O=Nonead',
     InstalledStatus: 'Valid', InstalledSubject: 'CN=Nonead Test Publisher, O=Nonead',
+    InstallerSha256: 'a'.repeat(64),
   } as Record<string, unknown>,
 }))
 vi.mock('node:child_process', () => ({
@@ -27,7 +28,7 @@ vi.mock('node:child_process', () => ({
 import { NextUpdateInstaller, assertNextMacBundle, assertNextWindowsInstaller, assertNextWindowsSignature, nextInstallerArguments } from '../src/update-installer.ts'
 
 beforeEach(() => { vi.clearAllMocks(); control.calls.length = 0; control.launchFailure = undefined
-  Object.assign(control.signature, { InstallerStatus: 'Valid', InstallerSubject: 'CN=Nonead Test Publisher, O=Nonead', InstalledStatus: 'Valid', InstalledSubject: 'CN=Nonead Test Publisher, O=Nonead' }) })
+  Object.assign(control.signature, { InstallerStatus: 'Valid', InstallerSubject: 'CN=Nonead Test Publisher, O=Nonead', InstalledStatus: 'Valid', InstalledSubject: 'CN=Nonead Test Publisher, O=Nonead', InstallerSha256: 'a'.repeat(64) }) })
 
 const VERSION = '2.0.18-next.1'
 const INSTALLER = 'C:/cache/download-1/Nonead-DSH-Desktop-Setup.exe'
@@ -85,6 +86,12 @@ it('starts the Windows installer through the shell without forcing elevation', a
   // requireAdministrator; Start-Process goes through ShellExecute, which reads the installer
   // manifest itself and raises the consent prompt when, and only when, it asks for elevation.
   expect(launch!.script).toContain('Start-Process -FilePath $env:DSH_UPDATE_INSTALLER')
+  // Verify and launch one pinned file; a path checked earlier can be swapped before elevation.
+  expect(launch!.script).toContain('[System.IO.FileShare]::Read')
+  expect(launch!.script).toContain('ComputeHash')
+  expect(launch!.script).toContain('Get-AuthenticodeSignature')
+  expect(launch!.env?.DSH_UPDATE_SHA256).toBe('a'.repeat(64))
+  expect(launch!.env?.DSH_UPDATE_VERSION).toBe(VERSION)
   // `-Verb RunAs` would elevate unconditionally and break the asInvoker installer for users
   // without admin rights, so the launch must not ask the shell for a specific verb.
   expect(launch!.script).not.toContain('-Verb')
@@ -98,10 +105,19 @@ it('requires the downloaded installer and installed application to share a trust
   await expect(installer.prepare(INSTALLER, VERSION, 'C:/cache/download-1', new AbortController().signal)).resolves.toBeUndefined()
   const command = control.calls.at(-1)
   expect(command?.script).toContain('Get-AuthenticodeSignature')
+  expect(command?.script).toContain('[System.IO.FileShare]::Read')
+  expect(command?.script).toContain('ComputeHash')
   expect(command?.env?.DSH_INSTALLED_EXE).toBe('C:/app/Nonead DSH Desktop.exe')
   expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Publisher', InstalledStatus: 'Valid', InstalledSubject: 'CN=Other' })).toThrow('does not match')
   expect(() => assertNextWindowsSignature({ InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'Valid', InstalledSubject: 'CN=Publisher' })).toThrow('downloaded installer')
   expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Other', InstalledStatus: 'NotSigned', InstalledSubject: 'CN=Other' })).toThrow('installed application')
+})
+
+it('rejects a prepared Windows installer without a SHA-256 digest', async () => {
+  const installer = new NextUpdateInstaller({ platform: 'win32', executable: 'C:/app/Nonead DSH Desktop.exe', log: vi.fn() })
+  delete control.signature.InstallerSha256
+  await expect(installer.prepare(INSTALLER, VERSION, 'C:/cache/download-1', new AbortController().signal))
+    .rejects.toThrow('did not provide a SHA-256 digest')
 })
 
 it('starts the Windows installer once when the shutdown handoff launches it again', async () => {

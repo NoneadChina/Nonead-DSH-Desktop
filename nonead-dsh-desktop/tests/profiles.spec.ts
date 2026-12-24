@@ -175,6 +175,7 @@ it('completes onboarding with Computer Use and the official plugin market switch
     '# mine',
     '- id: ui-cua',
     '  name: "@deepseek-ai/dsh-cua"',
+    '  disabled: true # row-level switch left by an older version',
     '  config:',
     '    enabled: false # user turned it off earlier',
     '    blockPreview: true',
@@ -199,12 +200,14 @@ it('completes onboarding with Computer Use and the official plugin market switch
   const saved = readFileSync(patchPath, 'utf8')
   expect(saved).toContain('# mine')
   expect(saved).toContain('enabled: true # user turned it off earlier')
+  expect(saved).not.toContain('disabled: true # row-level switch left by an older version')
   expect(saved).toContain('blockPreview: true')
   expect(saved).toContain('preference: dark')
   expect(saved.match(/id: ui-cua/g)).toHaveLength(1)
   const profile = loadNextProfile(dir, manager.home)
   const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
   expect(rows.find(item => item.id === 'ui-cua')?.config).toMatchObject({ enabled: true, blockPreview: true })
+  expect(rows.find(item => item.id === 'ui-cua')?.disabled).not.toBe(true)
 })
 
 it('appends the Computer Use default once while keeping a hand-written patch intact', () => {

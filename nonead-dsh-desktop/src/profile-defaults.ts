@@ -86,10 +86,19 @@ export function computerUseEnabledPatch(text: string): string | undefined {
     rows.flow = false
     document.addIn([], { id: COMPUTER_USE_ROW, name: COMPUTER_USE_MODULE, config: { enabled: true } })
   } else {
+    const row = rows.items[index]
+    if (!isMap(row)) return undefined
     const config = document.getIn([index, 'config'], true)
-    if (isMap(config)) config.set('enabled', true)
-    else if (config === undefined) document.setIn([index, 'config'], document.createNode({ enabled: true }))
-    else return undefined
+    if (isMap(config)) {
+      config.set('enabled', true)
+      // Computer Use is enabled by the entry's config, but a row-level
+      // `disabled: true` still wins in the runtime. Remove only that switch
+      // from the matching row so onboarding's default actually takes effect.
+      row.delete('disabled')
+    } else if (config === undefined) {
+      document.setIn([index, 'config'], document.createNode({ enabled: true }))
+      row.delete('disabled')
+    } else return undefined
   }
   return String(document)
 }

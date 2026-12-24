@@ -53,7 +53,6 @@
     "undici@^7.25.0": "7.30.2",
     "undici@^7.27.2": "7.30.2",
     "undici@^7.30.2": "7.30.2",
-    "dshmarket@npm:1.88.10": "patch:dshmarket@npm%3A1.88.10#./.yarn/patches/dshmarket-desktop.patch",
     "@deepseek-ai/dsh-brand@npm:0.4.0-alpha.1": "file:vendor/dsh-runtime/0.4.0-alpha.1/deepseek-ai-dsh-brand-0.4.0-alpha.1.tgz",
     "@deepseek-ai/dsh-brand@npm:^0.4.0-alpha.1": "file:vendor/dsh-runtime/0.4.0-alpha.1/deepseek-ai-dsh-brand-0.4.0-alpha.1.tgz",
     "@deepseek-ai/dsh-timeout@npm:0.4.0-alpha.1": "file:vendor/dsh-runtime/0.4.0-alpha.1/deepseek-ai-dsh-timeout-0.4.0-alpha.1.tgz",
@@ -949,7 +948,8 @@
     "@deepseek-ai/cordis-plugin-loader@npm:1.2.2-alpha.3": "file:vendor/cordis/deepseek-ai-cordis-plugin-loader-1.2.2-alpha.3.tgz",
     "@deepseek-ai/cordis-plugin-loader@npm:~1.2.2-alpha.3": "file:vendor/cordis/deepseek-ai-cordis-plugin-loader-1.2.2-alpha.3.tgz",
     "@deepseek-ai/cordis-plugin-timer@npm:1.3.2-alpha.3": "file:vendor/cordis/deepseek-ai-cordis-plugin-timer-1.3.2-alpha.3.tgz",
-    "@deepseek-ai/cordis-plugin-timer@npm:~1.3.2-alpha.3": "file:vendor/cordis/deepseek-ai-cordis-plugin-timer-1.3.2-alpha.3.tgz"
+    "@deepseek-ai/cordis-plugin-timer@npm:~1.3.2-alpha.3": "file:vendor/cordis/deepseek-ai-cordis-plugin-timer-1.3.2-alpha.3.tgz",
+    "dshmarket@npm:1.88.11": "patch:dshmarket@npm%3A1.88.11#./.yarn/patches/dshmarket-desktop.patch"
   },
   "dependenciesMeta": {
     "@deepseek-ai/dsh-subprocess-local": {

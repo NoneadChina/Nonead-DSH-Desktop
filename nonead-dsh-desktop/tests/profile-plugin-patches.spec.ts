@@ -37,6 +37,8 @@ it('rewrites the removed webRuntime dependency and keeps a backup', () => {
     .filter(name => name.startsWith('index.js.bak-'))
   expect(backups).toHaveLength(1)
   expect(readFileSync(join(profile, 'node_modules', 'dsh-better-sidebar', 'lib', backups[0]!), 'utf8')).toBe(OLD_LIB)
+  expect(readdirSync(join(profile, 'node_modules', 'dsh-better-sidebar', 'lib'))
+    .filter(name => name.includes('.tmp-'))).toEqual([])
 })
 
 it('is idempotent: a second run leaves the patched file untouched', () => {

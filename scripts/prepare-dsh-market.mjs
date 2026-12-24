@@ -56,6 +56,50 @@ function pinnedVersion(rootManifest) {
   return /^dshmarket@npm:(.+)$/.exec(keys[0])?.[1]
 }
 
+/**
+ * Yarn only rewrites yarn.lock during install. Checking just the manifests and installed
+ * copies would report a hand-edited, missing or half-restored lockfile as consistent.
+ * Read the two resolutions Yarn emits for the pinned and patched market without loading
+ * Yarn itself, so the offline check stays dependency-free.
+ */
+function lockfileMatchesPin(text, version) {
+  const entries = []
+  let header
+  let body = []
+  const flush = () => {
+    if (header === undefined) return
+    const versionLine = body.find(line => /^version:/u.test(line))
+    const resolutionLine = body.find(line => /^resolution:/u.test(line))
+    const unquote = value => value?.trim().replace(/^"(.*)"$/su, '$1')
+    entries.push({
+      header,
+      version: unquote(versionLine?.slice('version:'.length)),
+      resolution: unquote(resolutionLine?.slice('resolution:'.length)),
+    })
+  }
+  for (const raw of text.split(/\r?\n/u)) {
+    if (raw.length > 0 && !/^\s/u.test(raw) && raw.endsWith(':')) {
+      flush()
+      header = raw.slice(0, -1)
+      body = []
+    } else if (header !== undefined && /^\s{2}\S/u.test(raw)) {
+      body.push(raw.trim())
+    }
+  }
+  flush()
+  const normalDescriptor = `dshmarket@npm:${version}`
+  const normal = entries.find(entry => entry.header === `"${normalDescriptor}"` || entry.header === normalDescriptor)
+  if (normal?.version !== version || normal.resolution !== normalDescriptor) return false
+  const patch = './.yarn/patches/dshmarket-desktop.patch'
+  const patchedDescriptor = `dshmarket@patch:dshmarket@npm%3A${version}#${patch}`
+  const patched = entries.find(entry =>
+    (entry.header === `"${patchedDescriptor}::locator=deepseek-harness-desktop%40workspace%3A."`
+      || entry.header.startsWith(`"${patchedDescriptor}::locator=`))
+    && entry.version === version
+    && new RegExp(`^${patchedDescriptor.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}::version=${version.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}&hash=[0-9a-f]+&locator=`, 'u').test(entry.resolution ?? ''))
+  return patched !== undefined
+}
+
 export async function prepareMarket(directory, { check = false, latest = false, fetcher = fetch, runInstall = install } = {}) {
   const paths = ['package.json', ...MARKET_WORKSPACES.map(name => `${name}/package.json`), 'yarn.lock']
   const originals = new Map(paths.map(path => [path, readFileSync(join(directory, path))]))
@@ -71,8 +115,10 @@ export async function prepareMarket(directory, { check = false, latest = false, 
     const stale = MARKET_WORKSPACES.filter(workspace =>
       manifests.get(`${workspace}/package.json`).dependencies?.dshmarket !== pinned
       || installedVersion(directory, workspace) !== pinned)
-    if (stale.length || !patchCurrent) {
-      throw new Error(`dshmarket ${pinned} is not consistent (${stale.join(', ') || 'stale resolution'}); run corepack yarn market:prepare`)
+    const lockCurrent = lockfileMatchesPin(originals.get('yarn.lock').toString('utf8'), pinned)
+    if (stale.length || !patchCurrent || !lockCurrent) {
+      const reasons = [...stale, ...(!patchCurrent ? ['stale resolution'] : []), ...(!lockCurrent ? ['yarn.lock'] : [])]
+      throw new Error(`dshmarket ${pinned} is not consistent (${reasons.join(', ')}); run corepack yarn market:prepare`)
     }
     if (!latest) return pinned
     const available = await latestMarket(fetcher)
@@ -90,7 +136,8 @@ export async function prepareMarket(directory, { check = false, latest = false, 
   const stale = MARKET_WORKSPACES.filter(workspace =>
     manifests.get(`${workspace}/package.json`).dependencies?.dshmarket !== version
     || installedVersion(directory, workspace) !== version)
-  if (!stale.length && patchCurrent) return version
+  const lockCurrent = lockfileMatchesPin(originals.get('yarn.lock').toString('utf8'), version)
+  if (!stale.length && patchCurrent && lockCurrent) return version
   try {
     // Follow latest while retaining Desktop self-update and rollback fixes. Yarn rejects
     // incompatible patch contexts; never silently ship a new release without these safeguards.

@@ -100,6 +100,9 @@ export interface DesktopNotification {
   body: string
 }
 
+/** Lifecycle ownership transferred with a successful installer handoff. */
+export type DesktopUpdateDownloadOutcome = 'installer-started'
+
 /** Electron capabilities used by the headless update plugin. */
 export interface DesktopUpdateAdapter {
   /** Whether the running executable came from an Electron package. */
@@ -137,7 +140,7 @@ export interface DesktopUpdateAdapter {
     signal: AbortSignal,
     channel?: DesktopReleaseChannel,
     installerSha256?: Readonly<Partial<Record<'win32' | 'darwin', string>>>,
-  ): Promise<void>
+  ): Promise<DesktopUpdateDownloadOutcome | void>
   /** Present a native status notification without blocking the Host tree. */
   notify(notification: DesktopNotification): void
 }

@@ -11,7 +11,8 @@
  * to every file it rewrites, is idempotent, and never throws. A plugin that changes shape, gets
  * reinstalled, or is absent is simply left alone.
  */
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
+import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Files rewritten in this run, and files deliberately left alone. */
@@ -69,6 +70,21 @@ const NEW_SRC_FENCE = [
   '}',
 ].join('\n')
 
+/**
+ * Replace a patched plugin file in one step. A crash while writing the temporary sibling leaves
+ * the installed file untouched; only a completed copy is renamed over it.
+ */
+function replaceFile(path: string, text: string): void {
+  const temporary = `${path}.tmp-${process.pid}-${randomUUID()}`
+  try {
+    writeFileSync(temporary, text, { encoding: 'utf8', flag: 'wx', mode: statSync(path).mode })
+    renameSync(temporary, path)
+  } catch (error) {
+    rmSync(temporary, { force: true })
+    throw error
+  }
+}
+
 /** Rewrite one file in place when every `replacements` pair matches; report what happened. */
 function rewrite(path: string, replacements: readonly (readonly [string, string])[], patched: string[], skipped: string[]): boolean {
   if (!existsSync(path)) {
@@ -92,7 +108,7 @@ function rewrite(path: string, replacements: readonly (readonly [string, string]
     return false
   }
   const saved = backup(path)
-  writeFileSync(path, text, 'utf8')
+  replaceFile(path, text)
   patched.push(`${path} (backup ${saved})`)
   return true
 }

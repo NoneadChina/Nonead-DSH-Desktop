@@ -8,6 +8,7 @@ import { withoutMacReleaseSecrets } from '../../dsh-plugin-desktop-beta/scripts/
 import { withoutWindowsSigningSecrets } from '../../dsh-plugin-desktop-beta/scripts/package-win.ts'
 import { archivedPayload, nextPackagingTarget, packagingTargetArch, PAYLOAD_DIR, universalMergeRewrite, verifyNextRuntime, verifyUpdaterManifestShim } from './packaged-payload.ts'
 import { expectedNextVersion, verifyNextRuntimeTree } from './prepare-runtime.ts'
+import { machOArchitectures } from './primary-runtime.ts'
 
 const desktopRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -42,9 +43,14 @@ function elfMachine(path: string): number {
  * @param path - Packaged executable.
  * @returns True when the binary targets another CPU than the host.
  */
-function isForeignArchitecture(path: string): boolean {
-  const host = process.arch === 'arm64' ? 'arm64' : 'x64'
+export function isForeignArchitecture(path: string, hostArch: string = process.arch): boolean {
+  const host = hostArch === 'arm64' ? 'arm64' : 'x64'
   if (path.endsWith('.exe')) return peMachine(path) !== PE_MACHINES[host]
+  // macOS apps have extensionless executables inside .app/Contents/MacOS. Reading the
+  // header is more reliable than the path: a universal binary is native on both hosts,
+  // while a thin binary of the other CPU is inspected only, like a cross-arch PE/ELF.
+  const machSlices = machOArchitectures(path)
+  if (machSlices.length > 0) return !machSlices.includes(host)
   return elfMachine(path) !== ELF_MACHINES[host]
 }
 

@@ -14,6 +14,8 @@ import { applyOnboardingCostMeterLayout, applyOnboardingExperimentalBundles, com
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive } from './asar-archive-policy.ts'
 import { withProfileWriteLock } from './recovery-support.ts'
+import { bundledDshMarketDirectory, DSH_MARKET_PACKAGE, reconcileBundledDshMarket } from './dsh-market-upgrade.ts'
+export { DSH_MARKET_PACKAGE } from './dsh-market-upgrade.ts'
 
 export const NEXT_PACKAGE = fileURLToPath(new URL('../package.json', import.meta.url))
 export const WEB_BUNDLES = [...PROFILE_TEMPLATES.web!.bundles]
@@ -30,7 +32,6 @@ const LEGACY_AA_BUNDLE = '@agents-anywhere/dsh-bridge-next'
  */
 export const FRESH_PROFILE_BUNDLES = [...WEB_BUNDLES]
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
-export const DSH_MARKET_PACKAGE = 'dshmarket'
 /** Retired by the rc.3 kernel, which mounts Computer Use in the Web profile itself. */
 export const CUA_BUNDLE_PACKAGE = '@deepseek-ai/dsh-cua-bundle'
 
@@ -74,7 +75,7 @@ export function profileName(value: unknown): string {
  * holds that lock, which is how a nested migration reuses one critical section.
  */
 export class NextProfiles {
-  constructor(readonly home: string) {
+  constructor(readonly home: string, readonly bundledMarketDirectory = bundledDshMarketDirectory(NEXT_PACKAGE)) {
     if (!isAbsolute(home)) throw new Error('Next home must be absolute')
   }
   directory(name: string): string {
@@ -135,6 +136,7 @@ export class NextProfiles {
         atomicJson(join(dir, 'package.json'), migrated)
       }
       this.writeMigrateAgentsAnywhere(name, dir)
+      this.writeMigrateDshMarket(name, dir)
     }
     this.writeMigrateSchedule(name)
     return dir
@@ -169,6 +171,22 @@ export class NextProfiles {
     }
     for (const file of ['nonead-dsh-desktop.cordis.patch.json', LEGACY.overlay, 'nonead-dsh-desktop.features.json', LEGACY.features]) rmSync(join(dir, file), { force: true })
     withdrawLegacyAgentsAnywhereExemption(dir)
+  }
+  /**
+   * Upgrade the official market to the copy shipped with this Desktop before the Host
+   * resolves bundles. Older previews wrote an incompatible market into the Profile and
+   * it would otherwise be disabled on the first start after an application upgrade.
+   * The plugin stays installed and enabled, with its data and the user's choices intact.
+   */
+  private writeMigrateDshMarket(name: string, dir: string): void {
+    try {
+      reconcileBundledDshMarket(dir, this.bundledMarketDirectory, () => {
+        new NextRecovery(this).backup(name, 'before-dsh-market-upgrade')
+      })
+    } catch (cause) {
+      // An optional market migration must not prevent the rest of the Profile from starting.
+      process.stderr.write(`nonead-dsh-desktop: could not upgrade the official plugin market for ${name}: ${String(cause)}\n`)
+    }
   }
   onboardingRequired(name: string): boolean {
     const saved = this.manifest(name).dsh.desktopNextOnboarding
@@ -294,7 +312,7 @@ function retireLinkProjections(projectDir: string): void {
 
 /** Add product capabilities without replacing the upstream Web presentation. */
 export function loadNextProfile(projectDir: string, home: string, installAnchor = NEXT_PACKAGE): Profile {
-  const manager = new NextProfiles(home)
+  const manager = new NextProfiles(home, bundledDshMarketDirectory(installAnchor))
   if (manager.directory(basename(projectDir)) !== resolve(projectDir)) throw new Error('Profile must belong to Next home')
   manager.ensure(basename(projectDir))
   retireLinkProjections(projectDir)

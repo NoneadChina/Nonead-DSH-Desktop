@@ -41,6 +41,7 @@ export interface WindowsSignatureEvidence {
   InstallerSubject?: unknown
   InstalledStatus?: unknown
   InstalledSubject?: unknown
+  InstallerSha256?: unknown
 }
 
 /**
@@ -77,7 +78,7 @@ export function nextInstallerArguments(platform: string): readonly string[] {
 }
 
 export class NextUpdateInstaller {
-  private prepared?: { path: string; version: string; archive?: string }
+  private prepared?: { path: string; version: string; sha256?: string; archive?: string }
   private nativeReady = false
   /** Shared by the Install action and the shutdown handoff so the installer starts exactly once. */
   private launchTask?: Promise<void>
@@ -88,14 +89,19 @@ export class NextUpdateInstaller {
   async prepare(path: string, version: string, directory: string, signal: AbortSignal): Promise<void> {
     this.prepared = undefined; this.nativeReady = false; this.launchTask = undefined
     if (this.options.platform === 'win32') {
-      const script = '$ErrorActionPreference="Stop"; $i=Get-AuthenticodeSignature -LiteralPath $env:DSH_UPDATE_INSTALLER; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; [pscustomobject]@{ VersionInfo=((Get-Item -LiteralPath $env:DSH_UPDATE_INSTALLER).VersionInfo | Select-Object ProductName,ProductVersion); InstallerStatus=[string]$i.Status; InstallerSubject=[string]$i.SignerCertificate.Subject; InstalledStatus=[string]$a.Status; InstalledSubject=[string]$a.SignerCertificate.Subject } | ConvertTo-Json -Compress -Depth 4'
+      // Hold the file with read-only sharing while its hash, version resource and Authenticode
+      // evidence are all collected. The path cannot be replaced between those observations.
+      const script = '$ErrorActionPreference="Stop"; $stream=[System.IO.File]::Open($env:DSH_UPDATE_INSTALLER,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::Read); try { $sha=[System.Security.Cryptography.SHA256]::Create(); try { $hash=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-","").ToLowerInvariant() } finally { $sha.Dispose() }; $i=Get-AuthenticodeSignature -LiteralPath $env:DSH_UPDATE_INSTALLER; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; [pscustomobject]@{ VersionInfo=((Get-Item -LiteralPath $env:DSH_UPDATE_INSTALLER).VersionInfo | Select-Object ProductName,ProductVersion); InstallerStatus=[string]$i.Status; InstallerSubject=[string]$i.SignerCertificate.Subject; InstalledStatus=[string]$a.Status; InstalledSubject=[string]$a.SignerCertificate.Subject; InstallerSha256=$hash } | ConvertTo-Json -Compress -Depth 4 } finally { $stream.Dispose() }'
       const info = await execute(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe'),
         ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')],
         { signal, timeout: 30_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: path, DSH_INSTALLED_EXE: this.options.executable }, maxBuffer: 16_384 })
       const evidence = JSON.parse(info.stdout.replace(/^\uFEFF/, '')) as WindowsSignatureEvidence & { VersionInfo?: { ProductName?: unknown; ProductVersion?: unknown } }
       assertNextWindowsInstaller(evidence.VersionInfo ?? {}, version)
       assertNextWindowsSignature(evidence)
-      this.prepared = { path, version }; return
+      if (typeof evidence.InstallerSha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(evidence.InstallerSha256)) {
+        throw new Error('The downloaded installer did not provide a SHA-256 digest')
+      }
+      this.prepared = { path, version, sha256: evidence.InstallerSha256.toLowerCase() }; return
     }
     if (this.options.platform !== 'darwin') throw new Error('Unsupported update platform')
     const mount = join(directory, 'volume'); await mkdir(mount, { mode: 0o700 })
@@ -178,10 +184,15 @@ export class NextUpdateInstaller {
     // manifest raises the consent prompt and runs elevated, an asInvoker manifest keeps the current
     // user's rights. Deliberately no `-Verb RunAs` here, because that verb elevates unconditionally,
     // which would break the perMachine:false (asInvoker) installer for users without admin rights.
-    // The command returns once Windows has started the process; the installer itself keeps running.
-    const script = '$ErrorActionPreference="Stop"; Start-Process -FilePath $env:DSH_UPDATE_INSTALLER -ArgumentList $env:DSH_UPDATE_ARGS'
+    // A prepared path alone is not authority to elevate: another process with the same user
+    // could swap the file while the Install button waits. Keep a read-only-shared handle open,
+    // re-check the exact digest and both signatures on that pinned file, then hand that same
+    // path to the shell before releasing it. Sharing only reads prevents rename, replacement or
+    // in-place writes during the launch. The command returns once Windows has started the
+    // process; the installer itself keeps running.
+    const script = '$ErrorActionPreference="Stop"; $path=$env:DSH_UPDATE_INSTALLER; $stream=[System.IO.File]::Open($path,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::Read); try { $sha=[System.Security.Cryptography.SHA256]::Create(); try { $hash=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-","").ToLowerInvariant() } finally { $sha.Dispose() }; if ($hash -ne $env:DSH_UPDATE_SHA256) { throw "The installer changed after verification." }; $info=(Get-Item -LiteralPath $path).VersionInfo; $product=(([string]$info.ProductName) -replace "[\\u0000\\uFEFF]","").Trim(); $release=(([string]$info.ProductVersion) -replace "[\\u0000\\uFEFF]","").Trim(); if ($product -ne "Nonead DSH Desktop" -or $release -ne $env:DSH_UPDATE_VERSION) { throw "The installer no longer matches the prepared release." }; $i=Get-AuthenticodeSignature -LiteralPath $path; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; if ([string]$i.Status -ne "Valid" -or [string]$a.Status -ne "Valid" -or -not $i.SignerCertificate -or -not $a.SignerCertificate) { throw "The installer or installed application no longer has a trusted signature." }; if (([string]$i.SignerCertificate.Subject).Trim().ToUpperInvariant() -ne ([string]$a.SignerCertificate.Subject).Trim().ToUpperInvariant()) { throw "The installer publisher no longer matches the installed application." }; Start-Process -FilePath $env:DSH_UPDATE_INSTALLER -ArgumentList $env:DSH_UPDATE_ARGS } finally { $stream.Dispose() }'
     await execute(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe'),
       ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')],
-      { timeout: 5 * 60_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: prepared.path, DSH_UPDATE_ARGS: nextInstallerArguments('win32').join(' ') }, maxBuffer: 16_384 })
+      { timeout: 5 * 60_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: prepared.path, DSH_UPDATE_ARGS: nextInstallerArguments('win32').join(' '), DSH_UPDATE_SHA256: prepared.sha256, DSH_UPDATE_VERSION: prepared.version }, maxBuffer: 16_384 })
   }
 }

@@ -235,7 +235,7 @@
     "@modelcontextprotocol/sdk": "1.30.0",
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "file:../dsh-nonead-client-skin",
-    "dshmarket": "1.88.10",
+    "dshmarket": "1.88.11",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-string": "^4.0.0",

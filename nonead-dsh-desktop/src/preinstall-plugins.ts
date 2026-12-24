@@ -7,10 +7,11 @@
  * "installed" tab sees a normal Profile dependency it can disable or remove.
  */
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import reviewedArchives from '../../plugin/integrity.json' with { type: 'json' }
 import { runPluginCommand } from '@deepseek-ai/dsh-plugin-manager/operations'
+import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
 import { bundledPnpmEntry } from './extensions.ts'
 import { NEXT_PACKAGE } from './profiles.ts'
 
@@ -179,7 +180,11 @@ export interface InstallBundledPluginsOptions {
  * @param options - Install context.
  * @param specs - Specs added by this pass.
  */
-async function addPlugins(options: InstallBundledPluginsOptions, specs: readonly string[]): Promise<InstallOutcome> {
+async function addPlugins(
+  options: InstallBundledPluginsOptions,
+  specs: readonly string[],
+  expected: { readonly name: string; readonly version: string },
+): Promise<InstallOutcome> {
   const chunks: string[] = []
   const result = await runPluginCommand({
     profile: options.profileName,
@@ -205,8 +210,28 @@ async function addPlugins(options: InstallBundledPluginsOptions, specs: readonly
       const tail = text.trim()
       if (tail.length > 0) options.onProgress?.(tail)
     },
+    // pnpm can exit non-zero after leaving an older direct dependency in place.
+    // The operation then has to reject it and roll back, instead of this pass
+    // mistaking the pre-existing dependency name for a successful install.
+    expected,
   })
-  return { exitCode: result.exitCode, output: chunks.join('').slice(-8000) }
+  return { exitCode: result.exitCode, output: [chunks.join(''), result.output ?? ''].join('').slice(-8000) }
+}
+
+/** Whether this exact bundled package is now both on disk and declared by the Profile. */
+function installedPackageMatches(dir: string, name: string, version: string): boolean {
+  if (!profileDependencies(dir).has(name)) return false
+  try {
+    const installed = JSON.parse(readFileSync(join(dir, 'node_modules', name, 'package.json'), 'utf8')) as {
+      name?: unknown
+      version?: unknown
+    }
+    return installed.name === name && installed.version === version
+  } catch {
+    // A missing or damaged installed manifest is a failed install, not a reason to
+    // abort the remaining independent plugins.
+    return false
+  }
 }
 
 /**
@@ -237,16 +262,31 @@ function profileDependencies(dir: string): Set<string> {
  * @param dir - Profile directory.
  * @param names - Package names that must appear in the bundle list.
  */
-function ensureBundles(dir: string, names: readonly string[]): void {
+async function ensureBundles(dir: string, names: readonly string[]): Promise<void> {
+  if (names.length === 0) return
   const file = join(dir, 'package.json')
-  const decoded = JSON.parse(readFileSync(file, 'utf8')) as { dsh?: { profile?: { bundles?: unknown } } }
-  const profile = decoded.dsh?.profile ?? {}
-  const bundles = Array.isArray(profile.bundles) ? (profile.bundles as string[]) : []
-  const present = new Set(bundles)
-  const missing = names.filter(name => !present.has(name))
-  if (missing.length === 0) return
-  decoded.dsh = { ...decoded.dsh, profile: { ...profile, bundles: [...bundles, ...missing] } }
-  writeFileSync(file, `${JSON.stringify(decoded, null, 2)}\n`)
+  // pnpm and `dsh plugin` serialize manifest mutation through `<file>.lock`. The
+  // add command has already released it by the time it returns, so this second
+  // read-modify-write must take that same lock itself: otherwise a concurrent
+  // Profile update made in this gap is overwritten by our older snapshot.
+  await withFileLock(file, async () => {
+    const decoded = JSON.parse(readFileSync(file, 'utf8')) as { dsh?: { profile?: { bundles?: unknown } } }
+    const profile = decoded.dsh?.profile ?? {}
+    if (profile.bundles !== undefined && !Array.isArray(profile.bundles)) {
+      throw new Error('Profile bundles must be an array')
+    }
+    const bundles = profile.bundles ?? []
+    if (!bundles.every((bundle): bundle is string => typeof bundle === 'string')) {
+      throw new Error('Profile bundles must contain only package names')
+    }
+    const present = new Set(bundles)
+    const missing = names.filter(name => !present.has(name))
+    if (missing.length === 0) return
+    decoded.dsh = { ...decoded.dsh, profile: { ...profile, bundles: [...bundles, ...missing] } }
+    // Atomic publication keeps a failed/full-disk write from truncating the
+    // Profile manifest that is also the list of everything installed.
+    await writeFileAtomic(file, `${JSON.stringify(decoded, null, 2)}\n`, { mode: 0o600 })
+  }, { waitMs: 300_000 })
 }
 
 /**
@@ -278,11 +318,17 @@ export async function installBundledPlugins(options: InstallBundledPluginsOption
       const plugin = options.manifest.plugins[index]
       if (plugin === undefined) throw new Error(`manifest entry missing for ${entry.name}`)
       verifyBundledPluginArchive(options.pluginDir, plugin)
-      const single = await addPlugins(options, [entry.spec])
-      if (profileDependencies(options.profileDir).has(entry.name)) {
+      const single = await addPlugins(options, [entry.spec], { name: plugin.name, version: plugin.version })
+      // Do not trust a dependency name by itself: it may be a failed run leaving
+      // an older/incompatible copy behind. A successful exit AND the exact
+      // on-disk package version AND its declared dependency are all required.
+      if (single.exitCode === 0 && installedPackageMatches(options.profileDir, plugin.name, plugin.version)) {
         installed.push(entry.name)
       } else {
-        failed.push({ name: entry.name, error: single.output || `exit ${String(single.exitCode)} but the Profile was not updated` })
+        const reason = single.exitCode !== 0
+          ? `exit ${String(single.exitCode)} but ${entry.name}@${plugin.version} was not installed`
+          : `${entry.name}@${plugin.version} is not both installed and recorded as a Profile dependency`
+        failed.push({ name: entry.name, error: single.output || reason })
       }
     } catch (error) {
       if (options.signal?.aborted === true) throw error
@@ -292,6 +338,6 @@ export async function installBundledPlugins(options: InstallBundledPluginsOption
   }
   // Only what actually installed: a failed plugin must not be enabled, or the next launch tries
   // to load a bundle that is not in the Profile.
-  ensureBundles(options.profileDir, installed)
+  await ensureBundles(options.profileDir, installed)
   return { installed, failed }
 }

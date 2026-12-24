@@ -39,13 +39,14 @@ function requestArtifact(url: string, init: RequestInit): Promise<UpdateArtifact
   return new Promise<UpdateArtifactResponse>((resolve, reject) => {
     const signal = init.signal ?? undefined
     let current: Electron.ClientRequest | undefined
+    let responseStream: Readable | undefined
     let hops = 0
     let settled = false
 
     const release = (): void => { signal?.removeEventListener('abort', onAbort) }
-    const finish = (value: UpdateArtifactResponse): void => {
-      if (settled) return
-      settled = true; release(); resolve(value)
+    const finish = (value: UpdateArtifactResponse): boolean => {
+      if (settled) return false
+      settled = true; resolve(value); return true
     }
     const fail = (error: unknown): void => {
       if (settled) return
@@ -54,9 +55,16 @@ function requestArtifact(url: string, init: RequestInit): Promise<UpdateArtifact
     }
     function onAbort(): void {
       const request = current; current = undefined
+      const body = responseStream; responseStream = undefined
+      const error = Object.assign(new Error('The update download was cancelled.'), { name: 'AbortError' })
       // Settle first: aborting the request emits its own 'abort' event, which
       // must not replace the caller-visible cancellation error.
-      fail(Object.assign(new Error('The update download was cancelled.'), { name: 'AbortError' }))
+      fail(error)
+      release()
+      // A response has already left the Promise but its socket can still be
+      // stalled. Cancelling the caller's signal must tear down that body too,
+      // otherwise dispose/quit waits for Chromium's minutes-long read timeout.
+      try { body?.destroy(error) } catch { /* the body may already be closed */ }
       try { request?.abort() } catch { /* the request may already be finished */ }
     }
     if (signal?.aborted === true) { onAbort(); return }
@@ -98,16 +106,22 @@ function requestArtifact(url: string, init: RequestInit): Promise<UpdateArtifact
           for (const item of Array.isArray(value) ? value : [value]) responseHeaders.append(key, item)
         }
         try {
-          finish({
+          const body = NULL_BODY_STATUSES.has(status)
+            ? undefined
+            : Readable.toWeb(incoming as unknown as Readable) as unknown as ReadableStream<Uint8Array>
+          const finished = finish({
             // Electron's IncomingMessage is a Node Readable at runtime; its
             // declared type only guarantees NodeJS.ReadableStream.
-            response: new Response(
-              NULL_BODY_STATUSES.has(status)
-                ? null
-                : Readable.toWeb(incoming as unknown as Readable) as unknown as ReadableStream<Uint8Array>,
-              { status, headers: responseHeaders },
-            ),
+            response: new Response(body ?? null, { status, headers: responseHeaders }),
             finalUrl: secure.href,
+          })
+          if (!finished) return
+          if (!body) { release(); return }
+          const stream = incoming as unknown as Readable
+          responseStream = stream
+          stream.once('close', () => {
+            if (responseStream === stream) responseStream = undefined
+            release()
           })
         } catch (error) { fail(error) }
       })

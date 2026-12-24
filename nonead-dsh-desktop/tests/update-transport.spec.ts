@@ -120,6 +120,22 @@ it('aborts the active request when the caller cancels', async () => {
   expect(harness.requests[0]!.aborted).toBe(true)
 })
 
+it('tears down a stalled response body when the caller cancels after headers', async () => {
+  const controller = new AbortController()
+  const pending = createArtifactRequest()(endpoint, { signal: controller.signal })
+  const request = harness.requests[0]!
+  const stalled = new Readable({ read() { /* a server that stopped sending mid-body */ } }) as Readable & { statusCode: number; headers: Record<string, string> }
+  stalled.statusCode = 200
+  stalled.headers = { 'content-type': 'application/octet-stream' }
+  request.emit('response', stalled)
+  const settled = await pending
+  const reading = settled.response.body!.getReader().read()
+  controller.abort()
+  await expect(reading).rejects.toMatchObject({ name: 'AbortError' })
+  expect(stalled.destroyed).toBe(true)
+  expect(request.aborted).toBe(true)
+})
+
 it('carries installer traffic on a non-persistent partition instead of application cookies', async () => {
   const pending = createArtifactRequest()(endpoint, {})
   expect(harness.partitions).toEqual(['nonead-dsh-desktop-update'])

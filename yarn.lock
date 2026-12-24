@@ -12905,7 +12905,7 @@ __metadata:
     class-variance-authority: "npm:^0.7.1"
     clsx: "npm:^2.1.1"
     dsh-community-market: "npm:0.1.0-dev.0"
-    dshmarket: "npm:1.88.10"
+    dshmarket: "npm:1.88.11"
     electron: "npm:44.0.0"
     electron-builder: "npm:26.17.0"
     extract-zip: "npm:2.0.1"
@@ -12943,9 +12943,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"dshmarket@npm:1.88.10":
-  version: 1.88.10
-  resolution: "dshmarket@npm:1.88.10"
+"dshmarket@npm:1.88.11":
+  version: 1.88.11
+  resolution: "dshmarket@npm:1.88.11"
   dependencies:
     js-yaml: "npm:^4.3.2"
     undici: "npm:^7.30.4"
@@ -12958,13 +12958,13 @@ __metadata:
       optional: true
     "@deepseek-ai/schemastery":
       optional: true
-  checksum: 10c0/95328fde2491f84e44386643e1f6ea12cb840fc01e53ea5a14bb32d0ce3277004cbe07c1713a68fe50d799a9f4d2486dcfa3a6a8039d0850b762ba8d3cc164da
+  checksum: 10c0/73ae09c2240f2e6cbc5617ae57fd1b04a66f61a6a9e93d1d229488b40846848a1237929c7ff49a7fdf6d1fba8029e4266fc2fb1782e372ae58e6ec513970daf3
   languageName: node
   linkType: hard
 
-"dshmarket@patch:dshmarket@npm%3A1.88.10#./.yarn/patches/dshmarket-desktop.patch::locator=deepseek-harness-desktop%40workspace%3A.":
-  version: 1.88.10
-  resolution: "dshmarket@patch:dshmarket@npm%3A1.88.10#./.yarn/patches/dshmarket-desktop.patch::version=1.88.10&hash=fda7b1&locator=deepseek-harness-desktop%40workspace%3A."
+"dshmarket@patch:dshmarket@npm%3A1.88.11#./.yarn/patches/dshmarket-desktop.patch::locator=deepseek-harness-desktop%40workspace%3A.":
+  version: 1.88.11
+  resolution: "dshmarket@patch:dshmarket@npm%3A1.88.11#./.yarn/patches/dshmarket-desktop.patch::version=1.88.11&hash=fda7b1&locator=deepseek-harness-desktop%40workspace%3A."
   dependencies:
     js-yaml: "npm:^4.3.2"
     undici: "npm:^7.30.4"
@@ -12977,7 +12977,7 @@ __metadata:
       optional: true
     "@deepseek-ai/schemastery":
       optional: true
-  checksum: 10c0/aefce9ece4faecc423d78f0c99b50ef76a8b0d9b17fee11990cb35ed67799cf2d29dccd15a9ed3085788542636102a9bc30f569fc58c7a7de0dd153cd572845e
+  checksum: 10c0/814881764bcd5ad34f26613e0662af39217ad052cab033a4983f392aad08b53f84ef4799100919ec8672c063a3cd767b77f4caba444c239bcea878fbf5bee4d1
   languageName: node
   linkType: hard
 
@@ -16795,7 +16795,7 @@ __metadata:
     diff: "npm:^9.0.0"
     dsh-community-market: "npm:0.1.0-dev.0"
     dsh-nonead-client-skin: "file:../dsh-nonead-client-skin"
-    dshmarket: "npm:1.88.10"
+    dshmarket: "npm:1.88.11"
     electron: "npm:44.0.0"
     electron-builder: "npm:26.17.0"
     extract-zip: "npm:2.0.1"

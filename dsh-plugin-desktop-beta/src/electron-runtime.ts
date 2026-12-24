@@ -36,6 +36,7 @@ import type {
   DesktopTrayItemGroup,
   DesktopTrayItemRegistration,
   DesktopUpdateAdapter,
+  DesktopUpdateDownloadOutcome,
 } from './runtime.ts'
 import type { RendererBootReport } from './renderer-boot-contract.ts'
 import {
@@ -938,7 +939,7 @@ export class ElectronDesktopRuntime implements DesktopRuntime {
     signal: AbortSignal,
     channel: DesktopReleaseChannel = 'stable',
     installerSha256?: Readonly<Partial<Record<'win32' | 'darwin', string>>>,
-  ): Promise<void> {
+  ): Promise<DesktopUpdateDownloadOutcome | void> {
     const copy = desktopNativeCopy(this.currentLocale)
     const platform = this.platformStrategy.updateDownloadPlatform
     if (platform === undefined) {
@@ -1004,6 +1005,7 @@ export class ElectronDesktopRuntime implements DesktopRuntime {
     await this.launchWindowsUpdateInstaller(artifactPath)
     this.quitting = true
     spec.requestQuit(0)
+    return 'installer-started'
   }
 
   private async chooseUpdateDestination(

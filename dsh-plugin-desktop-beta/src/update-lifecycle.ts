@@ -8,6 +8,7 @@ import type {
   DesktopTrayItem,
   DesktopTrayItemRegistration,
   DesktopUpdateAdapter,
+  DesktopUpdateDownloadOutcome,
 } from './runtime.ts'
 import { desktopTrayLabel, desktopTrayUpdateLabel } from './tray-locale.ts'
 import { releaseNoteSummary } from './release-notes.ts'
@@ -78,8 +79,11 @@ class DesktopUpdateLifecycleOwner implements DesktopUpdateLifecycle {
   private downloadController: AbortController | undefined
   private checkTask: Promise<UpdateCheckResult | null> | undefined
   private checkChannel: DesktopReleaseChannel | undefined
-  private manualTask: Promise<void> | undefined
-  private downloadTask: Promise<void> | undefined
+  private manualCheckTask: Promise<void> | undefined
+  private installStableTask: Promise<void> | undefined
+  private readonly downloadTasks = new Map<string, Promise<void>>()
+  private downloadTail: Promise<void> = Promise.resolve()
+  private installerStarted = false
   private readonly stateReady: Promise<void>
   private readonly registration: DesktopTrayItemRegistration
   private readonly stableRegistration: DesktopTrayItemRegistration | undefined
@@ -128,18 +132,20 @@ class DesktopUpdateLifecycleOwner implements DesktopUpdateLifecycle {
 
   private installStable(): Promise<void> {
     if (this.options.adapter.releaseChannel !== 'beta') return Promise.resolve()
-    this.manualTask ??= (async () => {
-      const result = await this.startCheck('stable', true)
-      if (this.disposed) return
-      if (result?.status === 'update-available') {
-        await this.startDownload(result.latestVersion, 'stable', true, releaseNotesOf(result))
-        return
-      }
-      await this.options.adapter.showManualCheckResult(result)
-    })().catch(() => undefined).finally(() => {
-      this.manualTask = undefined
+    this.installStableTask ??= this.runInstallStable().catch(() => undefined).finally(() => {
+      this.installStableTask = undefined
     })
-    return this.manualTask
+    return this.installStableTask
+  }
+
+  private async runInstallStable(): Promise<void> {
+    const result = await this.startCheck('stable', true)
+    if (this.disposed) return
+    if (result?.status === 'update-available') {
+      await this.startDownload(result.latestVersion, 'stable', true, releaseNotesOf(result))
+      return
+    }
+    await this.options.adapter.showManualCheckResult(result)
   }
 
   private async loadState(): Promise<void> {
@@ -243,53 +249,73 @@ class DesktopUpdateLifecycleOwner implements DesktopUpdateLifecycle {
     allowDowngrade: boolean = false,
     notes: UpdateReleaseNotes | undefined = this.releaseNotesFor(version),
   ): Promise<void> {
-    if (this.downloadTask !== undefined) return this.downloadTask
-    const task = (async () => {
-      let confirmed: boolean
-      try {
-        confirmed = await this.confirmDownload(version, channel, notes)
-      } catch {
-        return
-      }
-      if (!confirmed || this.disposed) return
-
-      const confirmedResult = await this.startCheck(channel, allowDowngrade)
-      const confirmedVersion = confirmedResult?.status === 'update-available'
-        ? confirmedResult.latestVersion
-        : undefined
-      const confirmedDigests = confirmedResult?.installerSha256
-      if (channel === (this.options.adapter.releaseChannel ?? 'stable')) this.observeResult(confirmedResult)
-      if (confirmedVersion !== version || this.disposed) return
-
-      const controller = new AbortController()
-      this.downloadController = controller
-      this.downloadingVersion = version
-      this.registration.refresh()
-      try {
-        // An omitted digest must not surface as a trailing undefined argument:
-        // the beta variant's spec pins the exact call shape.
-        const digestArguments = confirmedDigests === undefined ? [] : [confirmedDigests] as const
-        if (this.options.adapter.releaseChannel === undefined && channel === 'stable') {
-          await this.options.adapter.downloadAndOpen(version, controller.signal, undefined, ...digestArguments)
-        } else {
-          await this.options.adapter.downloadAndOpen(version, controller.signal, channel, ...digestArguments)
-        }
-      } catch (error) {
-        // The UI stays silent on network, filesystem, and installer-opening failures. A refusal
-        // such as a digest mismatch or a rejected redirect is indistinguishable from those, so
-        // report it on the host's stderr, which the desktop shell keeps in its log.
-        const code = error instanceof Error && 'code' in error ? ` (${String(error.code)})` : ''
-        process.stderr.write(`dsh-plugin-desktop: update download failed${code}: ${error instanceof Error ? error.message : String(error)}\n`)
-      } finally {
-        if (this.downloadController === controller) this.downloadController = undefined
-        this.downloadingVersion = undefined
-        this.registration.refresh()
-      }
-    })().finally(() => {
-      if (this.downloadTask === task) this.downloadTask = undefined
+    const key = `${channel}:${version}`
+    const existing = this.downloadTasks.get(key)
+    if (existing !== undefined) return existing
+    const previous = this.downloadTail
+    const task = previous.then(async () => {
+      // Installer handoffs and download dialogs are exclusive per generation. A later request
+      // waits for the earlier one, and a launched Windows installer is terminal for updates.
+      if (this.disposed || this.installerStarted) return
+      await this.runDownload(version, channel, allowDowngrade, notes)
+    }).catch(() => undefined).finally(() => {
+      if (this.downloadTasks.get(key) === task) this.downloadTasks.delete(key)
     })
-    this.downloadTask = task
+    this.downloadTasks.set(key, task)
+    this.downloadTail = task
     return task
+  }
+
+  private async runDownload(
+    version: string,
+    channel: DesktopReleaseChannel,
+    allowDowngrade: boolean,
+    notes: UpdateReleaseNotes | undefined,
+  ): Promise<void> {
+    let confirmed: boolean
+    try {
+      confirmed = await this.confirmDownload(version, channel, notes)
+    } catch {
+      return
+    }
+    if (!confirmed || this.disposed) return
+
+    const confirmedResult = await this.startCheck(channel, allowDowngrade)
+    const confirmedVersion = confirmedResult?.status === 'update-available'
+      ? confirmedResult.latestVersion
+      : undefined
+    const confirmedDigests = confirmedResult?.installerSha256
+    if (channel === (this.options.adapter.releaseChannel ?? 'stable')) this.observeResult(confirmedResult)
+    if (confirmedVersion !== version || this.disposed) return
+
+    const controller = new AbortController()
+    this.downloadController = controller
+    this.downloadingVersion = version
+    this.registration.refresh()
+    try {
+      // An omitted digest must not surface as a trailing undefined argument:
+      // the beta variant's spec pins the exact call shape.
+      const digestArguments = confirmedDigests === undefined ? [] : [confirmedDigests] as const
+      let outcome: DesktopUpdateDownloadOutcome | void
+      if (this.options.adapter.releaseChannel === undefined && channel === 'stable') {
+        outcome = await this.options.adapter.downloadAndOpen(version, controller.signal, undefined, ...digestArguments)
+      } else {
+        outcome = await this.options.adapter.downloadAndOpen(version, controller.signal, channel, ...digestArguments)
+      }
+      if (outcome === 'installer-started') this.installerStarted = true
+    } catch (error) {
+      // The UI stays silent on network, filesystem, and installer-opening failures. A refusal
+      // such as a digest mismatch or a rejected redirect is indistinguishable from those, so
+      // report it on the host's stderr, which the desktop shell keeps in its log.
+      const code = error instanceof Error && 'code' in error ? ` (${String(error.code)})` : ''
+      process.stderr.write(`dsh-plugin-desktop: update download failed${code}: ${error instanceof Error ? error.message : String(error)}\n`)
+    } finally {
+      if (this.downloadController === controller) {
+        this.downloadController = undefined
+        this.downloadingVersion = undefined
+      }
+      this.registration.refresh()
+    }
   }
 
   /** Notes of the version the tray currently offers, never notes for another version. */
@@ -326,23 +352,25 @@ class DesktopUpdateLifecycleOwner implements DesktopUpdateLifecycle {
   }
 
   private runManualCheck(): Promise<void> {
-    this.manualTask ??= (async () => {
-      if (this.availableVersion !== undefined) {
-        await this.offerDownload(this.availableVersion)
-        return
-      }
-      const result = await this.startCheck()
-      if (this.disposed) return
-      const version = this.observeResult(result)
-      if (version !== undefined) {
-        await this.offerDownload(version)
-        return
-      }
-      await this.options.adapter.showManualCheckResult(result)
-    })().catch(() => undefined).finally(() => {
-      this.manualTask = undefined
+    this.manualCheckTask ??= this.runManualCheckTask().catch(() => undefined).finally(() => {
+      this.manualCheckTask = undefined
     })
-    return this.manualTask
+    return this.manualCheckTask
+  }
+
+  private async runManualCheckTask(): Promise<void> {
+    if (this.availableVersion !== undefined) {
+      await this.offerDownload(this.availableVersion)
+      return
+    }
+    const result = await this.startCheck()
+    if (this.disposed) return
+    const version = this.observeResult(result)
+    if (version !== undefined) {
+      await this.offerDownload(version)
+      return
+    }
+    await this.options.adapter.showManualCheckResult(result)
   }
 
   private async runBackgroundCheck(): Promise<void> {

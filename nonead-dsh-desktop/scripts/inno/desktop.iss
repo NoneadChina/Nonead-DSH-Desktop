@@ -191,6 +191,20 @@ begin
   end;
 end;
 
+{ Returning False here aborts the uninstaller before it removes any files. The
+  later usUninstall check remains as a fallback if the app was started again
+  while the confirmation dialog was open. }
+function InitializeUninstall(): Boolean;
+begin
+  Result := True;
+  if not KillAppProcesses() then
+  begin
+    MsgBox(ExpandConstant('{cm:CannotCloseAppUninstall}') + #13#10 +
+      ExpandConstant('{cm:CannotCloseAppUninstallHint}'), mbError, MB_OK);
+    Result := False;
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
