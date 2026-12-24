@@ -21,8 +21,11 @@ A runtime upgrade and compatibility release:
 - Patches and UI: desktop patches are rebased onto `0.4.0-alpha.1`; account onboarding, hidden plugin-manager entries, directory browsing and shared primitives are adapted to the new official slots while retaining first-run setup, the bundled-plugins page and remote control.
 - Plugins and components: the `plugin/` set, bundled market, desktop Beta plugin and Agents Anywhere bridge use their latest compatible versions. First-run setup continues to install all 27 bundled plugins from the Bundled plugins page.
 - Verification and versions: root-workspace typecheck and all tests pass; both desktop workspaces move to `4.0.1`, with README, changelog and the eight-language user manual updated together.
-
 - Desktop setup: the native first-run wizard in packaged builds is now rendered through the document portal, so the account onboarding extension no longer opens blank and completed setup enters the app normally.
+- Bundled plugin refresh: `task-board` `0.4.35`, `cost-meter` `1.9.125`, `mcp-connector` `0.2.134`, `prompt-rewind` `0.6.11` and `ursim` `0.3.27` move to their latest compatible npm versions, with `plugin.manifest.json` and `plugin.integrity.json` rebuilt; the compat patch table migrates the `dsh-nonead-ursim` key to `0.3.27` and re-applies the `0.4.0-alpha.1` range patch, while the `dsh-prompt-rewind` key retires because `0.6.11` covers the new runtime natively; new `scripts/plugin-archive-path.mjs` validates that plugin archive filenames match their plugin directories.
+- Plugin market: the bundled market `dshmarket` upgrades to `1.88.11`; the new `dsh-market-upgrade` mechanism upgrades the official market already installed in a Profile to a version compatible with the bundled Desktop; the migration copy for asar installs is fixed, and the first-run market migration probe passes against the packaged `app.asar`.
+- Review hardening: reliability fixes for the preinstall-plugins install flow, Profile defaults and patches, update-installer and update-transport; `verify:fuses` joins the x64/arm64 packaging gates.
+
 ## 3.0.9 — 2026-12-24
 
 A runtime-upgrade and preinstalled-plugin release:

@@ -21,8 +21,11 @@ Esta versão é dedicada à atualização do núcleo e à adaptação ao novo ru
 - Patches e interface: os patches desktop são rebaseados sobre `0.4.0-alpha.1`; a recepção da conta, os itens ocultos do gerenciador de plugins, a navegação de diretórios e os primitivos compartilhados são adaptados aos novos slots oficiais, preservando a configuração inicial, a página de plugins incluídos e o controle remoto.
 - Plugins e componentes: os plugins de `plugin/`, o mercado incluído, o plugin Beta desktop e a ponte Agents Anywhere usam suas versões compatíveis mais recentes. A configuração inicial continua instalando todos os 27 plugins incluídos em sua página.
 - Verificação e versões: a verificação de tipos e todos os testes do workspace raiz passam; os dois workspaces desktop passam para `4.0.1`, com README, changelog e manual do usuário em oito idiomas atualizados.
-
 - Configuração da área de trabalho: o assistente nativo de primeira execução das versões empacotadas agora é renderizado pelo portal do documento; a extensão de integração de conta não abre mais uma tela em branco e, após concluir a configuração, o aplicativo é acessado normalmente.
+- Atualização de plugins incluídos: `task-board` `0.4.35`, `cost-meter` `1.9.125`, `mcp-connector` `0.2.134`, `prompt-rewind` `0.6.11` e `ursim` `0.3.27` sobem para suas versões npm compatíveis mais recentes, com `plugin.manifest.json` e `plugin.integrity.json` reconstruídos; a tabela de patches de compatibilidade migra a chave `dsh-nonead-ursim` para `0.3.27` e reaplica o patch da faixa `0.4.0-alpha.1`, enquanto a chave `dsh-prompt-rewind` se aposenta porque `0.6.11` cobre o novo runtime nativamente; o novo `scripts/plugin-archive-path.mjs` valida se os nomes dos arquivos de plugins correspondem aos seus diretórios.
+- Mercado de plugins: o mercado incluído `dshmarket` sobe para `1.88.11`; o novo mecanismo `dsh-market-upgrade` atualiza o mercado oficial já instalado no Profile para uma versão compatível com o Desktop incluído; a cópia de migração em instalações asar foi corrigida e a sonda de migração da primeira execução passa no `app.asar` empacotado.
+- Endurecimento pós-revisão: correções de confiabilidade do fluxo de instalação do preinstall-plugins, dos padrões e patches do Profile, do update-installer e do update-transport; `verify:fuses` entra nos gates de empacotamento x64/arm64.
+
 ## 3.0.9 — 2026-12-24
 
 Versão de atualização do núcleo e dos plugins pré-instalados:

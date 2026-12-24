@@ -21,8 +21,11 @@ Diese Version widmet sich dem Laufzeit-Upgrade und der Anpassung an den neuen Ke
 - Patches und Oberfläche: Die Desktop-Patches werden auf `0.4.0-alpha.1` rebasiert; Kontoeinstieg, ausgeblendete Einträge des Plugin-Managers, Verzeichnisnavigation und gemeinsame Primitiven werden an die neuen offiziellen Slots angepasst. Ersteinrichtung, Seite der mitgelieferten Plugins und Fernsteuerung bleiben erhalten.
 - Plugins und Komponenten: Die Plugins in `plugin/`, der mitgelieferte Markt, das Desktop-Beta-Plugin und die Agents-Anywhere-Brücke verwenden ihre neuesten kompatiblen Versionen. Die Ersteinrichtung installiert weiterhin alle 27 mitgelieferten Plugins auf der zugehörigen Seite.
 - Prüfung und Versionen: Typprüfung und alle Tests des Root-Workspace bestehen; beide Desktop-Workspaces wechseln auf `4.0.1`, README, Änderungsprotokoll und das Benutzerhandbuch in acht Sprachen werden aktualisiert.
-
 - Desktop-Einrichtung: Der native Erststart-Assistent in paketierten Builds wird jetzt über das Dokument-Portal gerendert; die Konto-Onboarding-Erweiterung öffnet keinen leeren Bildschirm mehr und nach Abschluss der Einrichtung gelangt man normal in die Anwendung.
+- Aktualisierung mitgelieferter Plugins: `task-board` `0.4.35`, `cost-meter` `1.9.125`, `mcp-connector` `0.2.134`, `prompt-rewind` `0.6.11` und `ursim` `0.3.27` steigen auf ihre neuesten kompatiblen npm-Versionen, `plugin.manifest.json` und `plugin.integrity.json` werden neu aufgebaut; die Compat-Patch-Tabelle migriert den Schlüssel `dsh-nonead-ursim` auf `0.3.27` und wendet den Patch für den Bereich `0.4.0-alpha.1` erneut an, während der Schlüssel `dsh-prompt-rewind` entfällt, da `0.6.11` die neue Laufzeit nativ abdeckt; das neue `scripts/plugin-archive-path.mjs` prüft, ob Plugin-Archivnamen zu ihren Plugin-Verzeichnissen passen.
+- Plugin-Marktplatz: Der mitgelieferte Markt `dshmarket` steigt auf `1.88.11`; der neue Mechanismus `dsh-market-upgrade` aktualisiert den im Profile bereits installierten offiziellen Markt auf eine mit dem mitgelieferten Desktop kompatible Version; die Migrationskopie bei asar-Installationen ist behoben und der Erststart-Migrations-Probe besteht gegen das gepackte `app.asar`.
+- Review-Härtung: Zuverlässigkeitskorrekturen für den preinstall-plugins-Installationsablauf, Profile-Defaults und -Patches sowie update-installer und update-transport; `verify:fuses` gehört zu den x64/arm64-Packaging-Gates.
+
 ## 3.0.9 — 2026-12-24
 
 Eine Veröffentlichung mit Laufzeit-Upgrade und aktualisierten vorinstallierten Plugins:

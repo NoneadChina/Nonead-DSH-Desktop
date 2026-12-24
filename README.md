@@ -85,10 +85,10 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.4.0-alpha.1`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
 | 已 vendored 运行时 | `vendor/dsh-runtime/0.4.0-alpha.1/`（另有若干历史版本目录保留） |
-| 上游 pin | `42235f1263a2e7bd2e07617d27f498dcbb77a261`（`upstream.json` 的 `channels.beta`，同时记在 `nonead-dsh-desktop/upstream-reference.json`） |
+| 上游 pin | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`（`upstream.json` 的 `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` 仍记录 `42235f12…` 的补丁提取基线） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
-| 插件市场 | `dshmarket` `1.88.8`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
+| 插件市场 | `dshmarket` `1.88.11`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
 | Agents Anywhere 连接 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（内置 AA 3.0 连接器）；普通可选插件，由官方插件页管理；全新 Profile 默认不启用，可在首次引导的「远程控制」页或官方插件页启用（要求 Agents Anywhere 3.0.0 及以上）；曾启用旧桥的 Profile 自动迁移并保留启用状态 |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
@@ -309,7 +309,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `4.0.1` | 2026-12-24 | 内核升级至 DSH `0.4.0-alpha.1`（上游 `e018ed8b`，442 个包），桌面补丁与官方客户端适配新版槽位；预装插件、桌面 Beta 插件与随包市场同步适配；类型检查与全部工作区测试通过，README、更新日志与用户手册同步至 `4.0.1` |
+| `4.0.1` | 2026-12-24 | 内核升级至 DSH `0.4.0-alpha.1`（上游 `e018ed8b`，442 个包），桌面补丁与官方客户端适配新版槽位；随包市场 `dshmarket` 升级到 `1.88.11`，Profile 内官方市场经 `dsh-market-upgrade` 机制兼容升级、asar 安装迁移修复；`task-board` `0.4.35`、`cost-meter` `1.9.125`、`mcp-connector` `0.2.134`、`prompt-rewind` `0.6.11`、`ursim` `0.3.27` 五个预装插件更新到 npm 最新；类型检查与全部工作区测试通过，README、更新日志与用户手册同步至 `4.0.1` |
 | `3.0.9` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；`plugin/` 下 27 个预装插件全部更新到最新版本并逐个完成 rc.5 真实安装验证，应用与安装包继续随附并在首次引导保留「预装插件」页；八语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
 | `3.0.5` | 2026-12-18 | 运行时升级到 DSH `0.3.0-rc.4`（上游 `22a53e17`，444 个包），26 个桌面补丁重定基并通过校验，5 个预装插件更新到最新版本并在 rc.4 上验证，AA 桥重建为 `rc8cd0f3c`；安装/卸载关进程、8 语言界面与提示、安装目录沿用及 logo 行为保持不变 |
 | `3.0.3` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 6 页支持 8 种语言（恢复预装插件页并支持页内安装、进度与本地化插件介绍，跳过不安装并进入恢复模式），安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |

@@ -21,8 +21,11 @@
 - 补丁与界面：桌面补丁重定基到 `0.4.0-alpha.1`；账号引导、插件管理隐藏项、目录浏览与共享基础组件适配新版官方槽位，保留首次引导、预装插件页和远程控制能力。
 - 插件与组件：`plugin/` 下的预装插件、随包市场、桌面 Beta 插件与 Agents Anywhere 桥保持最新兼容版本；首次引导的「预装插件」页继续安装全部 27 个随包插件。
 - 校验与版本：根工作区类型检查与全部测试通过；两个桌面工作区同步升级到 `4.0.1`，README、更新日志与八语言用户手册同步更新。
-
 - 桌面引导：打包版本的原生首次引导改由文档 Portal 渲染，账号引导扩展不再出现空白界面；完成设置后可正常进入应用。
+- 预装插件刷新：`task-board` `0.4.35`、`cost-meter` `1.9.125`、`mcp-connector` `0.2.134`、`prompt-rewind` `0.6.11`、`ursim` `0.3.27` 更新到 npm 最新兼容版本，`plugin.manifest.json` 与 `plugin.integrity.json` 随之重建；compat 补丁表的 `dsh-nonead-ursim` 键迁移到 `0.3.27` 并重新应用 `0.4.0-alpha.1` 范围补丁，`dsh-prompt-rewind` 键随其原生覆盖新版而退役；新增 `scripts/plugin-archive-path.mjs` 校验插件归档文件名与插件目录一致。
+- 插件市场：随包市场 `dshmarket` 升级到 `1.88.11`；新增 `dsh-market-upgrade` 机制，Profile 内已安装的官方市场升级到与随包 Desktop 兼容的版本；asar 安装场景的迁移复制修复，打包 `app.asar` 下首次启动的市场迁移探针通过。
+- 审查加固：预装插件安装流程、Profile 默认值与补丁、update-installer 与 update-transport 的可靠性修复；`verify:fuses` 纳入 x64/arm64 双架构打包门禁。
+
 ## 3.0.9 — 2026-12-24
 
 本次是一次内核升级、预装插件更新与安装向导适配的发布：
