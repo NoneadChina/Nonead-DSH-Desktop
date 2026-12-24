@@ -15,9 +15,10 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { PINNED } from './plugin-pins.mjs'
+import { archiveName, archivePath, validatedRegistryVersion } from './plugin-archive-path.mjs'
 import {
   parsePluginIntegrityLock,
   pluginIntegrity,
@@ -26,7 +27,6 @@ import {
 } from './plugin-integrity.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const pluginDir = join(root, 'plugin')
 const registry = 'https://registry.npmjs.org'
 const ARCHIVE = /\.(?:tgz|tar\.gz)$/u
 
@@ -48,9 +48,6 @@ function readTarMember(archive, target) {
   return undefined
 }
 
-/** `@scope/name` + `1.2.3` → `scope-name-1.2.3.tgz`, the same shape the directory already uses. */
-const archiveName = (name, version) => `${name.replace(/^@/u, '').replace(/\//gu, '-')}-${version}.tgz`
-
 /**
  * Read an archive's `package/package.json` identity.
  *
@@ -59,7 +56,7 @@ const archiveName = (name, version) => `${name.replace(/^@/u, '').replace(/\//gu
  * (expected for a partial download) from "this archive is corrupt", which the directory
  * invariant — exactly one version per package — depends on.
  */
-function archivedIdentity(file) {
+function archivedIdentity(pluginDir, file) {
   const raw = readTarMember(join(pluginDir, file), 'package/package.json')
   if (raw === undefined) return undefined
   const decoded = JSON.parse(raw)
@@ -67,19 +64,18 @@ function archivedIdentity(file) {
 }
 
 /** Corrupt target archives are treated as missing so the verified download can replace them. */
-function readableIdentity(file) {
+function readableIdentity(pluginDir, file) {
   try {
-    return archivedIdentity(file)
+    return archivedIdentity(pluginDir, file)
   } catch {
     return undefined
   }
 }
 
-async function packageMeta(name) {
-  const pinned = PINNED[name]
+async function packageMeta(name, pinned, fetcher) {
   const path = name.replace('/', '%2F')
   const url = pinned === undefined ? `${registry}/${path}/latest` : `${registry}/${path}/${pinned}`
-  const response = await fetch(url, {
+  const response = await fetcher(url, {
     headers: { accept: 'application/json' }, signal: AbortSignal.timeout(30_000),
   })
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -90,6 +86,8 @@ async function packageMeta(name) {
   return meta
 }
 
+export async function updatePluginArchives({ directory = root, fetcher = fetch, rebuildPlugins = true, log = console.log, warn = console.warn } = {}) {
+const pluginDir = join(directory, 'plugin')
 const manifest = JSON.parse(readFileSync(join(pluginDir, 'manifest.json'), 'utf8'))
 const lockPath = join(pluginDir, 'integrity.json')
 let pinnedArchives
@@ -118,7 +116,7 @@ for (const plugin of manifest.plugins) {
     const pinned = PINNED[plugin.name]
     if (pinned !== undefined) {
       const pinnedFile = archiveName(plugin.name, pinned)
-      const existingPinned = existsSync(join(pluginDir, pinnedFile)) ? readableIdentity(pinnedFile) : undefined
+      const existingPinned = existsSync(join(pluginDir, pinnedFile)) ? readableIdentity(pluginDir, pinnedFile) : undefined
       if (existingPinned && existingPinned.name === plugin.name && existingPinned.version === pinned && matchesLock(pinnedFile)) {
         entry.to = pinned
         entry.action = 'pinned'
@@ -126,21 +124,20 @@ for (const plugin of manifest.plugins) {
         continue
       }
     }
-    const meta = await packageMeta(plugin.name)
-    if (typeof meta.version !== 'string') throw new Error('dist-tag has no version')
-    entry.to = meta.version
-    const targetFile = archiveName(meta.name ?? plugin.name, meta.version)
-    const targetPath = join(pluginDir, targetFile)
-    const existing = existsSync(targetPath) ? readableIdentity(targetFile) : undefined
+    const meta = await packageMeta(plugin.name, pinned, fetcher)
+    const version = validatedRegistryVersion(plugin.name, meta)
+    entry.to = version
+    const { file: targetFile, path: targetPath } = archivePath(pluginDir, plugin.name, version)
+    const existing = existsSync(targetPath) ? readableIdentity(pluginDir, targetFile) : undefined
     const existingBytesMatch = existing && matchesLock(targetFile)
-    if (existing && existing.name === plugin.name && existing.version === meta.version && existingBytesMatch) {
+    if (existing && existing.name === plugin.name && existing.version === version && existingBytesMatch) {
       entry.action = 'present'
       report.push(entry)
       continue
     }
     const url = meta.dist?.tarball
     if (typeof url !== 'string') throw new Error('latest has no dist.tarball')
-    const response = await fetch(url, { signal: AbortSignal.timeout(300_000) })
+    const response = await fetcher(url, { signal: AbortSignal.timeout(300_000) })
     if (!response.ok) throw new Error(`tarball HTTP ${response.status}`)
     const bytes = Buffer.from(await response.arrayBuffer())
     // Verify before writing anything into plugin/, so a mismatched or unsigned download cannot
@@ -148,8 +145,8 @@ for (const plugin of manifest.plugins) {
     verifyPluginIntegrity(bytes, meta.dist?.integrity)
     const temporary = `${targetPath}.download`
     writeFileSync(temporary, bytes)
-    const identity = archivedIdentity(`${targetFile}.download`)
-    if (!identity || identity.name !== plugin.name || identity.version !== meta.version) {
+    const identity = archivedIdentity(pluginDir, `${targetFile}.download`)
+    if (!identity || identity.name !== plugin.name || identity.version !== version) {
       unlinkSync(temporary)
       throw new Error(`downloaded archive identity mismatch (${JSON.stringify(identity)})`)
     }
@@ -162,7 +159,7 @@ for (const plugin of manifest.plugins) {
     for (const file of readdirSync(pluginDir).filter(name => ARCHIVE.test(name) && name !== targetFile)) {
       let other
       try {
-        other = archivedIdentity(file)
+        other = archivedIdentity(pluginDir, file)
       } catch (cause) {
         // Keep a corrupt sibling instead of deleting a file whose identity is unknown, and name it
         // so the directory invariant can be repaired by hand.
@@ -174,11 +171,11 @@ for (const plugin of manifest.plugins) {
         delete pinnedArchives[file]
       }
     }
-    entry.action = entry.from === meta.version ? 'refreshed' : 'updated'
+    entry.action = entry.from === version ? 'refreshed' : 'updated'
     if (existing && !existingBytesMatch) entry.note = '磁盘归档与审核摘要不符，已从 npm 按 SRI 重新下载'
     if (unreadable.length > 0) {
       entry.note = `${unreadable.length} 个同目录归档无法识别身份，未删除：${unreadable.join('; ')}`
-      console.warn(`警告：${plugin.name} ${entry.note}`)
+      warn(`警告：${plugin.name} ${entry.note}`)
     }
     report.push(entry)
   } catch (error) {
@@ -199,17 +196,29 @@ for (const row of report) {
     : row.action === 'pinned' ? `pinned ${row.to}`
       : row.action === 'present' || row.action === 'unchanged' ? 'unchanged'
         : `${row.action} ${row.from} -> ${row.to}`
-  console.log(`${row.name.padEnd(width)}  ${state}`)
+  log(`${row.name.padEnd(width)}  ${state}`)
 }
 const updated = report.filter(row => row.action === 'updated' || row.action === 'refreshed').length
-console.log(`\n${report.length} 个插件：${updated} 个更新，${report.length - updated - report.filter(r => r.action === 'skipped').length} 个已是最新，${report.filter(r => r.action === 'skipped').length} 个跳过`)
+log(`\n${report.length} 个插件：${updated} 个更新，${report.length - updated - report.filter(r => r.action === 'skipped').length} 个已是最新，${report.filter(r => r.action === 'skipped').length} 个跳过`)
 
+let rebuildStatus = 0
+if (rebuildPlugins) {
 const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
-if (rebuilt.status !== 0) process.exitCode = rebuilt.status ?? 1
+if (rebuilt.status !== 0) rebuildStatus = rebuilt.status ?? 1
 else {
   const compat = spawnSync(process.execPath, [join(root, 'scripts', 'patch-plugin-compat.mjs')], { cwd: root, stdio: 'inherit' })
-  if (compat.status !== 0) process.exitCode = compat.status ?? 1
+  if (compat.status !== 0) rebuildStatus = compat.status ?? 1
+}
 }
 // A skipped plugin means plugin/ did not reach the requested state; a zero exit would report the
 // refresh as complete to `yarn plugins:update` and to anyone scripting around it.
-if (report.some(row => row.action === 'skipped')) process.exitCode = 1
+const skipped = report.filter(row => row.action === 'skipped').length
+return { report, updated, skipped, rebuildStatus }
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const result = await updatePluginArchives()
+  // A skipped plugin means plugin/ did not reach the requested state; a zero exit would report
+  // the refresh as complete to `yarn plugins:update` and to anyone scripting around it.
+  process.exitCode = result.rebuildStatus || (result.skipped > 0 ? 1 : 0)
+}
