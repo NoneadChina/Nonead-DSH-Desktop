@@ -35,6 +35,10 @@ const ALLOWED_LICENSES = new Set([
   // lru-cache 11 moved from ISC to Blue Oak, an OSI-approved permissive license
   // whose only condition is retaining its text; the runtime pins lru-cache 11.
   'BlueOak-1.0.0',
+  // domino 2.3 (pulled by turndown for dsh-tool-web's HTML→Markdown pipeline)
+  // declares the conjunctive dual license "(BSD-2-Clause AND MIT)"; both parts
+  // are permissive and already listed above on their own.
+  '(BSD-2-Clause AND MIT)',
 ])
 
 /**
