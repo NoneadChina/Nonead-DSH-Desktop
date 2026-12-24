@@ -438,23 +438,28 @@ try {
     throw new Error('AA Host services did not activate in the actual Desktop profile')
   }
   if (aaEnabled) {
-    // AA 2.0.3 publishes one fixed per-user rendezvous that DSH_HOME does not
-    // move, so the isolated Profile home is not where the Connector looks.
-    const endpoint = join(userInfo().homedir, '.agents-anywhere', 'dsh-bridge', 'endpoint.json')
+    // AA 2.2 registers itself in one fixed per-user bridge directory that
+    // DSH_HOME does not move, so the isolated Profile home is not where the
+    // Connector looks. The plugin's own record there is the manager lock it
+    // acquires during boot; the Connector publishes connector.json from a
+    // separate process, so the smoke Host asserts its own lock record.
+    const bridge = join(userInfo().homedir, '.agents-anywhere', 'dsh-bridge')
+    const lockRecord = join(bridge, '.manager-lock.json')
     const runtimeStatus = ctx.get('agentsAnywhereRuntime').status()
     if (runtimeStatus.state !== 'ready') {
-      // The per-user rendezvous is machine-global, so a Desktop that is already
-      // running with AA enabled wins the socket and this isolated Profile fails
-      // to start its own. Say that plainly instead of relaying the raw error.
-      const owner = existsSync(endpoint) ? JSON.parse(readFileSync(endpoint, 'utf8')).pid : undefined
+      // The per-user bridge directory is machine-global, so a Desktop that is
+      // already running with AA enabled owns the manager lock and this isolated
+      // Profile fails to register beside it. Say that plainly instead of
+      // relaying the raw error.
+      const owner = existsSync(lockRecord) ? JSON.parse(readFileSync(lockRecord, 'utf8')).pid : undefined
       const busy = owner !== undefined && owner !== process.pid
       throw new Error(busy
-        ? `AA local runtime is ${String(runtimeStatus.state)}: another process (pid ${String(owner)}) owns ${endpoint}; quit any running Desktop with AA enabled and retry (${String(runtimeStatus.message)})`
+        ? `AA local runtime is ${String(runtimeStatus.state)}: another process (pid ${String(owner)}) owns ${lockRecord}; quit any running Desktop with AA enabled and retry (${String(runtimeStatus.message)})`
         : `AA local runtime is ${String(runtimeStatus.state)}: ${String(runtimeStatus.message)}`)
     }
-    if (!existsSync(endpoint)) throw new Error('AA did not publish its per-user bridge endpoint')
-    if (JSON.parse(readFileSync(endpoint, 'utf8')).pid !== process.pid) {
-      throw new Error('AA bridge endpoint belongs to another process; quit any running Desktop with AA enabled')
+    if (!existsSync(lockRecord)) throw new Error('AA did not publish its per-user bridge registration')
+    if (JSON.parse(readFileSync(lockRecord, 'utf8')).pid !== process.pid) {
+      throw new Error('AA bridge registration belongs to another process; quit any running Desktop with AA enabled')
     }
     const snapshot = await ctx.get('agentsAnywhereOnboarding').inspect()
     if (snapshot.account) throw new Error('A fresh Profile inherited an AA account')
