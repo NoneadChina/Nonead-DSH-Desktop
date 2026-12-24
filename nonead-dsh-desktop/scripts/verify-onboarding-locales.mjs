@@ -1,7 +1,7 @@
 /** Check every onboarding page in every Desktop locale inside the real official frontend and Host. */
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -15,6 +15,11 @@ const RENDERER_ACCESS_HEADER = 'x-dsh-desktop-renderer'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
 const webRoot = dirname(require.resolve('@deepseek-ai/dsh-web-frontend/dist/index.html'))
+const manifest = JSON.parse(readFileSync(join(root, '..', 'plugin', 'manifest.json'), 'utf8'))
+const bundledPlugins = manifest.plugins.map(plugin => ({
+  name: plugin.name, version: plugin.version, category: plugin.category, author: plugin.author,
+  description: plugin.description, descriptionEn: plugin.descriptionEn,
+}))
 const home = mkdtempSync(join(tmpdir(), 'dsh-onboarding-locales-'))
 const shotDir = process.env.DSH_NONEAD_ONBOARDING_SHOTS
 if (shotDir) mkdirSync(shotDir, { recursive: true })
@@ -38,13 +43,13 @@ const measure = async page => page.evaluate(() => {
     return { x: +box.x.toFixed(1), y: +box.y.toFixed(1), right: +box.right.toFixed(1), bottom: +box.bottom.toFixed(1), width: +box.width.toFixed(1), height: +box.height.toFixed(1) }
   }
   const text = selector => document.querySelector(selector)?.textContent?.trim() ?? null
-  const selectors = ['.topbar', '.stepper', '.slide', '.copy', '.copy .eyebrow', '.copy h1', '.copy .lede', '.cta-row', '.cta', '.cta-meta', '.remote-control-card', '.remote-desc', '.version-notice', '.footer', '.footer-note', '.back-link', '.hero', '.market-card', '.ai-stage', '.remote-stage', '.recovery-card', '.onboarding-alert']
+  const selectors = ['.topbar', '.stepper', '.slide', '.copy', '.copy .eyebrow', '.copy h1', '.copy .lede', '.cta-row', '.cta', '.cta-meta', '.remote-control-card', '.remote-desc', '.version-notice', '.right-tools', '.footer', '.footer-note', '.skip-hint', '.skip-btn', '.back-link', '.bundle-card', '.hero', '.market-card', '.ai-stage', '.remote-stage', '.recovery-card', '.onboarding-alert']
   return {
     lang: document.querySelector('.next-onboarding')?.getAttribute('lang'), page: document.querySelector('.next-onboarding')?.getAttribute('data-page'),
     viewport: [innerWidth, innerHeight],
     horizontal: document.documentElement.scrollWidth - innerWidth,
     vertical: document.documentElement.scrollHeight - innerHeight,
-    labels: { cta: text('.cta'), back: text('.back-link') },
+    labels: { cta: text('.cta'), back: text('.back-link'), skip: text('.skip-btn'), hint: text('.skip-hint') },
     rects: Object.fromEntries(selectors.map(selector => [selector, rect(selector)])),
     overflowing: [...document.querySelectorAll('[data-desktop-onboarding="desktop-extension"] .app *')]
       .filter(element => element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1)
@@ -68,12 +73,13 @@ try {
     await context.exposeFunction('__bootFailed', message => { errors.push(message) })
     await context.exposeFunction('__readSetup', () => ({
       required: true, accountPending: false, edition: 'next', profile: 'desktop',
-      input: { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback', market: 'disabled', notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false }, appVersion: '3.0.10', platform: 'win32', profileName: 'desktop' },
+      input: { mode: 'compatibility', macosMaterial: 'off', windowsMaterial: 'off', openBrowser: false, networkExposure: 'loopback', market: 'disabled', notifications: { enabled: true, notifyOnTurnCompletion: true, notifyOnTurnFailure: true, notifyOnJobCompletion: false, notifyOnJobFailure: false }, appVersion: '3.0.9', platform: 'win32', profileName: 'desktop' },
     }))
     await context.exposeFunction('__finishSetup', async () => {})
-    await context.exposeFunction('__desktopState', () => ({}))
+    await context.exposeFunction('__desktopState', () => ({ bundledPlugins }))
     await context.exposeFunction('__desktopCommand', async command => {
-      throw new Error(`Fixture: unexpected desktop command ${String(command?.type)}`)
+      if (command?.type === 'onboarding-install-bundled') return { installed: bundledPlugins.map(plugin => plugin.name), failed: [] }
+      return undefined
     })
     await context.addInitScript(() => {
       globalThis.dshDesktop = { protocolVersion: 1 }
@@ -88,9 +94,9 @@ try {
     const surface = page.locator('[data-desktop-onboarding="desktop-extension"]')
     await surface.locator('[data-page]').waitFor()
     let minimumGap = Infinity
-    for (let target = 0; target <= 4; target += 1) {
+    for (let target = 0; target <= 5; target += 1) {
       await surface.locator(`[data-page="${target}"]`).waitFor()
-      if (target === 3) await page.waitForFunction(() => document.querySelector('[data-desktop-onboarding="desktop-extension"] .cta')?.disabled === false)
+      if (target === 4) await page.waitForFunction(() => document.querySelector('[data-desktop-onboarding="desktop-extension"] .cta')?.disabled === false)
       await page.waitForTimeout(180)
       const item = await measure(page)
       const label = `${locale} page ${target + 1}`
@@ -109,7 +115,7 @@ try {
         const meta = r['.cta-meta']
         if (meta !== null) {
           assert.ok(meta.right <= copy.right + 0.5, `${label}: supporting action note stays within the copy column (${meta.right} vs ${copy.right})`)
-          for (const stageSelector of ['.remote-stage']) {
+          for (const stageSelector of ['.bundle-card', '.remote-stage']) {
             const stage = r[stageSelector]
             if (stage === null) continue
             const coversStage = meta.x < stage.right && meta.right > stage.x && meta.y < stage.bottom && meta.bottom > stage.y
@@ -134,16 +140,17 @@ try {
         await page.waitForTimeout(200)
         await page.screenshot({ path: join(shotDir, `${locale}-${target + 1}.png`) })
       }
-      if (target < 4) {
+      if (target < 5) {
         // Traverse the page fixtures synchronously; the official verifier covers real pointer interaction.
-        await surface.locator('.cta').evaluate(element => element.click())
+        if (target === 3) await surface.locator('.skip-btn').evaluate(element => element.click())
+        else await surface.locator('.cta').evaluate(element => element.click())
       }
     }
-    console.log(`${locale}: all 5 pages fit; minimum primary-action to footer gap ${minimumGap}px`)
+    console.log(`${locale}: all 6 pages fit; minimum primary-action to footer gap ${minimumGap}px`)
     await context.close()
   }
   assert.deepEqual(errors, [], 'Official frontend and onboarding emit no page errors')
-  console.log('Onboarding locale layouts passed: 8 locales, 40 pages, no action/footer collisions.')
+  console.log('Onboarding locale layouts passed: 8 locales, 48 pages, no action/footer collisions.')
 } catch (error) {
   console.error('AUDIT_ERROR', error)
   console.error('PAGE_ERRORS', errors)

@@ -35,6 +35,7 @@ import { applyDesktopPackageAgePolicy } from './pnpm-policy.ts'
 import { auxiliaryWindowChromeOptions, auxiliaryWindowHasCustomFrame } from '../../dsh-plugin-desktop-beta/src/auxiliary-window-options.ts'
 import { cleanupDisposableTree } from '../../dsh-plugin-desktop-beta/src/disposable-tree.ts'
 import { installEditingContextMenu } from '../../dsh-plugin-desktop-beta/src/context-menu.ts'
+import { installBundledPlugins, readBundledPlugins, type InstalledBundledPlugins } from './preinstall-plugins.ts'
 import { atomicJson, privateDirectory } from './private-files.ts'
 import { windowMaterial } from './window-material.ts'
 import { ONBOARDING_ARGUMENT, RECOVERY_ARGUMENT, SAFE_ARGUMENT, relaunchApp, relaunchArguments } from './relaunch.ts'
@@ -140,6 +141,12 @@ let pendingSettings: DesktopSettingsPage | undefined
 let quitting = false
 let onboarding = false
 let onboardingSurfaceActive = false
+interface BundledPluginInstall {
+  readonly profile: string
+  readonly controller: AbortController
+  done: Promise<InstalledBundledPlugins | undefined>
+}
+let bundledPluginInstall: BundledPluginInstall | undefined
 let relaunch: string[] | undefined
 /** Link waiting for the application or the page to become ready; one request at a time. */
 let pendingDeepLink: DesktopDeepLink | undefined
@@ -164,6 +171,13 @@ const t = (zh: string, en: string, values?: Readonly<Record<string, string>>): s
  */
 const runtimeArch = process.platform === 'win32' && process.arch === 'arm64' ? 'x64' : process.arch
 const primaryRuntime = join(app.isPackaged ? join(process.resourcesPath, 'runtime') : join(root, '.desktop-build', 'runtime'), runtimeArch, 'primary-runtime')
+// Plugins shipped beside the application. The setup wizard lists them and the completion
+// step installs them into the new Profile through the official `dsh plugin add` operation.
+const bundledPluginsDir = app.isPackaged ? join(process.resourcesPath, 'plugins') : join(dirname(root), 'plugin')
+// Reading never throws, so a damaged or absent manifest cannot stop the application starting;
+// whatever went wrong travels to the setup wizard as `bundledPluginIssue`.
+const bundledBundle = readBundledPlugins(join(bundledPluginsDir, 'manifest.json'))
+const bundledPlugins = bundledBundle.plugins
 // Variables a user can edit without changing the system environment. They only fill
 // in what the real environment leaves unset; a packaged app has no repository to read.
 const hostEnvFiles: EnvLayer[] = [
@@ -173,6 +187,8 @@ const hostEnvFiles: EnvLayer[] = [
 const runtime = new NextDesktopRuntime({
   home, root, primaryRuntime, executable: process.execPath, addresses: () => [...desktopLanAddresses()], systemProxy: () => systemProxy,
   envFiles: hostEnvFiles,
+  bundledPlugins,
+  ...(bundledBundle.issue === undefined ? {} : { bundledPluginIssue: bundledBundle.issue }),
   ...(safeModeRequested ? { stateHome: electronData } : {}),
   certificate: async addresses => {
     try {
@@ -206,6 +222,43 @@ const runtime = new NextDesktopRuntime({
     } else platformLogin.open(url)
   },
 })
+/**
+ * Install the plugins shipped with this application into the selected Profile. The setup
+ * wizard is finished at this point and a plugin problem must not block the first launch.
+ */
+async function installBundledProfilePlugins(signal?: AbortSignal): Promise<InstalledBundledPlugins | undefined> {
+  const manifest = readBundledPlugins(join(bundledPluginsDir, 'manifest.json'))
+  if (manifest.count === 0) {
+    runtime.diagnostics.append(`bundled plugins: ${manifest.issue ?? 'none shipped'}`, 'warn')
+    return undefined
+  }
+  runtime.bundledPluginProgress = undefined
+  try {
+    const report = await installBundledPlugins({
+      pluginDir: bundledPluginsDir,
+      manifest,
+      profileName: runtime.selected,
+      profileDir: runtime.profiles.directory(runtime.selected),
+      homeDir: home,
+      cwd: root,
+      ...(signal === undefined ? {} : { signal }),
+      onProgress: (message, progress) => {
+        runtime.diagnostics.append(`bundled plugin: ${message}`, 'debug')
+        if (progress !== undefined) runtime.bundledPluginProgress = progress
+      },
+    })
+    runtime.diagnostics.append(`bundled plugins installed: ${String(report.installed.length)}/${String(manifest.count)}`)
+    for (const failure of report.failed) {
+      runtime.diagnostics.append(`bundled plugin not installed: ${failure.name}: ${failure.error}`, 'warn')
+    }
+    return report
+  } catch (error) {
+    runtime.diagnostics.append(`bundled plugin installation ${signal?.aborted === true ? 'cancelled' : 'failed'}: ${error instanceof Error ? error.message : String(error)}`, 'warn')
+    return undefined
+  } finally {
+    runtime.bundledPluginProgress = undefined
+  }
+}
 const platformLogin = new PlatformLoginWindow({
   BrowserWindow, session: partition => session.fromPartition(partition), host: () => runtime.auth,
   parent: () => mainWindow, title: () => t('登录 DeepSeek', 'Sign in to DeepSeek'), dark: () => nativeTheme.shouldUseDarkColors,
@@ -1024,6 +1077,42 @@ async function performCommand(input: Record<string, unknown>, type: string, sour
       void updates.install()
     }
     return
+  }
+  if (type === 'onboarding-skip-bundled') {
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    const install = bundledPluginInstall
+    if (install !== undefined) {
+      install.controller.abort()
+      await install.done.catch(() => {})
+    }
+    return
+  }
+  if (type === 'onboarding-install-bundled') {
+    if (runtime.busy || quitting) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    if (bundledPluginInstall !== undefined) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
+    const controller = new AbortController()
+    const install: BundledPluginInstall = { profile: runtime.selected, controller, done: Promise.resolve(undefined) }
+    bundledPluginInstall = install
+    runtime.busy = true; native.refresh()
+    install.done = (async () => {
+      try {
+        return await installBundledProfilePlugins(controller.signal)
+      } finally {
+        if (bundledPluginInstall === install) bundledPluginInstall = undefined
+        runtime.busy = false; native.refresh()
+      }
+    })()
+    return await install.done
+  }
+  if (type === 'onboarding-complete' || type === 'onboarding-skip') {
+    if (!onboarding || runtime.safeMode || runtime.recoveryMode || input.profile !== runtime.selected) throw new Error('Onboarding is unavailable for this Profile')
+    let install = bundledPluginInstall
+    while (install !== undefined) {
+      install.controller.abort()
+      await install.done.catch(() => {})
+      install = bundledPluginInstall
+    }
   }
   if (runtime.busy || quitting) throw new Error(t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
   runtime.busy = true; native.refresh()

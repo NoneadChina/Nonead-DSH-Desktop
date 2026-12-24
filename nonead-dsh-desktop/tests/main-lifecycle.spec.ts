@@ -26,6 +26,7 @@ const fixture = vi.hoisted(() => ({
 vi.mock('../src/desktop-runtime.ts', async () => { const { NextProfiles } = await import('../src/profiles.ts'); const { NextRecovery } = await import('../src/recovery.ts'); return { NextDesktopRuntime: class {
   preferences = { ...DEFAULT_PREFERENCES }
   busy = false
+  bundledPluginProgress: { done: number; total: number; current?: string } | undefined
   selected = 'desktop'
   safeMode = false
   recoveryMode = false
@@ -50,7 +51,8 @@ vi.mock('../src/desktop-runtime.ts', async () => { const { NextProfiles } = awai
   browserLinks() { return { localUrl: null, lanUrls: [] } }
   state() { return { selected: 'desktop', profiles: ['desktop'], unavailableProfiles: [],
     preferences: this.preferences, phase: this.recoveryMode ? 'recovery' : fixture.phase, busy: this.busy, failure: 'Fixture Host failure', safeMode: this.safeMode,
-    home: 'temporary', browserUrl: null, lan: null, checkpoint: null, logs: '' } }
+    home: 'temporary', browserUrl: null, lan: null, checkpoint: null, logs: '',
+    bundledPluginProgress: this.bundledPluginProgress } }
   report = fixture.report
 } } })
 vi.mock('../src/extensions.ts', async importOriginal => {
@@ -61,6 +63,13 @@ vi.mock('../src/extensions.ts', async importOriginal => {
   }) }
 })
 vi.mock('../src/desktop-terminal.ts', async importOriginal => ({ ...await importOriginal<typeof import('../src/desktop-terminal.ts')>(), openDesktopTerminal: fixture.openTerminal }))
+// The wizard installs bundled plugins through pnpm before finishing. That work must stay offline
+// and fast in the lifecycle tests, so the operation is stubbed; the manifest read stays real so
+// the flow still sees the shipped plugin list.
+vi.mock('../src/preinstall-plugins.ts', async importOriginal => ({
+  ...await importOriginal<typeof import('../src/preinstall-plugins.ts')>(),
+  installBundledPlugins: vi.fn(async () => ({ installed: [], failed: [] })),
+}))
 vi.mock('electron', async () => {
   const { EventEmitter } = await import('node:events')
   const app = Object.assign(new EventEmitter(), {
@@ -762,6 +771,41 @@ it('continues first-run setup in the official app and saves before restarting', 
     expect(window.loadedUrls).toEqual(['dsh-app://app/', 'dsh-app://app/'])
     expect(await setup(sender, { action: 'read' })).toMatchObject({ required: false })
     await expect(setup(sender, { action: 'finish', profile: 'desktop' })).rejects.toThrow('unavailable')
+  } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
+})
+
+it('installs bundled plugins from the wizard page and can cancel them when the page is skipped', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'next-onboarding-install-'))
+  vi.stubEnv('DSH_DESKTOP_NONEAD_HOME', home)
+  fixture.needsOnboarding = true
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(() => expect(fixture.windows).toHaveLength(1))
+    const window = fixture.windows[0]
+    const sender = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
+    const command = fixture.handlers.get('nonead-dsh-desktop:command')!
+    const readState = () => fixture.handlers.get('nonead-dsh-desktop:state')!(sender)
+    const { installBundledPlugins } = await import('../src/preinstall-plugins.ts')
+    const install = vi.mocked(installBundledPlugins)
+    let progress: ((message: string, state?: { done: number; total: number; current?: string }) => void) | undefined
+    install.mockImplementationOnce(options => new Promise((_resolve, reject) => {
+      progress = options.onProgress
+      options.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true })
+    }))
+
+    const installing = command(sender, { type: 'onboarding-install-bundled', profile: 'desktop' })
+    await vi.waitFor(() => expect(install).toHaveBeenCalledOnce())
+    expect(install.mock.calls[0]![0].manifest.count).toBe(27)
+    progress?.('installing', { done: 2, total: 27, current: '@example/plugin' })
+    await vi.waitFor(() => expect(readState().bundledPluginProgress).toEqual({ done: 2, total: 27, current: '@example/plugin' }))
+    expect(readState().busy).toBe(true)
+
+    const skipping = command(sender, { type: 'onboarding-skip-bundled', profile: 'desktop' })
+    await vi.waitFor(() => expect(install.mock.calls[0]![0].signal?.aborted).toBe(true))
+    await skipping
+    await expect(installing).resolves.toBeUndefined()
+    expect(readState().busy).toBe(false)
+    expect(readState().bundledPluginProgress).toBeUndefined()
   } finally { vi.unstubAllEnvs(); rmSync(home, { recursive: true, force: true }) }
 })
 

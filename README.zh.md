@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>3.0.10</code> · DSH 运行时 <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  产品版本 <code>3.0.9</code> · DSH 运行时 <code>0.3.0-rc.5</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `3.0.10`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `3.0.9`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.3.0-rc.5`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
@@ -121,7 +121,7 @@ Windows ARM64 安装包内置原生 arm64 的主程序与 Python / Node / Office
 | 原生桌面封装 | 单实例锁、原生窗口与菜单、系统托盘、Dock 图标；窗口材质按平台能力收敛（macOS 支持 `off`/`transparent`（默认 `transparent`），Linux 接受两者但一律解析为 `off`，Windows 只接受 `off`） |
 | 本地 Host 托管 | 壳自动以 Node 模式 spawn Host 子进程并托管其生命周期：先请求优雅退出，10 秒未退 `SIGTERM`，再 5 秒未退 `SIGKILL`；安装更新要求优雅退出成功，否则拒绝安装 |
 | 官方 Web UI | 默认只绑定 `127.0.0.1`、端口由系统分配；壳为每个 Host generation 生成 32 字节随机凭据，经 `x-dsh-desktop-renderer` 头下发 |
-| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 Profile 首次启动先显示 Desktop 自带的五步 Setup Wizard（欢迎、插件市场、自动电脑操作、远程控制、恢复模式），界面文案覆盖八种语言并跟随安装器语言。`@agents-anywhere/dsh-agent-bridge` 是普通可选插件，全新 Profile 默认不启用；可在「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上），之后由官方插件页管理，关闭开关会同时停用；曾启用旧桥的 Profile 迁移并保留启用状态。向导不再包含「预装插件」页，应用与安装包不再随附预装插件，所需插件统一从插件市场安装；完成引导后启动 Host，随后由官方账号引导接管，并在「桌面设置已完成」页展示可切换的「协作流程／使用诀窍」轮播 |
+| Profile 与首次设置 | profile 目录为 `$DSH_HOME/profiles/<name>`；未初始化的 Profile 首次启动先显示 Desktop 自带的六步 Setup Wizard（欢迎、插件市场、自动电脑操作、预装插件、远程控制、恢复模式），界面文案覆盖八种语言并跟随安装器语言。`@agents-anywhere/dsh-agent-bridge` 是普通可选插件，全新 Profile 默认不启用；可在「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上），之后由官方插件页管理，关闭开关会同时停用；曾启用旧桥的 Profile 迁移并保留启用状态。「预装插件」页就地安装 27 个随包插件并显示真实进度，点「跳过」不安装并直接进入恢复模式；完成或跳过后启动 Host，随后由官方账号引导接管，并在「桌面设置已完成」页展示可切换的「协作流程／使用诀窍」轮播 |
 | 浏览器与局域网访问 | 「用浏览器打开」只影响是否自动唤起系统浏览器，不改变暴露范围；局域网访问是独立开关，开启后显示当前可用的局域网 URL |
 | 内置插件市场 | DSH Community Market 提供发现 / 可安装 / 已安装 / 来源四个视图，支持可扩展的目录来源与受审 adapter |
 | 品牌皮肤 | `dsh-nonead-client-skin` 随安装包分发，由 Profile 组合为每个 Profile 默认加载，不需要单独安装 |
@@ -309,7 +309,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
-| `3.0.10` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；首次设置精简为五步（欢迎、插件市场、自动电脑操作、远程控制、恢复模式），移除预装插件页、随包与安装包中的预装插件及相关维护脚本，所需插件统一从插件市场安装；8 语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
+| `3.0.9` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；`plugin/` 下 27 个预装插件全部更新到最新版本并逐个完成 rc.5 真实安装验证，应用与安装包继续随附并在首次引导保留「预装插件」页；八语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
 | `3.0.5` | 2026-12-18 | 运行时升级到 DSH `0.3.0-rc.4`（上游 `22a53e17`，444 个包），26 个桌面补丁重定基并通过校验，5 个预装插件更新到最新版本并在 rc.4 上验证，AA 桥重建为 `rc8cd0f3c`；安装/卸载关进程、8 语言界面与提示、安装目录沿用及 logo 行为保持不变 |
 | `3.0.3` | 2026-12-17 | 运行时升级到 DSH `0.3.0-rc.3`（上游 `181d6850`，444 个包），26 个桌面补丁重定基并通过校验，`dshmarket` 升到 1.88.3，预装插件全部更新并适配，AA 桥 `r943e2da9`；Computer Use 改由内核自带，桌面移除市场切换与旧入口，向导 6 页支持 8 种语言（恢复预装插件页并支持页内安装、进度与本地化插件介绍，跳过不安装并进入恢复模式），安装/卸载关进程与 8 语言选择修复；另集成可选 AA 桥 `1.2.1`，首次引导默认启用 `dshmarket` 与 `ui-cua`，修复插件页空白与 CUA 辅助程序解包 |
 | `2.3.8` | 2026-12-06 | 运行时升级到 DSH `0.2.3-alpha.4`（上游 `da0d9842`，436 个包），25 个桌面定制补丁逐行重定基并通过正向应用校验；`cordis`、`schemastery` 与 cordis 插件家族升到 alpha.3 对齐内核声明的区间；随包市场 `dshmarket` 升到 1.86.1 并迁到新清单上下文；AA 桥按 alpha.4 的 peers 重建为 `r19879698`；修复安装后新建会话时 Agent 预设报 `agent-preset/invalid` 的问题——运行时闭包里内容相同的重复包按摘要去重，归档视图改回退到物理副本 |

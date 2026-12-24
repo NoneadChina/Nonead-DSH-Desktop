@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>3.0.10</code> · DSH runtime <code>0.3.0-rc.5</code> · Electron 44 · MIT License
+  Product <code>3.0.9</code> · DSH runtime <code>0.3.0-rc.5</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,7 +80,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `3.0.10` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `3.0.9` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.3.0-rc.5`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
@@ -121,7 +121,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Native desktop shell | Single-instance lock, native windows and menus, system tray, Dock icon; window materials are capability-gated (macOS accepts `off`/`transparent` and defaults to `transparent`, Linux accepts both but always resolves to `off`, Windows only `off`) |
 | Local Host management | The shell spawns the Host child process and owns its lifecycle: graceful shutdown first, `SIGTERM` after 10 s, `SIGKILL` after 5 more; installer updates require a graceful shutdown and are refused otherwise |
 | Official Web UI | Binds `127.0.0.1` only, ephemeral port by default; the shell generates a 32-byte random credential per Host generation and delivers it via `x-dsh-desktop-renderer` |
-| Profiles and first-run setup | Profiles live under `$DSH_HOME/profiles/<name>`; an uninitialized Profile first shows Desktop’s five-step Setup Wizard (Welcome, Plugin market, Computer use, Remote control, Recovery mode), localized into eight languages and following the installer language. The wizard no longer has a Bundled plugins page, and neither the app nor its installers ship the third-party preinstalled plugins from `plugin/`; official built-in runtime components still ship with the app, and some are enabled by default when onboarding completes and can be toggled on the official Plugins page. Users install third-party plugins from the Plugin market. `@agents-anywhere/dsh-agent-bridge` is an ordinary optional plugin and is disabled by default in fresh Profiles; enable it with the Remote control switch (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it and switching it off also disables it. Profiles that enabled the legacy bridge migrate with enabled state preserved. Finishing the wizard starts the Host, after which official account onboarding takes over and its Desktop setup complete page shows the switchable Collaboration flow / Tips carousel |
+| Profiles and first-run setup | Profiles live under `$DSH_HOME/profiles/<name>`; an uninitialized Profile first shows Desktop’s six-step Setup Wizard (Welcome, Plugin market, Computer use, Bundled plugins, Remote control, Recovery mode), localized into eight languages and following the installer language. `@agents-anywhere/dsh-agent-bridge` is an ordinary optional plugin and is disabled by default in fresh Profiles; enable it with the Remote control switch (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it and switching it off also disables it. Profiles that enabled the legacy bridge migrate with enabled state preserved. Bundled plugins installs the 27 shipped plugins in place with real progress; Skip installs nothing and goes directly to Recovery mode. Finishing or skipping starts the Host, after which official account onboarding takes over and its Desktop setup complete page shows the switchable Collaboration flow / Tips carousel |
 | Browser and LAN access | "Open in browser" only controls whether the system browser is launched and does not change exposure; LAN access is a separate opt-in that also shows the current LAN URL |
 | Built-in plugin market | DSH Community Market provides discovery / installable / installed / sources views with extensible catalog sources and reviewed adapters |
 | Brand skin | `dsh-nonead-client-skin` ships with the installer and is mounted by the Profile for every profile, with no separate installation |
@@ -296,7 +296,7 @@ Upstream provides the core agent capabilities, plugin system, Web UI and runtime
 - Desktop application packaging (Electron main process, windows, tray, menus, materials)
 - Starting, stopping and recovering the local Host service, including crash fallbacks
 - Profiles and patch layers, the first-run wizard, browser and LAN access control
-- Shipping the brand skin inside the installer; third-party plugins are installed from the plugin market (official runtime components still ship with the app)
+- Shipping the brand skin inside the installer; plugins are installed from the plugin market
 - Windows / macOS / Linux builds, signing and release flow, and auto-update
 
 If you only want to use DeepSeek Harness from the command line, or want to work on its core, go to the upstream repository instead.
@@ -309,7 +309,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| `3.0.10` | 2026-12-24 | Runtime upgraded to DSH `0.3.0-rc.5` (upstream `42235f12`, 444 packages) and all 27 desktop patches rebased; first-run setup simplified to five steps (Welcome, Plugin market, Computer use, Remote control, Recovery mode), with the Bundled plugins page, third-party preinstalled plugins in the app and installers, and related maintenance scripts removed so third-party plugins now come from the plugin market while official built-in runtime components remain; 8-language copy, close before install/uninstall, install-directory reuse and logo behavior remain intact |
+| `3.0.9` | 2026-12-24 | Runtime upgraded to DSH `0.3.0-rc.5` (upstream `42235f12`, 444 packages) and all 27 desktop patches rebased; all 27 bundled plugins in `plugin/` are updated to their latest versions and individually verified by real installation on rc.5; the app and installers keep bundling them and first-run setup retains the Bundled plugins page; eight-language copy, closing before install/uninstall, install-directory reuse and logo behavior remain intact |
 | `3.0.5` | 2026-12-18 | Runtime raised to DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 packages); all 26 desktop patches rebased and validated; 5 preinstalled plugins updated to their latest versions and validated on rc.4; AA bridge rebuilt as `rc8cd0f3c`; installer/uninstaller process closing, 8-language UI and messages, install-directory reuse, and logo behavior unchanged |
 | `3.0.3` | 2026-12-17 | Runtime raised to DSH `0.3.0-rc.3` (upstream `181d6850`, 444 packages); all 26 desktop patches rebased and validated; `dshmarket` moves to 1.88.3; preinstalled plugins updated and validated; AA bridge `r943e2da9`; Computer Use now ships in the kernel; desktop market toggle and old entries removed; the six-page wizard is localised in 8 languages (the preinstalled-plugins page is restored with in-wizard installation, progress, and localized per-plugin introductions; Skip advances to Recovery without installing); installer/uninstaller process closing and 8-language selection fixed; also bundles the optional AA Bridge `1.2.1`, onboarding default-enables `dshmarket` and `ui-cua`, and fixes the blank plugin page and CUA helper unpack |
 | `2.3.8` | 2026-12-06 | Runtime raised to DSH `0.2.3-alpha.4` (upstream `da0d9842`, 436 packages); all 25 desktop patches rebased line by line and forward-checked; `cordis`, `schemastery` and the cordis plugin family move to alpha.3 to match the kernel ranges; bundled `dshmarket` raised to 1.86.1 with its patch migrated to the new manifest context; the AA bridge is rebuilt for alpha.4 peers as `r19879698`; fixed agent presets reporting `agent-preset/invalid` after installation — duplicate runtime-closure copies are deduplicated by digest and archive views fall back to the physical copy |
