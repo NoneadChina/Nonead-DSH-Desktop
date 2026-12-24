@@ -12710,6 +12710,7 @@ __metadata:
     "@deepseek-ai/dsh-atomic-write": "npm:0.4.0-alpha.1"
     "@deepseek-ai/dsh-attachment": "npm:0.4.0-alpha.1"
     "@deepseek-ai/dsh-authorization": "npm:0.4.0-alpha.1"
+    "@deepseek-ai/dsh-auxiliary-model": "npm:0.4.0-alpha.1"
     "@deepseek-ai/dsh-base": "npm:0.4.0-alpha.1"
     "@deepseek-ai/dsh-bash-local": "npm:0.4.0-alpha.1"
     "@deepseek-ai/dsh-brand": "npm:0.4.0-alpha.1"

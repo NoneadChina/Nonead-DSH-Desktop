@@ -178,6 +178,7 @@
     "@deepseek-ai/dsh-atomic-write": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-attachment": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-authorization": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-auxiliary-model": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-base": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-bash-local": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-brand": "0.4.0-alpha.1",
