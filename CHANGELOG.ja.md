@@ -22,7 +22,7 @@
 - プラグインとコンポーネント：`plugin/` の同梱プラグイン、同梱マーケット、デスクトップ Beta プラグイン、Agents Anywhere ブリッジは最新の互換バージョンを使用します。初回セットアップでは引き続き 27 個の同梱プラグインを専用ページからインストールできます。
 - 検証とバージョン：ルートワークスペースの型チェックと全テストに合格しました。両デスクトップワークスペースを `4.0.1` に統一し、README、変更履歴、8 言語のユーザーマニュアルを更新しました。
 - デスクトップセットアップ：パッケージ版のネイティブ初回ウィザードをドキュメント Portal 経由で描画するよう修正し、アカウントオンボーディング拡張が空白画面にならず、設定完了後に通常どおりアプリへ入れるようにしました。
-- 同梱プラグイン更新：`task-board` `0.4.35`、`cost-meter` `1.9.125`、`mcp-connector` `0.2.134`、`prompt-rewind` `0.6.11`、`ursim` `0.3.27` を npm の最新互換バージョンへ更新し、`plugin.manifest.json` と `plugin.integrity.json` を再構築。compat パッチ表の `dsh-nonead-ursim` キーを `0.3.27` へ移行して `0.4.0-alpha.1` 範囲パッチを再適用し、`dsh-prompt-rewind` キーは `0.6.11` が新ランタイムをネイティブにカバーするため退役。`scripts/plugin-archive-path.mjs` を新設し、プラグインアーカイブのファイル名とプラグインディレクトリの一致を検証。
+- 同梱プラグイン更新：`plugin/` の同梱プラグイン 27 個をすべて npm の最新互換バージョンへ更新し、`task-board` `0.4.35`、`mcp-connector` `0.2.134`、`prompt-rewind` `0.6.11`、`archive-manager` `1.11.1`、`dsh-client-auto-continue` `0.24.2`、`dsh-context` `0.100.0`、`cost-meter` `1.9.126`、`dsh-prime-memory` `0.37.0`、`ursim` `0.4.1` をこのサイクルで更新。`plugin.manifest.json` と `plugin.integrity.json` を再構築しました。compat パッチ表は `dsh-prime-memory` キーを `0.37.0` へ移行して `0.4.0-alpha.1` 範囲パッチを再適用し、`dsh-client-auto-continue` と `dsh-nonead-ursim` キーは新バージョンが新ランタイムをネイティブにカバーするため退役。`scripts/plugin-archive-path.mjs` を新設し、プラグインアーカイブのファイル名とプラグインディレクトリの一致を検証。
 - プラグインマーケット：同梱マーケット `dshmarket` を `1.88.11` へ更新。新たな `dsh-market-upgrade` メカニズムで、Profile にインストール済みの公式マーケットを同梱 Desktop と互換するバージョンへ更新。asar インストール時の移行コピーを修正し、パッケージ版 `app.asar` に対する初回起動のマーケット移行プローブが合格。
 - レビュー強化：プリインストールプラグインのインストールフロー、Profile のデフォルトとパッチ、update-installer と update-transport の信頼性修正。`verify:fuses` を x64/arm64 のパッケージングゲートに追加。
 
