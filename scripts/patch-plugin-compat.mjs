@@ -62,18 +62,18 @@ const ALPHA_RUNTIME = '0.4.0-alpha.1'
  * `includePrerelease: true`, so an open upper bound such as `<0.4.0` already admits
  * 0.4.0-alpha.1 and needs no entry. Only ranges that numerically exclude the Alpha
  * (for example a `<0.4.0-0` bound, which alpha.1 outranks) are listed here.
- * dsh-nonead-prompt-rewind 0.6.11 widened its engines.dsh to `<0.4.1-0` and dropped
- * off this table natively.
+ * dsh-nonead-prompt-rewind 0.6.11 widened its engines.dsh to `<0.4.1-0`,
+ * dsh-client-auto-continue 0.24.2 widened it to `>=0.1.0-rc.7`, and
+ * dsh-nonead-ursim 0.4.1 widened it to `>=0.2.2 <0.5.0`; all three now admit the
+ * Alpha runtime natively and stay off this table.
  */
 const ALPHA_MANIFEST_TARGETS = new Map([
   ['@wenaixi/dsh-superpower@8.1.10', 'engines'],
-  ['dsh-client-auto-continue@0.24.1', 'engines'],
   ['dsh-config-manager@0.17.0', 'engines'],
   ['dsh-excel-chat@0.47.2', 'peers'],
   ['dsh-find-plugins@0.3.1', 'engines'],
   ['dsh-genui@0.3.6', 'engines'],
-  ['dsh-nonead-ursim@0.3.27', 'engines'],
-  ['dsh-prime-memory@0.36.8', 'engines'],
+  ['dsh-prime-memory@0.37.0', 'engines'],
   ['dsh-skill-harbor@0.9.101', 'engines'],
 ])
 
