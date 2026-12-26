@@ -13,6 +13,16 @@ Convenções de manutenção:
 - As entradas registram apenas mudanças que os usuários percebem e mudanças de limite que os mantenedores precisam conhecer; refatorações puras não ganham entrada própria.
 - O histórico anterior está nas tags do Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) e no log de commits.
 
+## 4.0.2 — 2026-12-26
+
+Publicação de manutenção e qualidade após 4.0.1: a atualização de plugins incluídos aterrissa, a remediação da revisão de todo o projeto é fechada, a CI e os gates são endurecidos, e o arquivo de lock recebe uma correção multiplataforma. Sem novas funções de interface.
+
+- Plugins incluídos: os arquivos dos 7 plugins da rodada de atualização de 26-12 entram no conjunto incluído — `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`; `dsh-session-manager` `0.8.4` (gestão de sessões e workspaces) também entra nos plugins incluídos, com 28 arquivos no total sob `plugin/`.
+- Remediação da revisão: os achados de quatro lotes de auditoria são fechados — limpeza da janela de retenção de vendor (aposentando o arquivo de runtime `0.3.0-rc.1`), convergência das guardas de diretório temporário e de existência nos scripts, asserções não nulas substituídas por guardas explícitas, correção do hash multiplataforma do lock de dependências `file:` da toolchain de skin, e gates de empacotamento win-arm64 conectados à CI stable.
+- Estrutura e gates: a entrada principal de `nonead-dsh-desktop` é dividida em módulos independentes com uma baseline de revisão de drift; os hooks pre-commit prendem os scripts rastreados, `core.hooksPath` conecta `.githooks`, listas brancas de remotos e verificações de higiene; a cadeia de gates `check:ci` cobre documentação bilíngue, gates de arquitetura, arquivos de plugins, o runtime vendor, compatibilidade do inspector, ícones e layout.
+- Arquivo de lock: `yarn.lock` normalizado para LF em todo o repositório, eliminando a deriva de hashes de instalação entre Windows e Linux.
+- Sincronização de versões: `nonead-dsh-desktop` e `dsh-plugin-desktop-beta` sobem para `4.0.2` em sincronia; README, changelog e o manual do usuário em nove idiomas são atualizados juntos.
+
 ## 4.0.1 — 2026-12-24
 
 Esta versão é dedicada à atualização do núcleo e à adaptação ao novo runtime:

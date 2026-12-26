@@ -68,6 +68,20 @@ it('requires the Windows CUA helper runtime files beside the archive', () => {
   expect(auditNextPayload(payload([file('dsh-cua-windows.exe', true), file('dsh-cua-windows.exe.config', true)]), target)).toEqual([])
 })
 
+it('requires the meshcall router binaries beside the archive, hoisted or nested under the bridge', () => {
+  const file = (path: string, unpacked: boolean) => ({
+    path, unpacked, executable: false, read: () => Buffer.from([0x7F, 0x45, 0x4C, 0x46]),
+  })
+  const payload = (entries: readonly ReturnType<typeof file>[]): PayloadSource => ({ list: () => entries, entry: () => undefined })
+  const hoisted = 'node_modules/meshcall-router-linux-x64/bin/meshcall'
+  const nested = 'node_modules/@agents-anywhere/dsh-bridge-next/node_modules/meshcall-router-linux-arm64/bin/meshcall-router'
+  expect(auditNextPayload(payload([file(hoisted, false), file(nested, false)]), target)).toEqual([
+    `${hoisted}: must be unpacked beside app.asar`,
+    `${nested}: must be unpacked beside app.asar`,
+  ])
+  expect(auditNextPayload(payload([file(hoisted, true), file(nested, true)]), target)).toEqual([])
+})
+
 // @electron/asar 3.4.1 matches `unpack` globs against absolute paths, which on Windows use
   // backslashes that minimatch never matches, so the unpacked sibling cannot be reproduced there.
   it.skipIf(process.platform === 'win32')('reads archive entries from their offsets, unpacked entries from the physical sibling and the embedded descriptor', async () => {

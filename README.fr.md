@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>4.0.1</code> · Runtime DSH <code>0.4.0-alpha.1</code> · Electron 44 · Licence MIT
+  Version du produit <code>4.0.2</code> · Runtime DSH <code>0.4.0-alpha.1</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -80,7 +80,7 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `4.0.1` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `4.0.2` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
 | Runtime DSH | `0.4.0-alpha.1`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
@@ -311,6 +311,7 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 
 | Version | Date | Points clés |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | Publication de maintenance : l’actualisation des plugins inclus de la série du 26-12 atterrit (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, plus `dsh-session-manager` `0.8.4` ; 28 archives au total dans `plugin/`) ; la remédiation post-revue boucle le nettoyage vendor, les gardes de scripts, la correction du hash multiplateforme du verrou `file:` de skin, la porte win-arm64 et le câblage de la CI stable ; l’entrée principale est modularisée avec une base de revue de dérive ; les hooks pre-commit épinglent les scripts suivis et la chaîne de portes `check:ci` est renforcée ; `yarn.lock` normalisé en LF ; les deux espaces de bureau se synchronisent sur `4.0.2`, avec README, journal des modifications et le manuel en neuf langues mis à jour |
 | `4.0.1` | 2026-12-24 | Noyau mis à niveau vers DSH `0.4.0-alpha.1` (amont `e018ed8b`, 442 paquets), avec les correctifs de bureau et les clients officiels adaptés aux nouveaux emplacements ; la boutique embarquée `dshmarket` passe à `1.88.11`, les boutiques officielles installées dans le Profile se mettent à niveau de façon compatible via `dsh-market-upgrade` et la migration d'installation asar est corrigée ; les 28 plugins inclus de `plugin/` passent à leurs dernières versions npm compatibles (onze plugins actualisés en deux séries ce cycle ; la série la plus récente, du 26-12, en a mis à jour sept : `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`) ; la série du 26-12 ajoute aussi le plugin `dsh-session-manager` `0.8.4` (gestion des sessions et des espaces de travail) ; la vérification de types et tous les tests des espaces de travail réussissent, README, journal des modifications et manuel utilisateur synchronisés sur `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime mis à niveau vers DSH `0.3.0-rc.5` (amont `42235f12`, 444 paquets) et les 27 correctifs de bureau rebasés ; les 27 plugins inclus de `plugin/` passent à leur dernière version et sont vérifiés un par un par installation réelle sur rc.5 ; l’application et les installateurs les embarquent toujours et la configuration initiale conserve la page « Plugins inclus » ; l’interface en huit langues, la fermeture avant installation/désinstallation, la réutilisation du dossier et le logo sont conservés |
 | `3.0.5` | 2026-12-18 | Runtime porté à DSH `0.3.0-rc.4` (amont `22a53e17`, 444 paquets) ; les 26 correctifs de bureau rebasés et validés ; 5 plugins préinstallés mis à jour vers leurs dernières versions et validés sur rc.4 ; pont AA reconstruit en `rc8cd0f3c` ; fermeture des processus par l'installateur/désinstallateur, interface et messages en 8 langues, réutilisation du répertoire d'installation et comportement du logo inchangés |

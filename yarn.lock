@@ -12677,7 +12677,7 @@ __metadata:
   languageName: node
   linkType: soft
 
-"dsh-plugin-desktop-beta@npm:4.0.1, dsh-plugin-desktop-beta@workspace:dsh-plugin-desktop-beta":
+"dsh-plugin-desktop-beta@npm:4.0.2, dsh-plugin-desktop-beta@workspace:dsh-plugin-desktop-beta":
   version: 0.0.0-use.local
   resolution: "dsh-plugin-desktop-beta@workspace:dsh-plugin-desktop-beta"
   dependencies:
@@ -16794,7 +16794,7 @@ __metadata:
     diff: "npm:^9.0.0"
     dsh-community-market: "npm:0.1.0-dev.0"
     dsh-nonead-client-skin: "portal:../dsh-nonead-client-skin"
-    dsh-plugin-desktop-beta: "npm:4.0.1"
+    dsh-plugin-desktop-beta: "npm:4.0.2"
     dshmarket: "npm:1.88.11"
     electron: "npm:44.0.0"
     electron-builder: "npm:26.17.0"

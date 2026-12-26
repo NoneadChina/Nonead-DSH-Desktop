@@ -1,6 +1,8 @@
 /** Desktop-only omissions from the production dependency tree Electron Builder copies into the payload. */
 
-/** Platforms whose Office kit publishes a native engine; the others run the WASM engine. */
+/** Platforms whose Office kit publishes an unsuffixed native engine; the Linux engines carry a
+ * `-glibc` suffix and are matched by name below. Platforms outside this set fall back to the WASM
+ * engine, which `selectOfficeEngine` also selects. */
 const OFFICE_NATIVE_PLATFORMS: ReadonlySet<string> = new Set(['darwin', 'win32'])
 
 /** Platform and every CPU architecture whose native dependencies one Next package carries. */
@@ -28,6 +30,8 @@ export function nextRuntimeFileExclusion(path: string, target: NextPackagingTarg
     return 'version-control or cache metadata'
   }
   if (parts.some(part => ['.DS_Store', 'Thumbs.db', 'desktop.ini'].includes(part))) return 'operating-system metadata'
+  // node-gyp leaves linker intermediates (obj.target) inside the package tree; only the build reads them.
+  if (parts.some(part => part === 'obj.target')) return 'node-gyp build intermediate'
   const file = parts.at(-1) ?? ''
   if (/\.(?:[cm]?[jt]s|css)\.map$/u.test(file)) return 'source map'
   if (/\.d\.[cm]?ts$/u.test(file)) return 'TypeScript declaration'
@@ -38,10 +42,11 @@ export function nextRuntimeFileExclusion(path: string, target: NextPackagingTarg
   const entry = packageParts.slice(nameParts).join('/')
   const targets = target.archs.map(arch => `${target.platform}-${arch}`)
   if (name.startsWith('@deepseek-ai/libreoffice-kit-')) {
-    if (targets.some(suffix => name === `@deepseek-ai/libreoffice-kit-${suffix}`)) return undefined
-    // The kit publishes native engines for macOS and Windows only; every other platform
-    // (Linux) selects the CPU- and OS-neutral WASM engine, which `selectOfficeEngine` also
-    // falls back to, so that one must stay in the payload of those platforms.
+    const suffix = name.slice('@deepseek-ai/libreoffice-kit-'.length)
+    // Kit 0.2.5 names the Linux engines `linux-<arch>-glibc`; accept both spellings per CPU.
+    if (targets.some(candidate => suffix === candidate || suffix === `${candidate}-glibc`)) return undefined
+    // Platforms without a native engine fall back to the CPU- and OS-neutral WASM engine, which
+    // `selectOfficeEngine` also selects, so that one must stay in the payload of those platforms.
     if (name === '@deepseek-ai/libreoffice-kit-wasm' && !OFFICE_NATIVE_PLATFORMS.has(target.platform)) return undefined
     return 'LibreOffice other platform'
   }

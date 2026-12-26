@@ -181,6 +181,9 @@ const REQUIRED_UNPACKED = [
   // The Windows CUA helper is a .NET Framework executable launched as its own process; the CLR probes the
   // `.exe.config` binding redirects next to the executable by physical path, which app.asar does not provide.
   /^node_modules\/@deepseek-ai\/dsh-cua-windows\/native\//u,
+  // dsh-bridge-next spawns the meshcall router binaries as their own processes, hoisted or nested under the
+  // bridge; a child process resolves them by physical path, which app.asar does not provide.
+  /\/meshcall-router-[^/]*\/bin\//u,
   // The Office CLI and its direct dependencies run under the bundled standalone Node, which reads no archive;
   // beforePack unpacks the complete closure, and these guard its roots.
   /^node_modules\/@deepseek-ai\/libreoffice-kit\//u, /^node_modules\/(?:fflate|fontkit|koffi|saxes)\//u,

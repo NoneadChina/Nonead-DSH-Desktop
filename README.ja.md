@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>4.0.1</code> · DSH ランタイム <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  製品バージョン <code>4.0.2</code> · DSH ランタイム <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `4.0.1`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `4.0.2`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
 | DSH ランタイム | `0.4.0-alpha.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
@@ -311,6 +311,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | メンテナンスリリース：12-26 の同梱プラグイン更新ラウンドが反映（`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`、さらに `dsh-session-manager` `0.8.4`；`plugin/` 合計 28 アーカイブ）；レビュー是正で vendor クリーンアップ、スクリプトガード、skin `file:` ロックのクロスプラットフォームハッシュ修正、win-arm64 ゲートと stable CI への接続を完結；メインエントリのモジュール化とドリフトレビュー基線の追加；pre-commit フックによる追跡スクリプトの固定と `check:ci` ゲートチェーンの強化；`yarn.lock` の LF 正規化；両デスクトップワークスペースを `4.0.2` へ同期し、README、変更履歴、9 言語マニュアルを同時更新 |
 | `4.0.1` | 2026-12-24 | コアを DSH `0.4.0-alpha.1`（上流 `e018ed8b`、442 パッケージ）へ更新し、デスクトップパッチと公式クライアントを新しいスロットへ適合。同梱マーケット `dshmarket` を `1.88.11` へ更新し、Profile 内の公式マーケットは `dsh-market-upgrade` メカニズムで互換更新、asar インストール移行も修正。`plugin/` の同梱プラグイン 28 個をすべて npm の最新互換バージョンへ更新（このサイクルで2ラウンド計11個を更新、直近の12-26ラウンドで7個：`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`）。12-26 に `dsh-session-manager` `0.8.4`（セッションとワークスペース管理）を新規追加。型チェックと全ワークスペースのテストに合格し、README、更新履歴、ユーザーマニュアルを `4.0.1` に同期 |
 | `3.0.9` | 2026-12-24 | ランタイムを DSH `0.3.0-rc.5`（上流 `42235f12`、444 パッケージ）へ更新し、デスクトップ用 27 パッチを再適用。`plugin/` の同梱プラグイン 27 個をすべて最新版へ更新し、rc.5 上で 1 個ずつ実際にインストールして検証。アプリとインストーラーは引き続き同梱し、初回セットアップに「同梱プラグイン」ページを維持。8 言語の文言、インストール/アンインストール前の終了、既存ディレクトリの沿用、ロゴの動作も維持 |
 | `3.0.5` | 2026-12-18 | ランタイムを DSH `0.3.0-rc.4`（上流 `22a53e17`、444 パッケージ）へ更新；デスクトップ用 26 パッチを再適用・検証；プリインストールプラグイン 5 個を最新版へ更新し rc.4 で検証；AA ブリッジを `rc8cd0f3c` で再ビルド；インストーラー/アンインストーラーのプロセス終了、8 言語 UI・メッセージ、インストール先の再利用、ロゴの挙動は維持 |

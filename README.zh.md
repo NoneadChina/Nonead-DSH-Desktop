@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>4.0.1</code> · DSH 运行时 <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  产品版本 <code>4.0.2</code> · DSH 运行时 <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,7 +80,7 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `4.0.1`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `4.0.2`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
 | DSH 运行时 | `0.4.0-alpha.1`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
@@ -311,6 +311,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | 维护发布：12-26 预装插件刷新落地（`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`，另加 `dsh-session-manager` `0.8.4`，`plugin/` 共 28 个归档）；审查整改闭环 vendor 清理、脚本守卫、skin `file:` 锁跨平台哈希修复、win-arm64 门禁与 stable CI 接线；主入口模块化并加漂移基线；pre-commit 钩子钉住跟踪脚本、`check:ci` 门禁链加固；`yarn.lock` LF 规范化；两个桌面工作区同步至 `4.0.2`，README、更新日志与九语手册同步更新 |
 | `4.0.1` | 2026-12-24 | 内核升级至 DSH `0.4.0-alpha.1`（上游 `e018ed8b`，442 个包），桌面补丁与官方客户端适配新版槽位；随包市场 `dshmarket` 升级到 `1.88.11`，Profile 内官方市场经 `dsh-market-upgrade` 机制兼容升级、asar 安装迁移修复；`plugin/` 下 28 个预装插件全部更新到 npm 最新兼容版本（本周期两轮共刷新 11 个，最新一轮 12-26 的 7 个：`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`）；12-26 另新增预装插件 `dsh-session-manager` `0.8.4`（会话与工作区管理）；类型检查与全部工作区测试通过，README、更新日志与用户手册同步至 `4.0.1` |
 | `3.0.9` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；`plugin/` 下 27 个预装插件全部更新到最新版本并逐个完成 rc.5 真实安装验证，应用与安装包继续随附并在首次引导保留「预装插件」页；八语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
 | `3.0.5` | 2026-12-18 | 运行时升级到 DSH `0.3.0-rc.4`（上游 `22a53e17`，444 个包），26 个桌面补丁重定基并通过校验，5 个预装插件更新到最新版本并在 rc.4 上验证，AA 桥重建为 `rc8cd0f3c`；安装/卸载关进程、8 语言界面与提示、安装目录沿用及 logo 行为保持不变 |

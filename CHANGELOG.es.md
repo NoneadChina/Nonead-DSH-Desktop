@@ -13,6 +13,16 @@ Convenciones de mantenimiento:
 - Las entradas solo recogen los cambios que el usuario puede percibir y los cambios de límites que los mantenedores deben conocer; las refactorizaciones puras no tienen entrada propia.
 - El historial anterior está en las etiquetas de Git (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) y en el registro de confirmaciones.
 
+## 4.0.2 — 2026-12-26
+
+Publicación de mantenimiento y calidad posterior a 4.0.1: aterriza la actualización de plugins incluidos, se cierra la remediación de la revisión de todo el proyecto, se endurecen la CI y las puertas, y el archivo de bloqueo recibe una corrección multiplataforma. Sin nuevas funciones de interfaz.
+
+- Plugins incluidos: los archivos de los 7 plugins de la ronda de actualización del 26-12 entran al conjunto incluido — `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`; `dsh-session-manager` `0.8.4` (gestión de sesiones y espacios de trabajo) se suma a los plugins incluidos, con 28 archivos en total bajo `plugin/`.
+- Remediación de la revisión: se cierran los hallazgos de cuatro lotes de auditoría — limpieza de la ventana de retención de vendor (retirando el archivo de runtime `0.3.0-rc.1`), convergencia de las guardas de directorio temporal y de existencia en los scripts, aserciones no nulas reemplazadas por guardas explícitas, corrección del hash multiplataforma del bloqueo de dependencias `file:` de la cadena de herramientas de skin, y puertas de empaquetado win-arm64 cableadas a la CI stable.
+- Estructura y puertas: la entrada principal de `nonead-dsh-desktop` se divide en módulos independientes con una base de revisión de deriva; los hooks pre-commit fijan los scripts rastreados, `core.hooksPath` conecta `.githooks`, listas blancas de remotos y comprobaciones de higiene; la cadena de puertas `check:ci` cubre documentación bilingüe, puertas de arquitectura, archivos de plugins, el runtime vendor, compatibilidad del inspector, iconos y diseño.
+- Archivo de bloqueo: `yarn.lock` normalizado a LF en todo el repositorio, eliminando la deriva de hashes de instalación entre Windows y Linux.
+- Sincronización de versiones: `nonead-dsh-desktop` y `dsh-plugin-desktop-beta` suben a `4.0.2` en paralelo; README, registro de cambios y el manual de usuario en nueve idiomas se actualizan junto.
+
 ## 4.0.1 — 2026-12-24
 
 Esta versión se centra en la actualización del núcleo y su adaptación:

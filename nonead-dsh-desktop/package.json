@@ -1,6 +1,6 @@
 {
   "name": "nonead-dsh-desktop",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "private": true,
   "desktopName": "nonead-dsh-desktop.desktop",
   "description": "Experimental upstream-inspired DSH Desktop with Profiles, recovery, remote control and Community Market",
@@ -243,7 +243,7 @@
     "adm-zip": "^0.6.0",
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "portal:../dsh-nonead-client-skin",
-    "dsh-plugin-desktop-beta": "4.0.1",
+    "dsh-plugin-desktop-beta": "4.0.2",
     "dshmarket": "1.88.11",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
@@ -446,7 +446,7 @@
           ]
         }
       ],
-      "artifactName": "Nonead-DSH-Desktop-${version}-${arch}-Setup.${ext}",
+      "artifactName": "Nonead-DSH-Desktop-${version}-${arch}-Portable.${ext}",
       "icon": "build/app-icon.ico",
       "extraResources": [
         {
@@ -473,9 +473,6 @@
           ]
         }
       ]
-    },
-    "portable": {
-      "artifactName": "Nonead-DSH-Desktop-${version}-${arch}-Portable.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -582,6 +579,7 @@
       "**/node_modules/@deepseek-ai/libreoffice-kit-*/**/*",
       "**/node_modules/sherpa-onnx-*/**/*",
       "**/node_modules/@agents-anywhere/dsh-agent-bridge/**/*",
+      "**/meshcall-router-*/bin/*",
       "**/node_modules/@deepseek-ai/dsh-agent-preset/**/*",
       "**/node_modules/@deepseek-ai/dsh-skill-badge/**/*",
       "**/node_modules/@deepseek-ai/dsh-cua-windows/native/**/*",

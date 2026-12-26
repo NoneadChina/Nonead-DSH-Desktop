@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>4.0.1</code> · DSH runtime <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  Product <code>4.0.2</code> · DSH runtime <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,7 +80,7 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `4.0.1` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `4.0.2` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
 | DSH runtime | `0.4.0-alpha.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
@@ -311,6 +311,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | Maintenance release: the 26-12 bundled-plugin refresh lands (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, plus `dsh-session-manager` `0.8.4`; 28 archives in total under `plugin/`); review remediation closes out vendor cleanup, script guards, the skin `file:` lock cross-platform hash fix, the win-arm64 packaging gate and stable CI wiring; the main entry is modularized with a drift-review baseline; pre-commit hooks pin tracked scripts and the `check:ci` gate chain is hardened; `yarn.lock` normalized to LF; both desktop workspaces sync to `4.0.2`, with README, changelog and the nine-language manual updated together |
 | `4.0.1` | 2026-12-24 | Core upgraded to DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 packages), with desktop patches and official clients adapted to the new slots; the bundled market `dshmarket` moves to `1.88.11`, Profile-installed official markets upgrade compatibly via the `dsh-market-upgrade` mechanism and the asar install migration is fixed; all 28 bundled plugins in `plugin/` are refreshed to their latest compatible npm versions (eleven plugins refreshed across two rounds this cycle, the latest 26-12 round moving seven: `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`); the 26-12 round also adds the bundled plugin `dsh-session-manager` `0.8.4` (session and workspace management); typecheck and all workspace tests pass, and README, changelog and user manual are synchronized to `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime upgraded to DSH `0.3.0-rc.5` (upstream `42235f12`, 444 packages) and all 27 desktop patches rebased; all 27 bundled plugins in `plugin/` are updated to their latest versions and individually verified by real installation on rc.5; the app and installers keep bundling them and first-run setup retains the Bundled plugins page; eight-language copy, closing before install/uninstall, install-directory reuse and logo behavior remain intact |
 | `3.0.5` | 2026-12-18 | Runtime raised to DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 packages); all 26 desktop patches rebased and validated; 5 preinstalled plugins updated to their latest versions and validated on rc.4; AA bridge rebuilt as `rc8cd0f3c`; installer/uninstaller process closing, 8-language UI and messages, install-directory reuse, and logo behavior unchanged |

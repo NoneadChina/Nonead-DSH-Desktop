@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Producto <code>4.0.1</code> · runtime de DSH <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  Producto <code>4.0.2</code> · runtime de DSH <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Descarga con un clic, listo para usar.</a></h3>
@@ -80,7 +80,7 @@ El shell y el Host se comunican por un único canal IPC de proceso hijo. Cambiar
 
 | Elemento | Valor |
 | --- | --- |
-| Versión del producto | `4.0.1` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
+| Versión del producto | `4.0.2` (`nonead-dsh-desktop` y `dsh-plugin-desktop-beta` sincronizados) |
 | Espacio de trabajo del canal estable | `nonead-dsh-desktop` (los scripts de la raíz usan el sufijo `:stable`) |
 | Espacio de trabajo del canal Beta | `dsh-plugin-desktop-beta` (los scripts de la raíz usan el sufijo `:beta`) |
 | Runtime de DSH | `0.4.0-alpha.1`, todas las dependencias `@deepseek-ai/dsh*` fijadas con pin exacto y el runtime vendored en el repositorio |
@@ -311,6 +311,7 @@ El historial completo está en el [registro de cambios](CHANGELOG.es.md) ([中�
 
 | Versión | Fecha | Aspectos destacados |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | Publicación de mantenimiento: aterriza la actualización de plugins incluidos del 26-12 (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, además de `dsh-session-manager` `0.8.4`; 28 archivos en total en `plugin/`); la remediación de la revisión cierra la limpieza de vendor, las guardas de scripts, la corrección del hash multiplataforma del bloqueo `file:` de skin, la puerta win-arm64 y el cableado de la CI stable; la entrada principal se modulariza con una base de revisión de deriva; los hooks pre-commit fijan los scripts rastreados y la cadena de puertas `check:ci` se endurece; `yarn.lock` normalizado a LF; ambos espacios de escritorio se sincronizan con `4.0.2`, con README, registro de cambios y el manual en nueve idiomas actualizados |
 | `4.0.1` | 2026-12-24 | Núcleo actualizado a DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 paquetes), con parches de escritorio y clientes oficiales adaptados a las nuevas ranuras; el mercado incluido `dshmarket` sube a `1.88.11`, los mercados oficiales instalados en el Profile se actualizan de forma compatible mediante `dsh-market-upgrade` y la migración de instalación asar queda corregida; los 28 plugins incluidos en `plugin/` se actualizan a sus últimas versiones npm compatibles (once plugins refrescados en dos rondas de este ciclo; la ronda más reciente, del 26-12, actualizó siete: `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`); el 26-12 añade además el plugin `dsh-session-manager` `0.8.4` (gestión de sesiones y espacios de trabajo); la verificación de tipos y todas las pruebas de los espacios de trabajo pasan, y README, registro de cambios y manual de usuario se sincronizan con `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime actualizado a DSH `0.3.0-rc.5` (upstream `42235f12`, 444 paquetes) y los 27 parches de escritorio rebasados; los 27 plugins incluidos de `plugin/` se actualizan a su última versión y se verifican uno a uno mediante instalación real en rc.5; la aplicación y los instaladores los siguen incluyendo y la configuración inicial conserva la página de Plugins incluidos; el texto en ocho idiomas, el cierre antes de instalar/desinstalar, la reutilización del directorio y el logotipo se mantienen |
 | `3.0.5` | 2026-12-18 | Runtime elevado a DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 paquetes); los 26 parches de escritorio rebasados y validados; 5 plugins preinstalados actualizados a sus últimas versiones y validados en rc.4; puente AA reconstruido como `rc8cd0f3c`; cierre de procesos en instalador/desinstalador, interfaz y mensajes en 8 idiomas, reutilización del directorio de instalación y comportamiento del logo sin cambios |

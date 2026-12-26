@@ -25,13 +25,18 @@ function readManifest(path: string): PackageManifest {
 
 /**
  * Require the declared native engine, or use WASM on other targets.
+ *
+ * Kit 0.2.5 publishes glibc-suffixed engines for Linux (`linux-<arch>-glibc`) while darwin and
+ * win32 keep plain names, so Linux tries the glibc spelling first and the plain one as fallback.
  * @param manifest - Installed kit manifest.
  * @param target - Distribution platform and CPU.
  * @returns Engine package suffix.
  */
 export function selectOfficeEngine(manifest: PackageManifest, target: OfficeTarget): string {
+  const optional = manifest.optionalDependencies ?? {}
   const native = `${target.platform}-${target.arch}`
-  return Object.hasOwn(manifest.optionalDependencies ?? {}, `@deepseek-ai/libreoffice-kit-${native}`) ? native : 'wasm'
+  const candidates = target.platform === 'linux' ? [`${native}-glibc`, native] : [native]
+  return candidates.find(suffix => Object.hasOwn(optional, `@deepseek-ai/libreoffice-kit-${suffix}`)) ?? 'wasm'
 }
 
 function supports(values: readonly string[] | undefined, value: string): boolean {

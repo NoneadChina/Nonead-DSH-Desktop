@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 4.0.2 — 2026-12-26
+
+A maintenance and quality release after 4.0.1: the bundled-plugin refresh lands, the full-project review remediation closes out, CI and gates are hardened, and the lockfile receives a cross-platform fix. No new interface features.
+
+- Bundled plugins: the archives of the 7 plugins from the 26-12 refresh round join the shipped set — `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`; `dsh-session-manager` `0.8.4` (session and workspace management) joins the bundled plugins, for 28 archives in total under `plugin/`.
+- Review remediation: the findings of four audit batches close out — vendored-retention-window cleanup (retiring the `0.3.0-rc.1` runtime archive), converged script temp-directory and existence guards, non-null assertions replaced with explicit guards, a cross-platform hash fix for the skin toolchain's `file:` dependency lock, and win-arm64 packaging gates wired into stable CI.
+- Structure and gates: the `nonead-dsh-desktop` main entry is split into standalone modules with a drift-review baseline; pre-commit hooks pin tracked scripts, `core.hooksPath` wires `.githooks`, remote whitelists and hygiene checks; the `check:ci` gate chain covers bilingual docs, architecture gates, plugin archives, the vendored runtime, inspector compatibility, icons and layout.
+- Lockfile: `yarn.lock` is normalized to LF repository-wide, eliminating the Windows/Linux install hash drift.
+- Version sync: `nonead-dsh-desktop` and `dsh-plugin-desktop-beta` move to `4.0.2` in lockstep; README, changelog and the nine-language user manual are updated together.
+
 ## 4.0.1 — 2026-12-24
 
 A runtime upgrade and compatibility release:

@@ -13,6 +13,16 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
+## 4.0.2 — 2026-12-26
+
+Ein Wartungs- und Qualitätsrelease nach 4.0.1: Die Aktualisierung der mitgelieferten Plugins ist gelandet, die Review-Nachbesserung des gesamten Projekts ist abgeschlossen, CI und Gates sind gehärtet, und die Lockdatei erhält einen Cross-Platform-Fix. Keine neuen Oberflächen-Funktionen.
+
+- Mitgelieferte Plugins: Die Archivdateien der 7 Plugins aus der Aktualisierungsrunde vom 26-12 gehen in den mitgelieferten Satz über — `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`; `dsh-session-manager` `0.8.4` (Sitzungs- und Workspace-Verwaltung) ergänzt die mitgelieferten Plugins, insgesamt 28 Archive unter `plugin/`.
+- Review-Nachbesserung: Die Befunde von vier Audit-Blöcken sind abgeschlossen — Bereinigung des Vendor-Aufbewahrungsfensters (Außerbetriebnahme des `0.3.0-rc.1`-Runtime-Archivs), Konvergenz der Temp-Verzeichnis- und Existenz-Guards in den Skripten, Nicht-null-Aussagen ersetzt durch explizite Guards, Cross-Platform-Hash-Fix für den `file:`-Abhängigkeits-Lock der Skin-Toolchain sowie win-arm64-Packaging-Gates, die an die stable CI angebunden sind.
+- Struktur und Gates: Der Haupteinstiegspunkt von `nonead-dsh-desktop` wird in eigenständige Module aufgeteilt und mit einer Drift-Review-Baseline versehen; Pre-Commit-Hooks fixieren verfolgte Skripte, `core.hooksPath` verdrahtet `.githooks`, Remote-Whitelists und Hygiene-Prüfungen; die `check:ci`-Gate-Kette deckt zweisprachige Dokumentation, Architektur-Gates, Plugin-Archive, die Vendor-Runtime, Inspector-Kompatibilität, Icons und Layout ab.
+- Lockdatei: `yarn.lock` repositoryweit auf LF normalisiert, womit die Windows/Linux-Installations-Hash-Drift entfällt.
+- Versions-Sync: `nonead-dsh-desktop` und `dsh-plugin-desktop-beta` wechseln synchron auf `4.0.2`; README, Änderungsprotokoll und das Benutzerhandbuch in neun Sprachen werden mit aktualisiert.
+
 ## 4.0.1 — 2026-12-24
 
 Diese Version widmet sich dem Laufzeit-Upgrade und der Anpassung an den neuen Kern:

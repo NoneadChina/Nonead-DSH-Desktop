@@ -35,3 +35,9 @@ it('selects WASM for a target without a declared native engine', () => {
   expect(selectOfficeEngine(manifest, { platform: 'darwin', arch: 'arm64' })).toBe('darwin-arm64')
   expect(selectOfficeEngine(manifest, { platform: 'linux', arch: 'x64' })).toBe('wasm')
 })
+
+it('prefers the glibc engine kit 0.2.5 publishes for Linux', () => {
+  const manifest = { optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-arm64-glibc': '0.2.4', '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.2.4' } }
+  expect(selectOfficeEngine(manifest, { platform: 'linux', arch: 'arm64' })).toBe('linux-arm64-glibc')
+  expect(selectOfficeEngine(manifest, { platform: 'linux', arch: 'x64' })).toBe('linux-x64-glibc')
+})

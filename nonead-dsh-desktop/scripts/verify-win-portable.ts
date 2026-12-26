@@ -1,4 +1,5 @@
 /** Verify the unsigned Windows portable ZIP archive. */
+// Drift-review baseline @ v4.0.2: intentionally diverged from the dsh-plugin-desktop-beta counterpart at the same repo path — nonead packages `asar: true`, so the portable archive carries `resources/app.asar` instead of an unpacked `resources/app/` tree; review both copies before editing one.
 
 import { readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -54,8 +55,8 @@ export function verifyWindowsPortable(
   if (executable === undefined) {
     throw new Error(`Windows portable archive is missing Nonead DSH Desktop.exe: ${portablePath}`)
   }
-  if (!entries.some(entry => entry.entryName.replaceAll('\\', '/') === 'resources/app/package.json')) {
-    throw new Error(`Windows portable archive is missing resources/app/package.json: ${portablePath}`)
+  if (!entries.some(entry => entry.entryName.replaceAll('\\', '/') === 'resources/app.asar')) {
+    throw new Error(`Windows portable archive is missing resources/app.asar: ${portablePath}`)
   }
   assertPortableExecutableBuffer(
     executable.getData(),

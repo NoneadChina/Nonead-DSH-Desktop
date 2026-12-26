@@ -8,6 +8,7 @@ import { runtimeFixture } from './runtime-fixture.ts'
 
 const windows = { platform: 'win32' as const, archs: ['x64'] }
 const universal = { platform: 'darwin' as const, archs: ['arm64', 'x64'] }
+const linux = { platform: 'linux' as const, archs: ['arm64', 'x64'] }
 
 it('omits development artifacts while preserving executable modules, assets and license files', () => {
   const root = mkdtempSync(join(tmpdir(), 'desktop-file-policy-'))
@@ -95,6 +96,11 @@ it('omits version-control and operating-system metadata that a copied dependency
   expect(nextRuntimeFileExclusion('dsh-nonead-client-skin/lib/client.js', windows)).toBeUndefined()
   expect(nextRuntimeFileExclusion('example/.github-actions.md', windows)).toBeUndefined()
 })
+it('omits node-gyp link intermediates that only the build reads', () => {
+  expect(nextRuntimeFileExclusion('fs-ext/build/Release/obj.target/fs_ext/fs-ext.o', windows)).toBe('node-gyp build intermediate')
+  // Exact part match: a directory that merely starts with the same characters stays.
+  expect(nextRuntimeFileExclusion('fs-ext/build/obj.targetx/fs-ext.o', windows)).toBeUndefined()
+})
 it('retains native prebuilds and Office engines for every architecture of a universal macOS package', () => {
   expect(nextRuntimeFileExclusion('node-pty/prebuilds/darwin-arm64/pty.node', universal)).toBeUndefined()
   expect(nextRuntimeFileExclusion('node-pty/prebuilds/darwin-x64/spawn-helper', universal)).toBeUndefined()
@@ -109,6 +115,13 @@ it('retains native prebuilds and Office engines for every architecture of a univ
   expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk-darwin-arm64/package.json', universal)).toBe('Claude Agent SDK platform binary')
   expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk-darwin-x64/package.json', universal)).toBe('Claude Agent SDK platform binary')
   expect(nextRuntimeFileExclusion('@anthropic-ai/claude-agent-sdk/package.json', universal)).toBeUndefined()
+})
+
+it('retains the glibc Office engines kit 0.2.5 publishes for both Linux architectures', () => {
+  expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-linux-x64-glibc/bin/libreoffice-kit', linux)).toBeUndefined()
+  expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-linux-arm64-glibc/bin/libreoffice-kit', linux)).toBeUndefined()
+  expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-win32-x64/bin/libreoffice-kit.exe', linux)).toBe('LibreOffice other platform')
+  expect(nextRuntimeFileExclusion('@deepseek-ai/libreoffice-kit-darwin-arm64/program/soffice', linux)).toBe('LibreOffice other platform')
 })
 
 it('keeps every other platform file and unrecognized asset', () => {

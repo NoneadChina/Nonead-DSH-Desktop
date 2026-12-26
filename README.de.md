@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produkt <code>4.0.1</code> · DSH-Laufzeit <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  Produkt <code>4.0.2</code> · DSH-Laufzeit <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Mit einem Klick herunterladen, sofort einsatzbereit.</a></h3>
@@ -80,7 +80,7 @@ Shell und Host kommunizieren über genau einen IPC-Kanal zwischen Kindprozessen.
 
 | Punkt | Wert |
 | --- | --- |
-| Produktversion | `4.0.1` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
+| Produktversion | `4.0.2` (`nonead-dsh-desktop` und `dsh-plugin-desktop-beta` im Gleichschritt) |
 | Workspace des Stable-Kanals | `nonead-dsh-desktop` (Root-Skripte mit Suffix `:stable`) |
 | Workspace des Beta-Kanals | `dsh-plugin-desktop-beta` (Root-Skripte mit Suffix `:beta`) |
 | DSH-Laufzeit | `0.4.0-alpha.1`, jede Abhängigkeit von `@deepseek-ai/dsh*` exakt gepinnt, Laufzeit lokal vendored |
@@ -311,6 +311,7 @@ Die vollständige Historie steht im [Changelog](CHANGELOG.de.md) ([中文](CHANG
 
 | Version | Datum | Highlights |
 | --- | --- | --- |
+| `4.0.2` | 2026-12-26 | Wartungsrelease: Die Aktualisierung der mitgelieferten Plugins vom 26-12 ist abgeschlossen (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, zusätzlich `dsh-session-manager` `0.8.4`; insgesamt 28 Archive in `plugin/`); die Review-Nachbesserung schließt Vendor-Bereinigung, Skript-Guards, den Cross-Platform-Hash-Fix für den Skin-`file:`-Lock, das win-arm64-Packaging-Gate und die Anbindung der stable CI ab; der Haupteinstiegspunkt wird modularisiert und mit einer Drift-Review-Baseline versehen; Pre-Commit-Hooks fixieren verfolgte Skripte und die `check:ci`-Gate-Kette wird gehärtet; `yarn.lock` auf LF normalisiert; beide Desktop-Workspaces synchronisieren auf `4.0.2`, mit aktualisiertem README, Änderungsprotokoll und Handbuch in neun Sprachen |
 | `4.0.1` | 2026-12-24 | Kern auf DSH `0.4.0-alpha.1` aktualisiert (Upstream `e018ed8b`, 442 Pakete), Desktop-Patches und offizielle Clients an die neuen Slots angepasst; der mitgelieferte Markt `dshmarket` steigt auf `1.88.11`, im Profile installierte offizielle Märkte werden per `dsh-market-upgrade` kompatibel aktualisiert und die asar-Installationsmigration ist behoben; alle 28 mitgelieferten Plugins in `plugin/` auf ihre neuesten kompatiblen npm-Versionen gebracht (elf Plugins in zwei Runden dieses Zyklus aktualisiert, die letzte Runde vom 26-12 sieben davon: `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`); die Runde vom 26-12 fügt außerdem das Plugin `dsh-session-manager` `0.8.4` hinzu (Sitzungs- und Workspace-Verwaltung); Typprüfung und alle Workspace-Tests bestanden, README, Änderungsprotokoll und Benutzerhandbuch auf `4.0.1` synchronisiert |
 | `3.0.9` | 2026-12-24 | Laufzeit auf DSH `0.3.0-rc.5` aktualisiert (Upstream `42235f12`, 444 Pakete) und alle 27 Desktop-Patches rebasiert; die 27 mitgelieferten Plugins in `plugin/` werden auf ihre neueste Version aktualisiert und einzeln durch echte Installation unter rc.5 geprüft; App und Installer liefern sie weiterhin mit, und die Ersteinrichtung behält die Seite „Mitgelieferte Plugins“; Oberfläche in acht Sprachen, Beenden vor Installation/Deinstallation, Wiederverwendung des Installationsordners und Logo bleiben erhalten |
 | `3.0.5` | 2026-12-18 | Laufzeit auf DSH `0.3.0-rc.4` (Upstream `22a53e17`, 444 Pakete) gehoben; alle 26 Desktop-Patches rebasiert und geprüft; 5 vorinstallierte Plugins auf ihre neuesten Versionen aktualisiert und auf rc.4 validiert; AA-Brücke als `rc8cd0f3c` neu gebaut; Schließen laufender Prozesse durch Installer/Deinstaller, 8-Sprachen-Oberfläche und -Meldungen, Wiederverwendung des Installationsverzeichnisses sowie Logo-Verhalten unverändert |
