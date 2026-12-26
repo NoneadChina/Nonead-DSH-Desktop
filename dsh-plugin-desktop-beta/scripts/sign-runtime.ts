@@ -1,4 +1,5 @@
 /** Sign the bundled interpreter payloads before electron-builder signs the enclosing application; ported from upstream Desktop. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'
 import { chmodSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'

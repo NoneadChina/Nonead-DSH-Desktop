@@ -1,11 +1,12 @@
 /** Reuse the signed universal DMG verifier with Next's application identity. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the dsh-plugin-desktop-beta counterpart at the same repo path; review both copies before editing one.
 import { spawnSync } from 'node:child_process'
 import { readdirSync, rmdirSync, statSync } from 'node:fs'
 import { createTempDirectory } from './temp-directory.mjs'
 import { join, resolve } from 'node:path'
 import { verifyMacRelease } from '../../dsh-plugin-desktop-beta/scripts/verify-mac-release.ts'
 import { NEXT_MAC_NATIVE_ENTRIES } from './mac-runtime.ts'
-import { verifyNextMacEntitlements } from './verify-mac-entitlements.ts'
+import { verifyMacEntitlements } from '../../dsh-plugin-desktop-beta/scripts/verify-mac-entitlements.ts'
 import { verifyNextMacRuntime } from './verify-mac-runtime.ts'
 
 export function verifyNextMac(signed: boolean): void {
@@ -22,7 +23,7 @@ export function verifyNextMac(signed: boolean): void {
       if (result.error || result.status !== 0) throw result.error ?? new Error(`Artifact verification failed: ${command}`)
       if (signed && command === 'codesign' && args.includes('--verify')) {
         const target = args.at(-1)
-        if (target !== undefined) verifyNextMacEntitlements(target)
+        if (target !== undefined) verifyMacEntitlements(target, 'Nonead DSH Desktop')
       }
     } })
 }

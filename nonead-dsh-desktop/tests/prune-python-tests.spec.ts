@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { zipSync } from 'fflate'
 import { expect, it } from 'vitest'
 import { readPrimaryRuntimeLock, unpackPrimaryRuntimeWheel } from '../scripts/primary-runtime.ts'
-import { prunePrimaryRuntimePythonTests } from '../scripts/prune-python-tests.ts'
+import { prunePrimaryRuntimePythonTests } from '../../dsh-plugin-desktop-beta/scripts/prune-python-tests.ts'
 
 const lock = readPrimaryRuntimeLock()
 const versions = { numpy: lock.pythonPackages.numpy!, pandas: lock.pythonPackages.pandas! }

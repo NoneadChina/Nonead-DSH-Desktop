@@ -1,4 +1,5 @@
 /** Isolated command-line environment launched from the DSH Desktop tray. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the dsh-plugin-desktop-beta counterpart at the same repo path; review both copies before editing one.
 
 import type { ChildProcess, SpawnOptions } from 'node:child_process'
 import {

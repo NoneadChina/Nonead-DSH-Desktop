@@ -1,3 +1,4 @@
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 /**
  * Inherit the operating system's proxy for Node-side egress.
  *

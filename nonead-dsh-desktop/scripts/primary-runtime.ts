@@ -1,4 +1,5 @@
 /** Prepare pinned, relocatable script interpreters without installing into the build host; ported from the upstream builder. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the dsh-plugin-desktop-beta counterpart at the same repo path; review both copies before editing one.
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
@@ -10,7 +11,7 @@ import { dirname, join, resolve } from 'node:path'
 import extractZip from 'extract-zip'
 import { x as extractTar } from 'tar'
 import { parsePrimaryRuntime, workspaceDependencyPaths, type PrimaryRuntimeManifest } from '@deepseek-ai/dsh-tool-workspace-dependencies'
-import { prunePrimaryRuntimePythonTests } from './prune-python-tests.ts'
+import { prunePrimaryRuntimePythonTests } from '../../dsh-plugin-desktop-beta/scripts/prune-python-tests.ts'
 import { createTempDirectory } from './temp-directory.mjs'
 
 /** The pinned upstream checkout owns the interpreter and wheel lock and the Python smoke script. */

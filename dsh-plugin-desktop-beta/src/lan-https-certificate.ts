@@ -1,4 +1,5 @@
 /** Private local CA and short-lived certificates for Desktop LAN HTTPS. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 
 import { isLinkedPath } from './fs-links.ts'
 import {

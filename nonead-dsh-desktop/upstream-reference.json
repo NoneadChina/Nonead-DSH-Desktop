@@ -150,7 +150,7 @@
     },
     {
       "upstream": "scripts/primary-runtime/prune-python-tests.ts",
-      "local": "scripts/prune-python-tests.ts",
+      "local": "../dsh-plugin-desktop-beta/scripts/prune-python-tests.ts",
       "upstreamSha256": "030e3db3e733ac0e4a3ded3762bdba498cbc57f91405567aef40c02018319881"
     },
     {

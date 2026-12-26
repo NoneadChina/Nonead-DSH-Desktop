@@ -1,4 +1,5 @@
 /** Prepare pinned, relocatable script interpreters without installing into the build host; ported from the upstream builder. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'

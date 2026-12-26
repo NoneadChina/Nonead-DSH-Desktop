@@ -16,7 +16,7 @@ import { INSTALLER_LANGUAGE_FILE, NativeLocaleStore, readInstallerLocale } from 
 import { NextDesktopRuntime } from './desktop-runtime.ts'
 import type { EnvLayer } from './env-file.ts'
 import { probeSystemProxy, type DesktopSystemProxyProbe } from './system-proxy.ts'
-import { resolveDesktopShellEnvironment } from './shell-environment.ts'
+import { resolveDesktopShellEnvironment } from '../../dsh-plugin-desktop-beta/src/shell-environment.ts'
 import { ensureUtf8Locale } from './shell-locale.ts'
 import { NATIVE_ACCESS_HEADER, type DesktopCommand, type DesktopState } from './desktop-contract.ts'
 import { NativeDesktop, applyWindowMaterial } from './native-desktop.ts'

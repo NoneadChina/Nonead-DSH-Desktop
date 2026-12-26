@@ -4,7 +4,7 @@ import { request as requestHttps } from 'node:https'
 import { connect as connectTls, type TLSSocket } from 'node:tls'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { generate } from 'selfsigned'
-import LanHttpsIngress, { type LanHttpsIngressOptions } from '../src/lan-https-ingress.ts'
+import LanHttpsIngress, { type LanHttpsIngressOptions } from '../../dsh-plugin-desktop-beta/src/lan-https-ingress.ts'
 
 const LAN_ADDRESS = '192.168.50.20'
 const activeIngresses: LanHttpsIngress[] = []

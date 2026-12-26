@@ -6,7 +6,7 @@ import {
   LanHttpsIngress,
   type LanHttpsIngressSnapshot,
   type LanHttpsIngressState,
-} from './lan-https-ingress.ts'
+} from '../../dsh-plugin-desktop-beta/src/lan-https-ingress.ts'
 
 /** Public CA download path served through the Desktop Web carrier and HTTPS edge. */
 export const DESKTOP_LAN_HTTPS_CA_PATH = '/.well-known/dsh-desktop-ca.crt'

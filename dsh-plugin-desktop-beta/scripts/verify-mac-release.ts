@@ -1,4 +1,5 @@
 /** Verify the signed application sealed inside one macOS release DMG. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, rmdirSync, statSync } from 'node:fs'

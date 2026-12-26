@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createLanHttpsCertificate, type DesktopLanHttpsCertificate } from '../src/lan-https-certificate.ts'
-import { LanHttpsIngress } from '../src/lan-https-ingress.ts'
+import { LanHttpsIngress } from '../../dsh-plugin-desktop-beta/src/lan-https-ingress.ts'
 import { DesktopLanHttpsRuntime } from '../src/lan-https-runtime.ts'
 
 let certificate: DesktopLanHttpsCertificate

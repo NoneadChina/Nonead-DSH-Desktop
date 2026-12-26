@@ -1,4 +1,5 @@
 /** Verify the unsigned Linux AppImage, Debian and RPM artifacts of both CPUs, plus their unpacked executables. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the dsh-plugin-desktop-beta counterpart at the same repo path; review both copies before editing one.
 
 import { spawnSync } from 'node:child_process'
 import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs'

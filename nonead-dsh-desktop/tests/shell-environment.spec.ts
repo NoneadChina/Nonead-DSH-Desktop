@@ -17,7 +17,7 @@ import {
   parseShellEnvironment,
   resolveDesktopShellEnvironment,
   selectDesktopShellEnvironment,
-} from '../src/shell-environment.ts'
+} from '../../dsh-plugin-desktop-beta/src/shell-environment.ts'
 
 const temporaryDirectories: string[] = []
 

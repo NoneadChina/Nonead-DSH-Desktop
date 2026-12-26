@@ -1,4 +1,5 @@
 /** Cordis Host plugin exposing diagnostic export through the native tray. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from './runtime.ts'

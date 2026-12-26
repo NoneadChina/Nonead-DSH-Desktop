@@ -1,4 +1,5 @@
 /** Electron owns the child lifetime; the child owns the unchanged DSH Web server. */
+// Drift-review baseline @ 262ba07b: intentionally diverged from the nonead-dsh-desktop counterpart at the same repo path; review both copies before editing one.
 import { createProcessOutputLogging } from './process-output-logging.ts'
 import { serializeHostEnvironment } from './host-launch-environment.ts'
 import { utilityProcess } from 'electron'
