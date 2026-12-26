@@ -895,7 +895,12 @@ describe('published package surface', () => {
       'build/app-icon.png',
       'build/app-icon-mac.png',
       'build/tray-icon.svg',
-      'build/tray-icon*.png',
+      'build/tray-icon-blue.png',
+      'build/tray-icon-blue@1.25x.png',
+      'build/tray-icon-blue@1.5x.png',
+      'build/tray-icon-blue@2x.png',
+      'build/tray-iconTemplate.png',
+      'build/tray-iconTemplate@2x.png',
       'docs/**',
     ]))
     expect(manifest.build?.files).toEqual([

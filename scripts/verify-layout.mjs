@@ -116,7 +116,11 @@ for (const [owner, manifest] of [
   for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'resolutions']) {
     for (const [name, range] of Object.entries(manifest[field] ?? {})) {
       if (typeof range !== 'string') continue
-      if (/^(?:workspace|portal|link):/u.test(range)
+      // portal: is exempt for the client skin only: its lock descriptor carries no content hash,
+      // while file: hashes the directory through platform mode bits (3b4442 on Windows versus
+      // 9e282f on a Linux checkout), so one lockfile cannot stay valid on every OS.
+      if (/^(?:workspace|link):/u.test(range)
+        || (range.startsWith('portal:') && !range.includes('dsh-nonead-client-skin'))
         || (range.startsWith('file:') && range.includes('deepseek-harness'))) {
         fail(`${owner} ${field}.${name} bypasses the published DSH package boundary`)
       }

@@ -12671,12 +12671,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"dsh-nonead-client-skin@file:../dsh-nonead-client-skin::locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop":
-  version: 0.1.1-rc.2
-  resolution: "dsh-nonead-client-skin@file:../dsh-nonead-client-skin#../dsh-nonead-client-skin::hash=3b4442&locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop"
-  checksum: 10c0/8fc7f3582cdc4c0c88304855888b01702f601ab34e773499912e9e6b31d122de1f54546fff134402127b35b29313486b906669e9c9c13d74ada73c89d6c74bd6
+"dsh-nonead-client-skin@portal:../dsh-nonead-client-skin::locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop":
+  version: 0.0.0-use.local
+  resolution: "dsh-nonead-client-skin@portal:../dsh-nonead-client-skin::locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop"
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "dsh-plugin-desktop-beta@npm:4.0.1, dsh-plugin-desktop-beta@workspace:dsh-plugin-desktop-beta":
   version: 0.0.0-use.local
@@ -16794,7 +16793,7 @@ __metadata:
     clsx: "npm:^2.1.1"
     diff: "npm:^9.0.0"
     dsh-community-market: "npm:0.1.0-dev.0"
-    dsh-nonead-client-skin: "file:../dsh-nonead-client-skin"
+    dsh-nonead-client-skin: "portal:../dsh-nonead-client-skin"
     dsh-plugin-desktop-beta: "npm:4.0.1"
     dshmarket: "npm:1.88.11"
     electron: "npm:44.0.0"
