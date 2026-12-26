@@ -194,14 +194,23 @@ export const FORBIDDEN_UNPACKED_RUNTIME_ENTRIES = [
   'node_modules/yaml/dist/index.js',
 ] as const
 
-/** Prebuilt Node-API modules required when the Windows package skips native source rebuilds. */
-export const REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES = [
-  'node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe',
-  'node_modules/node-pty/prebuilds/win32-x64/conpty.node',
-  'node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node',
-  'node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe',
-  'node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll',
-] as const
+/** Prebuilt Node-API modules required when the Windows package skips native source rebuilds, keyed by target CPU. */
+export const REQUIRED_WINDOWS_NODE_PTY_ENTRIES = {
+  x64: [
+    'node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe',
+    'node_modules/node-pty/prebuilds/win32-x64/conpty.node',
+    'node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node',
+    'node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe',
+    'node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll',
+  ],
+  arm64: [
+    'node_modules/@vscode/ripgrep-win32-arm64/bin/rg.exe',
+    'node_modules/node-pty/prebuilds/win32-arm64/conpty.node',
+    'node_modules/node-pty/prebuilds/win32-arm64/conpty_console_list.node',
+    'node_modules/node-pty/prebuilds/win32-arm64/conpty/OpenConsole.exe',
+    'node_modules/node-pty/prebuilds/win32-arm64/conpty/conpty.dll',
+  ],
+} as const
 
 /** ABI-pinned fs-ext bindings selected by non-universal macOS and Linux packages. */
 export const REQUIRED_POSIX_FS_EXT_ENTRIES = {
@@ -796,9 +805,9 @@ export function verifyPackagedRuntime(
   if (!hasAsar && exists(resolvePackagedAsarPath(context))) {
     throw new Error('ASAR-disabled package unexpectedly contains app.asar')
   }
-  if (context.electronPlatformName === 'win32' && context.arch !== undefined && context.arch !== 1) {
+  if (context.electronPlatformName === 'win32' && context.arch !== undefined && context.arch !== 1 && context.arch !== 3) {
     throw new Error(
-      `dsh-plugin-desktop: unsupported Windows package architecture ${String(context.arch)}; only x64 is configured`,
+      `dsh-plugin-desktop: unsupported Windows package architecture ${String(context.arch)}; x64 and arm64 are configured`,
     )
   }
   const desktopPhysicalEntries = context.electronPlatformName === 'darwin'
@@ -815,7 +824,9 @@ export function verifyPackagedRuntime(
   const requiredPhysicalEntries = context.electronPlatformName === 'win32'
     ? [
         ...desktopPhysicalEntries,
-        ...REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES,
+        ...(context.arch === 3
+          ? REQUIRED_WINDOWS_NODE_PTY_ENTRIES.arm64
+          : REQUIRED_WINDOWS_NODE_PTY_ENTRIES.x64),
       ]
     : context.electronPlatformName === 'darwin' && context.arch === 4
       ? [...desktopPhysicalEntries, ...REQUIRED_MACOS_UNIVERSAL_ENTRIES]

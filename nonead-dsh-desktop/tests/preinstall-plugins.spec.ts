@@ -31,8 +31,8 @@ describe('bundled plugin archive integrity', () => {
     const pluginDir = fileURLToPath(new URL('../../plugin/', import.meta.url))
     const manifest = readBundledPlugins(join(pluginDir, 'manifest.json'))
     expect(manifest.issue).toBeUndefined()
-    expect(manifest.count).toBe(27)
-    expect(manifest.plugins).toHaveLength(27)
+    expect(manifest.count).toBe(28)
+    expect(manifest.plugins).toHaveLength(28)
     for (const plugin of manifest.plugins) expect(() => verifyBundledPluginArchive(pluginDir, plugin)).not.toThrow()
   })
 

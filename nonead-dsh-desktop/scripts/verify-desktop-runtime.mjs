@@ -2,14 +2,14 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { request as requestHttp } from 'node:http'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { NextDesktopRuntime } from '../lib/desktop-runtime.js'
 import { forwardWebRequest } from '../lib/web-document.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const home = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-native-runtime-'))
+const home = createTempDirectory('native-runtime-')
 let failures = 0
 const runtime = new NextDesktopRuntime({ root, home, executable: process.execPath, addresses: () => [],
   certificate: async () => { throw new Error('This test must not request system key storage or expose a LAN listener') },

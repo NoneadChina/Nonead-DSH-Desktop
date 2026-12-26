@@ -100,6 +100,9 @@ jobs:
         run: yarn install --immutable
       - if: needs.changes.outputs.product == 'true'
         run: yarn check:ci
+      - name: Verify Beta Profile onboarding flow
+        if: needs.changes.outputs.product == 'true'
+        run: yarn workspace dsh-plugin-desktop-beta verify:profile:onboarding
       - name: Install Chromium for Next window regression
         if: needs.changes.outputs.product == 'true'
         run: yarn workspace nonead-dsh-desktop exec playwright install --with-deps chromium
@@ -109,18 +112,12 @@ jobs:
       - name: Verify Next Profile onboarding without a Host
         if: needs.changes.outputs.product == 'true'
         run: yarn workspace nonead-dsh-desktop verify:onboarding
-      - name: Verify Next native protocol mutations in Electron
+      - name: Verify Next Electron app paths and plugin frames
         if: needs.changes.outputs.product == 'true'
-        run: xvfb-run --auto-servernum yarn workspace nonead-dsh-desktop verify:protocol --no-sandbox
-      - name: Verify Next native sidebar Browser in Electron
-        if: needs.changes.outputs.product == 'true'
-        run: xvfb-run --auto-servernum yarn workspace nonead-dsh-desktop verify:sidebar-browser --no-sandbox
+        run: xvfb-run --auto-servernum yarn workspace nonead-dsh-desktop check:electron
       - name: Verify onboarding locale assets
         if: needs.changes.outputs.product == 'true'
         run: yarn workspace nonead-dsh-desktop verify:onboarding:locales
-      - name: Verify plugin frame paths
-        if: needs.changes.outputs.product == 'true'
-        run: yarn workspace nonead-dsh-desktop verify:plugin-frames
 
   # Windows-only logic and unsigned NSIS/portable builds on a real Windows runner:
   # updates, window options, pwsh sandbox, volume diagnostics, and packaging.
@@ -133,7 +130,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workspace: [dsh-plugin-desktop-beta]
+        workspace: [dsh-plugin-desktop-beta, nonead-dsh-desktop]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -158,6 +155,7 @@ jobs:
       # AA profile smoke: green on this platform (the linux check job omits it
       # until the smoke reads the host platform); restoring its CI coverage here.
       - name: Verify AA profile boot
+        if: matrix.workspace == 'dsh-plugin-desktop-beta'
         run: yarn workspace dsh-plugin-desktop-beta verify:aa
       - name: Build Windows installer
         env:
@@ -197,7 +195,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workspace: [dsh-plugin-desktop-beta]
+        workspace: [dsh-plugin-desktop-beta, nonead-dsh-desktop]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -244,7 +242,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workspace: [dsh-plugin-desktop-beta]
+        workspace: [dsh-plugin-desktop-beta, nonead-dsh-desktop]
     steps:
       - uses: actions/checkout@v6
         with:

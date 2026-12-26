@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
@@ -21,7 +21,7 @@ const bundledPlugins = manifest.plugins.map(plugin => ({
   description: plugin.description, descriptionEn: plugin.descriptionEn,
 }))
 let bundledProgress
-const home = mkdtempSync(join(tmpdir(), 'dsh-official-onboarding-'))
+const home = createTempDirectory('official-onboarding-')
 const profiles = new NextProfiles(home)
 profiles.ensure('desktop')
 const profileFile = join(profiles.directory('desktop'), 'package.json')

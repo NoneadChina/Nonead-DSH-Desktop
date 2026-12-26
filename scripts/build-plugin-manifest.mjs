@@ -10,32 +10,13 @@
  */
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { gunzipSync } from 'node:zlib'
 import { parsePluginIntegrityLock, pluginIntegrity, verifyPluginIntegrity } from './plugin-integrity.mjs'
+import { readTarMember } from './lib/tar-member.mjs'
 
 const root = join(import.meta.dirname, '..')
 const pluginDir = join(root, 'plugin')
 const ARCHIVE = /\.(?:tgz|tar\.gz)$/u
 const SCHEMA = 'nonead-dsh-desktop/plugin-bundle/v5'
-
-/** Minimal ustar reader: returns the UTF-8 contents of one member, or undefined. */
-function readTarMember(archive, target) {
-  const buffer = gunzipSync(readFileSync(archive))
-  let offset = 0
-  while (offset + 512 <= buffer.length) {
-    const header = buffer.subarray(offset, offset + 512)
-    // Two zero blocks end the archive; a zero name alone marks an unused block.
-    if (header.every(byte => byte === 0)) break
-    const name = header.subarray(0, 100).toString('utf8').replace(/\0[\s\S]*$/u, '')
-    const sizeField = header.subarray(124, 136).toString('utf8').replace(/\0[\s\S]*$/u, '').trim()
-    const size = Number.parseInt(sizeField, 8) || 0
-    const type = header[156]
-    const regular = type === 0 || type === 0x30
-    if (regular && name === target) return buffer.subarray(offset + 512, offset + 512 + size).toString('utf8')
-    offset += 512 + Math.ceil(size / 512) * 512
-  }
-  return undefined
-}
 
 /**
  * Coarse groups the setup wizard uses to summarise the bundle instead of listing every
@@ -199,7 +180,7 @@ for (const entry of archiveFiles) {
   let decoded
   try {
     const archiveBytes = readFileSync(join(pluginDir, entry))
-    const raw = readTarMember(join(pluginDir, entry), 'package/package.json')
+    const raw = readTarMember(archiveBytes, 'package/package.json')
     if (raw === undefined) throw new Error('archive has no package/package.json')
     decoded = JSON.parse(raw)
     if (typeof decoded.name !== 'string' || decoded.name.length === 0) throw new Error('package.json has no name')

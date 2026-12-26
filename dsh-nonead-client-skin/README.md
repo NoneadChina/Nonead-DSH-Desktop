@@ -51,9 +51,22 @@ corepack yarn dev:stable         # 启动 Nonead DSH Desktop，皮肤按上述 p
 改了皮肤源码后**必须重跑 `corepack yarn install`**，否则 `node_modules` 里仍是上一份硬拷贝。
 仅有 `tsdown` 产物变化时同样如此，因为消费方读取的是拷贝而不是本目录。
 
+本目录自身的构建与门禁脚本（bundle / watch / typecheck / types / assets / check）见下文「校验」。
+
 ## 校验
 
-本包没有自己的 `test`/`typecheck` 脚本；改动后请在仓库根执行：
+本包的脚本都在本目录内运行（`corepack yarn run <script>`；空 `yarn.lock` 让 yarn 把本目录当作
+独立项目，脚本内部以 `../nonead-dsh-desktop/node_modules` 的 tsdown/tsc 为工具链——skin 不是
+workspace 成员、自身没有 `.bin`）：
+
+```sh
+corepack yarn run check     # = bundle + types + git diff --exit-code lib：产物新鲜度门，提交前必跑
+corepack yarn run typecheck # 仅类型检查（tsc --noEmit），不产出
+corepack yarn run assets    # 源图 PNG 变更后重新生成 src/client/assets.ts
+```
+
+`check` 的 `types` 步（`tsc -b tsconfig.json`）是 `lib/types/**` 的唯一再生路径（tsdown `dts: false`）；
+它打印出 diff 时，把再生后的 `lib/` 一并提交。消费方侧校验仍在仓库根执行：
 
 ```sh
 corepack yarn workspace nonead-dsh-desktop test   # 含对 dsh-nonead-client-skin/** 的载荷文件策略断言
@@ -65,10 +78,13 @@ corepack yarn check                               # 完整 headless gate
 - `package.json` 的 `files` 只能写字面名或 `目录/**`（打包器不支持其它 glob）；当前列出
   `lib/index.js`、`lib/invariant.js`、`lib/client.js`、`lib/types`、`cordis.patch.yml`。
   新增产物时必须同步这一列表，否则不会被硬拷贝、也就不会进入安装包。
-- 仅用于 `import type` 的依赖不要声明为必需 peer：应放进 `devDependencies`，或声明为
-  **可选 peer**。本包三个 `lib/*.js` 产物都不含任何运行时 import，因此
-  `@deepseek-ai/dsh-client-runtime` 与 `@deepseek-ai/dsh-invariants` 以
-  `devDependencies` + `peerDependenciesMeta.optional` 声明。
+- 仅用于 `import type` 的依赖不要声明为必需 peer。本包三个 `lib/*.js` 产物都不含任何运行时
+  import，唯一的类型依赖 `@deepseek-ai/cordis` 因此**不声明**——`tsconfig.base.json` 的 paths
+  facade 已把它映射到 `vendor/cordis/src`，`dsh-plugin-desktop-beta` / `nonead-dsh-desktop`
+  同样不声明 cordis（同型惯例）。原 `@deepseek-ai/dsh-client-runtime` /
+  `@deepseek-ai/dsh-invariants` 两个 devDep 已随其 import 一并移除：client 半改为直接从 cordis
+  import `Context`（树内 200+ 处同型惯例），invariant 伴生改为内联影子契约（见
+  `src/invariant.ts`）。依赖清零后本目录的 `corepack yarn install` 不再需要网络。
 - `lib/` 是消费方实际读取的产物；`src/` 只在本地构建时参与。
 
 ## 目录结构
@@ -76,12 +92,12 @@ corepack yarn check                               # 完整 headless gate
 | 文件 | 作用 |
 |---|---|
 | `package.json` | `dsh.client` / `dsh.bundle` 声明、`exports["./client"]`、`files` 白名单 |
-| `tsconfig.json` | extends `tsconfig.base.client.json` |
-| `tsdown.config.ts` | node 半 + 浏览器 client bundle（调用 `clientBundle` helper） |
+| `tsconfig.json` | extends `../deepseek-harness/tsconfig.base.client.json`，references `vendor/cordis`；`tsc -b` 产出 `lib/types/**` |
+| `tsdown.config.ts` | 浏览器 client bundle（`src/client` → `lib/client.js`，plain-object 配置）；host 入口 `lib/index.js` / `lib/invariant.js` 为冻结产物，不重建 |
 | `src/index.ts` | Host（Node）半：空 apply 占位 |
 | `src/client/index.ts` | 浏览器半：注入 logo 替换样式与 hero 文案改写（皮肤核心） |
 | `src/client/assets.ts` | 生成文件：两张 logo 的 base64 data URL（由 `scripts/make-assets.ps1` 生成） |
-| `src/invariant.ts` | 包 invariant 伴生（无运行时 invariant，理由见文件） |
+| `src/invariant.ts` | 包 invariant 伴生（无运行时 invariant，理由见文件；契约类型内联影子，因 dsh-invariants 已退役） |
 | `cordis.patch.yml` | 本包作为 bundle 挂载时插入的那一行 loader entry |
 | `NONEAD_ai.png` / `nonead.ai_Logo.png` | 品牌 logo 源图（构建后无需再携带） |
 
@@ -101,6 +117,6 @@ None; this package neither assembles nor sends a provider request.
   上游 locale 文案变更后需同步更新本插件（`HEADLINE_FROM_ZH` / `HEADLINE_FROM_EN`）。
 - **仅覆盖侧边栏与首页 hero** — 其它品牌触点（如设置页、空会话 EmptyHero 之外的
   FishLogo 位置）不在替换范围内，保持默认 DeepSeek Harness 品牌。
-- **PNG 变更需重新生成 assets.ts** — 源图更新后在本目录运行
-  `pwsh -File scripts/make-assets.ps1`，否则页面仍使用旧 base64 数据；重新生成后还需
-  重跑 `corepack yarn install` 刷新硬拷贝。
+- **PNG 变更需重新生成 assets.ts** — 源图更新后在本目录运行 `corepack yarn run assets`
+  （等价 `pwsh -File scripts/make-assets.ps1`），否则页面仍使用旧 base64 数据；重新生成后
+  跑 `corepack yarn run check` 刷新产物，并在仓库根重跑 `corepack yarn install` 刷新硬拷贝。

@@ -8,7 +8,7 @@ import { packageDirectory } from '../../dsh-plugin-desktop-beta/scripts/package-
 import { releaseMac } from '../../dsh-plugin-desktop-beta/scripts/release-mac.ts'
 import { adaptMacReleaseEnvironment, assertMacReleaseReady, withoutMacReleaseSecrets } from '../../dsh-plugin-desktop-beta/scripts/release-preflight.ts'
 import { packageMacSmoke } from '../../dsh-plugin-desktop-beta/scripts/package-mac.ts'
-import { createWindowsPackageOptions, packageWindowsInstaller, windowsTargetArch as resolveWindowsTargetArch } from '../../dsh-plugin-desktop-beta/scripts/package-win.ts'
+import { createWindowsPackageOptions, packageWindowsArtifact, packageWindowsInstaller, windowsTargetArch as resolveWindowsTargetArch } from '../../dsh-plugin-desktop-beta/scripts/package-win.ts'
 import { withoutLinuxSigningSecrets } from '../../dsh-plugin-desktop-beta/scripts/package-linux.ts'
 import { prepareNextMacRuntime } from './mac-runtime.ts'
 import { runNextPackagingCommand } from './packaging-command.ts'
@@ -193,12 +193,18 @@ if (mode === 'dir') {
 } else if (mode === 'mac-smoke') {
   await prepareInterpreters()
   packageMacSmoke({ ...shared, workspaceRoot, arch: process.arch, nodeVersion: process.versions.node,
-    builderCli: require.resolve('electron-builder/cli.js'), verifier: join(desktopRoot, 'scripts/verify-mac-smoke.ts'), nodeExecutable: process.execPath })
+    builderCli: require.resolve('electron-builder/cli.js'), verifier: join(desktopRoot, 'scripts/verify-mac-smoke.ts'), nodeExecutable: process.execPath,
+    workspacePackage: 'nonead-dsh-desktop' })
 } else if (mode === 'win') {
   assertCurrentInstallerAssets()
   await prepareInterpreters()
   packageWindowsInstaller({ ...createWindowsPackageOptions(), desktopRoot, workspaceRoot, workspacePackage: 'nonead-dsh-desktop', run, prepareRuntime,
     verifier: join(desktopRoot, 'scripts/verify-win-installer.ts') })
+} else if (mode === 'win-portable') {
+  assertCurrentInstallerAssets()
+  await prepareInterpreters()
+  packageWindowsArtifact({ ...createWindowsPackageOptions(), desktopRoot, workspaceRoot, workspacePackage: 'nonead-dsh-desktop', run, prepareRuntime,
+    verifier: join(desktopRoot, 'scripts/verify-win-portable.ts') }, 'zip', 'portable archive')
 } else if (mode === 'linux') {
   await packageLinuxArtifacts()
-} else throw new Error('Expected dir, mac, mac-smoke, win or linux')
+} else throw new Error('Expected dir, mac, mac-smoke, win, win-portable or linux')

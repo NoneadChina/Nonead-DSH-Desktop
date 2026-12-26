@@ -235,6 +235,10 @@ describe('Windows x64 installer packaging', () => {
 
     expect(calls[0]?.args).toContain('--arm64')
     expect(calls[0]?.args).not.toContain('--x64')
+    // electron-builder's hooks resolve the target CPU from the environment, and the
+    // verifier names the artifact from it, so both calls must carry DSH_PACKAGE_ARCH.
+    expect(calls[0]?.env.DSH_PACKAGE_ARCH).toBe('arm64')
+    expect(calls[1]?.env.DSH_PACKAGE_ARCH).toBe('arm64')
     expect(logs).toEqual([
       'Building an unsigned Windows arm64 installer; Authenticode is a separate release step.',
       'Cross-arch build: this x64 host cannot execute the packaged arm64 binaries, so the runtime smokes are skipped.',

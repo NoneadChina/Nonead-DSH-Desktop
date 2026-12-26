@@ -21,7 +21,7 @@
  * 两张图片以 base64 data URL 内嵌（见同目录 assets.ts，构建期脚本生成），
  * 不依赖任何静态文件路由。样式注入到 <head>，插件卸载时移除。
  */
-import type { ClientContext } from '@deepseek-ai/dsh-client-runtime/client'
+import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import { EXPANDED_LOGO_DATA_URL, RAIL_LOGO_DATA_URL } from './assets.ts'
 
 export const name = 'dsh-nonead-client-skin'

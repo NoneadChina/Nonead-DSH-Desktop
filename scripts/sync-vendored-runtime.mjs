@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import {
   copyFileSync,
   existsSync,
@@ -10,6 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { basename, join, relative, resolve } from 'node:path'
+import { sha256File as sha256 } from './lib/hash.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const upstreamPath = join(root, 'upstream.json')
@@ -17,6 +17,16 @@ const workspacePath = join(root, 'package.json')
 const mode = process.argv[2]
 const channelFlag = process.argv.indexOf('--channel')
 const requestedChannel = channelFlag === -1 ? undefined : process.argv[channelFlag + 1]
+
+// One message style for the whole gate: `fail()` prints and marks the exit code, and the
+// sentinel aborts the run so a failed check cannot cascade into TypeErrors on values that
+// were never assigned. The uncaught handler also gives unexpected throws the same prefix.
+const ABORT = Symbol('sync-vendored-runtime: aborted')
+process.on('uncaughtException', error => {
+  if (error === ABORT) return
+  console.error(`sync-vendored-runtime: ${error instanceof Error ? error.message : String(error)}`)
+  process.exitCode ??= 1
+})
 
 if (mode !== '--write' && mode !== '--check') {
   throw new Error('usage: node scripts/sync-vendored-runtime.mjs <--write|--check> [--channel stable|beta]')
@@ -29,12 +39,11 @@ const writeJson = (path, value) => {
   writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`)
   try { renameSync(temporary, path) } catch (error) { console.error(`sync-vendored-runtime: atomic replace failed for ${path}`, error); throw error }
 }
-const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const isDshPackage = name => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-')
 const isDshResolution = selector => selector === '@deepseek-ai/dsh'
   || selector.startsWith('@deepseek-ai/dsh@')
   || selector.startsWith('@deepseek-ai/dsh-')
-const fail = message => { throw new Error(`sync-vendored-runtime: ${message}`) }
+const fail = message => { console.error(`sync-vendored-runtime: ${message}`); process.exitCode = 1; throw ABORT }
 
 const upstreamDocument = readJson(upstreamPath)
 const channel = requestedChannel ?? upstreamDocument.activeChannel

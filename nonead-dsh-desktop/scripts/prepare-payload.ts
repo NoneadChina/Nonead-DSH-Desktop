@@ -207,7 +207,9 @@ function copyTree(source: string, destination: string, keep: Keep): void {
       const rel = relative(source, path)
       if (rel === '') return true
       const parts = rel.split(sep)
-      return keep(parts.join('/'), parts.at(-1)!)
+      const name = parts.at(-1)
+      if (name === undefined) return false
+      return keep(parts.join('/'), name)
     },
   })
 }

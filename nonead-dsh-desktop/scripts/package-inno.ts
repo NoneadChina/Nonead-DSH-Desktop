@@ -158,9 +158,10 @@ async function main(): Promise<void> {
     console.log(`复用已有 payload：${unpacked}`)
   } else {
     if (process.env.DSH_PACKAGE_CHECK_ALREADY_RAN !== '1') {
+      const systemRoot = process.env.SystemRoot || process.env.WINDIR
       run(
-        process.env.SystemRoot === undefined ? 'cmd.exe' : join(process.env.SystemRoot, 'System32', 'cmd.exe'),
-        ['/d', '/s', '/c', 'corepack yarn workspace dsh-plugin-desktop-beta check:win-package'],
+        systemRoot ? join(systemRoot, 'System32', 'cmd.exe') : 'cmd.exe',
+        ['/d', '/s', '/c', 'corepack yarn workspace nonead-dsh-desktop check:win-package'],
         workspaceRoot,
         cleanEnvironment,
       )

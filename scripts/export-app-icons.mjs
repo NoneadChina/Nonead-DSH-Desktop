@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { delimiter, dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { pathToFileURL } from 'node:url'
+import { sha256Bytes as hash } from './lib/hash.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 export const ICON_PACKAGES = Object.freeze({
@@ -12,7 +13,6 @@ export const ICON_PACKAGES = Object.freeze({
   stable: 'nonead-dsh-desktop',
 })
 const outputs = ['app-icon.png', 'app-icon-mac.png', 'app-icon.ico', 'app-icon.icns']
-const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 
 /** Include every vector layer, not just icon.json, when detecting stale exports. */
 export function iconSourceDigest(directory) {
@@ -102,6 +102,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   await main()
 }

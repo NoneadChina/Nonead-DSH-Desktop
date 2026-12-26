@@ -4,8 +4,26 @@
  */
 
 /* jscpd:ignore-start */
-import type { Context } from '@deepseek-ai/cordis'
-import type { InvariantInstaller } from '@deepseek-ai/dsh-invariants'
+import type { Context, Inject } from '@deepseek-ai/cordis'
+
+/**
+ * `@deepseek-ai/dsh-invariants` was retired from the harness in 0.2.0-rc.2
+ * (service, `InvariantRegistry`, and the `Context.invariants` augmentation
+ * are all gone from the tree), so the installer contract it exported is
+ * shadowed here from its published 0.2.0-rc.2 declarations: this keeps
+ * `./invariant` typeable and `lib/types` regenerable without the dead
+ * package.
+ */
+type InvariantFailure = (message: string) => never
+interface InvariantInstaller {
+  (ctx: Context, fail: InvariantFailure): void | Promise<void>
+  readonly inject?: Inject
+}
+declare module '@deepseek-ai/cordis' {
+  interface Context {
+    invariants: { register(packageName: string, install: InvariantInstaller): () => void }
+  }
+}
 
 const PACKAGE_NAME = 'dsh-nonead-client-skin'
 

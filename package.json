@@ -39,7 +39,6 @@
     "@deepseek-ai/schemastery@npm:~3.20.1": "file:vendor/cordis/deepseek-ai-schemastery-3.20.1.tgz",
     "@deepseek-ai/schemastery@npm:3.20.1": "file:vendor/cordis/deepseek-ai-schemastery-3.20.1.tgz",
     "@agents-anywhere/dsh-bridge-next": "patch:@agents-anywhere/dsh-bridge-next@file%3Avendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r3b1ce87d.tgz#./patches/agents-anywhere-connector-httpx.patch",
-    "@earendil-works/pi-ai@npm:^1.3.0": "patch:@earendil-works/pi-ai@npm%3A1.3.0#./patches/pi-ai@1.3.0.patch",
     "@vscode/ripgrep@npm:^1.18.0": "patch:@vscode/ripgrep@npm%3A1.18.0#./patches/vscode-ripgrep@1.18.0.patch",
     "@vscode/ripgrep@npm:1.18.0": "patch:@vscode/ripgrep@npm%3A1.18.0#./patches/vscode-ripgrep@1.18.0.patch",
     "app-builder-lib@npm:26.17.0": "patch:app-builder-lib@npm%3A26.17.0#./patches/app-builder-lib@26.17.0.patch",
@@ -987,7 +986,7 @@
     "test:bilingual-docs": "node --test scripts/bilingual-docs.test.mjs",
     "check:bilingual-docs": "yarn test:bilingual-docs && node scripts/verify-bilingual-docs.mjs",
     "test:architecture-gates": "node --test scripts/market-dependency-direction.test.mjs scripts/classify-ci-changes.test.mjs scripts/check-chain-consistency.test.mjs",
-    "test:plugin-archives": "node --test scripts/plugin-integrity.test.mjs scripts/plugin-archive-path.test.mjs",
+    "test:plugin-archives": "node --test scripts/plugin-integrity.test.mjs scripts/plugin-archive-path.test.mjs scripts/update-plugin-archives.test.mjs scripts/patch-plugin-compat.test.mjs",
     "check:architecture": "yarn test:architecture-gates && node scripts/verify-market-dependency-direction.mjs",
     "check:vendored-runtime": "node scripts/sync-vendored-runtime.mjs --check --channel stable && node scripts/sync-vendored-runtime.mjs --check --channel beta",
     "check:layout": "yarn test:market-release && yarn test:aa-release && yarn check:bilingual-docs && yarn check:architecture && yarn test:plugin-archives && yarn check:vendored-runtime && yarn test:inspector-compat && yarn icons:check && node scripts/verify-layout.mjs && node scripts/build-plugin-manifest.mjs --check",
@@ -1026,6 +1025,7 @@
     "test:market-release": "node --test scripts/prepare-dsh-market.test.mjs",
     "test:inspector-compat": "node --test scripts/inspector-compat.test.mjs",
     "plugins:update": "node scripts/update-plugin-archives.mjs",
+    "plugins:check-updates": "node scripts/check-plugin-updates.mjs",
     "plugins:patch-compat": "node scripts/patch-plugin-compat.mjs"
   }
 }

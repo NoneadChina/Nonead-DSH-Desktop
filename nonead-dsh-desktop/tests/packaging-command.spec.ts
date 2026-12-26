@@ -21,9 +21,9 @@ it('includes the Next build after the shared gate and aborts packaging when eith
   expect(spawn).toHaveBeenCalledTimes(2)
 })
 
-it('routes the shared Windows package gate to Next without adding unrelated commands', () => {
+it('forwards the caller-built package command verbatim without rewriting workspace names', () => {
   spawn.mockReturnValue(succeeded)
-  runNextPackagingCommand('cmd.exe', ['/d', '/s', '/c', 'corepack yarn workspace dsh-plugin-desktop-beta check:win-package'], '/workspace', {}, '/workspace')
+  runNextPackagingCommand('cmd.exe', ['/d', '/s', '/c', 'corepack yarn workspace nonead-dsh-desktop check:win-package'], '/workspace', {}, '/workspace')
   expect(spawn).toHaveBeenCalledOnce()
-  expect(spawn.mock.calls[0]?.[1]).toContain('corepack yarn workspace nonead-dsh-desktop check:win-package')
+  expect(spawn.mock.calls[0]?.[1]).toEqual(['/d', '/s', '/c', 'corepack yarn workspace nonead-dsh-desktop check:win-package'])
 })

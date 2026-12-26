@@ -4,15 +4,23 @@
  *
  * Most packages follow `latest`; the exceptions live in `plugin-pins.mjs`, which
  * `update-plugin-archives.mjs` imports too, so the reporter and the writer cannot disagree.
+ * The registry lookup itself is shared through `lib/plugin-registry.mjs`.
+ *
+ * Usage: corepack yarn plugins:check-updates
  */
 import { readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PINNED } from './plugin-pins.mjs'
+import { packageMeta } from './lib/plugin-registry.mjs'
 
-const manifest = JSON.parse(readFileSync('plugin/manifest.json', 'utf8'))
+// Resolve against this file rather than the caller's cwd, so the check works from any
+// directory the same way the writer does.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const manifest = JSON.parse(readFileSync(join(root, 'plugin', 'manifest.json'), 'utf8'))
 const rows = []
 
 for (const plugin of manifest.plugins) {
-  const path = plugin.name.replace('/', '%2F')
   const pinned = PINNED[plugin.name]
   if (pinned !== undefined && plugin.version !== pinned) {
     // The pin is the source of truth for versions that must not follow `latest`; an archive that
@@ -20,25 +28,14 @@ for (const plugin of manifest.plugins) {
     rows.push({ name: plugin.name, current: plugin.version, latest: pinned, pinned: true, note: `local archive drifted from PINNED ${pinned}` })
     continue
   }
-  const url = pinned === undefined
-    ? `https://registry.npmjs.org/${path}/latest`
-    : `https://registry.npmjs.org/${path}/${pinned}`
   try {
-    const response = await fetch(url, {
-      headers: { accept: 'application/json' },
-      signal: AbortSignal.timeout(15_000),
-    })
-    if (!response.ok) {
-      // A pinned version that npm never published (dsh-ppt-master 6.1.0) is expected: the
-      // local archive is the source of truth, so report it as current rather than unknown.
-      const localOnly = pinned !== undefined && response.status === 404
-      rows.push({ name: plugin.name, current: plugin.version, latest: localOnly ? plugin.version : undefined, pinned: pinned !== undefined, note: `HTTP ${response.status}` })
-      continue
-    }
-    const decoded = await response.json()
+    const decoded = await packageMeta(plugin.name, pinned)
     rows.push({ name: plugin.name, current: plugin.version, latest: decoded.version, pinned: pinned !== undefined, note: undefined })
   } catch (error) {
-    rows.push({ name: plugin.name, current: plugin.version, latest: undefined, note: String(error).slice(0, 60) })
+    // A pinned version that npm never published (dsh-ppt-master 6.1.0) is expected: the
+    // local archive is the source of truth, so report it as current rather than unknown.
+    const localOnly = pinned !== undefined && error?.status === 404
+    rows.push({ name: plugin.name, current: plugin.version, latest: localOnly ? plugin.version : undefined, pinned: pinned !== undefined, note: (error instanceof Error ? error.message : String(error)).slice(0, 60) })
   }
 }
 

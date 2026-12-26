@@ -6,6 +6,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, sy
 import { rm } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -31,7 +32,7 @@ if (!process.versions.electron) {
 } else {
   const { NextDesktopRuntime } = await import('../lib/desktop-runtime.js')
   for (const action of ['close', 'normal-mode']) for (const fixture of ['readonly', 'external-junction', 'ancestor-junction']) {
-    const root = mkdtempSync(join(tmpdir(), 'next-electron-safe-cleanup-'))
+    const root = createTempDirectory('safe-cleanup-')
     assert.ok(resolve(root).startsWith(resolve(tmpdir()) + sep))
     const runtime = new NextDesktopRuntime({ home: join(root, 'home'), root, executable: process.execPath,
       addresses: () => [], certificate: async () => { throw new Error('Unexpected certificate request') },

@@ -2,7 +2,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'
 import { chmodSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { join, resolve } from 'node:path'
 import { isMachO } from './primary-runtime.ts'
 import { isLinkedPath } from '../../dsh-plugin-desktop-beta/src/fs-links.ts'
@@ -217,7 +217,7 @@ export async function withMacSigningIdentity<T>(
   if (!certificate.startsWith(P12_DATA_PREFIX) || password === undefined) {
     throw new Error('Next runtime signing: CSC_LINK must carry the PKCS#12 data URL the preflight produced, with CSC_KEY_PASSWORD')
   }
-  const directory = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-signing-'))
+  const directory = createTempDirectory('signing-')
   const keychain = join(directory, 'signing.keychain-db')
   const keychainPassword = randomBytes(32).toString('base64')
   const security = (args: readonly string[]): string => run('/usr/bin/security', args)

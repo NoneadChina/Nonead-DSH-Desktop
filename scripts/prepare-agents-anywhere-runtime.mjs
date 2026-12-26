@@ -1,7 +1,7 @@
 /** Restore execute bits without running uv's host-only postinstall or copying extra binaries. */
 import { chmodSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { AA_WORKSPACES } from './agents-anywhere-release-policy.mjs'
 
 export function prepareInstalledAaRuntime(root, platform = process.platform) {
@@ -15,6 +15,6 @@ export function prepareInstalledAaRuntime(root, platform = process.platform) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   prepareInstalledAaRuntime(resolve(dirname(fileURLToPath(import.meta.url)), '..'))
 }

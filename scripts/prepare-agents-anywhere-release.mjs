@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { AA_PACKAGE, AA_REPOSITORY, AA_WORKSPACES, aaConnectorResolution, assertPreparedAaRelease, runtimePeerRanges as readRuntimePeerRanges } from './agents-anywhere-release-policy.mjs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { AA_PACKAGE, AA_PEERS, AA_REPOSITORY, AA_WORKSPACES, aaConnectorResolution, assertPreparedAaRelease, runtimePeerRanges as readRuntimePeerRanges } from './agents-anywhere-release-policy.mjs'
+import { sha256Bytes, sha256File } from './lib/hash.mjs'
 import { prepareInstalledAaRuntime } from './prepare-agents-anywhere-runtime.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -19,7 +19,6 @@ const pinnedCommit = /^[0-9a-f]{40}$/iu.test(currentProvenance.pinnedCommit ?? '
 const sourceRef = process.env.DSH_AA_SOURCE_REF ?? pinnedCommit ?? 'main'
 let desktopVersion
 let artifactName
-const peerPackages = ['@deepseek-ai/dsh-typert-protocol', '@deepseek-ai/dsh-llm', '@deepseek-ai/dsh-session']
 // The official AA source does not publish its local yarn.lock. Its devDependencies
 // target one DSH release, but caret dependencies inside that release can float to
 // a later rc and make ambient declarations from two releases conflict at build.
@@ -58,7 +57,7 @@ function capture(name, args, cwd) {
 export function versionForCommit(sourceVersion, commit, peerRanges = {}) {
   const match = /^(\d+\.\d+\.\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/u.exec(sourceVersion)
   if (!match || !/^[0-9a-f]{40}$/u.test(commit)) throw new Error('Invalid AA source version or commit')
-  return `${match[1]}-${match[2] ? `${match[2]}.` : ''}desktop.c${commit.slice(0, 12)}.r${createHash('sha256').update(JSON.stringify(peerRanges)).digest('hex').slice(0, 8)}`
+  return `${match[1]}-${match[2] ? `${match[2]}.` : ''}desktop.c${commit.slice(0, 12)}.r${sha256Bytes(JSON.stringify(peerRanges)).slice(0, 8)}`
 }
 
 function copySourceTree(source, destination) {
@@ -126,10 +125,6 @@ function ancestorTypeRoots(directory) {
   }
 }
 
-function sha256(path) {
-  return createHash('sha256').update(readFileSync(path)).digest('hex')
-}
-
 function resolveCommit() {
   if (/^[0-9a-f]{40}$/iu.test(sourceRef)) return sourceRef.toLowerCase()
   const result = capture('git', ['ls-remote', '--exit-code', sourceRepository, `refs/heads/${sourceRef}`], root)
@@ -185,7 +180,7 @@ function prepare() {
   if (currentProvenance.commit === commit && JSON.stringify(currentProvenance.runtimePeers) === JSON.stringify(peerRanges)
     && packagePaths.every(path => readJson(join(root, path)).dependencies?.['@agents-anywhere/dsh-bridge-next'] === `file:../vendor/agents-anywhere/${currentProvenance.artifact}`)
     && existsSync(join(vendorRoot, currentProvenance.artifact))
-    && sha256(join(vendorRoot, currentProvenance.artifact)) === currentProvenance.sha256) {
+    && sha256File(join(vendorRoot, currentProvenance.artifact)) === currentProvenance.sha256) {
     assertPreparedAaRelease(root, commit, { installed: false })
     prepareInstalledAaRuntime(root)
     try {
@@ -238,7 +233,7 @@ function prepare() {
     if (packed.length !== 1) throw new Error(`Expected one AA package, found ${packed.length}`)
     const destination = join(vendorRoot, artifactName)
     if (existsSync(destination)) {
-      if (sha256(destination) !== sha256(join(packRoot, packed[0]))) throw new Error(`Existing artifact differs: ${artifactName}; refusing to overwrite it`)
+      if (sha256File(destination) !== sha256File(join(packRoot, packed[0]))) throw new Error(`Existing artifact differs: ${artifactName}; refusing to overwrite it`)
     } else {
       targetArtifact = destination
       cpSync(join(packRoot, packed[0]), destination)
@@ -251,13 +246,13 @@ function prepare() {
       sourceVersion,
       desktopVersion,
       artifact: artifactName,
-      sha256: sha256(destination),
+      sha256: sha256File(destination),
       runtimePeers: peerRanges,
       manifestChanges: [
         `version set to ${desktopVersion}`,
         'release staging removes prepack/postpack hooks; build, typecheck and check:build run explicitly',
         'release staging pins the AA build-time DSH type graph to the source devDependencies',
-        ...peerPackages.map(name => `${name} peer accepts ${peerRanges[name]}`),
+        ...AA_PEERS.map(name => `${name} peer accepts ${peerRanges[name]}`),
       ],
       sourceChanges: [],
     }
@@ -290,7 +285,7 @@ function prepare() {
   }
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] !== undefined && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
     prepare()
   } catch (error) {

@@ -44,47 +44,76 @@ debug.log
 dsh-market/
 dsh-nonead-universal-robots/
 
-# Superseded runtime snapshots. upstream.json and yarn.lock reference only
-# vendor/dsh-runtime/0.2.0-rc.2 (stable) and vendor/dsh-runtime/0.2.1-rc.2
-# (beta).
-vendor/dsh-runtime/0.1.5-rc.2/
-vendor/dsh-runtime/0.1.7-alpha.2/
-vendor/dsh-runtime/0.1.7-rc.1/
-vendor/dsh-runtime/0.1.7-rc.2/
-vendor/dsh-runtime/0.2.0-rc.1/
-vendor/dsh-runtime/0.2.1-alpha.1/
-vendor/dsh-runtime/0.2.1-alpha.2/
-vendor/dsh-runtime/0.2.1-alpha.3/
-vendor/dsh-runtime/0.2.1-alpha.4/
-vendor/dsh-runtime/0.2.1-alpha.5/
-vendor/dsh-runtime/0.2.1-rc.1/
-vendor/dsh-runtime/0.2.1-rc.2/
+# Vendored runtime snapshots and their patch groups — retention policy fixed
+# 2026-12-26 by the batch-4 vendor/patches lifecycle audit (evidence:
+# docs/evidence/vendor-retention-policy-2026-12-26.md). The rules it replaces
+# still described the 0.1.x/0.2.1-* era: 13 directory rules and 12 patch rules
+# pointed at paths long absent from disk, while the 15 historical snapshots
+# actually tracked (0.2.0-rc.2 … 0.3.0-rc.5, ~767MB) had no rules at all.
+#
+# Retained set (tracked; ignore rules do not apply to tracked paths):
+#   - the current dual-channel snapshot vendor/dsh-runtime/0.4.0-alpha.1/ —
+#     upstream.json pins stable and beta to the same commit e018ed8b;
+#   - the N=3 most recent historical version directories 0.3.0-rc.3,
+#     0.3.0-rc.4 and 0.3.0-rc.5 with their patch groups — the shipped 3.0.x
+#     product generation (rc.5 = the 3.0.9 baseline per CHANGELOG), kept so
+#     the newest patch lineage stays inspectable without a re-sync;
+#   - the version-independent single patches (agents-anywhere-connector-httpx,
+#     node-pty, app-builder-lib, fs-ext, open, pnpm, vscode-ripgrep).
+#
+# N=3 rationale: 0.2.x sits two product generations back, is fully
+# recoverable from git history, and pruning it reclaims ~560MB of the ~837MB
+# vendor/dsh-runtime tree; the 0.1.x-era guards were retired together with
+# the directories they once protected. The versions listed below were pruned
+# in that audit; the rules keep a channel re-sync of an older version ignored
+# until it is deliberately re-added. Moving the window at a release:
+# git rm the outgoing directory + patch group and drop their rules here.
+vendor/dsh-runtime/0.2.0-rc.2/
 vendor/dsh-runtime/0.2.1-rc.3/
-
-# Patches authored for superseded runtime versions. The consumed sets are
-# 0.2.0-rc.2 and 0.2.1-rc.2.
-patches/*@0.1.5-rc.2.patch
-patches/*@0.1.7-alpha.2.patch
-patches/*@0.1.7-rc.1.patch
-patches/*@0.1.7-rc.2.patch
-patches/*@0.2.0-rc.1.patch
-patches/*@0.2.1-alpha.1.patch
-patches/*@0.2.1-alpha.2.patch
-patches/*@0.2.1-alpha.3.patch
-patches/*@0.2.1-alpha.4.patch
-patches/*@0.2.1-alpha.5.patch
-patches/*@0.2.1-rc.1.patch
-patches/*@0.2.1-rc.2.patch
+vendor/dsh-runtime/0.2.2-alpha.2/
+vendor/dsh-runtime/0.2.2-alpha.3/
+vendor/dsh-runtime/0.2.2-rc.1/
+vendor/dsh-runtime/0.2.2-rc.2/
+vendor/dsh-runtime/0.2.2-rc.3/
+vendor/dsh-runtime/0.2.2-rc.5/
+vendor/dsh-runtime/0.2.3-alpha.1/
+vendor/dsh-runtime/0.2.3-alpha.2/
+vendor/dsh-runtime/0.2.3-alpha.3/
+vendor/dsh-runtime/0.2.3-alpha.4/
+vendor/dsh-runtime/0.3.0-rc.1/
+patches/*@0.2.0-rc.2.patch
+patches/*@0.2.1-rc.3.patch
+patches/*@0.2.2-alpha.2.patch
+patches/*@0.2.2-rc.3.patch
+patches/*@0.2.2-rc.5.patch
+patches/*@0.2.3-alpha.1.patch
+patches/*@0.2.3-alpha.2.patch
+patches/*@0.2.3-alpha.3.patch
+patches/*@0.2.3-alpha.4.patch
+patches/*@0.3.0-rc.1.patch
 
 # Superseded dshmarket patches; the consumed one is dshmarket-desktop.patch.
 .yarn/patches/dshmarket-npm-*.patch
 
-# Agents Anywhere artifacts accumulate one file per release build; only the
-# bridge referenced by package.json and yarn.lock is consumed. Every tgz kept in
-# the tree must also be negated below, otherwise a re-add silently drops it.
+# Agents Anywhere artifacts accumulate one file per release build; the
+# retention set is exactly the three tgz negated below:
+#   - …r3b1ce87d.tgz — pinned by package.json resolutions + yarn.lock +
+#     provenance.json (sha256 9b8d4892…); the current bridge-next artifact;
+#   - …r7d47d227.tgz — earlier release-build artifact of the same AA commit
+#     (caa12e7a2c181), kept tracked;
+#   - agent-bridge-1.2.1.tgz — the AA v3 connector bridge pinned by
+#     package.json + yarn.lock + agent-bridge-provenance.json.
+# Every tgz kept in the tree must also be negated here, otherwise a re-add
+# silently drops it (60a1b413); scripts/verify-layout.mjs enforces this on
+# every on-disk tgz (tracked or negated, else check:layout fails). The dead
+# negations r97f2390e and r19879698 (tracked but referenced by nothing) and
+# the four stale intermediates r46c6025b, r943e2da9, ra5308528 and
+# rc8cd0f3c were removed from disk and index in the 2026-12-26 audit — all
+# six stay recoverable from git history. A future release build produces a
+# new tgz: either negate it here and git add it, or delete it.
 vendor/agents-anywhere/*.tgz
-!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r97f2390e.tgz
-!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r19879698.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r3b1ce87d.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r7d47d227.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data

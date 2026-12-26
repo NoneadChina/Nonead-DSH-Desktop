@@ -23,6 +23,8 @@ export interface MacSmokePackageOptions {
   readonly nodeVersion: string
   /** Repository root containing the Yarn workspace. */
   readonly workspaceRoot: string
+  /** Yarn workspace the packaging gate runs; defaults to the Beta shell. */
+  readonly workspacePackage?: string
   /** Desktop package root containing electron-builder configuration. */
   readonly desktopRoot: string
   /** Dedicated smoke output directory, isolated from signed release artifacts. */
@@ -124,7 +126,7 @@ export function packageMacSmoke(options: MacSmokePackageOptions = defaultOptions
   if (options.env.DSH_PACKAGE_CHECK_ALREADY_RAN !== '1') {
     options.run(
       'corepack',
-      ['yarn', 'workspace', 'dsh-plugin-desktop-beta', 'check:mac-package'],
+      ['yarn', 'workspace', options.workspacePackage ?? 'dsh-plugin-desktop-beta', 'check:mac-package'],
       options.workspaceRoot,
       cleanEnvironment,
     )

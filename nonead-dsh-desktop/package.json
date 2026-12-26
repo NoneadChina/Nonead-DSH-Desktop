@@ -38,9 +38,16 @@
     "dist:win": "node scripts/package.ts win",
     "dist:win:arm64": "node scripts/package.ts win --arm64",
     "dist:linux": "yarn build && node scripts/package.ts linux",
-    "check:linux-package": "yarn check",
-    "check:mac-package": "yarn check",
-    "check:win-package": "yarn check"
+    "dist:win-portable": "node scripts/package.ts win-portable",
+    "dist:win-portable:arm64": "node scripts/package.ts win-portable --arm64",
+    "dist:linux:arm64": "yarn build && node scripts/package.ts linux --arm64",
+    "check:electron": "yarn verify:protocol --no-sandbox && yarn verify:sidebar-browser --no-sandbox && yarn verify:plugin-frames",
+    "check:linux-package": "yarn run check:linux-package:platform && yarn run typecheck",
+    "check:linux-package:platform": "yarn workspace dsh-community-market build && yarn run build && vitest run tests/package.spec.ts tests/verify-linux-artifacts.spec.ts tests/prepare-payload.spec.ts tests/packaged-payload.spec.ts tests/runtime-tree.spec.ts",
+    "check:mac-package": "yarn run check:mac-package:platform && yarn run typecheck",
+    "check:mac-package:platform": "yarn workspace dsh-community-market build && yarn run build && vitest run tests/package.spec.ts tests/mac-entitlements.spec.ts tests/sign-runtime.spec.ts",
+    "check:win-package": "yarn run check:win-package:platform && yarn run typecheck",
+    "check:win-package:platform": "yarn workspace dsh-community-market build && yarn run build && vitest run tests/package.spec.ts tests/update-installer.spec.ts tests/verify-fuses-architecture.spec.ts tests/packaging-command.spec.ts"
   },
   "dependencies": {
     "@agents-anywhere/dsh-agent-bridge": "file:../vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz",
@@ -233,6 +240,7 @@
     "@deepseek-ai/dsh-workspace": "0.4.0-alpha.1",
     "@deepseek-ai/schemastery": "~3.20.2-alpha.3",
     "@modelcontextprotocol/sdk": "1.30.0",
+    "adm-zip": "^0.6.0",
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "file:../dsh-nonead-client-skin",
     "dshmarket": "1.88.11",

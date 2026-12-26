@@ -274,6 +274,16 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Порт навыков: единая панель управления навыками, которая находит навыки локальных агентов, помечает перекрытые, ведёт журнал аудита, устанавливает по перетащенной ссылке, а также позволяет просматривать, устанавливать, обновлять и удалять навыки из встроенного маркета.',
     pt: 'Porto de habilidades: um painel completo de gestão de habilidades que descobre as habilidades dos agentes locais, sinaliza as encobertas, mantém uma trilha de auditoria, instala a partir de links arrastados e permite visualizar, instalar, atualizar ou desinstalar habilidades do mercado integrado.',
   },
+  'dsh-session-manager': {
+    zh: '会话与工作区管理：按工作区分组会话，检查缺失标题的异常会话，支持跨工作区移动、归档、删除、收藏、待回看、优先级、标签与备注，还能批量更换模型、设置思考等级并迁移 Agent 预设。适合会话积累多了以后统一整理与批量调参。',
+    en: 'Session & workspace manager: group sessions by workspace, flag sessions missing titles, move, archive, delete, favorite and tag them, and change models, reasoning effort or Agent presets in bulk — for tidying up and bulk-tuning a growing session history.',
+    ja: 'セッションとワークスペースの管理：ワークスペースごとにセッションをまとめ、タイトル欠落の異常セッションを検査し、移動・アーカイブ・削除・お気に入り・タグ付けに対応。モデルや思考レベル、Agent プリセットの一括変更もでき、蓄積したセッションの整理と一括調整に役立つ。',
+    es: 'Gestor de sesiones y espacios: agrupa sesiones por espacio, detecta las que faltan título y permite mover, archivar, eliminar, favoritar y etiquetar; cambia modelos, nivel de razonamiento y presets de Agent en lote — para ordenar y ajustar un historial que crece.',
+    fr: 'Gestionnaire de sessions et d’espaces : regroupe les sessions par espace, signale celles sans titre, permet de déplacer, archiver, supprimer, mettre en favori et étiqueter ; change en lot modèles, niveau de réflexion et presets d’Agent — pour ranger et ajuster un historique qui grossit.',
+    de: 'Sitzungs- und Workspace-Verwaltung: gruppiert Sitzungen nach Workspace, meldet Sitzungen ohne Titel, verschiebt, archiviert, löscht, markiert und etikettiert sie; ändert Modelle, Denkstufe und Agent-Presets in einem Rutsch – um eine wachsende Historie aufzuräumen und einzustellen.',
+    ru: 'Менеджер сессий и рабочих пространств: группирует сессии по пространствам, находит сессии без заголовков, перемещает, архивирует, удаляет, добавляет в избранное и помечает тегами; массово меняет модели, уровень размышления и пресеты Agent — порядок и настройка растущей истории.',
+    pt: 'Gerente de sessões e espaços: agrupa sessões por espaço, sinaliza as sem título, move, arquiva, exclui, favorita e etiqueta; altera modelos, nível de raciocínio e presets de Agent em lote — para organizar e ajustar um histórico que só cresce.',
+  },
 }
 
 /**

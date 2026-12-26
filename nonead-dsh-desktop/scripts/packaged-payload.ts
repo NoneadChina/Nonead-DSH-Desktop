@@ -233,10 +233,13 @@ export function verifyNextPayload(source: PayloadSource): void {
   const queued = ['package.json']
   const visited = new Set<string>()
   while (queued.length) {
-    const manifestPath = queued.pop()!
+    const manifestPath = queued.pop()
+    if (manifestPath === undefined) break
     if (visited.has(manifestPath)) continue
     visited.add(manifestPath)
-    const data = JSON.parse(source.entry(manifestPath)!.read().toString('utf8')) as {
+    const entry = source.entry(manifestPath)
+    if (entry === undefined) throw new Error(`Missing Next payload: ${manifestPath}`)
+    const data = JSON.parse(entry.read().toString('utf8')) as {
       name?: string; dependencies?: Record<string, string>; peerDependencies?: Record<string, string>
       peerDependenciesMeta?: Record<string, { optional?: boolean }>; optionalDependencies?: Record<string, string>
     }

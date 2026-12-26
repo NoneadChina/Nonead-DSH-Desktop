@@ -1,5 +1,6 @@
 # Node
 node_modules/
+.yarn/
 
 # Build artifacts (tsbuildinfo is a TS incremental build cache)
 lib/tsconfig.tsbuildinfo

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { createTempDirectory, TEMP_DIRECTORY_PREFIX } from './temp-directory.mjs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { app, BrowserWindow, dialog, protocol, session } from 'electron'
@@ -23,7 +24,7 @@ if (process.argv.includes('--plugin-frames') && (process.platform === 'win32' ||
 /** Exercise real child-frame navigation without starting a Host or reading a user's Profile. */
 async function verifyPluginFrames() {
   const home = process.argv[process.argv.indexOf('--plugin-frames-home') + 1]
-  assert.ok(home && dirname(resolve(home)) === resolve(tmpdir()) && basename(home).startsWith('nonead-dsh-desktop-plugin-frames-'),
+  assert.ok(home && dirname(resolve(home)) === resolve(tmpdir()) && basename(home).startsWith(TEMP_DIRECTORY_PREFIX + 'plugin-frames-'),
     'Run yarn verify:plugin-frames so its launcher owns a disposable userData directory')
   app.setPath('userData', home)
   app.setPath('sessionData', home)
@@ -150,7 +151,7 @@ async function verifyPluginFrames() {
 
 async function verify() {
   const root = fileURLToPath(new URL('..', import.meta.url))
-  const home = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-protocol-'))
+  const home = createTempDirectory('protocol-')
   app.setPath('userData', home)
   protocol.registerSchemesAsPrivileged([{ scheme: 'dsh-app', privileges: {
     standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true,

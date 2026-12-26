@@ -1,18 +1,21 @@
 /** Check every onboarding page in every Desktop locale inside the real official frontend and Host. */
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { DesktopHostProcess } from '../lib/host-process.js'
-import { NextProfiles } from '../lib/profiles.js'
-import { serveWebDocument } from '../lib/web-document.js'
 
 const RENDERER_ACCESS_HEADER = 'x-dsh-desktop-renderer'
 const root = fileURLToPath(new URL('..', import.meta.url))
+if (!existsSync(join(root, 'lib', 'host-process.js'))) {
+  throw new Error('verify:onboarding:locales needs lib/ — run `yarn build` first (the check chain builds before this script).')
+}
+const { DesktopHostProcess } = await import('../lib/host-process.js')
+const { NextProfiles } = await import('../lib/profiles.js')
+const { serveWebDocument } = await import('../lib/web-document.js')
 const require = createRequire(import.meta.url)
 const webRoot = dirname(require.resolve('@deepseek-ai/dsh-web-frontend/dist/index.html'))
 const manifest = JSON.parse(readFileSync(join(root, '..', 'plugin', 'manifest.json'), 'utf8'))
@@ -20,7 +23,7 @@ const bundledPlugins = manifest.plugins.map(plugin => ({
   name: plugin.name, version: plugin.version, category: plugin.category, author: plugin.author,
   description: plugin.description, descriptionEn: plugin.descriptionEn,
 }))
-const home = mkdtempSync(join(tmpdir(), 'dsh-onboarding-locales-'))
+const home = createTempDirectory('onboarding-locales-')
 const shotDir = process.env.DSH_NONEAD_ONBOARDING_SHOTS
 if (shotDir) mkdirSync(shotDir, { recursive: true })
 const profiles = new NextProfiles(home)

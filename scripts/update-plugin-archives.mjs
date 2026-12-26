@@ -16,9 +16,10 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { gunzipSync } from 'node:zlib'
 import { PINNED } from './plugin-pins.mjs'
 import { archiveName, archivePath, validatedRegistryVersion } from './plugin-archive-path.mjs'
+import { packageMeta } from './lib/plugin-registry.mjs'
+import { readTarMember } from './lib/tar-member.mjs'
 import {
   parsePluginIntegrityLock,
   pluginIntegrity,
@@ -27,26 +28,7 @@ import {
 } from './plugin-integrity.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const registry = 'https://registry.npmjs.org'
 const ARCHIVE = /\.(?:tgz|tar\.gz)$/u
-
-/** Minimal ustar reader, matching build-plugin-manifest.mjs (Windows bsdtar mishandles -O). */
-function readTarMember(archive, target) {
-  const buffer = gunzipSync(readFileSync(archive))
-  let offset = 0
-  while (offset + 512 <= buffer.length) {
-    const header = buffer.subarray(offset, offset + 512)
-    if (header.every(byte => byte === 0)) break
-    const name = header.subarray(0, 100).toString('utf8').replace(/\0[\s\S]*$/u, '')
-    const size = Number.parseInt(header.subarray(124, 136).toString('utf8').replace(/\0[\s\S]*$/u, '').trim(), 8) || 0
-    const type = header[156]
-    if ((type === 0 || type === 0x30) && name === target) {
-      return buffer.subarray(offset + 512, offset + 512 + size).toString('utf8')
-    }
-    offset += 512 + Math.ceil(size / 512) * 512
-  }
-  return undefined
-}
 
 /**
  * Read an archive's `package/package.json` identity.
@@ -57,7 +39,7 @@ function readTarMember(archive, target) {
  * invariant — exactly one version per package — depends on.
  */
 function archivedIdentity(pluginDir, file) {
-  const raw = readTarMember(join(pluginDir, file), 'package/package.json')
+  const raw = readTarMember(readFileSync(join(pluginDir, file)), 'package/package.json')
   if (raw === undefined) return undefined
   const decoded = JSON.parse(raw)
   return { name: decoded.name, version: decoded.version }
@@ -70,20 +52,6 @@ function readableIdentity(pluginDir, file) {
   } catch {
     return undefined
   }
-}
-
-async function packageMeta(name, pinned, fetcher) {
-  const path = name.replace('/', '%2F')
-  const url = pinned === undefined ? `${registry}/${path}/latest` : `${registry}/${path}/${pinned}`
-  const response = await fetcher(url, {
-    headers: { accept: 'application/json' }, signal: AbortSignal.timeout(30_000),
-  })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  const meta = await response.json()
-  if (pinned !== undefined && meta.version !== pinned) {
-    throw new Error(`pinned ${pinned} resolved to ${meta.version}`)
-  }
-  return meta
 }
 
 export async function updatePluginArchives({ directory = root, fetcher = fetch, rebuildPlugins = true, log = console.log, warn = console.warn } = {}) {
@@ -190,7 +158,7 @@ const lockTemporary = `${lockPath}.tmp`
 writeFileSync(lockTemporary, renderedLock)
 renameSync(lockTemporary, lockPath)
 
-const width = Math.max(...report.map(row => row.name.length))
+const width = Math.max(0, ...report.map(row => row.name.length))
 for (const row of report) {
   const state = row.action === 'skipped' ? `SKIP ${row.note}`
     : row.action === 'pinned' ? `pinned ${row.to}`
@@ -203,10 +171,12 @@ log(`\n${report.length} 个插件：${updated} 个更新，${report.length - upd
 
 let rebuildStatus = 0
 if (rebuildPlugins) {
-const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
+// Rebuild and re-patch inside the injected directory: `directory` is the whole checkout the
+// command operates on, so its scripts and its `plugin/` must move together.
+const rebuilt = spawnSync(process.execPath, [join(directory, 'scripts', 'build-plugin-manifest.mjs')], { cwd: directory, stdio: 'inherit' })
 if (rebuilt.status !== 0) rebuildStatus = rebuilt.status ?? 1
 else {
-  const compat = spawnSync(process.execPath, [join(root, 'scripts', 'patch-plugin-compat.mjs')], { cwd: root, stdio: 'inherit' })
+  const compat = spawnSync(process.execPath, [join(directory, 'scripts', 'patch-plugin-compat.mjs')], { cwd: directory, stdio: 'inherit' })
   if (compat.status !== 0) rebuildStatus = compat.status ?? 1
 }
 }

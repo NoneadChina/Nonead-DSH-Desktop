@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { join } from 'node:path'
 import { app, BrowserWindow } from 'electron'
 import { DesktopBrowserGuests } from '../lib/browser-guests.js'
@@ -13,7 +13,7 @@ if (process.platform !== 'linux' || !process.env.DISPLAY) {
 } else { void verify() }
 
 async function verify() {
-  const home = mkdtempSync(join(tmpdir(), 'dsh-native-browser-'))
+  const home = createTempDirectory('native-browser-')
   app.setPath('userData', home)
   const server = createServer((request, response) => {
     response.setHeader('content-type', 'text/html')

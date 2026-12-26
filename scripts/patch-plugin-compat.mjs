@@ -10,14 +10,19 @@
  * idempotent. Unsupported versions are skipped; the command never overwrites an
  * archive it cannot recognize.
  *
- * Usage: corepack yarn plugins:patch-compat
+ * Archive file names and versions are derived from `plugin/manifest.json` instead of
+ * being duplicated here. A target the manifest does not name, or names but whose file is
+ * absent from `plugin/`, fails the run unless `--allow-missing` downgrades it to a
+ * warning — a silently skipped target used to hide a moved or renamed archive.
+ *
+ * Usage: corepack yarn plugins:patch-compat [--allow-missing]
  */
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { sha256File as sha256 } from './lib/hash.mjs'
 import { parsePluginIntegrityLock, pluginIntegrity, renderPluginIntegrityLock } from './plugin-integrity.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -54,9 +59,10 @@ const CLIENT_ROOT_FIX = "host[Symbol.for('cordis.root')] || host"
 const ALPHA_RUNTIME = '0.4.0-alpha.1'
 
 /**
- * Latest published archives whose manifests still exclude the bundled Alpha runtime.
- * Each entry is an archive version inspected against Alpha; the declared ranges gain only
- * that exact runtime, never an open-ended future major. Runtime loading is verified separately.
+ * Bundled plugins whose manifests still exclude the Alpha runtime, keyed by package name;
+ * the archive file and version come from `plugin/manifest.json` at run time. Each entry's
+ * declared ranges gain only that exact runtime, never an open-ended future major. Runtime
+ * loading is verified separately.
  *
  * The install gate (dsh-app-boot evaluatePluginCompatibility) matches with
  * `includePrerelease: true`, so an open upper bound such as `<0.4.0` already admits
@@ -68,34 +74,34 @@ const ALPHA_RUNTIME = '0.4.0-alpha.1'
  * Alpha runtime natively and stay off this table.
  */
 const ALPHA_MANIFEST_TARGETS = new Map([
-  ['@wenaixi/dsh-superpower@8.1.10', 'engines'],
-  ['dsh-excel-chat@0.47.2', 'peers'],
-  ['dsh-find-plugins@0.3.1', 'engines'],
-  ['dsh-prime-memory@0.37.0', 'engines'],
-  ['dsh-skill-harbor@0.9.101', 'engines'],
+  ['@wenaixi/dsh-superpower', 'engines'],
+  ['dsh-excel-chat', 'peers'],
+  ['dsh-find-plugins', 'engines'],
+  ['dsh-prime-memory', 'engines'],
+  ['dsh-skill-harbor', 'engines'],
 ])
 
+/**
+ * Host/client archives patched for the Cordis 4.2 `.root` rejection. Only the package
+ * identity and the in-archive member paths are pinned here; the archive file name and
+ * version are resolved from `plugin/manifest.json` so a bumped plugin cannot drift out
+ * of the patch silently.
+ */
 const TARGETS = [
   {
-    file: 'dsh-ffmpeg-0.7.24.tgz',
     name: 'dsh-ffmpeg',
-    version: '0.7.24',
     host: 'package/lib/index.js',
     client: 'package/lib/update-client.js',
     call: 'registerUpdates(ctx, { name: "dsh-ffmpeg" });',
   },
   {
-    file: 'dsh-remotion-0.14.0.tgz',
     name: 'dsh-remotion',
-    version: '0.14.0',
     host: 'package/lib/index.js',
     client: 'package/lib/client.js',
     call: 'registerUpdates(ctx, { name: "dsh-remotion" });',
   },
   {
-    file: 'dsh-hyperframes-0.15.1.tgz',
     name: 'dsh-hyperframes',
-    version: '0.15.1',
     host: 'package/lib/index.js',
     client: 'package/lib/client.js',
     call: 'registerUpdates(ctx, { name: "dsh-hyperframes" });',
@@ -109,128 +115,154 @@ function run(args) {
   return result.stdout
 }
 
-const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex')
-
-for (const target of TARGETS) {
-  const archive = join(pluginDir, target.file)
-  if (!existsSync(archive)) {
-    console.log(`${target.file}: 未找到，跳过`)
-    continue
+/**
+ * Pure patch logic for one host/client archive: swap the `registerUpdates` import for the
+ * compatibility helpers and rewrite the client's `host.root` read to the Cordis root
+ * symbol. Returns `patched: false` when the archive already carries the patch. Throws when
+ * the expected entry points are missing instead of guessing at a replacement.
+ */
+export function applyCompatPatch(target, host, client) {
+  const alreadyPatched = host.includes('__registerUpdatesCompat') && !client.includes(CLIENT_ROOT)
+  if (alreadyPatched) return { host, client, patched: false }
+  if (!host.includes(HOST_IMPORT) || !host.includes(target.call)) {
+    throw new Error(`${target.file}: 找不到预期的 registerUpdates 入口，拒绝猜测修改`)
   }
-  const work = mkdtempSync(join(tmpdir(), 'nonead-plugin-compat-'))
-  try {
-    run(['-xzf', archive, '-C', work])
-    const packageFile = join(work, 'package', 'package.json')
-    const manifest = JSON.parse(readFileSync(packageFile, 'utf8'))
-    if (manifest.name !== target.name || manifest.version !== target.version) {
-      console.log(`${target.file}: 身份不是 ${target.name}@${target.version}，跳过`)
-      continue
-    }
-    const hostFile = join(work, target.host)
-    const clientFile = join(work, target.client)
-    let host = readFileSync(hostFile, 'utf8')
-    let client = readFileSync(clientFile, 'utf8')
-    const alreadyPatched = host.includes('__registerUpdatesCompat') && !client.includes(CLIENT_ROOT)
-    if (!alreadyPatched) {
-      if (!host.includes(HOST_IMPORT) || !host.includes(target.call)) {
-        throw new Error(`${target.file}: 找不到预期的 registerUpdates 入口，拒绝猜测修改`)
-      }
-      if (!client.includes(CLIENT_ROOT)) {
-        throw new Error(`${target.file}: 找不到预期的 host.root 客户端读取`)
-      }
-      host = host.replace(HOST_IMPORT, HELPERS).replace(target.call, target.call.replace('registerUpdates(', '__registerUpdatesCompat('))
-      client = client.replaceAll(CLIENT_ROOT, CLIENT_ROOT_FIX)
-      writeFileSync(hostFile, host)
-      writeFileSync(clientFile, client)
-      const temporary = `${archive}.patch-tmp`
-      try {
-        run(['-czf', temporary, '-C', work, 'package'])
-        renameSync(temporary, archive)
-      } finally {
-        if (existsSync(temporary)) rmSync(temporary, { force: true })
-      }
-      console.log(`${target.file}: 已应用兼容补丁`)
-    } else {
-      console.log(`${target.file}: 已包含兼容补丁`)
-    }
-    console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
-  } finally {
-    rmSync(work, { recursive: true, force: true })
+  if (!client.includes(CLIENT_ROOT)) {
+    throw new Error(`${target.file}: 找不到预期的 host.root 客户端读取`)
+  }
+  return {
+    host: host.replace(HOST_IMPORT, HELPERS).replace(target.call, target.call.replace('registerUpdates(', '__registerUpdatesCompat(')),
+    client: client.replaceAll(CLIENT_ROOT, CLIENT_ROOT_FIX),
+    patched: true,
   }
 }
 
-const manifestPath = join(pluginDir, 'manifest.json')
-const manifestEntries = JSON.parse(readFileSync(manifestPath, 'utf8')).plugins
-const lockPath = join(pluginDir, 'integrity.json')
-const lock = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8'))
-
-function includeAlpha(range) {
+export function includeAlpha(range) {
   if (typeof range !== 'string' || range.trim() === '') throw new Error('需要扩展的版本范围为空')
   return range.split('||').map(part => part.trim()).includes(ALPHA_RUNTIME) ? range : `${range} || ${ALPHA_RUNTIME}`
 }
 
-for (const entry of manifestEntries) {
-  const identity = `${entry.name}@${entry.version}`
-  const target = ALPHA_MANIFEST_TARGETS.get(identity)
-  if (target === undefined) continue
-  const archive = join(pluginDir, entry.file)
-  const work = mkdtempSync(join(tmpdir(), 'nonead-plugin-alpha-compat-'))
-  try {
-    run(['-xzf', archive, '-C', work])
-    const packageFile = join(work, 'package', 'package.json')
-    const originalText = readFileSync(packageFile, 'utf8')
-    const pkg = JSON.parse(originalText)
-    if (`${pkg.name}@${pkg.version}` !== identity) {
-      throw new Error(`${entry.file}: 归档身份 ${pkg.name}@${pkg.version} 与清单 ${identity} 不一致`)
+function main() {
+  const allowMissing = process.argv.includes('--allow-missing')
+  const manifestPath = join(pluginDir, 'manifest.json')
+  const manifestEntries = JSON.parse(readFileSync(manifestPath, 'utf8')).plugins
+  const entryByName = new Map(manifestEntries.map(entry => [entry.name, entry]))
+
+  for (const spec of TARGETS) {
+    const entry = entryByName.get(spec.name)
+    if (entry === undefined) {
+      if (!allowMissing) throw new Error(`${spec.name}: plugin/manifest.json 没有该归档条目；确认后可用 --allow-missing 显式降级为跳过`)
+      console.log(`${spec.name}: 清单无条目，跳过（--allow-missing）`)
+      continue
     }
-    let changed = false
-    if (target === 'engines') {
-      if (typeof pkg.engines?.dsh !== 'string') throw new Error(`${identity}: 缺少 engines.dsh，拒绝猜测修改`)
-      const next = includeAlpha(pkg.engines.dsh)
-      changed = next !== pkg.engines.dsh
-      pkg.engines.dsh = next
-    } else {
-      const peers = Object.entries(pkg.peerDependencies ?? {}).filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
-      if (peers.length === 0) throw new Error(`${identity}: 缺少 dsh peerDependencies，拒绝猜测修改`)
-      for (const [name, range] of peers) {
-        const next = includeAlpha(range)
-        changed ||= next !== range
-        pkg.peerDependencies[name] = next
+    const target = { ...spec, file: entry.file, version: entry.version }
+    const archive = join(pluginDir, target.file)
+    if (!existsSync(archive)) {
+      if (!allowMissing) throw new Error(`${target.file}: 未找到；确认后可用 --allow-missing 显式降级为跳过`)
+      console.log(`${target.file}: 未找到，跳过（--allow-missing）`)
+      continue
+    }
+    const work = mkdtempSync(join(tmpdir(), 'nonead-plugin-compat-'))
+    try {
+      run(['-xzf', archive, '-C', work])
+      const packageFile = join(work, 'package', 'package.json')
+      const manifest = JSON.parse(readFileSync(packageFile, 'utf8'))
+      if (manifest.name !== target.name || manifest.version !== target.version) {
+        console.log(`${target.file}: 身份不是 ${target.name}@${target.version}，跳过`)
+        continue
       }
-    }
-    if (changed) {
-      writeFileSync(packageFile, `${JSON.stringify(pkg, null, 2)}\n`)
-      const temporary = `${archive}.compat-tmp`
-      try {
-        run(['-czf', temporary, '-C', work, 'package'])
-        renameSync(temporary, archive)
-      } finally {
-        if (existsSync(temporary)) rmSync(temporary, { force: true })
+      const hostFile = join(work, target.host)
+      const clientFile = join(work, target.client)
+      const { host, client, patched } = applyCompatPatch(target, readFileSync(hostFile, 'utf8'), readFileSync(clientFile, 'utf8'))
+      if (patched) {
+        writeFileSync(hostFile, host)
+        writeFileSync(clientFile, client)
+        const temporary = `${archive}.patch-tmp`
+        try {
+          run(['-czf', temporary, '-C', work, 'package'])
+          renameSync(temporary, archive)
+        } finally {
+          if (existsSync(temporary)) rmSync(temporary, { force: true })
+        }
+        console.log(`${target.file}: 已应用兼容补丁`)
+      } else {
+        console.log(`${target.file}: 已包含兼容补丁`)
       }
+      console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
+    } finally {
+      rmSync(work, { recursive: true, force: true })
     }
-    console.log(`${entry.file}: Alpha 兼容范围 ${target === 'engines' ? pkg.engines.dsh : ALPHA_RUNTIME}`)
-    console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
-  } finally {
-    rmSync(work, { recursive: true, force: true })
+  }
+
+  const lockPath = join(pluginDir, 'integrity.json')
+  const lock = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8'))
+  for (const entry of manifestEntries) {
+    const kind = ALPHA_MANIFEST_TARGETS.get(entry.name)
+    if (kind === undefined) continue
+    const identity = `${entry.name}@${entry.version}`
+    const archive = join(pluginDir, entry.file)
+    const work = mkdtempSync(join(tmpdir(), 'nonead-plugin-alpha-compat-'))
+    try {
+      run(['-xzf', archive, '-C', work])
+      const packageFile = join(work, 'package', 'package.json')
+      const originalText = readFileSync(packageFile, 'utf8')
+      const pkg = JSON.parse(originalText)
+      if (`${pkg.name}@${pkg.version}` !== identity) {
+        throw new Error(`${entry.file}: 归档身份 ${pkg.name}@${pkg.version} 与清单 ${identity} 不一致`)
+      }
+      let changed = false
+      if (kind === 'engines') {
+        if (typeof pkg.engines?.dsh !== 'string') throw new Error(`${identity}: 缺少 engines.dsh，拒绝猜测修改`)
+        const next = includeAlpha(pkg.engines.dsh)
+        changed = next !== pkg.engines.dsh
+        pkg.engines.dsh = next
+      } else {
+        const peers = Object.entries(pkg.peerDependencies ?? {}).filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
+        if (peers.length === 0) throw new Error(`${identity}: 缺少 dsh peerDependencies，拒绝猜测修改`)
+        for (const [name, range] of peers) {
+          const next = includeAlpha(range)
+          changed ||= next !== range
+          pkg.peerDependencies[name] = next
+        }
+      }
+      if (changed) {
+        writeFileSync(packageFile, `${JSON.stringify(pkg, null, 2)}\n`)
+        const temporary = `${archive}.compat-tmp`
+        try {
+          run(['-czf', temporary, '-C', work, 'package'])
+          renameSync(temporary, archive)
+        } finally {
+          if (existsSync(temporary)) rmSync(temporary, { force: true })
+        }
+      }
+      console.log(`${entry.file}: Alpha 兼容范围 ${kind === 'engines' ? pkg.engines.dsh : ALPHA_RUNTIME}`)
+      console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
+    } finally {
+      rmSync(work, { recursive: true, force: true })
+    }
+  }
+
+  // Both patch loops above rewrite archives in place, so the lock is reconciled against the bytes
+  // on disk instead of trusting a patch bookkeeping set: any archive whose digest moved (including
+  // one patched by an earlier run whose lock entry went stale) is refreshed here, and the manifest
+  // is rebuilt only when something actually changed, keeping re-runs idempotent.
+  const lockChanged = []
+  for (const file of readdirSync(pluginDir).filter(name => name.endsWith('.tgz')).sort()) {
+    const integrity = pluginIntegrity(readFileSync(join(pluginDir, file)))
+    if (lock.archives[file] !== integrity) {
+      lock.archives[file] = integrity
+      lockChanged.push(file)
+    }
+  }
+  if (lockChanged.length > 0) {
+    writeFileSync(lockPath, renderPluginIntegrityLock(lock.archives))
+    for (const file of lockChanged) console.log(`${file}: integrity.json 摘要已同步`)
+    const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
+    if (rebuilt.error) throw rebuilt.error
+    if (rebuilt.status !== 0) process.exit(rebuilt.status ?? 1)
   }
 }
 
-// Both patch loops above rewrite archives in place, so the lock is reconciled against the bytes
-// on disk instead of trusting a patch bookkeeping set: any archive whose digest moved (including
-// one patched by an earlier run whose lock entry went stale) is refreshed here, and the manifest
-// is rebuilt only when something actually changed, keeping re-runs idempotent.
-const lockChanged = []
-for (const file of readdirSync(pluginDir).filter(name => name.endsWith('.tgz')).sort()) {
-  const integrity = pluginIntegrity(readFileSync(join(pluginDir, file)))
-  if (lock.archives[file] !== integrity) {
-    lock.archives[file] = integrity
-    lockChanged.push(file)
-  }
-}
-if (lockChanged.length > 0) {
-  writeFileSync(lockPath, renderPluginIntegrityLock(lock.archives))
-  for (const file of lockChanged) console.log(`${file}: integrity.json 摘要已同步`)
-  const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
-  if (rebuilt.error) throw rebuilt.error
-  if (rebuilt.status !== 0) process.exit(rebuilt.status ?? 1)
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  main()
 }

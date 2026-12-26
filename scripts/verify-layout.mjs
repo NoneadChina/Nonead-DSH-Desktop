@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -9,7 +9,17 @@ const run = (command, args, cwd = root) => execFileSync(command, args, {
   encoding: 'utf8',
   stdio: ['ignore', 'pipe', 'pipe'],
 }).trim()
-const fail = message => { throw new Error(`verify-layout: ${message}`) }
+// One message style for the whole gate: `fail()` prints and marks the exit code, and the
+// sentinel aborts module evaluation so a failed check cannot cascade into TypeErrors on
+// values that were never assigned. The uncaught handler also gives unexpected throws the
+// same prefix instead of a bare stack trace.
+const ABORT = Symbol('verify-layout: aborted')
+process.on('uncaughtException', error => {
+  if (error === ABORT) return
+  console.error(`verify-layout: ${error instanceof Error ? error.message : String(error)}`)
+  process.exitCode ??= 1
+})
+const fail = message => { console.error(`verify-layout: ${message}`); process.exitCode = 1; throw ABORT }
 
 const workspace = readJson('package.json')
 const upstream = readJson('upstream.json')
@@ -158,6 +168,30 @@ for (const [channel, metadata] of Object.entries(upstream.channels ?? {})) {
       fail(`${plugin.name} ${name} must use the recorded ${channel} DSH runtime package family`)
     }
   }
+}
+
+// The vendored Agents Anywhere archives must survive a clean clone: every on-disk `*.tgz` is
+// either tracked by Git or whitelisted with a `.gitignore` negation against the
+// `vendor/agents-anywhere/*.tgz` rule. A file that is neither is invisible to `git add .` and
+// silently disappears for the next reader.
+const gitSucceeds = args => {
+  try {
+    run('git', args)
+    return true
+  } catch {
+    return false
+  }
+}
+const aaVendorDir = join(root, 'vendor', 'agents-anywhere')
+if (existsSync(aaVendorDir)) {
+  const violations = []
+  for (const name of readdirSync(aaVendorDir).filter(entry => entry.endsWith('.tgz')).sort()) {
+    const relativePath = `vendor/agents-anywhere/${name}`
+    const tracked = gitSucceeds(['ls-files', '--error-unmatch', '--', relativePath])
+    const ignored = gitSucceeds(['check-ignore', '--', relativePath])
+    if (!tracked && ignored) violations.push(relativePath)
+  }
+  if (violations.length > 0) fail(`these vendored runtime archives are neither tracked by Git nor negated in .gitignore; the vendor/agents-anywhere/*.tgz rule would hide them from a clean clone: ${violations.join(', ')}`)
 }
 
 if (nextDesktop.name !== 'nonead-dsh-desktop' || nextDesktop.private !== true) fail('Next must remain a private experimental package')

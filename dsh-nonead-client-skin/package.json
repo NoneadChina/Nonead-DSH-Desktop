@@ -32,14 +32,6 @@
     }
   },
   "license": "MIT",
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:^"
-  },
-  "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-client-runtime": "workspace:^",
-    "@deepseek-ai/dsh-invariants": "workspace:^"
-  },
   "files": [
     "lib/index.js",
     "lib/invariant.js",
@@ -48,7 +40,11 @@
     "cordis.patch.yml"
   ],
   "scripts": {
-    "bundle": "tsdown",
-    "watch": "tsdown --watch"
+    "bundle": "node ../nonead-dsh-desktop/node_modules/tsdown/dist/run.mjs",
+    "watch": "node ../nonead-dsh-desktop/node_modules/tsdown/dist/run.mjs --watch",
+    "typecheck": "node ../nonead-dsh-desktop/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "types": "node ../nonead-dsh-desktop/node_modules/typescript/bin/tsc -b tsconfig.json",
+    "assets": "pwsh -File scripts/make-assets.ps1",
+    "check": "yarn run bundle && yarn run types && git diff --exit-code lib"
   }
 }

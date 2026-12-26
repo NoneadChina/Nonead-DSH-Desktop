@@ -30,7 +30,7 @@ import {
   REQUIRED_NON_MACOS_UNPACKED_RUNTIME_ENTRIES,
   REQUIRED_POSIX_FS_EXT_ENTRIES,
   REQUIRED_UNPACKED_RUNTIME_ENTRIES,
-  REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES,
+  REQUIRED_WINDOWS_NODE_PTY_ENTRIES,
   resolvePackagedApplicationRoot,
   resolvePackagedAsarPath,
   resolvePackagedExecutablePath,
@@ -134,7 +134,8 @@ function completeArchiveEntries(): string[] {
     ...REQUIRED_PACKAGED_RUNTIME_ENTRIES,
     ...DESKTOP_RUNTIME_ENTRIES,
     ...REQUIRED_UNPACKED_RUNTIME_ENTRIES,
-    ...REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES,
+    ...REQUIRED_WINDOWS_NODE_PTY_ENTRIES.x64,
+    ...REQUIRED_WINDOWS_NODE_PTY_ENTRIES.arm64,
     ...Object.values(REQUIRED_POSIX_FS_EXT_ENTRIES.darwin),
     ...Object.values(REQUIRED_POSIX_FS_EXT_ENTRIES.linux),
     ...REQUIRED_MACOS_UNIVERSAL_ENTRIES,
@@ -148,7 +149,9 @@ function requiredPhysicalEntries(runtimeContext: PackagedRuntimeContext): string
   if (runtimeContext.electronPlatformName === 'win32') {
     return [
       ...desktopAssets,
-      ...REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES,
+      ...(runtimeContext.arch === 3
+        ? REQUIRED_WINDOWS_NODE_PTY_ENTRIES.arm64
+        : REQUIRED_WINDOWS_NODE_PTY_ENTRIES.x64),
     ]
   }
   if (runtimeContext.electronPlatformName === 'darwin' && runtimeContext.arch === 4) {
@@ -321,14 +324,23 @@ describe('packaged desktop runtime verification', () => {
     )).toThrow('Packaged AA entry differs')
   })
 
-  it('tracks ripgrep and the ConPTY native surface required on Windows', () => {
-    expect(REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES).toEqual([
-      'node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe',
-      'node_modules/node-pty/prebuilds/win32-x64/conpty.node',
-      'node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node',
-      'node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe',
-      'node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll',
-    ])
+  it('tracks ripgrep and the ConPTY native surface required on Windows for both CPUs', () => {
+    expect(REQUIRED_WINDOWS_NODE_PTY_ENTRIES).toEqual({
+      x64: [
+        'node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe',
+        'node_modules/node-pty/prebuilds/win32-x64/conpty.node',
+        'node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node',
+        'node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe',
+        'node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll',
+      ],
+      arm64: [
+        'node_modules/@vscode/ripgrep-win32-arm64/bin/rg.exe',
+        'node_modules/node-pty/prebuilds/win32-arm64/conpty.node',
+        'node_modules/node-pty/prebuilds/win32-arm64/conpty_console_list.node',
+        'node_modules/node-pty/prebuilds/win32-arm64/conpty/OpenConsole.exe',
+        'node_modules/node-pty/prebuilds/win32-arm64/conpty/conpty.dll',
+      ],
+    })
   })
 
   it.each([
@@ -562,19 +574,36 @@ describe('packaged desktop runtime verification', () => {
   it('requires only the platform-specific nativeImage asset set', () => {
     const mac = context('/build', 'darwin', 3)
     const windows = context('/build', 'win32', 1)
+    const windowsArm64 = context('/build', 'win32', 3)
     expect(requiredPhysicalEntries(mac)).toEqual([
       ...REQUIRED_MACOS_UNPACKED_RUNTIME_ENTRIES,
       REQUIRED_POSIX_FS_EXT_ENTRIES.darwin.arm64,
     ])
     expect(requiredPhysicalEntries(windows)).toEqual([
       ...REQUIRED_NON_MACOS_UNPACKED_RUNTIME_ENTRIES,
-      ...REQUIRED_WINDOWS_X64_NODE_PTY_ENTRIES,
+      ...REQUIRED_WINDOWS_NODE_PTY_ENTRIES.x64,
+    ])
+    expect(requiredPhysicalEntries(windowsArm64)).toEqual([
+      ...REQUIRED_NON_MACOS_UNPACKED_RUNTIME_ENTRIES,
+      ...REQUIRED_WINDOWS_NODE_PTY_ENTRIES.arm64,
     ])
     expect(requiredPhysicalEntries(mac)).not.toContain('build/app-icon.png')
     expect(requiredPhysicalEntries(windows)).not.toContain('build/app-icon-mac.png')
+    expect(requiredPhysicalEntries(windowsArm64)).not.toContain('build/app-icon-mac.png')
   })
 
   it('rejects a Windows architecture that is not configured for release', () => {
+    const runtimeContext = context('/build', 'win32', 0)
+    const fixture = physicalFixture(runtimeContext)
+    expect(() => verifyPackagedRuntime(
+      runtimeContext,
+      headerReader(completeArchiveEntries(), fixture.paths),
+      fixture.exists,
+      () => fixture.files,
+    )).toThrow('unsupported Windows package architecture 0; x64 and arm64 are configured')
+  })
+
+  it('requires the arm64 ConPTY surface from an arm64 Windows package', () => {
     const runtimeContext = context('/build', 'win32', 3)
     const fixture = physicalFixture(runtimeContext)
     expect(() => verifyPackagedRuntime(
@@ -582,7 +611,49 @@ describe('packaged desktop runtime verification', () => {
       headerReader(completeArchiveEntries(), fixture.paths),
       fixture.exists,
       () => fixture.files,
-    )).toThrow('unsupported Windows package architecture 3; only x64 is configured')
+    )).not.toThrow()
+
+    const missing = 'node_modules/node-pty/prebuilds/win32-arm64/conpty.node'
+    const incomplete = physicalFixture(runtimeContext, { missing })
+    expect(() => verifyPackagedRuntime(
+      runtimeContext,
+      headerReader(completeArchiveEntries(), incomplete.paths),
+      incomplete.exists,
+      () => incomplete.files,
+    )).toThrow(`missing required physical entries: ${missing}`)
+  })
+
+  it('really runs afterPack so the Windows arch gate is exercised, not mocked', async () => {
+    const verifyFor = (fixtureContext: PackagedRuntimeContext) => {
+      const fixture = physicalFixture(fixtureContext)
+      return (context: PackagedRuntimeContext) => verifyPackagedRuntime(
+        context,
+        headerReader(completeArchiveEntries(), fixture.paths),
+        fixture.exists,
+        () => fixture.files,
+      )
+    }
+    const arm64Context = context('/build', 'win32', 3)
+    const arm64Reports: UnpackedRuntimeSummary[] = []
+
+    await afterPack(
+      arm64Context,
+      verifyFor(arm64Context),
+      summary => { arm64Reports.push(summary) },
+      () => undefined,
+      () => [],
+    )
+
+    expect(arm64Reports).toHaveLength(1)
+
+    const ia32Context = context('/build', 'win32', 0)
+    await expect(afterPack(
+      ia32Context,
+      verifyFor(ia32Context),
+      () => undefined,
+      () => undefined,
+      () => [],
+    )).rejects.toThrow('unsupported Windows package architecture 0; x64 and arm64 are configured')
   })
 
   it('summarizes physical file count and bytes by native package root', () => {

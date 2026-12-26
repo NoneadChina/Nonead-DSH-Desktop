@@ -5,12 +5,13 @@ import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, cpSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { homedir, tmpdir } from 'node:os'
+import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import extractZip from 'extract-zip'
 import { x as extractTar } from 'tar'
 import { parsePrimaryRuntime, workspaceDependencyPaths, type PrimaryRuntimeManifest } from '@deepseek-ai/dsh-tool-workspace-dependencies'
 import { prunePrimaryRuntimePythonTests } from './prune-python-tests.ts'
+import { createTempDirectory } from './temp-directory.mjs'
 
 /** The pinned upstream checkout owns the interpreter and wheel lock and the Python smoke script. */
 export const UPSTREAM_PRIMARY_RUNTIME = resolve(import.meta.dirname, '..', '..', 'deepseek-harness', 'scripts', 'primary-runtime')
@@ -102,6 +103,20 @@ export function parsePrimaryRuntimeLock(value: unknown): PrimaryRuntimeLock {
 }
 
 /**
+ * Resolve one target's locked artifact, failing explicitly when a malformed document left a target
+ * unset: the lock type is total, but parsePrimaryRuntimeLock casts a Partial record, so a missing
+ * target is a runtime possibility the `!` assertions used to hide.
+ * @param lock - Parsed interpreter lock.
+ * @param target - Target whose artifact is required.
+ * @returns The target's locked artifact.
+ */
+function requirePrimaryRuntimeTarget(lock: PrimaryRuntimeLock, target: PrimaryRuntimeTarget): PrimaryRuntimeArtifact {
+  const artifact: PrimaryRuntimeArtifact | undefined = lock.targets[target]
+  if (artifact === undefined) throw new Error(`primary runtime lock: no artifact entry for target ${target}`)
+  return artifact
+}
+
+/**
  * Validate the Desktop-owned supplement, which pins interpreter versions and the `win-arm64`
  * payload only; the other targets stay in the upstream lock.
  * @param value - Decoded supplement file.
@@ -185,10 +200,10 @@ export async function downloadPrimaryRuntimeAsset(url: string, sha256: string, c
  * @returns Resolves after extracting the interpreter.
  */
 export async function downloadNodeRuntime(target: PrimaryRuntimeTarget, destination: string, cache: string, lock: PrimaryRuntimeLock): Promise<void> {
-  const artifact = lock.targets[target]!
+  const artifact = requirePrimaryRuntimeTarget(lock, target)
   const filename = `node-v${lock.nodeVersion}-${artifact.nodeArchive}`
   const archive = await downloadPrimaryRuntimeAsset(`https://nodejs.org/dist/v${lock.nodeVersion}/${filename}`, artifact.nodeSha256, cache)
-  const staging = mkdtempSync(join(tmpdir(), 'dsh-node-'))
+  const staging = createTempDirectory('node-')
   const windows = target.startsWith('win-')
   try {
     if (windows) await extractZip(archive, { dir: staging })
@@ -204,7 +219,7 @@ export async function downloadNodeRuntime(target: PrimaryRuntimeTarget, destinat
 }
 
 async function pythonArchive(target: PrimaryRuntimeTarget, cache: string, lock: PrimaryRuntimeLock): Promise<string> {
-  const artifact = lock.targets[target]!
+  const artifact = requirePrimaryRuntimeTarget(lock, target)
   const filename = `cpython-${lock.pythonVersion}+${lock.pythonRelease}-${artifact.pythonTarget}-install_only_stripped.tar.gz`
   return downloadPrimaryRuntimeAsset(`https://github.com/astral-sh/python-build-standalone/releases/download/${lock.pythonRelease}/${encodeURIComponent(filename)}`, artifact.pythonSha256, cache)
 }
@@ -222,7 +237,7 @@ export function primaryRuntimePayloadDigest(target: PrimaryRuntimeTarget, runtim
   // Bump format when extraction or assembly changes payload bytes without changing locked inputs.
   return createHash('sha256').update(JSON.stringify({
     format: 6, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
-    artifact: runtimeLock.targets[target]!, wheels, pythonPackages, pnpm: pnpmVersion,
+    artifact: requirePrimaryRuntimeTarget(runtimeLock, target), wheels, pythonPackages, pnpm: pnpmVersion,
   })).digest('hex')
 }
 
@@ -282,7 +297,7 @@ export async function preparePrimaryRuntime(options: PreparePrimaryRuntimeOption
   const paths = { runtime: resolve(options.output), downloads: resolve(options.cache) }
   mkdirSync(paths.runtime, { recursive: true })
   mkdirSync(paths.downloads, { recursive: true })
-  const staging = mkdtempSync(join(tmpdir(), 'dsh-primary-'))
+  const staging = createTempDirectory('primary-')
   try {
     const output = join(staging, 'payload')
     const dependencies = join(output, 'dependencies')
@@ -307,7 +322,7 @@ export async function preparePrimaryRuntime(options: PreparePrimaryRuntimeOption
       pythonPackages: lock.pythonPackages,
     }
     const entries = workspaceDependencyPaths(output, manifest)
-    for (const wheel of [...lock.targets[target]!.wheels, ...lock.wheels]) {
+    for (const wheel of [...requirePrimaryRuntimeTarget(lock, target).wheels, ...lock.wheels]) {
       await unpackPrimaryRuntimeWheel(await downloadPrimaryRuntimeAsset(wheel.url, wheel.sha256, paths.downloads), entries.pythonPackages)
     }
     const { numpy, pandas } = lock.pythonPackages
@@ -362,8 +377,9 @@ export function smokePrimaryRuntime(root: string, options: PrimaryRuntimeSmokeOp
   const environment = { ...scrubbed, TEMP: scratch, TMP: scratch, TMPDIR: scratch }
   const cwd = homedir()
   const run = (file: string, args: readonly string[]): void => {
-    const [command, ...prefix] = launcher.length === 0 ? [file] : [...launcher, file]
-    execFileSync(command!, [...prefix, ...args], { stdio: 'inherit', timeout: 120_000, env: environment, cwd })
+    const command = launcher[0] ?? file
+    const prefix = launcher.length === 0 ? [] : launcher.slice(1)
+    execFileSync(command, [...prefix, ...args], { stdio: 'inherit', timeout: 120_000, env: environment, cwd })
   }
   try {
     run(entries.python, ['-I', '-B', '-c', 'import decimal, xml.parsers.expat, lzma, uuid, numpy, pandas; assert numpy.arange(4).sum() == 6; assert pandas.DataFrame({"n": [1, 2]}).n.sum() == 3'])

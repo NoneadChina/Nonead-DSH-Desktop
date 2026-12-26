@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { createTempDirectory } from './temp-directory.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
@@ -16,7 +16,7 @@ import { browserFixture, verifySidebarBrowser, verifyWebBrowserFallback } from '
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
 const webRoot = dirname(require.resolve('@deepseek-ai/dsh-web-frontend/dist/index.html'))
-const home = mkdtempSync(join(tmpdir(), 'nonead-dsh-desktop-window-controls-'))
+const home = createTempDirectory('window-controls-')
 const workspace = join(home, 'workspace')
 mkdirSync(workspace)
 const screenshots = join(root, '.nonead-dsh-desktop', 'verification')

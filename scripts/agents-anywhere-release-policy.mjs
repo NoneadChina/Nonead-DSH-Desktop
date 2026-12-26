@@ -1,7 +1,7 @@
 /** Validate the AA artifact selected by Stable, Beta and Next. */
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { sha256Bytes } from './lib/hash.mjs'
 
 export const AA_REPOSITORY = 'https://github.com/anywhere-labs/Agents-Anywhere.git'
 export const AA_PACKAGE = '@agents-anywhere/dsh-bridge-next'
@@ -38,7 +38,7 @@ export function assertPreparedAaRelease(root, expectedCommit, { installed = true
   const commitMarker = new RegExp(`(?:-|\\.)desktop\\.c${expectedCommit.slice(0, 12)}\\.`)
   if (typeof provenance.desktopVersion !== 'string' || !commitMarker.test(provenance.desktopVersion)) fail('artifact version does not identify the selected commit')
   const bytes = readFileSync(join(root, 'vendor/agents-anywhere', artifact))
-  if (createHash('sha256').update(bytes).digest('hex') !== provenance.sha256) fail('artifact checksum mismatch')
+  if (sha256Bytes(bytes) !== provenance.sha256) fail('artifact checksum mismatch')
   for (const workspace of AA_WORKSPACES) {
     const manifest = json(join(root, workspace, 'package.json'))
     if (manifest.dependencies?.[AA_PACKAGE] !== `file:../vendor/agents-anywhere/${artifact}`) fail(`${workspace} references a different AA artifact`)
