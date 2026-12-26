@@ -50,6 +50,7 @@ jobs:
           node --test scripts/market-dependency-direction.test.mjs
           node scripts/verify-market-dependency-direction.mjs
           node --test scripts/classify-ci-changes.test.mjs
+          node --test scripts/check-chain-consistency.test.mjs
           # A force-pushed branch can leave github.event.before pointing at an
           # unreachable commit, and `git diff` would die with "bad object".
           # Treat any BASE_SHA that is not a reachable commit as a full run.
@@ -62,11 +63,13 @@ jobs:
           echo "product=$product" >> "$GITHUB_OUTPUT"
 
   # Product gate: the root `check:ci` runs the beta workspace's own check:ci,
-  # which omits the AA profile smoke until AA Host service activation is fixed.
+  # which omits the AA profile smoke until the smoke is platform-aware; the
+  # windows job runs that smoke on the platform where it is green.
   # A documentation-only change already passed diff validation in `changes`.
   check:
     needs: changes
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Documentation-only gate
         if: needs.changes.outputs.product == 'false'
@@ -92,6 +95,7 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+          restore-keys: yarn-${{ runner.os }}-${{ runner.arch }}-
       - if: needs.changes.outputs.product == 'true'
         run: yarn install --immutable
       - if: needs.changes.outputs.product == 'true'
@@ -111,6 +115,12 @@ jobs:
       - name: Verify Next native sidebar Browser in Electron
         if: needs.changes.outputs.product == 'true'
         run: xvfb-run --auto-servernum yarn workspace nonead-dsh-desktop verify:sidebar-browser --no-sandbox
+      - name: Verify onboarding locale assets
+        if: needs.changes.outputs.product == 'true'
+        run: yarn workspace nonead-dsh-desktop verify:onboarding:locales
+      - name: Verify plugin frame paths
+        if: needs.changes.outputs.product == 'true'
+        run: yarn workspace nonead-dsh-desktop verify:plugin-frames
 
   # Windows-only logic and unsigned NSIS/portable builds on a real Windows runner:
   # updates, window options, pwsh sandbox, volume diagnostics, and packaging.
@@ -141,9 +151,14 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+          restore-keys: yarn-${{ runner.os }}-${{ runner.arch }}-
       - run: yarn install --immutable
       # Typecheck is platform-neutral and already gated by `check`.
       - run: yarn workspace ${{ matrix.workspace }} check:win-package:platform
+      # AA profile smoke: green on this platform (the linux check job omits it
+      # until the smoke reads the host platform); restoring its CI coverage here.
+      - name: Verify AA profile boot
+        run: yarn workspace dsh-plugin-desktop-beta verify:aa
       - name: Build Windows installer
         env:
           DSH_PACKAGE_CHECK_ALREADY_RAN: '1'
@@ -200,6 +215,7 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+          restore-keys: yarn-${{ runner.os }}-${{ runner.arch }}-
       - run: yarn install --immutable
       - run: yarn workspace ${{ matrix.workspace }} check:linux-package:platform
       - name: Build Linux AppImage and Debian package
@@ -246,6 +262,7 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+          restore-keys: yarn-${{ runner.os }}-${{ runner.arch }}-
       - run: yarn install --immutable
       - run: yarn workspace ${{ matrix.workspace }} check:mac-package:platform
       - name: Build macOS smoke artifact

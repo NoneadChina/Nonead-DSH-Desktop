@@ -15,7 +15,11 @@ const outputDir = resolve(packageRoot, 'src/contracts/generated')
 const options = {
   bannerComment: '/* Generated from docs/schemas by scripts/generate-contract-types.mjs. Do not edit. */',
   enableConstEnums: false,
-  maxItems: 5,
+  // The former `maxItems: 5` capped TUPLE generation (arrays bounded <=5 became
+  // tuple unions, larger ones plain arrays — an undocumented split). Ignore both
+  // bounds so every bounded array generates as a plain `T[]`; the schema's
+  // minItems/maxItems stay visible in the JSDoc @maxItems comments.
+  ignoreMinAndMaxItems: true,
   style: {
     semi: false,
     singleQuote: true,

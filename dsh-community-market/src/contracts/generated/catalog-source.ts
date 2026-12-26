@@ -39,20 +39,6 @@ export interface CatalogSourceManifest {
     /**
      * @maxItems 4
      */
-    sorts:
-      | []
-      | ['relevance' | 'updated' | 'name' | 'downloads']
-      | ['relevance' | 'updated' | 'name' | 'downloads', 'relevance' | 'updated' | 'name' | 'downloads']
-      | [
-          'relevance' | 'updated' | 'name' | 'downloads',
-          'relevance' | 'updated' | 'name' | 'downloads',
-          'relevance' | 'updated' | 'name' | 'downloads',
-        ]
-      | [
-          'relevance' | 'updated' | 'name' | 'downloads',
-          'relevance' | 'updated' | 'name' | 'downloads',
-          'relevance' | 'updated' | 'name' | 'downloads',
-          'relevance' | 'updated' | 'name' | 'downloads',
-        ]
+    sorts: ('relevance' | 'updated' | 'name' | 'downloads')[]
   }
 }

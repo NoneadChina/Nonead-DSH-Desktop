@@ -11,7 +11,10 @@ const window = {
   },
 }
 
-runInNewContext(readFileSync(artifact, 'utf8'), { window }, {
+// Minimal globals beyond `window`: a bundle that touches `console` must not die
+// with an opaque ReferenceError. Anything else host-global the bundle needs has
+// to be stubbed here explicitly so the failure stays loud and pointed.
+runInNewContext(readFileSync(artifact, 'utf8'), { window, console }, {
   filename: artifact.pathname,
 })
 
@@ -24,6 +27,9 @@ if (registration?.id !== 'dsh-community-market' || typeof registration.factory !
 }
 
 const requestedModules = new Set()
+// The factory return value is intentionally not consumed: the registration's
+// side effects (module id and its request set) are the contract this gate
+// checks; the real Loader consumes the returned module object at runtime.
 registration.factory((specifier) => {
   requestedModules.add(specifier)
   return {}
