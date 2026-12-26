@@ -14,13 +14,13 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.35",
-      "file": "linxin666-dsh-client-ui-task-board-0.4.35.tgz",
+      "version": "0.4.36",
+      "file": "linxin666-dsh-client-ui-task-board-0.4.36.tgz",
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
       "descriptionEn": "Host-authoritative task board for the DSH Web GUI with real session execution, Host cron scheduling, and optional cross-platform idle-sleep protection; mounted without DSH source changes.",
-      "integrity": "sha512-V2Jf4z1dhu5MlyXheG6dNx04ZHsRKusu7vriZuCUaL0GMJzIv5JcgqybNTechvaDv3mQSKb2HzKM3dCYCBX4xQ=="
+      "integrity": "sha512-PevjnVK5XyfGbKkeaRvwkGtDQ0X7enhg2i3IlmY+jpqyXVrKOJmyBVh94YTRnfPhlhTeuFLCYDTnHcCxAvM/ew=="
     },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
@@ -44,13 +44,13 @@
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.11.1",
-      "file": "michengai-dsh-archive-manager-1.11.1.tgz",
+      "version": "1.12.0",
+      "file": "michengai-dsh-archive-manager-1.12.0.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
       "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
-      "integrity": "sha512-mKfxMb01vG7pRFRyd2IkUrYK7Q5NzyxMUz/yK+fEmAdBtWpJbCHHzWRGC0hVEf7OLzSnOCnuOTTRXrM3fEw1lw=="
+      "integrity": "sha512-dZC3+RYwld8yuy3bX7kHKyFUwqTjXsu94gVP7k+T6079Vek/4Bwv2/M36swNkDNak2QrS7Z13qKxh0na7hpKjA=="
     },
     {
       "name": "@michengai/dsh-code-review",
@@ -114,23 +114,23 @@
     },
     {
       "name": "dsh-config-manager",
-      "version": "0.17.0",
-      "file": "dsh-config-manager-0.17.0.tgz",
+      "version": "0.18.0",
+      "file": "dsh-config-manager-0.18.0.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
       "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。",
-      "integrity": "sha512-GoQwC1GYiif5et0EDWoZiiF/SnMvDy95/l3ZGb/4qvLgrLUitbgtzF5AtlngVdmL/bVKZaqZ0rDlI+M4lav4Hg=="
+      "integrity": "sha512-wN4CDnsQV53UxPNWzlWle6nIFbTIcIBcrkaiv80RoP67tEB3rlSeiZb7qrOoWwKD3rjb4PkYMM2k94XwQEYBfw=="
     },
     {
       "name": "dsh-context",
-      "version": "0.100.0",
-      "file": "dsh-context-0.100.0.tgz",
+      "version": "0.100.1",
+      "file": "dsh-context-0.100.1.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
       "descriptionEn": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
-      "integrity": "sha512-+xkJYJsXdajZOq2VpHBpx2XtIgGBYWzNBtPEYAhxVv/y0Qak70JTkeyPMHILnMTuqV7gDHfcPXO/XWNKMuKfoA=="
+      "integrity": "sha512-bJyMJsG9acc3DE+J2UR/S0uU0a6lbWyCFqaJGTXDHGN2RhW63+c/+wP0vLKdR4AWlEETAFq4QTmQMJAjRlHsiA=="
     },
     {
       "name": "dsh-cost-meter",
@@ -174,13 +174,13 @@
     },
     {
       "name": "dsh-genui",
-      "version": "0.3.6",
-      "file": "dsh-genui-0.3.6.tgz",
+      "version": "0.3.7",
+      "file": "dsh-genui-0.3.7.tgz",
       "category": "workspace",
       "author": "omdsh-dev",
       "description": "生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。",
       "descriptionEn": "GenUI for DeepSeek Harness: interactive charts, forms, calculators, dashboards, and mini apps rendered inline in assistant replies, with actions that flow back to the model.",
-      "integrity": "sha512-MCnyGt0xXnM/z4PJdatyux+PhrrhkqpHNktYuRTrbPCewhSToN8GMJnQAgSkQltTQLu039nv8jC7uBJKKgvBPg=="
+      "integrity": "sha512-Ic5PKC9bR6Ql1gj6kmIBMkgYdJQ4WMiNqNzGHspsB1nGqmVnhRjeoz4F7+NUw1W5eGOG2HGtzeqjUdIxUd4sdw=="
     },
     {
       "name": "dsh-github-skills",
@@ -194,23 +194,23 @@
     },
     {
       "name": "dsh-hyperframes",
-      "version": "0.15.0",
-      "file": "dsh-hyperframes-0.15.0.tgz",
+      "version": "0.15.1",
+      "file": "dsh-hyperframes-0.15.1.tgz",
       "category": "docs",
       "author": "stardustlc",
       "description": "HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。",
       "descriptionEn": "HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.",
-      "integrity": "sha512-FqCkYAGJ8Jmt5basKK2xi6Dj5ei7ZZby5rLMD5WT0peNfQMbYWR1cZbLJfmWuhjyNyTHJwE03W5ig0YUWg0kqw=="
+      "integrity": "sha512-K+kwxaVRD+sN8IaVOGHyRuZlVDczvJT/PiZhMOiZAFIEtWynVJ6tQEw/W/QFayx2v+2PlYVznFM6EnD9ZErRnw=="
     },
     {
       "name": "dsh-mcp-connector",
-      "version": "0.2.134",
-      "file": "dsh-mcp-connector-0.2.134.tgz",
+      "version": "0.2.135",
+      "file": "dsh-mcp-connector-0.2.135.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
       "descriptionEn": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio.",
-      "integrity": "sha512-/t5HGXSMv7ryjkiFhTV42qmuR0X89tYqSoqMKWryHII9/dJSpGDQB7irs3Noe63YaSxb/tlugRnXVazSp3efwg=="
+      "integrity": "sha512-YIMrMA/ceyuFN/2YIakOGnorbwP/s8ymikR+OglP+eLdH/w2ouN+FrAC4Jd8a1edYwJmkJKrnCOi2BnrJJ/mjQ=="
     },
     {
       "name": "dsh-nonead-prompt-rewind",

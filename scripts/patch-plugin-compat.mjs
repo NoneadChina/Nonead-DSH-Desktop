@@ -14,7 +14,7 @@
  */
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -69,10 +69,8 @@ const ALPHA_RUNTIME = '0.4.0-alpha.1'
  */
 const ALPHA_MANIFEST_TARGETS = new Map([
   ['@wenaixi/dsh-superpower@8.1.10', 'engines'],
-  ['dsh-config-manager@0.17.0', 'engines'],
   ['dsh-excel-chat@0.47.2', 'peers'],
   ['dsh-find-plugins@0.3.1', 'engines'],
-  ['dsh-genui@0.3.6', 'engines'],
   ['dsh-prime-memory@0.37.0', 'engines'],
   ['dsh-skill-harbor@0.9.101', 'engines'],
 ])
@@ -95,9 +93,9 @@ const TARGETS = [
     call: 'registerUpdates(ctx, { name: "dsh-remotion" });',
   },
   {
-    file: 'dsh-hyperframes-0.15.0.tgz',
+    file: 'dsh-hyperframes-0.15.1.tgz',
     name: 'dsh-hyperframes',
-    version: '0.15.0',
+    version: '0.15.1',
     host: 'package/lib/index.js',
     client: 'package/lib/client.js',
     call: 'registerUpdates(ctx, { name: "dsh-hyperframes" });',
@@ -165,7 +163,6 @@ const manifestPath = join(pluginDir, 'manifest.json')
 const manifestEntries = JSON.parse(readFileSync(manifestPath, 'utf8')).plugins
 const lockPath = join(pluginDir, 'integrity.json')
 const lock = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8'))
-const patchedArchives = new Set()
 
 function includeAlpha(range) {
   if (typeof range !== 'string' || range.trim() === '') throw new Error('需要扩展的版本范围为空')
@@ -210,7 +207,6 @@ for (const entry of manifestEntries) {
       } finally {
         if (existsSync(temporary)) rmSync(temporary, { force: true })
       }
-      patchedArchives.add(entry.file)
     }
     console.log(`${entry.file}: Alpha 兼容范围 ${target === 'engines' ? pkg.engines.dsh : ALPHA_RUNTIME}`)
     console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
@@ -219,9 +215,21 @@ for (const entry of manifestEntries) {
   }
 }
 
-if (patchedArchives.size > 0) {
-  for (const file of patchedArchives) lock.archives[file] = pluginIntegrity(readFileSync(join(pluginDir, file)))
+// Both patch loops above rewrite archives in place, so the lock is reconciled against the bytes
+// on disk instead of trusting a patch bookkeeping set: any archive whose digest moved (including
+// one patched by an earlier run whose lock entry went stale) is refreshed here, and the manifest
+// is rebuilt only when something actually changed, keeping re-runs idempotent.
+const lockChanged = []
+for (const file of readdirSync(pluginDir).filter(name => name.endsWith('.tgz')).sort()) {
+  const integrity = pluginIntegrity(readFileSync(join(pluginDir, file)))
+  if (lock.archives[file] !== integrity) {
+    lock.archives[file] = integrity
+    lockChanged.push(file)
+  }
+}
+if (lockChanged.length > 0) {
   writeFileSync(lockPath, renderPluginIntegrityLock(lock.archives))
+  for (const file of lockChanged) console.log(`${file}: integrity.json 摘要已同步`)
   const rebuilt = spawnSync(process.execPath, [join(root, 'scripts', 'build-plugin-manifest.mjs')], { cwd: root, stdio: 'inherit' })
   if (rebuilt.error) throw rebuilt.error
   if (rebuilt.status !== 0) process.exit(rebuilt.status ?? 1)
