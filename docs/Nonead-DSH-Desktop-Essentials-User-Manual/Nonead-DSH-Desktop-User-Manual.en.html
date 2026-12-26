@@ -39,7 +39,7 @@
           Applies to 4.0.1 (DSH runtime 0.4.0-alpha.1)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
-          Includes 27 curated plugins · install them in the first-run wizard as needed (see Section 9)
+          Includes 28 curated plugins · install them in the first-run wizard as needed (see Section 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -160,14 +160,14 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>When an uninitialized Profile starts for the first time, Desktop first shows its six-step setup wizard; only after it is completed or skipped is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. Bundled plugins installs the 27 bundled plugins in place with real progress and localized per-plugin introductions, and its bottom hint recommends Skip to users who prefer to choose plugins themselves in the Plugin market. Skip installs nothing and advances directly to Recovery mode; Finish and start on that page ends the wizard. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
+      <p>When an uninitialized Profile starts for the first time, Desktop first shows its six-step setup wizard; only after it is completed or skipped is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. Bundled plugins installs the 28 bundled plugins in place with real progress and localized per-plugin introductions, and its bottom hint recommends Skip to users who prefer to choose plugins themselves in the Plugin market. Skip installs nothing and advances directly to Recovery mode; Finish and start on that page ends the wizard. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
       <table>
         <thead><tr><th class="w-20">Step</th><th class="w-46">What it introduces</th><th>How to continue</th></tr></thead>
         <tbody>
           <tr><td>1 Welcome</td><td>A welcome and an overview of the wizard</td><td>Click "Start setup"</td></tr>
           <tr><td>2 Plugin market</td><td>Introduces curated community plugins and the two bundled markets, DSH Community Market and dshmarket</td><td>Click "Continue"</td></tr>
           <tr><td>3 Computer use</td><td>Explains the built-in Computer Use capability, its permission boundaries and how to stop it at any time</td><td>Click "Continue"</td></tr>
-          <tr><td>4 Bundled plugins</td><td>Installs the 27 bundled plugins in place with real progress and localized per-plugin introductions; Skip goes to Recovery without installing</td><td>Click "Install bundled plugins", then "Continue" when finished</td></tr>
+          <tr><td>4 Bundled plugins</td><td>Installs the 28 bundled plugins in place with real progress and localized per-plugin introductions; Skip goes to Recovery without installing</td><td>Click "Install bundled plugins", then "Continue" when finished</td></tr>
           <tr><td>5 Remote control</td><td>Introduces continuing conversations across devices with Agents Anywhere; its switch is off by default and enables the official optional AA 3.0 bridge when turned on</td><td>Turn the switch on or off as needed, then click "Continue"</td></tr>
           <tr><td>6 Recovery mode</td><td>Explains how the Recovery Assistant helps inspect a Profile that cannot start normally and choose a repair</td><td>Click "Finish and start"</td></tr>
         </tbody>
@@ -318,20 +318,20 @@
       <h2>9. Plugins: what ships and how to install them</h2>
 
       <h3>9.1 What ships in the box</h3>
-      <p>The installer ships 27 bundled plugins in <code>plugin/</code> (including the URSim simulation plugin). They are installed on the Preinstalled plugins page of the first-start wizard; skipping that page leaves them uninstalled, and you can install them later from the Plugins page. The default Profile loads the following two official base components:</p>
+      <p>The installer ships 28 bundled plugins in <code>plugin/</code> (including the URSim simulation plugin). They are installed on the Preinstalled plugins page of the first-start wizard; skipping that page leaves them uninstalled, and you can install them later from the Plugins page. The default Profile loads the following two official base components:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — the Host kernel: sessions, tools, file access, model connections.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — the web interface you see.</li>
       </ul>
-      <p>In other words, a fresh install gives you a desktop app that can hold a conversation, read and write files and run commands; the 27 bundled plugins add the plugin marketplace, expert teams, voice input, the task board, the code graph and more when installed from the wizard's Preinstalled plugins page, and each can be enabled or disabled later. What gets installed remains your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
+      <p>In other words, a fresh install gives you a desktop app that can hold a conversation, read and write files and run commands; the 28 bundled plugins add the plugin marketplace, expert teams, voice input, the task board, the code graph and more when installed from the wizard's Preinstalled plugins page, and each can be enabled or disabled later. What gets installed remains your decision, and when something breaks it is easy to trace back to "the one I just added".</p>
 
       <div class="callout">
-        The bundled plugins are those listed in <code>plugin/manifest.json</code> of the installer: 27 packages, including the URSim simulation plugin. To see what is on your machine, use the methods below.
+        The bundled plugins are those listed in <code>plugin/manifest.json</code> of the installer: 28 packages, including the URSim simulation plugin. To see what is on your machine, use the methods below.
       </div>
 
       <!-- plugin-intros:start -->
       <h3>9.2 Bundled plugins at a glance</h3>
-      <p>Here are the 27 bundled plugins and what each one does. The package names and order follow <code>plugin/manifest.json</code>, so you can look them up before or after installing.</p>
+      <p>Here are the 28 bundled plugins and what each one does. The package names and order follow <code>plugin/manifest.json</code>, so you can look them up before or after installing.</p>
       <ul>
         <li><code>@linxin666/dsh-client-ui-git-graph</code> — Git graph: switch branches from a blank session, inspect a visual commit graph, and keep worktrees isolated. Git runs host-side with safety guards for multi-agent parallel work.</li>
         <li><code>@linxin666/dsh-client-ui-task-board</code> — Task board: Host-managed cards run real DSH sessions, with cron scheduling and optional cross-platform idle-sleep protection for unattended reviews, checks and pipelines.</li>
@@ -359,6 +359,7 @@
         <li><code>dsh-ppt-master</code> — PPT generation workflow: turn content into editable PPTX, output SVG snapshots, fill native templates and enhance existing decks — quickly turn an outline or article into a presentation.</li>
         <li><code>dsh-prime-memory</code> — Layered distilled memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), injecting relevant memories before every model step; stored locally in SQLite with vector search for long-running projects.</li>
         <li><code>dsh-remotion</code> — Video workbench: turns React projects into video, with official Remotion skills, project search, templates, asset ordering, Studio preview and MP4 export — code-driven animated video.</li>
+<li><code>dsh-session-manager</code> — Session and workspace manager: groups DeepSeek Harness sessions by workspace, checks sessions with missing titles, and moves or organizes them; change models, reasoning effort and agent presets in bulk — for tidying up once sessions pile up.</li>
         <li><code>dsh-skill-harbor</code> — Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.</li>
       </ul>
       <!-- plugin-intros:end -->

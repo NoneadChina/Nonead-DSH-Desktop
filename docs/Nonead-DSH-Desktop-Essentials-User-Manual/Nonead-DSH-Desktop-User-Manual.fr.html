@@ -39,7 +39,7 @@
           Version applicable 4.0.1 (runtime DSH 0.4.0-alpha.1)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 pris en charge<br>
           Édité par Tuode Technology (NONEAD) · décembre 2026<br>
-          Comprend 27 plugins sélectionnés · installez-les selon vos besoins dans l'assistant de première utilisation (voir section 9)
+          Comprend 28 plugins sélectionnés · installez-les selon vos besoins dans l'assistant de première utilisation (voir section 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -159,14 +159,14 @@
 
     <section class="flow-block">
       <h2>3. Première ouverture</h2>
-      <p>Au premier démarrage d’un Profile non initialisé, le bureau affiche d’abord son assistant de configuration en six étapes ; ce n’est qu’une fois celui-ci terminé ou ignoré que le Profile par défaut est préparé et que le Host ainsi que l’interface web officielle DSH démarrent. Les étapes sont Bienvenue, Boutique de plugins, Utilisation de l’ordinateur, Plugins inclus, Contrôle à distance et Récupération, traduites en huit langues et alignées sur la langue de l’installation. Utilisation de l’ordinateur présente la fonction Computer Use intégrée au cœur. Plugins inclus installe les 27 plugins fournis directement dans l’assistant, avec progression réelle et présentations localisées de chaque plugin ; le rappel en bas conseille de cliquer sur Passer à ceux qui préfèrent choisir eux-mêmes dans la Boutique de plugins. Passer n’installe rien et mène directement à Récupération ; le bouton de fin de cette page termine l’assistant. Le pont Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, contenant le connecteur officiel AA 3.0) est un plugin optionnel ordinaire, désactivé par défaut dans les nouveaux Profiles : activez l’interrupteur sur Contrôle à distance (Agents Anywhere 3.0.0 ou version ultérieure requis), puis la page officielle Plugins le gère ; couper l’interrupteur le désactive aussi. Seuls les Profiles qui avaient activé l’ancien pont migrent en conservant l’activation.</p>
+      <p>Au premier démarrage d’un Profile non initialisé, le bureau affiche d’abord son assistant de configuration en six étapes ; ce n’est qu’une fois celui-ci terminé ou ignoré que le Profile par défaut est préparé et que le Host ainsi que l’interface web officielle DSH démarrent. Les étapes sont Bienvenue, Boutique de plugins, Utilisation de l’ordinateur, Plugins inclus, Contrôle à distance et Récupération, traduites en huit langues et alignées sur la langue de l’installation. Utilisation de l’ordinateur présente la fonction Computer Use intégrée au cœur. Plugins inclus installe les 28 plugins fournis directement dans l’assistant, avec progression réelle et présentations localisées de chaque plugin ; le rappel en bas conseille de cliquer sur Passer à ceux qui préfèrent choisir eux-mêmes dans la Boutique de plugins. Passer n’installe rien et mène directement à Récupération ; le bouton de fin de cette page termine l’assistant. Le pont Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, contenant le connecteur officiel AA 3.0) est un plugin optionnel ordinaire, désactivé par défaut dans les nouveaux Profiles : activez l’interrupteur sur Contrôle à distance (Agents Anywhere 3.0.0 ou version ultérieure requis), puis la page officielle Plugins le gère ; couper l’interrupteur le désactive aussi. Seuls les Profiles qui avaient activé l’ancien pont migrent en conservant l’activation.</p>
       <table>
         <thead><tr><th class="w-20">Étape</th><th class="w-46">Ce qu'elle présente</th><th>Pour continuer</th></tr></thead>
         <tbody>
           <tr><td>1 Bienvenue</td><td>Souhaite la bienvenue et présente le parcours de l’assistant</td><td>Cliquez sur « Commencer la configuration »</td></tr>
           <tr><td>2 Boutique de plugins</td><td>Présente des plugins communautaires sélectionnés et les deux marchés fournis, DSH Community Market et dshmarket</td><td>Cliquez sur « Continuer »</td></tr>
           <tr><td>3 Utilisation de l’ordinateur</td><td>Explique Computer Use intégré, ses limites d’autorisation et comment l’arrêter à tout moment</td><td>Cliquez sur « Continuer »</td></tr>
-          <tr><td>4 Plugins inclus</td><td>Installe les 27 plugins fournis dans l’assistant avec progression réelle et présentations localisées ; Passer mène à Récupération sans rien installer</td><td>Installez, puis cliquez sur « Continuer » une fois terminé</td></tr>
+          <tr><td>4 Plugins inclus</td><td>Installe les 28 plugins fournis dans l’assistant avec progression réelle et présentations localisées ; Passer mène à Récupération sans rien installer</td><td>Installez, puis cliquez sur « Continuer » une fois terminé</td></tr>
           <tr><td>5 Contrôle à distance</td><td>Présente la poursuite des conversations entre appareils avec Agents Anywhere ; l’interrupteur est désactivé par défaut et active le pont optionnel officiel AA 3.0 lorsqu’on l’allume</td><td>Activez ou désactivez selon votre besoin, puis cliquez sur « Continuer »</td></tr>
           <tr><td>6 Récupération</td><td>Explique comment l’assistant de récupération aide à examiner un Profile qui ne démarre pas normalement et à choisir une réparation</td><td>Cliquez sur « Terminer et commencer »</td></tr>
         </tbody>
@@ -318,20 +318,20 @@
       <h2>9. Plugins : état d'usine et méthode d'installation</h2>
 
       <h3>9.1 Ce qui est livré d'usine</h3>
-      <p>L'installeur fournit 27 plugins embarqués dans <code>plugin/</code> (dont le plugin de simulation URSim). Ils s'installent dans la page « Plugins préinstallés » de l'assistant de premier démarrage ; si vous passez cette page, ils ne sont pas installés automatiquement et vous pouvez les installer plus tard depuis la page des plugins. Le profil par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
+      <p>L'installeur fournit 28 plugins embarqués dans <code>plugin/</code> (dont le plugin de simulation URSim). Ils s'installent dans la page « Plugins préinstallés » de l'assistant de premier démarrage ; si vous passez cette page, ils ne sont pas installés automatiquement et vous pouvez les installer plus tard depuis la page des plugins. Le profil par défaut créé au premier lancement charge les deux composants officiels de base suivants :</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — le cœur du Host : sessions, outils, accès aux fichiers, connexion aux modèles.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — l'interface web que vous voyez.</li>
       </ul>
-      <p>Autrement dit, juste après l'installation vous obtenez une application de bureau capable de dialoguer, de lire et écrire des fichiers et d'exécuter des commandes ; les 27 plugins embarqués ajoutent le marché des plugins, les équipes d'experts, la saisie vocale, le tableau des tâches, le graphe de code et davantage lorsqu'ils sont installés depuis la page « Plugins préinstallés » de l'assistant, et chacun peut être activé ou désactivé plus tard. Ce qui est installé reste votre décision, et en cas de problème il est facile de remonter au « dernier installé ».</p>
+      <p>Autrement dit, juste après l'installation vous obtenez une application de bureau capable de dialoguer, de lire et écrire des fichiers et d'exécuter des commandes ; les 28 plugins embarqués ajoutent le marché des plugins, les équipes d'experts, la saisie vocale, le tableau des tâches, le graphe de code et davantage lorsqu'ils sont installés depuis la page « Plugins préinstallés » de l'assistant, et chacun peut être activé ou désactivé plus tard. Ce qui est installé reste votre décision, et en cas de problème il est facile de remonter au « dernier installé ».</p>
 
       <div class="callout">
-        Les plugins embarqués sont ceux listés dans <code>plugin/manifest.json</code> de l'installeur : 27 paquets, dont le plugin de simulation URSim. Pour savoir ce qui est installé chez vous, utilisez la méthode ci-dessous.
+        Les plugins embarqués sont ceux listés dans <code>plugin/manifest.json</code> de l'installeur : 28 paquets, dont le plugin de simulation URSim. Pour savoir ce qui est installé chez vous, utilisez la méthode ci-dessous.
       </div>
 
       <!-- plugin-intros:start -->
       <h3>9.2 Les plugins embarqués en un coup d'œil</h3>
-      <p>Voici les 27 plugins embarqués et une brève présentation de chacun. Les noms de paquets et leur ordre correspondent à <code>plugin/manifest.json</code>, pour vous y retrouver avant ou après l'installation.</p>
+      <p>Voici les 28 plugins embarqués et une brève présentation de chacun. Les noms de paquets et leur ordre correspondent à <code>plugin/manifest.json</code>, pour vous y retrouver avant ou après l'installation.</p>
       <ul>
         <li><code>@linxin666/dsh-client-ui-git-graph</code> — Graphe Git : changez de branche depuis une session vide, consultez le graphe visuel des commits et isolez les worktrees. Les opérations Git s’exécutent côté hôte avec des garde-fous, pour le développement parallèle multi-agent.</li>
         <li><code>@linxin666/dsh-client-ui-task-board</code> — Tableau des tâches : les cartes sont gérées par l’hôte et lancent de vraies sessions DSH, avec planification cron et protection optionnelle contre la veille pour les revues, vérifications et pipelines non surveillés.</li>
@@ -359,6 +359,7 @@
         <li><code>dsh-ppt-master</code> — Flux de génération PPT : transforme du contenu en PPTX modifiable, produit des aperçus SVG, remplit des modèles natifs et améliore des présentations existantes — pour passer vite d’un plan ou d’un article à une présentation.</li>
         <li><code>dsh-prime-memory</code> — Mémoire distillée par couches : capture chaque session (L0), extrait des souvenirs atomiques (L1), consolide des blocs de scénarios (L2) et distille un profil (L3), puis injecte les souvenirs pertinents avant chaque étape du modèle ; stockage local en SQLite avec recherche vectorielle pour les projets au long cours.</li>
         <li><code>dsh-remotion</code> — Atelier vidéo : transforme des projets React en vidéo, avec compétences officielles Remotion, recherche de projets, modèles, tri des médias, aperçu Studio et export MP4 — pour des vidéos animées pilotées par le code.</li>
+<li><code>dsh-session-manager</code> — Gestion des sessions et des espaces de travail : regroupe les sessions DeepSeek Harness par espace, vérifie les sessions sans titre et les déplace ou organise ; change en lot modèles, niveau de réflexion et presets d'agent — pour ranger quand les sessions s'accumulent.</li>
         <li><code>dsh-skill-harbor</code> — Port de compétences : un panneau tout-en-un de gestion des compétences qui découvre celles des agents locaux, signale les compétences masquées, conserve une piste d’audit, installe depuis un lien glissé et permet d’apercevoir, d’installer, de mettre à jour ou de désinstaller les compétences du marché intégré.</li>
       </ul>
       <!-- plugin-intros:end -->

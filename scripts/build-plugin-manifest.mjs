@@ -58,6 +58,7 @@ const CATEGORY_BY_NAME = {
   'dsh-find-plugins': 'workspace',
   'dsh-genui': 'workspace',
   '@michengai/dsh-archive-manager': 'workspace',
+  'dsh-session-manager': 'workspace',
   // 智能体与技能
   '@michengai/dsh-agency-agents': 'agent',
   'dsh-superagent': 'agent',
@@ -92,6 +93,8 @@ const AUTHOR_BY_NAME = {
   'dsh-superagent': 'DeepSeek Harness Team',
   'dsh-univer-office': 'DreamNum',
   'dsh-genui': 'omdsh-dev',
+  // The package ships no author field; lesterq is the npm maintainer and the repo owner.
+  'dsh-session-manager': 'lesterq',
 }
 const NONEAD_AUTHOR = '拓德科技'
 const FALLBACK_AUTHOR = '社区贡献者'
@@ -148,6 +151,7 @@ const DESCRIPTION_ZH = {
   'dsh-remotion': '视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。',
   'dsh-hyperframes': 'HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。',
   'dsh-skill-harbor': '技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。',
+  'dsh-session-manager': '会话与工作区管理：按工作区分组会话，检查缺失标题的异常会话，支持跨工作区移动、归档、删除、收藏、待回看、优先级、标签与备注，还能批量更换模型、设置思考等级并迁移 Agent 预设。适合会话积累多了以后统一整理与批量调参。',
   'dsh-ffmpeg': '音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。',
   'dsh-superagent': '主动式智能体原型：监听一个 GitHub 仓库（可选飞书），按 Policy 评估请求，把被授权的请求转成工单并在独立会话中执行。Web 面板汇总待人工处理项；属 DeepSeek 研究原型，非官方产品。',
   'dsh-univer-office': 'Office 集成：把电子表格、文档、演示、画布与多维表接进 DSH，改动可在对话里预览、批准或丢弃。适合围绕 Excel、Word、PPT 做协作编辑与审阅。',

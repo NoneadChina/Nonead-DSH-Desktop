@@ -39,7 +39,7 @@
           Versão aplicável 4.0.1 (runtime DSH 0.4.0-alpha.1)<br>
           Compatível com Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           NONEAD · dezembro de 2026<br>
-          Inclui 27 plugins selecionados · instale-os conforme necessário no assistente de primeira execução (ver secção 9)
+          Inclui 28 plugins selecionados · instale-os conforme necessário no assistente de primeira execução (ver secção 9)
         </div>
       </div>
       <div class="cover-foot">
@@ -160,14 +160,14 @@
 
     <section class="flow-block">
       <h2>Três, a primeira abertura</h2>
-      <p>Na primeira inicialização de um Profile ainda não inicializado, o Desktop mostra primeiro o assistente de configuração em seis passos; somente depois de concluí-lo ou ignorá-lo o Profile padrão é preparado e o Host e a interface web oficial do DSH são iniciados. O assistente percorre Boas-vindas, Mercado de plugins, Uso do computador, Plugins incluídos, Controle remoto e Recuperação, traduzido em oito idiomas e seguindo o idioma do instalador. Uso do computador apresenta o Computer Use integrado ao núcleo. Plugins incluídos instala os 27 plugins incluídos dentro do próprio assistente, com progresso real e apresentações localizadas de cada plugin; a dica inferior recomenda Pular a quem preferir escolher pelo Mercado de plugins. Pular não instala nada e vai direto para Recuperação; o botão de concluir dessa página encerra o assistente. A ponte Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, com o conector oficial AA 3.0) é um plugin opcional comum e vem desativada nos Profiles novos: ative a chave em Controle remoto (requer Agents Anywhere 3.0.0 ou mais recente), depois a página oficial de Plugins passa a gerenciá-la; desligar a chave também desativa o plugin. Somente Profiles que tinham ativado a ponte antiga migram mantendo a ativação.</p>
+      <p>Na primeira inicialização de um Profile ainda não inicializado, o Desktop mostra primeiro o assistente de configuração em seis passos; somente depois de concluí-lo ou ignorá-lo o Profile padrão é preparado e o Host e a interface web oficial do DSH são iniciados. O assistente percorre Boas-vindas, Mercado de plugins, Uso do computador, Plugins incluídos, Controle remoto e Recuperação, traduzido em oito idiomas e seguindo o idioma do instalador. Uso do computador apresenta o Computer Use integrado ao núcleo. Plugins incluídos instala os 28 plugins incluídos dentro do próprio assistente, com progresso real e apresentações localizadas de cada plugin; a dica inferior recomenda Pular a quem preferir escolher pelo Mercado de plugins. Pular não instala nada e vai direto para Recuperação; o botão de concluir dessa página encerra o assistente. A ponte Agents Anywhere 3.0 (<code>@agents-anywhere/dsh-agent-bridge</code>, com o conector oficial AA 3.0) é um plugin opcional comum e vem desativada nos Profiles novos: ative a chave em Controle remoto (requer Agents Anywhere 3.0.0 ou mais recente), depois a página oficial de Plugins passa a gerenciá-la; desligar a chave também desativa o plugin. Somente Profiles que tinham ativado a ponte antiga migram mantendo a ativação.</p>
       <table>
         <thead><tr><th class="w-20">Passo</th><th class="w-46">O que ele apresenta aqui</th><th>Como continuar</th></tr></thead>
         <tbody>
           <tr><td>1 Boas-vindas</td><td>Boas-vindas e visão geral do que o assistente apresenta</td><td>Clique em «Iniciar configuração»</td></tr>
           <tr><td>2 Mercado de plugins</td><td>Apresenta plugins da comunidade selecionados e os dois mercados incluídos, DSH Community Market e dshmarket</td><td>Clique em «Continuar»</td></tr>
           <tr><td>3 Uso do computador</td><td>Explica o Computer Use integrado, os limites de permissão e como interrompê-lo a qualquer momento</td><td>Clique em «Continuar»</td></tr>
-          <tr><td>4 Plugins incluídos</td><td>Instala os 27 plugins incluídos no próprio assistente, com progresso real e apresentações localizadas; Pular vai à Recuperação sem instalar</td><td>Instale e, ao terminar, clique em «Continuar»</td></tr>
+          <tr><td>4 Plugins incluídos</td><td>Instala os 28 plugins incluídos no próprio assistente, com progresso real e apresentações localizadas; Pular vai à Recuperação sem instalar</td><td>Instale e, ao terminar, clique em «Continuar»</td></tr>
           <tr><td>5 Controle remoto</td><td>Apresenta como continuar conversas em outros dispositivos com Agents Anywhere; a chave vem desligada por padrão e, ao ligar, ativa o plugin opcional oficial Ponte AA 3.0</td><td>Ligue ou desligue conforme necessário e clique em «Continuar»</td></tr>
           <tr><td>6 Recuperação</td><td>Explica como o Assistente de recuperação ajuda a examinar um Profile que não inicia e a escolher um reparo</td><td>Clique em «Concluir e começar»</td></tr>
         </tbody>
@@ -318,20 +318,20 @@
       <h2>Nove, plugins: estado de fábrica e como instalar</h2>
 
       <h3>9.1 O que vem de fábrica</h3>
-      <p>O pacote de instalação inclui 27 plugins empacotados em <code>plugin/</code> (incluindo o plugin de simulação URSim). Eles são instalados na página «Plugins pré-instalados» do assistente de primeira execução; se você pular essa página, eles não serão instalados automaticamente e poderão ser instalados depois na página de plugins. O Profile padrão criado no primeiro início carrega os dois componentes oficiais de base a seguir:</p>
+      <p>O pacote de instalação inclui 28 plugins empacotados em <code>plugin/</code> (incluindo o plugin de simulação URSim). Eles são instalados na página «Plugins pré-instalados» do assistente de primeira execução; se você pular essa página, eles não serão instalados automaticamente e poderão ser instalados depois na página de plugins. O Profile padrão criado no primeiro início carrega os dois componentes oficiais de base a seguir:</p>
       <ul>
         <li><code>@deepseek-ai/dsh-base</code> — o núcleo do Host: sessões, ferramentas, acesso a arquivos e conexão com modelos.</li>
         <li><code>@deepseek-ai/dsh-web-app</code> — a interface web que você vê.</li>
       </ul>
-      <p>Ou seja, logo depois de instalar você tem um aplicativo desktop que conversa, lê e escreve arquivos e executa comandos; os 27 plugins incluídos acrescentam mercado de plugins, equipes de especialistas, entrada de voz, quadro de tarefas, grafo de código e mais quando instalados pela página «Plugins pré-instalados» do assistente, e cada um pode ser ativado ou desativado depois. O que instalar continua sendo decisão sua, e quando algo dá errado fica fácil apontar «o último que instalei».</p>
+      <p>Ou seja, logo depois de instalar você tem um aplicativo desktop que conversa, lê e escreve arquivos e executa comandos; os 28 plugins incluídos acrescentam mercado de plugins, equipes de especialistas, entrada de voz, quadro de tarefas, grafo de código e mais quando instalados pela página «Plugins pré-instalados» do assistente, e cada um pode ser ativado ou desativado depois. O que instalar continua sendo decisão sua, e quando algo dá errado fica fácil apontar «o último que instalei».</p>
 
       <div class="callout">
-        Os plugins incluídos são os listados em <code>plugin/manifest.json</code> do instalador: 27 pacotes, incluindo o plugin de simulação URSim. Para ver o que está instalado na sua, use o método abaixo.
+        Os plugins incluídos são os listados em <code>plugin/manifest.json</code> do instalador: 28 pacotes, incluindo o plugin de simulação URSim. Para ver o que está instalado na sua, use o método abaixo.
       </div>
 
       <!-- plugin-intros:start -->
       <h3>9.2 Os plugins empacotados em resumo</h3>
-      <p>Aqui estão os 27 plugins empacotados e uma breve descrição de cada um. Os nomes de pacote e a ordem correspondem a <code>plugin/manifest.json</code>, para você consultar antes ou depois de instalar.</p>
+      <p>Aqui estão os 28 plugins empacotados e uma breve descrição de cada um. Os nomes de pacote e a ordem correspondem a <code>plugin/manifest.json</code>, para você consultar antes ou depois de instalar.</p>
       <ul>
         <li><code>@linxin666/dsh-client-ui-git-graph</code> — Grafo do Git: troque de branch em uma sessão em branco, veja o grafo visual de commits e o isolamento de worktrees. As operações do Git rodam no host com proteções de segurança, ideais para desenvolvimento paralelo com vários agentes.</li>
         <li><code>@linxin666/dsh-client-ui-task-board</code> — Quadro de tarefas: os cartões são gerenciados pelo host e executam sessões reais do DSH, com agendamento cron e proteção opcional contra suspensão por inatividade para revisões, verificações e pipelines sem supervisão.</li>
@@ -359,6 +359,7 @@
         <li><code>dsh-ppt-master</code> — Fluxo de geração de PPT: transforma conteúdo em PPTX editável, gera snapshots SVG, preenche modelos nativos e aprimora apresentações existentes; transforma rapidamente um roteiro ou artigo em apresentação.</li>
         <li><code>dsh-prime-memory</code> — Memória destilada em camadas: captura cada sessão (L0), extrai memórias atômicas (L1), consolida blocos de cenário (L2) e destila uma persona (L3), injetando lembranças relevantes antes de cada passo do modelo; armazenada localmente em SQLite com busca vetorial para projetos de longo prazo.</li>
         <li><code>dsh-remotion</code> — Bancada de vídeo: transforma projetos React em vídeo, com habilidades oficiais do Remotion, busca de projetos, modelos, ordenação de mídias, prévia no Studio e exportação MP4; vídeo animado conduzido por código.</li>
+<li><code>dsh-session-manager</code> — Gestão de sessões e workspaces: agrupa as sessões do DeepSeek Harness por workspace, verifica sessões sem título e as move ou organiza; troca modelos, nível de raciocínio e presets de agente em lote — para organizar quando as sessões se acumulam.</li>
         <li><code>dsh-skill-harbor</code> — Porto de habilidades: um painel completo de gestão de habilidades que descobre as habilidades dos agentes locais, sinaliza as encobertas, mantém uma trilha de auditoria, instala a partir de links arrastados e permite visualizar, instalar, atualizar ou desinstalar habilidades do mercado integrado.</li>
       </ul>
       <!-- plugin-intros:end -->
