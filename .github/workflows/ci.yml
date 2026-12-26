@@ -242,9 +242,12 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           submodules: recursive
-      - uses: actions/setup-node@v6
+      # check:layout's inspector-compat test resolves `typescript` through the
+      # beta workspace (createRequire against its package.json), so this job
+      # needs an installed tree, not just a Node runtime. setup-dsh also keeps
+      # the Yarn cache warm for the upstream shim smoke below.
+      - uses: ./.github/actions/setup-dsh
         with:
           node-version: 24.22.3
-      - run: corepack enable
       - run: yarn check:layout
       - run: yarn upstream:version
