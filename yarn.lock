@@ -12673,8 +12673,8 @@ __metadata:
 
 "dsh-nonead-client-skin@file:../dsh-nonead-client-skin::locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop":
   version: 0.1.1-rc.2
-  resolution: "dsh-nonead-client-skin@file:../dsh-nonead-client-skin#../dsh-nonead-client-skin::hash=6e7923&locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop"
-  checksum: 10c0/7fb4b7527003346bdb95634b52463bec7ec27c362804261e5966d9e519d768cd7cc8476805ef747ebaac30691f65707c2a332ba78595f63fb82447611a168580
+  resolution: "dsh-nonead-client-skin@file:../dsh-nonead-client-skin#../dsh-nonead-client-skin::hash=3b4442&locator=nonead-dsh-desktop%40workspace%3Anonead-dsh-desktop"
+  checksum: 10c0/8fc7f3582cdc4c0c88304855888b01702f601ab34e773499912e9e6b31d122de1f54546fff134402127b35b29313486b906669e9c9c13d74ada73c89d6c74bd6
   languageName: node
   linkType: hard
 
