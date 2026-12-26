@@ -1,6 +1,7 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
   "activeChannel": "beta",
+  "_note": "stable and beta intentionally pin the same upstream commit while no newer stable dist exists upstream (both at 0.4.0-alpha.1); the stable channel tracks this pin until upstream publishes a newer release.",
   "channels": {
     "stable": {
       "commit": "e018ed8b99eca2bef24dcd5299146e4e9ab002c4",

@@ -227,6 +227,8 @@ corepack yarn dev:beta     # Beta-Workspace
 # corepack yarn dev:stable # Workspace des Stable-Kanals (nonead-dsh-desktop)
 ```
 
+Die Commit-Hooks (Remote-Whitelist-Guard) müssen einmalig verdrahtet werden: `git config core.hooksPath .githooks`.
+
 Wenn Sie tatsächlich Upstream-Quellcode benötigen:
 
 ```sh

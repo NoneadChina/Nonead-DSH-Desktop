@@ -227,6 +227,8 @@ corepack yarn dev:beta     # espace de travail Beta
 # corepack yarn dev:stable # espace de travail du canal stable (nonead-dsh-desktop)
 ```
 
+Les hooks de commit (garde-fou de la liste des remotes) nécessitent un câblage unique : `git config core.hooksPath .githooks`.
+
 Lorsque vous avez réellement besoin des sources en amont :
 
 ```sh

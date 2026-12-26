@@ -1,8 +1,10 @@
 #!/bin/sh
-# A remote outside the three approved destinations is refused at commit time,
+# A remote outside the approved destinations is refused at commit time,
 # so a stray `git remote add upstream <elsewhere>` does not survive the next
-# commit. CI checkouts are exempt because their remote layout is owned by the
-# runner.
+# commit. Approved: git.corp.nonead.com tonyke/nonead-dsh-desktop and
+# tonyke/nonead-dsh-desktop-essentials, github.com NoneadChina/Nonead-DSH-Desktop,
+# gitcode.com nonead/Nonead-DSH-Desktop, gitee.com nonead/nonead-dsh-desktop.
+# CI checkouts are exempt because their remote layout is owned by the runner.
 
 set -u
 
@@ -12,13 +14,6 @@ set -u
 violations=$(git remote | while IFS= read -r name; do
   url=$(git remote get-url --all "$name" 2>/dev/null | head -n 1)
   [ -n "$url" ] || continue
-
-  case $url in
-    *nonead-dsh-desktop-essentials*)
-      printf '%s %s\n' "$name" "$url"
-      continue
-      ;;
-  esac
 
   case $url in
     ssh://*|git+ssh://*|http://*|https://*|git://*)
@@ -43,6 +38,7 @@ violations=$(git remote | while IFS= read -r name; do
     git.corp.nonead.com)
       case $url in
         *tonyke/nonead-dsh-desktop.git|*tonyke/nonead-dsh-desktop) ;;
+        *tonyke/nonead-dsh-desktop-essentials.git|*tonyke/nonead-dsh-desktop-essentials) ;;
         *) printf '%s %s\n' "$name" "$url" ;;
       esac
       ;;
@@ -55,6 +51,12 @@ violations=$(git remote | while IFS= read -r name; do
     gitcode.com)
       case $url in
         *nonead/Nonead-DSH-Desktop.git|*nonead/Nonead-DSH-Desktop) ;;
+        *) printf '%s %s\n' "$name" "$url" ;;
+      esac
+      ;;
+    gitee.com)
+      case $url in
+        *nonead/nonead-dsh-desktop.git|*nonead/nonead-dsh-desktop) ;;
         *) printf '%s %s\n' "$name" "$url" ;;
       esac
       ;;

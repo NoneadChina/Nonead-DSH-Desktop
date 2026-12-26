@@ -1,8 +1,10 @@
 #!/bin/sh
-# Content leaves this checkout only for the three approved destinations:
+# Content leaves this checkout only for the approved destinations:
 #   git.corp.nonead.com:tonyke/nonead-dsh-desktop
+#   git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials
 #   github.com:NoneadChina/Nonead-DSH-Desktop
 #   gitcode.com:nonead/Nonead-DSH-Desktop
+#   gitee.com:nonead/nonead-dsh-desktop
 # Any other push destination is refused before a single object is packed.
 
 set -u
@@ -11,17 +13,11 @@ remote_url=${2:-}
 
 refuse() {
   printf 'pre-push: refused: %s\n' "$1" >&2
-  printf 'pre-push: approved destinations:\n  git@git.corp.nonead.com:tonyke/nonead-dsh-desktop.git\n  git@github.com:NoneadChina/Nonead-DSH-Desktop.git\n  git@gitcode.com:nonead/Nonead-DSH-Desktop.git\n' >&2
+  printf 'pre-push: approved destinations:\n  git@git.corp.nonead.com:tonyke/nonead-dsh-desktop.git\n  git@git.corp.nonead.com:tonyke/nonead-dsh-desktop-essentials.git\n  git@github.com:NoneadChina/Nonead-DSH-Desktop.git\n  git@gitcode.com:nonead/Nonead-DSH-Desktop.git\n  git@gitee.com:nonead/nonead-dsh-desktop.git\n' >&2
   exit 1
 }
 
 [ -n "$remote_url" ] || refuse 'the push destination is empty'
-
-case $remote_url in
-  *nonead-dsh-desktop-essentials*)
-    refuse "retired repository: $remote_url"
-    ;;
-esac
 
 case $remote_url in
   ssh://*|git+ssh://*|http://*|https://*|git://*)
@@ -45,6 +41,7 @@ case $authority in
   git.corp.nonead.com)
     case $remote_url in
       *tonyke/nonead-dsh-desktop.git|*tonyke/nonead-dsh-desktop) ;;
+      *tonyke/nonead-dsh-desktop-essentials.git|*tonyke/nonead-dsh-desktop-essentials) ;;
       *) refuse "foreign repository: $remote_url" ;;
     esac
     ;;
@@ -57,6 +54,12 @@ case $authority in
   gitcode.com)
     case $remote_url in
       *nonead/Nonead-DSH-Desktop.git|*nonead/Nonead-DSH-Desktop) ;;
+      *) refuse "foreign repository: $remote_url" ;;
+    esac
+    ;;
+  gitee.com)
+    case $remote_url in
+      *nonead/nonead-dsh-desktop.git|*nonead/nonead-dsh-desktop) ;;
       *) refuse "foreign repository: $remote_url" ;;
     esac
     ;;

@@ -49,7 +49,11 @@ jobs:
           node scripts/verify-bilingual-docs.mjs
           node --test scripts/market-dependency-direction.test.mjs
           node scripts/verify-market-dependency-direction.mjs
-          if [[ "$EVENT_NAME" == "workflow_dispatch" || -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+          node --test scripts/classify-ci-changes.test.mjs
+          # A force-pushed branch can leave github.event.before pointing at an
+          # unreachable commit, and `git diff` would die with "bad object".
+          # Treat any BASE_SHA that is not a reachable commit as a full run.
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             product=true
           else
             git diff --check "$BASE_SHA" "$HEAD_SHA"
@@ -57,7 +61,8 @@ jobs:
           fi
           echo "product=$product" >> "$GITHUB_OUTPUT"
 
-  # Product gate: AA profile smoke is temporarily paused below.
+  # Product gate: the root `check:ci` runs the beta workspace's own check:ci,
+  # which omits the AA profile smoke until AA Host service activation is fixed.
   # A documentation-only change already passed diff validation in `changes`.
   check:
     needs: changes
@@ -89,24 +94,8 @@ jobs:
           key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
       - if: needs.changes.outputs.product == 'true'
         run: yarn install --immutable
-      - name: Temporarily skip AA profile smoke in CI
-        if: needs.changes.outputs.product == 'true'
-        # Remove this step after AA Host service activation is fixed.
-        # Local checks and the standalone verify:aa command remain available.
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync, writeFileSync } from 'node:fs'
-          for (const workspace of ['dsh-plugin-desktop-beta']) {
-            const path = `${workspace}/package.json`
-            const manifest = JSON.parse(readFileSync(path, 'utf8'))
-            const smoke = ' && yarn run verify:aa'
-            if (!manifest.scripts.check.includes(smoke)) throw new Error(`AA check not found in ${workspace}`)
-            manifest.scripts.check = manifest.scripts.check.replace(smoke, '')
-            writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`)
-          }
-          NODE
       - if: needs.changes.outputs.product == 'true'
-        run: yarn check
+        run: yarn check:ci
       - name: Install Chromium for Next window regression
         if: needs.changes.outputs.product == 'true'
         run: yarn workspace nonead-dsh-desktop exec playwright install --with-deps chromium
@@ -130,6 +119,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.product == 'true'
     runs-on: windows-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -273,6 +263,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.product == 'true'
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:

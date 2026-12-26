@@ -227,6 +227,8 @@ corepack yarn dev:beta     # Beta ワークスペース
 # corepack yarn dev:stable # 安定チャネルのワークスペース（nonead-dsh-desktop）
 ```
 
+コミットフック（リモート許可リストガード）は一度だけ接続が必要です：`git config core.hooksPath .githooks`。
+
 上流のソースが実際に必要な場合は次を実行します：
 
 ```sh

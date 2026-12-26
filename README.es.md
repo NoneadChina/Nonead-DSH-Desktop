@@ -227,6 +227,8 @@ corepack yarn dev:beta     # espacio de trabajo Beta
 # corepack yarn dev:stable # espacio de trabajo del canal estable (nonead-dsh-desktop)
 ```
 
+Los hooks de commit (guarda de la lista de remotos) necesitan un cableado único: `git config core.hooksPath .githooks`.
+
 Cuando realmente necesites el código upstream:
 
 ```sh

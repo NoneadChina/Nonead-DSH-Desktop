@@ -227,6 +227,8 @@ corepack yarn dev:beta     # Beta 工作区
 # corepack yarn dev:stable # 稳定通道工作区（nonead-dsh-desktop）
 ```
 
+提交钩子（远程白名单守卫）需要一次性接线：`git config core.hooksPath .githooks`。
+
 需要上游源码时再执行：
 
 ```sh

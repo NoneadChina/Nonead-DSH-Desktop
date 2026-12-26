@@ -227,6 +227,8 @@ corepack yarn dev:beta     # workspace Beta
 # corepack yarn dev:stable # workspace do canal estável (nonead-dsh-desktop)
 ```
 
+Os hooks de commit (guarda da lista de remotos) precisam de uma conexão única: `git config core.hooksPath .githooks`.
+
 Quando você realmente precisar do código-fonte upstream:
 
 ```sh

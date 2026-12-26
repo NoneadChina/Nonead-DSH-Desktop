@@ -227,6 +227,8 @@ corepack yarn dev:beta     # Beta workspace
 # corepack yarn dev:stable # stable-channel workspace (nonead-dsh-desktop)
 ```
 
+The commit hooks (remote allowlist guard) need a one-time wiring: `git config core.hooksPath .githooks`.
+
 When you actually need upstream source:
 
 ```sh
