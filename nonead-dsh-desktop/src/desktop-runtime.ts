@@ -307,14 +307,27 @@ export class NextDesktopRuntime {
     // private stdin pipe instead (see DesktopHostProcess), because a same-user process can
     // read a child's environment and then impersonate the renderer.
     const environment = withEnvFiles(process.env, options.envFiles ?? [], message => this.diagnostics.append(message, 'warn'))
-    const host = new DesktopHostProcess(options.executable, options.root, new NextProfiles(actualHome).directory(profile), undefined,
-      { ...environment, DSH_HOME: actualHome,
+    const host = new DesktopHostProcess({
+      node: options.executable,
+      runtimeDir: options.root,
+      projectDir: new NextProfiles(actualHome).directory(profile),
+      environment: { ...environment, DSH_HOME: actualHome,
         DSH_NONEAD_PREFERENCES: JSON.stringify(effective), DSH_NONEAD_TRUSTED_HOSTS: JSON.stringify(addresses),
         [SYSTEM_PROXY_ENV]: JSON.stringify(options.systemProxy?.() ?? {}),
         ...(this.safeMode ? { DSH_TELEMETRY_DISABLED: '1' } : {}) },
-      onFailure, options.primaryRuntime, undefined, join(options.root, 'lib', 'host.js'), options.onRestart, options.onNotification,
-      (chunk, stream, pid) => this.diagnostics.hostChunk(chunk, stream, pid), options.onTerminal, undefined, options.onPlatformLogin,
-      input => { if (input.event === 'exit') this.diagnostics.hostClosed(input.pid); this.diagnostics.record(input) }, token)
+      primaryRuntime: options.primaryRuntime,
+      hostEntry: join(options.root, 'lib', 'host.js'),
+      credential: token,
+      callbacks: {
+        onFailure,
+        onRestart: options.onRestart,
+        onNotification: options.onNotification,
+        onLog: (chunk, stream, pid) => this.diagnostics.hostChunk(chunk, stream, pid),
+        onTerminal: options.onTerminal,
+        onPlatformLogin: options.onPlatformLogin,
+        onDiagnostic: input => { if (input.event === 'exit') this.diagnostics.hostClosed(input.pid); this.diagnostics.record(input) },
+      },
+    })
     this.hostProcess = host
     return {
       start: async (): Promise<void> => {

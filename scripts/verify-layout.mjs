@@ -198,5 +198,13 @@ if (nextDesktop.name !== 'nonead-dsh-desktop' || nextDesktop.private !== true) f
 for (const [name, version] of Object.entries(nextDesktop.dependencies)) {
   if ((name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-')) && version !== nextReference.version) fail(`Next ${name} must match the pinned upstream family`)
 }
+// Next's shipped src, tests and scripts import the Beta workspace's sources through relative
+// paths, so the workspace edge must be declared and pinned at the sibling's version, exactly
+// like the dsh-community-market dependency. The version-sync guard above moves both manifests
+// together; a stale pin makes `yarn install` fail loudly because the workspace is the only
+// resolution source until Beta is published to npm.
+if (nextDesktop.dependencies['dsh-plugin-desktop-beta'] !== betaPlugin.version) {
+  fail(`Next must declare the dsh-plugin-desktop-beta workspace edge pinned at ${betaPlugin.version}, found ${nextDesktop.dependencies['dsh-plugin-desktop-beta'] ?? 'nothing'}`)
+}
 
 process.stdout.write(`verify-layout: Desktop workspaces including Next and upstream ${activeUpstream.commit.slice(0, 10)} are consistent\n`)

@@ -217,6 +217,59 @@ export class DesktopHostFatalError extends Error {
   get diagnostic(): string | undefined { return this.#diagnostic }
 }
 
+/** Callbacks the Desktop shell receives from a running Host child process. */
+export interface DesktopHostProcessCallbacks {
+  /** Receives the first unexpected child failure, including after readiness. */
+  readonly onFailure?: (error: Error) => void
+  /** The Host announced a restart request (`desktop-action` `restart`). */
+  readonly onRestart?: () => void
+  /** A Host notification reached the shell for display. */
+  readonly onNotification?: (notification: DesktopNotification) => void
+  /** Raw stdout/stderr chunk with its stream name and the child pid. */
+  readonly onLog?: (chunk: string, stream?: string, pid?: number) => void
+  /** The Host announced a terminal request (`desktop-action` `terminal`). */
+  readonly onTerminal?: () => void
+  /** Private credential updates for embedded Platform views; `null` clears the session. */
+  readonly onPlatformSession?: (session: PlatformSession | null) => void
+  /** Opens a sign-in attempt's authorization page, or settles an ended attempt. */
+  readonly onPlatformLogin?: (request: DesktopPlatformLoginRequest) => void
+  /** Every Host log record, for the diagnostics stream. */
+  readonly onDiagnostic?: (input: LogInput) => void
+}
+
+/**
+ * Options-object form of {@link DesktopHostProcess}'s constructor. New callers should prefer it:
+ * every field is named, and skipped ones need no positional `undefined` placeholders. The
+ * positional constructor form is kept for existing callers; its parameters mirror these fields
+ * one to one.
+ */
+export interface DesktopHostProcessOptions {
+  /** Absolute Electron executable in Node mode. */
+  readonly node: string
+  /** Immutable packages carried by the current application. */
+  readonly runtimeDir: string
+  /** Desktop plugin profile and child working directory. */
+  readonly projectDir: string
+  /** Optional loopback inspector port for workspace development. */
+  readonly inspectPort?: number
+  /** Environment inherited by the Host and its plugin subprocesses; defaults to `process.env`. */
+  readonly environment?: NodeJS.ProcessEnv
+  /** Optional bundled dependency payload; when supplied, missing sibling `office-skills` resources fail Host startup. */
+  readonly primaryRuntime?: string
+  /** Bundled pnpm entry and Node launcher directory, scoped to package operations. */
+  readonly packageManager?: { readonly pnpm: string; readonly nodeBin: string }
+  /** Alternate Host entry; defaults to the `dsh-desktop-host` package inside `runtimeDir`. */
+  readonly hostEntry?: string
+  /** Lifecycle callbacks, matched by name instead of position. */
+  readonly callbacks?: DesktopHostProcessCallbacks
+  /**
+   * Renderer credential handed to the child as one line on its private stdin pipe.
+   * It deliberately does not travel in `environment`: a same-user process can read a
+   * child's environment and then impersonate the renderer.
+   */
+  readonly credential?: string
+}
+
 /** One Web backend running under the Electron executable in Node mode. */
 export class DesktopHostProcess {
   readonly #authentication = new DesktopParentAuthentication()
@@ -244,43 +297,95 @@ export class DesktopHostProcess {
   private readonly loggingRequests = new Map<number, { resolve: () => void; reject: (error: Error) => void }>()
   private readonly injectionRequests = new Map<number, { resolve: (injections: readonly unknown[]) => void; reject: (error: Error) => void }>()
 
+  /** Normalized constructor inputs; every field is documented on {@link DesktopHostProcessOptions}. */
+  private readonly node: string
+  private readonly runtimeDir: string
+  private readonly projectDir: string
+  private readonly inspectPort: number | undefined
+  private readonly environment: NodeJS.ProcessEnv
+  private readonly onFailure: ((error: Error) => void) | undefined
+  private readonly primaryRuntime: string | undefined
+  private readonly packageManager: { readonly pnpm: string; readonly nodeBin: string } | undefined
+  private readonly hostEntry: string | undefined
+  private readonly onRestart: (() => void) | undefined
+  private readonly onNotification: ((notification: DesktopNotification) => void) | undefined
+  private readonly onLog: ((chunk: string, stream?: string, pid?: number) => void) | undefined
+  private readonly onTerminal: (() => void) | undefined
+  private readonly onPlatformSession: ((session: PlatformSession | null) => void) | undefined
+  private readonly onPlatformLogin: ((request: DesktopPlatformLoginRequest) => void) | undefined
+  private readonly onDiagnostic: ((input: LogInput) => void) | undefined
+  private readonly rendererCredential: string | undefined
+
+  /** Options-object form; see {@link DesktopHostProcessOptions} for the field documentation. */
+  constructor(options: DesktopHostProcessOptions)
   /**
-   * @param node - Absolute Electron executable in Node mode.
-   * @param runtimeDir - Immutable packages carried by the current application.
-   * @param projectDir - Desktop plugin profile and child working directory.
-   * @param inspectPort - Optional loopback inspector port for workspace development.
-   * @param environment - Environment inherited by the Host and its plugin subprocesses.
-   * @param onFailure - Receives the first unexpected child failure, including after readiness.
-   * @param primaryRuntime - Optional bundled dependency payload; when supplied, missing sibling
-   *   `office-skills` resources fail Host startup.
-   * @param packageManager - Bundled pnpm entry and Node launcher directory, scoped to package operations.
-   * @param onPlatformSession - Private credential updates for embedded Platform views.
-   * @param onPlatformLogin - Opens a sign-in attempt's authorization page, or settles an ended attempt.
+   * Positional form kept for existing callers. Its parameters mirror
+   * {@link DesktopHostProcessOptions} one to one, in the order `node`, `runtimeDir`,
+   * `projectDir`, `inspectPort`, `environment`, `onFailure`, `primaryRuntime`,
+   * `packageManager`, `hostEntry`, `onRestart`, `onNotification`, `onLog`, `onTerminal`,
+   * `onPlatformSession`, `onPlatformLogin`, `onDiagnostic`, `credential`.
    */
   constructor(
-    private readonly node: string,
-    private readonly runtimeDir: string,
-    private readonly projectDir: string,
-    private readonly inspectPort?: number,
-    private readonly environment: NodeJS.ProcessEnv = process.env,
-    private readonly onFailure?: (error: Error) => void,
-    private readonly primaryRuntime?: string,
-    private readonly packageManager?: { readonly pnpm: string; readonly nodeBin: string },
-    private readonly hostEntry?: string,
-    private readonly onRestart?: () => void,
-    private readonly onNotification?: (notification: DesktopNotification) => void,
-    private readonly onLog?: (chunk: string, stream?: string, pid?: number) => void,
-    private readonly onTerminal?: () => void,
-    private readonly onPlatformSession?: (session: PlatformSession | null) => void,
-    private readonly onPlatformLogin?: (request: DesktopPlatformLoginRequest) => void,
-    private readonly onDiagnostic?: (input: LogInput) => void,
-    /**
-     * Renderer credential handed to the child as one line on its private stdin pipe.
-     * It deliberately does not travel in `environment`: a same-user process can read a
-     * child's environment and then impersonate the renderer.
-     */
-    private readonly rendererCredential?: string,
-  ) {}
+    node: string,
+    runtimeDir: string,
+    projectDir: string,
+    inspectPort?: number,
+    environment?: NodeJS.ProcessEnv,
+    onFailure?: (error: Error) => void,
+    primaryRuntime?: string,
+    packageManager?: { readonly pnpm: string; readonly nodeBin: string },
+    hostEntry?: string,
+    onRestart?: () => void,
+    onNotification?: (notification: DesktopNotification) => void,
+    onLog?: (chunk: string, stream?: string, pid?: number) => void,
+    onTerminal?: () => void,
+    onPlatformSession?: (session: PlatformSession | null) => void,
+    onPlatformLogin?: (request: DesktopPlatformLoginRequest) => void,
+    onDiagnostic?: (input: LogInput) => void,
+    rendererCredential?: string,
+  )
+  constructor(
+    first: DesktopHostProcessOptions | string,
+    runtimeDir?: string,
+    projectDir?: string,
+    inspectPort?: number,
+    environment?: NodeJS.ProcessEnv,
+    onFailure?: (error: Error) => void,
+    primaryRuntime?: string,
+    packageManager?: { readonly pnpm: string; readonly nodeBin: string },
+    hostEntry?: string,
+    onRestart?: () => void,
+    onNotification?: (notification: DesktopNotification) => void,
+    onLog?: (chunk: string, stream?: string, pid?: number) => void,
+    onTerminal?: () => void,
+    onPlatformSession?: (session: PlatformSession | null) => void,
+    onPlatformLogin?: (request: DesktopPlatformLoginRequest) => void,
+    onDiagnostic?: (input: LogInput) => void,
+    credential?: string,
+  ) {
+    const options: DesktopHostProcessOptions = typeof first === 'string'
+      ? { node: first, runtimeDir: runtimeDir ?? '', projectDir: projectDir ?? '', inspectPort, environment,
+          primaryRuntime, packageManager, hostEntry, credential,
+          callbacks: { onFailure, onRestart, onNotification, onLog, onTerminal, onPlatformSession, onPlatformLogin, onDiagnostic } }
+      : first
+    this.node = options.node
+    this.runtimeDir = options.runtimeDir
+    this.projectDir = options.projectDir
+    this.inspectPort = options.inspectPort
+    this.environment = options.environment ?? process.env
+    this.onFailure = options.callbacks?.onFailure
+    this.primaryRuntime = options.primaryRuntime
+    this.packageManager = options.packageManager
+    this.hostEntry = options.hostEntry
+    this.onRestart = options.callbacks?.onRestart
+    this.onNotification = options.callbacks?.onNotification
+    this.onLog = options.callbacks?.onLog
+    this.onTerminal = options.callbacks?.onTerminal
+    this.onPlatformSession = options.callbacks?.onPlatformSession
+    this.onPlatformLogin = options.callbacks?.onPlatformLogin
+    this.onDiagnostic = options.callbacks?.onDiagnostic
+    this.rendererCredential = options.credential
+  }
 
   /**
    * Start this child once and await its Web application URL.

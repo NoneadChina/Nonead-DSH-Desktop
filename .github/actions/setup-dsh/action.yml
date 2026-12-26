@@ -1,0 +1,45 @@
+# Shared CI setup extracted from the setup blocks duplicated across ci.yml jobs
+# (audit M-10): Node via actions/setup-node, Corepack enable, the Yarn cache
+# (actions/cache with restore-keys so lockfile edits still warm-start), and
+# `yarn install --immutable`. Commands are verbatim copies of the previous
+# per-job steps. Jobs whose setup differs (the `changes` classifier, which only
+# needs Node, and `upstream-command-windows`, which needs no cache or install)
+# keep their own steps.
+name: setup-dsh
+description: Set up Node, Corepack, the Yarn cache, and run yarn install --immutable for DSH CI jobs.
+
+inputs:
+  node-version:
+    description: Node.js version handed to actions/setup-node.
+    required: true
+    default: '24.22.3'
+  cache-key-suffix:
+    description: >-
+      Suffix appended to the Yarn cache key so one job can shard its cache
+      apart from the others; the restore-keys prefix stays shared. Empty by
+      default, which reproduces the previous single key exactly. No job
+      currently needs a suffix.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Enable Corepack
+      shell: bash
+      run: corepack enable
+    - name: Resolve Yarn cache folder
+      id: yarn-cache
+      shell: bash
+      run: echo "dir=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v6
+      with:
+        path: ${{ steps.yarn-cache.outputs.dir }}
+        key: yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}${{ inputs.cache-key-suffix }}
+        restore-keys: yarn-${{ runner.os }}-${{ runner.arch }}-
+    - name: Yarn install
+      shell: bash
+      run: yarn install --immutable
