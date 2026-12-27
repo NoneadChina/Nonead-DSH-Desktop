@@ -93,7 +93,7 @@
         <li><strong>八 · プロファイル</strong>——複数設定の切り替えと、失敗時の戻し方。</li>
         <li><strong>九 · プラグイン</strong>——出荷時に何が入っているか、3 つのインストール経路、アンインストールの仕方。</li>
         <li><strong>十 · セーフモードと復旧モード</strong>——プラグインで壊れた、起動しないときの救い方。</li>
-        <li><strong>十一 · 更新</strong>——5 つの段階と 4 つの再利用できる操作。</li>
+        <li><strong>十一 · 更新</strong>——5 つの段階と 4 つの再利用できる操作、メジャー更新時のセッションと記憶の移行。</li>
         <li><strong>十二 · トラブル時</strong>——よくある症状の対照表と診断エクスポート。</li>
         <li><strong>十三 · データとヘルプ</strong>——ファイルの場所と追加ドキュメントの入口。</li>
       </ul>
@@ -474,6 +474,7 @@
 
     <section class="flow-block">
       <h2>十一、更新</h2>
+      <h3>11.1 更新の確認とインストール</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
@@ -529,6 +530,19 @@
 
       <div class="callout">
         更新はプロファイル、プラグイン、セッションデータには触れない。それらはデータディレクトリにあり、インストーラーはプログラム本体だけを置き換える。
+      </div>
+      <h3>11.2 メジャーバージョン更新：セッションと記憶の移行</h3>
+      <p>メジャーバージョンの更新（例：v3.x.x → v4.x.x）ではアーキテクチャの調整と互換性のない変更が伴うことが多く、新しいインストーラーはプログラム本体を置き換えますが、設定ディレクトリの構造は変わることがあります。始める前に DSH 設定ディレクトリ一式をバックアップするか、別の <code>DSH_HOME</code> で新版をインストールして試してください。</p>
+      <p><strong>ワークスペースのセッションと記憶を残す手順：</strong></p>
+      <ol class="step-list">
+        <li><strong>旧版を閉じる</strong>：現在の Nonead-DSH-Desktop と Agents Anywhere（インストール済みの場合）を終了します。どちらも起動時に設定コンテンツを占有します。</li>
+        <li><strong>設定フォルダーをリネーム</strong>：例として <code>C:\Users\Nonead\.dsh</code> を <code>C:\Users\Nonead\.dsh.old</code> に変更します。</li>
+        <li><strong>新版をインストールし、キーを入れて閉じる</strong>：新版のインストーラーを実行します。ウィザード完了後に DeepSeek API Key または他のモデル Key を入力し、新版の Nonead-DSH-Desktop を閉じます。</li>
+        <li><strong>データをコピーし戻す</strong>：旧設定ディレクトリ <code>C:\Users\Nonead\.dsh.old</code> の <code>attachments</code>・<code>memory</code>・<code>sessions</code>・<code>storages</code> の四つを新設定ディレクトリ <code>C:\Users\Nonead\.dsh</code> へ上書きコピーします。コピーが終わればワークスペースのセッションと記憶の移行完了です。</li>
+        <li><strong>新版を開いて確認</strong>：Nonead-DSH-Desktop を開き直せば通常どおり使え、以前の記憶とセッションはすべて新版へ移行されています。</li>
+      </ol>
+      <div class="callout">
+        この四つに保持する価値のある内容が全部入っています：attachments は添付の成果物、memory は記憶、sessions はセッション履歴、storages は保存データ。旧ディレクトリの残り（プラグインや設定など）は後で同じようにコピーし戻せますし、.dsh.old にロールバック用のバックアップとして残すこともできます。
       </div>
     </section>
 

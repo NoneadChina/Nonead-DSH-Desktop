@@ -94,7 +94,7 @@
         <li><strong>八 · Profile</strong>——多套配置怎么切换、失败怎么回退。</li>
         <li><strong>九 · 插件</strong>——出厂自带什么、三条安装途径、怎么卸载。</li>
         <li><strong>十 · 安全模式与恢复模式</strong>——装坏插件、起不来时怎么救。</li>
-        <li><strong>十一 · 更新</strong>——五个阶段与四个可复用操作。</li>
+        <li><strong>十一 · 更新</strong>——五个阶段与四个可复用操作，以及主版本升级时如何迁移会话与记忆。</li>
         <li><strong>十二 · 遇到问题</strong>——常见现象对照表与诊断导出。</li>
         <li><strong>十三 · 数据与帮助</strong>——文件位置与更多文档入口。</li>
       </ul>
@@ -475,6 +475,7 @@
 
     <section class="flow-block">
       <h2>十一、更新</h2>
+      <h3>11.1 检查与更新流程</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
@@ -530,6 +531,19 @@
 
       <div class="callout">
         更新不会动你的 Profile、插件与会话数据，它们都在数据目录里，安装包只替换程序本身。
+      </div>
+      <h3>11.2 主版本升级：迁移会话与记忆</h3>
+      <p>大版本升级（如 v3.x.x → v4.x.x）往往伴随架构调整与不兼容变更：安装包仍然只替换程序本身，但配置目录的结构可能变化。动手前建议先备份整个 DSH 配置目录，或用独立的 <code>DSH_HOME</code> 装一份新版体验，确认没问题后再迁移。</p>
+      <p><strong>保留工作区会话与记忆的做法：</strong></p>
+      <ol class="step-list">
+        <li><strong>关闭旧版</strong>：退出当前版本的 Nonead-DSH-Desktop 与 Agents Anywhere（如果安装了）——两者启动时都会占用配置内容。</li>
+        <li><strong>改名配置文件夹</strong>：例如把 <code>C:\Users\Nonead\.dsh</code> 改名为 <code>C:\Users\Nonead\.dsh.old</code>。</li>
+        <li><strong>装新版、填 Key、再关闭</strong>：运行新版 Nonead-DSH-Desktop 的安装包，向导完成后填入 DeepSeek API Key 或其他模型 Key，然后退出新版 Nonead-DSH-Desktop。</li>
+        <li><strong>把数据复制回去</strong>：进入老配置目录 <code>C:\Users\Nonead\.dsh.old</code>，把其中的 <code>attachments</code>、<code>memory</code>、<code>sessions</code>、<code>storages</code> 四个目录复制到新配置目录 <code>C:\Users\Nonead\.dsh</code>，覆盖复制；复制完成后工作区会话与记忆即迁移成功。</li>
+        <li><strong>打开新版确认</strong>：重新打开 Nonead-DSH-Desktop 即可正常使用，之前的记忆和会话都已迁移到新版本中。</li>
+      </ol>
+      <div class="callout">
+        这四个目录装着值得保留的全部内容：attachments 是附件产物，memory 是记忆，sessions 是会话历史，storages 是存储数据；老目录里的其余内容（如插件与设置）可以之后再按同样方式搬回，也可以留在 .dsh.old 里当回退备份。
       </div>
     </section>
 

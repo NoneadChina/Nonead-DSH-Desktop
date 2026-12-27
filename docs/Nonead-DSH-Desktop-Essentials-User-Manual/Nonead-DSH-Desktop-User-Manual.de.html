@@ -94,7 +94,7 @@
         <li><strong>8 · Profile</strong> – wie mehrere Konfigurationen gewechselt werden und was bei Fehlern zurückfällt.</li>
         <li><strong>9 · Plugins</strong> – was ab Werk enthalten ist, drei Installationswege und wie man sie wieder entfernt.</li>
         <li><strong>10 · Sicherheits- und Wiederherstellungsmodus</strong> – was hilft, wenn ein Plugin den Start verhindert.</li>
-        <li><strong>11 · Updates</strong> – fünf Phasen und vier wiederverwendbare Aktionen.</li>
+        <li><strong>11 · Updates</strong> – fünf Phasen und vier wiederverwendbare Aktionen, plus die Migration von Sitzungen und Memory bei einem Major-Upgrade.</li>
         <li><strong>12 · Bei Problemen</strong> – Tabelle häufiger Symptome und Diagnose-Export.</li>
         <li><strong>13 · Daten und Hilfe</strong> – Dateiorte und weitere Dokumentationszugänge.</li>
       </ul>
@@ -476,6 +476,7 @@
 
     <section class="flow-block">
       <h2>11. Updates</h2>
+      <h3>11.1 Updates prüfen und installieren</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
@@ -531,6 +532,19 @@
 
       <div class="callout">
         Ein Update rührt Ihre Profile, Plugins und Sitzungsdaten nicht an – sie liegen im Datenverzeichnis, das Installationsprogramm ersetzt nur das Programm selbst.
+      </div>
+      <h3>11.2 Major-Upgrades: Sitzungen und Memory migrieren</h3>
+      <p>Ein Major-Upgrade (z. B. v3.x.x → v4.x.x) bringt meist Architekturänderungen und inkompatible Anpassungen: die Installation ersetzt weiterhin nur das Programm selbst, aber die Struktur des Konfigurationsverzeichnisses kann sich ändern. Sichere vorher das gesamte DSH-Konfigurationsverzeichnis, oder installiere die neue Version mit einem eigenen <code>DSH_HOME</code> und probiere sie aus.</p>
+      <p><strong>So bleiben Sitzungen und Memory erhalten:</strong></p>
+      <ol class="step-list">
+        <li><strong>Alte Version beenden</strong>: schließe das laufende Nonead-DSH-Desktop und Agents Anywhere (falls installiert) — beide belegen beim Start die Konfigurationsinhalte.</li>
+        <li><strong>Konfigurationsverzeichnis umbenennen</strong>: z. B. <code>C:\Users\Nonead\.dsh</code> → <code>C:\Users\Nonead\.dsh.old</code>.</li>
+        <li><strong>Neue Version installieren, Key eintragen, dann beenden</strong>: führe den neuen Installer aus; nach dem Assistenten trage den DeepSeek API Key oder einen anderen Modell-Key ein und schließe das neue Nonead-DSH-Desktop.</li>
+        <li><strong>Daten zurückkopieren</strong>: wechsle in das alte Verzeichnis <code>C:\Users\Nonead\.dsh.old</code> und kopiere dessen vier Ordner <code>attachments</code>, <code>memory</code>, <code>sessions</code> und <code>storages</code> in das neue Verzeichnis <code>C:\Users\Nonead\.dsh</code> (überschreiben); nach dem Kopieren sind Sitzungen und Memory des Arbeitsbereichs migriert.</li>
+        <li><strong>Neue Version öffnen</strong>: starte Nonead-DSH-Desktop neu und nutze es wie gewohnt — alle früheren Memorys und Sitzungen sind in die neue Version migriert.</li>
+      </ol>
+      <div class="callout">
+        Diese vier Ordner enthalten alles, was denkwert ist: attachments (Datei-Ergebnisse), memory (Erinnerungen), sessions (Verlauf der Unterhaltungen) und storages (gespeicherte Daten). Der Rest des alten Verzeichnisses (Plugins, Einstellungen usw.) lässt sich später genauso zurückkopieren oder bleibt in .dsh.old als Rollback-Sicherung.
       </div>
     </section>
 

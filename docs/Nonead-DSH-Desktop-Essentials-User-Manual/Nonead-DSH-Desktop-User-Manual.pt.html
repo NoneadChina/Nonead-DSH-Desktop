@@ -94,7 +94,7 @@
         <li><strong>Oito · Profile</strong> — como alternar entre conjuntos de configuração e como voltar atrás quando a inicialização falha.</li>
         <li><strong>Nove · Plugins</strong> — o que vem de fábrica, os três caminhos de instalação e como desinstalar.</li>
         <li><strong>Dez · Modo de segurança e modo de recuperação</strong> — como salvar o dia quando um plugin quebra o aplicativo.</li>
-        <li><strong>Onze · Atualização</strong> — cinco fases e quatro operações reutilizáveis.</li>
+        <li><strong>Onze · Atualização</strong> — cinco fases e quatro operações reutilizáveis, além de migrar sessões e memória numa atualização de versão maior.</li>
         <li><strong>Doze · Quando algo dá errado</strong> — tabela de sintomas comuns e exportação de diagnóstico.</li>
         <li><strong>Treze · Dados e ajuda</strong> — onde ficam os arquivos e onde encontrar mais documentos.</li>
       </ul>
@@ -475,6 +475,7 @@
 
     <section class="flow-block">
       <h2>Onze, atualização</h2>
+      <h3>11.1 Verificar e instalar atualizações</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
@@ -530,6 +531,19 @@
 
       <div class="callout">
         Atualizar não mexe nos seus Profiles, plugins e dados de sessão: tudo isso fica no diretório de dados, e o instalador só substitui o programa.
+      </div>
+      <h3>11.2 Versões maiores: migrar sessões e memória</h3>
+      <p>Uma atualização de versão maior (por exemplo v3.x.x → v4.x.x) costuma trazer ajustes de arquitetura e mudanças incompatíveis: o instalador continua substituindo apenas o programa, mas a estrutura do diretório de configuração pode mudar. Antes de começar, faça backup de todo o diretório de configuração do DSH, ou instale a nova versão com um <code>DSH_HOME</code> independente para experimentar.</p>
+      <p><strong>Como conservar as sessões e a memória do espaço de trabalho:</strong></p>
+      <ol class="step-list">
+        <li><strong>Feche a versão antiga</strong>: saia do Nonead-DSH-Desktop atual e do Agents Anywhere (se instalado) — ambos ocupam o conteúdo da configuração ao iniciar.</li>
+        <li><strong>Renomeie a pasta de configuração</strong>: por exemplo <code>C:\Users\Nonead\.dsh</code> → <code>C:\Users\Nonead\.dsh.old</code>.</li>
+        <li><strong>Instale a nova versão, preencha a chave e feche</strong>: rode o instalador novo; quando o assistente terminar, preencha a DeepSeek API Key ou outra chave de modelo e feche o Nonead-DSH-Desktop novo.</li>
+        <li><strong>Copie os dados de volta</strong>: entre no diretório antigo <code>C:\Users\Nonead\.dsh.old</code> e copie seus quatro diretórios <code>attachments</code>, <code>memory</code>, <code>sessions</code> e <code>storages</code> para o diretório novo <code>C:\Users\Nonead\.dsh</code>, sobrescrevendo; com a cópia concluída, as sessões e a memória do espaço de trabalho ficam migradas.</li>
+        <li><strong>Abra a nova versão para conferir</strong>: reabra o Nonead-DSH-Desktop e use-o normalmente — a memória e as sessões anteriores já foram migradas para a nova versão.</li>
+      </ol>
+      <div class="callout">
+        Esses quatro diretórios guardam tudo o que vale a pena conservar: attachments (arquivos produzidos), memory (memória), sessions (histórico de conversas) e storages (dados armazenados). O resto do diretório antigo (plugins, configurações etc.) pode ser copiado de volta depois do mesmo jeito, ou ficar no .dsh.old como backup de rollback.
       </div>
     </section>
 

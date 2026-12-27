@@ -93,7 +93,7 @@
         <li><strong>8 · Profile</strong> — 여러 설정을 전환하는 방법과 실패 시 되돌리기.</li>
         <li><strong>9 · 플러그인</strong> — 출하 시 포함된 것, 세 가지 설치 경로, 제거 방법.</li>
         <li><strong>10 · 안전 모드와 복구 모드</strong> — 플러그인 때문에 시작이 안 될 때 살리는 방법.</li>
-        <li><strong>11 · 업데이트</strong> — 다섯 단계와 재사용 가능한 네 가지 조작.</li>
+        <li><strong>11 · 업데이트</strong> — 다섯 단계와 재사용 가능한 네 가지 조작, 그리고 메이저 업그레이드 시 세션과 기억을 옮기는 방법.</li>
         <li><strong>12 · 문제가 생겼을 때</strong> — 증상 대조표와 진단 내보내기.</li>
         <li><strong>13 · 데이터와 도움말</strong> — 파일 위치와 더 많은 문서로 가는 길.</li>
       </ul>
@@ -474,6 +474,7 @@
 
     <section class="flow-block">
       <h2>11. 업데이트</h2>
+      <h3>11.1 업데이트 확인과 설치</h3>
 
       <figure class="figure-block">
         <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
@@ -529,6 +530,19 @@
 
       <div class="callout">
         업데이트는 여러분의 Profile, 플러그인, 세션 데이터를 건드리지 않습니다. 그것들은 데이터 디렉터리에 있고, 설치 패키지는 프로그램 본체만 교체합니다.
+      </div>
+      <h3>11.2 메이저 버전 업그레이드: 세션과 기억 마이그레이션</h3>
+      <p>메이저 버전 업그레이드(예: v3.x.x → v4.x.x)는 아키텍처 조정과 비호환 변경을 수반하는 경우가 많습니다. 새 설치 프로그램은 프로그램 파일만 교체하지만 설정 폴더 구조는 바뀔 수 있습니다. 시작 전에 DSH 설정 폴더 전체를 백업하거나, 별도 <code>DSH_HOME</code>로 새 버전을 설치해 먼저 사용해 보세요.</p>
+      <p><strong>워크스페이스 세션과 기억을 보관하는 방법:</strong></p>
+      <ol class="step-list">
+        <li><strong>구버전 종료</strong>: 현재 Nonead-DSH-Desktop과 Agents Anywhere(설치한 경우)를 모두 종료합니다. 두 앱 모두 시작 시 설정 콘텐츠를 점유합니다.</li>
+        <li><strong>설정 폴더 이름 변경</strong>: 예: <code>C:\Users\Nonead\.dsh</code>를 <code>C:\Users\Nonead\.dsh.old</code>로 바꿉니다.</li>
+        <li><strong>신버전 설치 후 키 입력하고 종료</strong>: 새 설치 프로그램의 마법사가 끝난 뒤 DeepSeek API Key 또는 다른 모델 Key를 입력하고 새 Nonead-DSH-Desktop을 종료합니다.</li>
+        <li><strong>데이터를 다시 복사</strong>: 구 설정 폴더 <code>C:\Users\Nonead\.dsh.old</code>의 <code>attachments</code>, <code>memory</code>, <code>sessions</code>, <code>storages</code> 네 개 폴더를 새 설정 폴더 <code>C:\Users\Nonead\.dsh</code>로 덮어써서 복사합니다. 복사가 끝나면 워크스페이스 세션과 기억이 마이그레이션됩니다.</li>
+        <li><strong>신버전으로 확인</strong>: Nonead-DSH-Desktop을 다시 열어 정상적으로 사용하고, 이전 기억과 세션이 모두 신버전으로 옮겨져 있음을 확인합니다.</li>
+      </ol>
+      <div class="callout">
+        이 네 개 폴더에 보관할 가치가 있는 내용이 전부 들어 있습니다: attachments는 첨부 산출물, memory는 기억, sessions은 세션 기록, storages는 저장 데이터입니다. 구 폴더의 나머지(플러그인, 설정 등)는 나중에 같은 방식으로 되돌려 복사하거나, .dsh.old에 롤백용 백업으로 남겨 둘 수 있습니다.
       </div>
     </section>
 
