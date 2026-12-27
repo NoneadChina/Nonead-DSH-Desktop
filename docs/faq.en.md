@@ -16,7 +16,7 @@ The release scripts for official installers cover Windows x64, Windows ARM64, an
 
 ## Do I need to install Node.js, pnpm, or DSH first?
 
-No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.4.0-alpha.1`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
+No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.4.0-rc.1`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
 
 ## Does the first launch download a runtime?
 
@@ -24,7 +24,7 @@ No. The runtime and pinned dependencies ship inside the installer, which is why 
 
 ## Does Nonead DSH Desktop modify official Harness?
 
-No. The repository imports the unmodified official Harness at a pinned upstream commit (the stable and Beta channel pins are both `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`, corresponding to DSH `0.4.0-alpha.1`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
+No. The repository imports the unmodified official Harness at a pinned upstream commit (the stable and Beta channel pins are both `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`, corresponding to DSH `0.4.0-rc.1`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
 
 ## Is my data stored locally?
 

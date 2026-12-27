@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { applyCompatPatch, includeAlpha } from './patch-plugin-compat.mjs'
+import { applyCompatPatch, includeRuntimes } from './patch-plugin-compat.mjs'
 
 const HOST_IMPORT = "import { registerUpdates } from '@stardustlc/dsh-updates';\n"
 const CALL = 'registerUpdates(ctx, { name: "dsh-ffmpeg" });'
@@ -26,6 +26,16 @@ test('applyCompatPatch is idempotent on an already patched archive', () => {
   assert.equal(second.client, first.client)
 })
 
+test('applyCompatPatch leaves a client that resolves the root symbol itself untouched', () => {
+  const nativeClient = `const root = host[Symbol.for('cordis.root')] ?? ('root' in host ? host.root : null) ?? host;\nroot.use(x);\n`
+  const first = applyCompatPatch(target, host, nativeClient)
+  assert.equal(first.patched, true)
+  assert.match(first.host, /__registerUpdatesCompat\(ctx, \{ name: "dsh-ffmpeg" \}\);/)
+  assert.equal(first.client, nativeClient, 'native client passes through byte-identical')
+  const second = applyCompatPatch(target, first.host, first.client)
+  assert.equal(second.patched, false, 'host wrapper plus native client already carries the patch')
+})
+
 test('applyCompatPatch refuses to guess when the entry points are missing', () => {
   assert.throws(
     () => applyCompatPatch(target, `export function apply(ctx) {}\n`, client),
@@ -37,10 +47,11 @@ test('applyCompatPatch refuses to guess when the entry points are missing', () =
   )
 })
 
-test('includeAlpha appends the Alpha runtime once and keeps existing coverage', () => {
-  assert.equal(includeAlpha('>=0.1.0 <0.4.0-0'), '>=0.1.0 <0.4.0-0 || 0.4.0-alpha.1')
-  assert.equal(includeAlpha('0.4.0-alpha.1'), '0.4.0-alpha.1')
-  assert.equal(includeAlpha('>=0.1.0 || 0.4.0-alpha.1'), '>=0.1.0 || 0.4.0-alpha.1')
-  assert.throws(() => includeAlpha(''), /需要扩展的版本范围为空/u)
-  assert.throws(() => includeAlpha(42), /需要扩展的版本范围为空/u)
+test('includeRuntimes appends each missing runtime once and keeps existing coverage', () => {
+  assert.equal(includeRuntimes('>=0.1.0 <0.4.0-0'), '>=0.1.0 <0.4.0-0 || 0.4.0-alpha.1 || 0.4.0-rc.1')
+  assert.equal(includeRuntimes('0.4.0-alpha.1'), '0.4.0-alpha.1 || 0.4.0-rc.1')
+  assert.equal(includeRuntimes('>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1'), '>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1')
+  assert.equal(includeRuntimes('>=0.4.0-alpha.1 <=0.4.99'), '>=0.4.0-alpha.1 <=0.4.99 || 0.4.0-alpha.1 || 0.4.0-rc.1')
+  assert.throws(() => includeRuntimes(''), /需要扩展的版本范围为空/u)
+  assert.throws(() => includeRuntimes(42), /需要扩展的版本范围为空/u)
 })

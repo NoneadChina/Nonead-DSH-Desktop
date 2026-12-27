@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.1-4B32C3" alt="DSH runtime 0.4.0-rc.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>4.0.2</code> · DSH ランタイム <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  製品バージョン <code>4.0.2</code> · DSH ランタイム <code>0.4.0-rc.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -83,16 +83,16 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 | 製品バージョン | `4.0.2`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.4.0-alpha.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.4.0-alpha.1/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4`（`upstream.json` の `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` は `42235f12…` のパッチ抽出ベースラインを記録したまま） |
+| DSH ランタイム | `0.4.0-rc.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.4.0-rc.1/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（`upstream.json` の `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` も同じ `a27af8b2…` ベースラインを記録し、パッチの出所追跡に使う） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.22.3` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
 | プラグインマーケット | `dshmarket` `1.88.11`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
-| Agents Anywhere 接続 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（AA 3.0 コネクターを内蔵）。公式プラグインページで管理する通常のオプションプラグインで、新しいプロファイルでは既定で無効です。初回ウィザードの［リモート操作］ページまたは公式プラグインページから有効化でき、Agents Anywhere 3.0.0 以降が必要です。旧ブリッジを有効にしていたプロファイルは有効状態を保って自動移行します |
+| Agents Anywhere 接続 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（AA 3.0 コネクターを内蔵）。公式プラグインページで管理する通常のオプションプラグインで、新しいプロファイルでは既定で無効です。初回ウィザードの［リモート操作］ページまたは公式プラグインページから有効化でき、Agents Anywhere 3.0.1 以降が必要です。旧ブリッジを有効にしていたプロファイルは有効状態を保って自動移行します |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.4.0-alpha.1`、`beta` は上流 `0.4.0-alpha.1` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.4.0-alpha.1` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.4.0-rc.1`、`beta` は上流 `0.4.0-rc.1` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.4.0-rc.1` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -121,7 +121,7 @@ Windows ARM64 インストーラーはネイティブ arm64 のシェルと Pyth
 | ネイティブデスクトップシェル | 単一インスタンスロック、ネイティブなウィンドウとメニュー、システムトレイ、Dock アイコン。ウィンドウのマテリアルはプラットフォームの機能に応じて制限されます（macOS は `off`/`transparent` に対応し既定は `transparent`、Linux は両方を受け付けますが常に `off` に解決、Windows は `off` のみ） |
 | ローカル Host の管理 | シェルが自動的に Node モードで Host 子プロセスを spawn し、そのライフサイクルを管理します。まず正常終了を要求し、10 秒で終了しなければ `SIGTERM`、さらに 5 秒で終了しなければ `SIGKILL` を送ります。インストーラーの更新には正常終了が必要で、そうでなければインストールを拒否します |
 | 公式 Web UI | 既定では `127.0.0.1` にのみバインドし、ポートはシステムが割り当てます。シェルは Host generation ごとに 32 バイトのランダムな認証情報を生成し、`x-dsh-desktop-renderer` ヘッダーで配布します |
-| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準の 6 ステップのセットアップウィザード（ようこそ、プラグインマーケット、PC 自動操作、同梱プラグイン、リモート操作、リカバリーモード）を表示します。表示言語は 8 言語に対応し、インストーラーの言語に従います。`@agents-anywhere/dsh-agent-bridge` は通常のオプションプラグインで、新しいプロファイルでは既定で無効です。［リモート操作］ページのスイッチで有効化でき（Agents Anywhere 3.0.0 以降が必要）、その後は公式プラグインページで管理され、スイッチを切るとプラグインも無効になります。旧ブリッジを有効にしていたプロファイルは有効状態を保って移行します。同梱プラグインページは 28 個をその場でインストールし、実際の進捗を表示します。スキップすると何もインストールせずにリカバリーモードへ進みます。完了またはスキップ後に Host を起動し、続いて公式アカウントの案内が表示され、完了画面には切り替え可能な「協働の流れ／使い方のコツ」カルーセルが表示されます |
+| プロファイルと初回セットアップ | プロファイルのディレクトリは `$DSH_HOME/profiles/<name>` です。未初期化のプロファイルでは、初回起動時に Desktop 標準の 6 ステップのセットアップウィザード（ようこそ、プラグインマーケット、PC 自動操作、同梱プラグイン、リモート操作、リカバリーモード）を表示します。表示言語は 8 言語に対応し、インストーラーの言語に従います。`@agents-anywhere/dsh-agent-bridge` は通常のオプションプラグインで、新しいプロファイルでは既定で無効です。［リモート操作］ページのスイッチで有効化でき（Agents Anywhere 3.0.1 以降が必要）、その後は公式プラグインページで管理され、スイッチを切るとプラグインも無効になります。旧ブリッジを有効にしていたプロファイルは有効状態を保って移行します。同梱プラグインページは 28 個をその場でインストールし、実際の進捗を表示します。スキップすると何もインストールせずにリカバリーモードへ進みます。完了またはスキップ後に Host を起動し、続いて公式アカウントの案内が表示され、完了画面には切り替え可能な「協働の流れ／使い方のコツ」カルーセルが表示されます |
 | ブラウザーと LAN アクセス | 「ブラウザーで開く」はシステムのブラウザーを自動で起動するかどうかだけを制御し、公開範囲は変わりません。LAN アクセスは独立したスイッチで、有効にすると現在利用可能な LAN の URL を表示します |
 | 組み込みプラグインマーケット | DSH Community Market は「発見 / インストール可能 / インストール済み / ソース」の 4 つのビューを提供し、拡張可能なカタログソースと審査済みのアダプターに対応します |
 | ブランドスキン | `dsh-nonead-client-skin` はインストーラーに同梱され、Profile によってすべてのプロファイルに既定で読み込まれます。個別のインストールは不要です |
@@ -311,7 +311,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
-| `4.0.2` | 2026-12-26 | メンテナンスリリース：12-26 の同梱プラグイン更新ラウンドが反映（`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`、さらに `dsh-session-manager` `0.8.4`；`plugin/` 合計 28 アーカイブ）；レビュー是正で vendor クリーンアップ、スクリプトガード、skin `file:` ロックのクロスプラットフォームハッシュ修正、win-arm64 ゲートと stable CI への接続を完結；メインエントリのモジュール化とドリフトレビュー基線の追加；pre-commit フックによる追跡スクリプトの固定と `check:ci` ゲートチェーンの強化；`yarn.lock` の LF 正規化；両デスクトップワークスペースを `4.0.2` へ同期し、README、変更履歴、9 言語マニュアルを同時更新 |
+| `4.0.2` | 2026-12-27 | ランタイムを DSH `0.4.0-rc.1`（上流 `a27af8b2`、449 パッケージ）へ更新し、デスクトップ用 24 パッチをすべて再ベース。AA ブリッジを Agents Anywhere 3.0.1 で再ビルドし新カーネルに対応、`dsh-agent-bridge` 1.2.1 は Agents Anywhere 3.0.1 以上をサポート。12-26 と 12-27 の同梱プラグイン更新ラウンド後、`plugin/` は 28 アーカイブを同梱 — 12 個をバージョン更新（task-board `0.4.41`、code-review `1.0.26`、config-manager `0.19.1`、cost-meter `1.9.131`、prompt-rewind `0.7.0`、ursim `0.4.3`、session-manager `0.8.5`、mcp-connector `0.2.136`、hyperframes `0.15.2`、agency-agents `1.6.4`、archive-manager `1.12.1`、superpower `8.2.0`）、4 個を互換書き換え（excel-chat `0.47.2`、find-plugins `0.3.1`、prime-memory `0.37.0`、skill-harbor `0.9.101`）— すべて rc.1 互換スキャン合格。レビュー是正で vendor 保持ウィンドウのクリーンアップ、スクリプトガード、skin `file:` ロックのクロスプラットフォームハッシュ修正、win-arm64 ゲートと stable CI への接続を完結。メインエントリのモジュール化とドリフトレビュー基線の追加。pre-commit フックによる追跡スクリプトの固定と `check:ci` ゲートチェーンの強化。`yarn.lock` の LF 正規化。両デスクトップワークスペースを `4.0.2` へ同期。インストール/アンインストール前の終了、8 言語の文言、既存ディレクトリの沿用、ロゴの動作も維持 |
 | `4.0.1` | 2026-12-24 | コアを DSH `0.4.0-alpha.1`（上流 `e018ed8b`、442 パッケージ）へ更新し、デスクトップパッチと公式クライアントを新しいスロットへ適合。同梱マーケット `dshmarket` を `1.88.11` へ更新し、Profile 内の公式マーケットは `dsh-market-upgrade` メカニズムで互換更新、asar インストール移行も修正。`plugin/` の同梱プラグイン 28 個をすべて npm の最新互換バージョンへ更新（このサイクルで2ラウンド計11個を更新、直近の12-26ラウンドで7個：`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`）。12-26 に `dsh-session-manager` `0.8.4`（セッションとワークスペース管理）を新規追加。型チェックと全ワークスペースのテストに合格し、README、更新履歴、ユーザーマニュアルを `4.0.1` に同期 |
 | `3.0.9` | 2026-12-24 | ランタイムを DSH `0.3.0-rc.5`（上流 `42235f12`、444 パッケージ）へ更新し、デスクトップ用 27 パッチを再適用。`plugin/` の同梱プラグイン 27 個をすべて最新版へ更新し、rc.5 上で 1 個ずつ実際にインストールして検証。アプリとインストーラーは引き続き同梱し、初回セットアップに「同梱プラグイン」ページを維持。8 言語の文言、インストール/アンインストール前の終了、既存ディレクトリの沿用、ロゴの動作も維持 |
 | `3.0.5` | 2026-12-18 | ランタイムを DSH `0.3.0-rc.4`（上流 `22a53e17`、444 パッケージ）へ更新；デスクトップ用 26 パッチを再適用・検証；プリインストールプラグイン 5 個を最新版へ更新し rc.4 で検証；AA ブリッジを `rc8cd0f3c` で再ビルド；インストーラー/アンインストーラーのプロセス終了、8 言語 UI・メッセージ、インストール先の再利用、ロゴの挙動は維持 |
@@ -383,3 +383,4 @@ Copyright © 2026 **Nonead Corporation**。本プロジェクトは [MIT License
 > 本プロジェクトは完全に無料のオープンソースです。本ソフトウェアが有償で販売されているのを見かけても、取引をお断りください。
 
 > Nonead DSH Desktop は独立したコミュニティプロジェクトであり、DeepSeek との間に系列・提携・ライセンス・推薦の関係はありません。
+

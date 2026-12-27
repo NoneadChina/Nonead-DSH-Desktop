@@ -1,26 +1,26 @@
 {
   "repository": "https://github.com/anywhere-labs/Agents-Anywhere.git",
-  "branch": "main",
-  "commit": "aa12e7a2c181df29c0cf0a88959dccbefef45a92",
+  "branch": "v3.0.1",
+  "commit": "ad2a92726e3576d47e7ef4220f7e3b3c947d32c4",
   "packageDirectory": "dsh-bridge-next",
   "sourceVersion": "2.2.0",
-  "desktopVersion": "2.2.0-desktop.caa12e7a2c181.r3b1ce87d",
-  "artifact": "agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r3b1ce87d.tgz",
-  "sha256": "9b8d4892e036ab7c58daa2aa3a31e4e8c9f6690ca85c56bc2f14233d78c761dd",
+  "desktopVersion": "2.2.0-desktop.cad2a92726e35.r96f2f076",
+  "artifact": "agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.r96f2f076.tgz",
+  "sha256": "e8b6d8f3bf06bb46980fdc0bef0cdfc757af659d966cb0f4c462f3163f55035e",
   "runtimePeers": {
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-session": "0.3.0-rc.5"
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.4.0-rc.1"
   },
   "manifestChanges": [
-    "version set to 2.2.0-desktop.caa12e7a2c181.r3b1ce87d",
+    "version set to 2.2.0-desktop.cad2a92726e35.r96f2f076",
     "release staging removes prepack/postpack hooks; build, typecheck and check:build run explicitly",
     "release staging pins the AA build-time DSH type graph to the source devDependencies",
-    "@deepseek-ai/dsh-typert-protocol peer accepts 0.3.0-rc.5",
-    "@deepseek-ai/dsh-llm peer accepts 0.3.0-rc.5",
-    "@deepseek-ai/dsh-session peer accepts 0.3.0-rc.5"
+    "@deepseek-ai/dsh-typert-protocol peer accepts 0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm peer accepts 0.4.0-rc.1",
+    "@deepseek-ai/dsh-session peer accepts 0.4.0-rc.1"
   ],
   "sourceChanges": [],
-  "pinnedCommit": "aa12e7a2c181df29c0cf0a88959dccbefef45a92",
-  "pinReason": "Pin to the Agents Anywhere v2.2.0 release line (commit aa12e7a2c181): AA Desktop and Connector 2.2.x ship the matching 2.2.0 bridge; the desktop build is re-staged whenever the bundled DSH runtime peer range changes."
+  "pinnedCommit": "ad2a92726e3576d47e7ef4220f7e3b3c947d32c4",
+  "pinReason": "Pin to the Agents Anywhere v3.0.1 release (commit ad2a92726e3576d47e7ef4220f7e3b3c947d32c4): the AA 3.0.x line targets DSH 0.4.0-rc.1 and is the newest release the Desktop bridge must support; the desktop build is re-staged whenever the bundled DSH runtime peer range changes."
 }

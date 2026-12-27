@@ -42,6 +42,9 @@ vi.mock('@deepseek-ai/dsh-native-command', async importOriginal => ({
   canOpenNativePath: () => true,
   openNativePath: (await importOriginal<typeof import('@deepseek-ai/dsh-native-command')>()).openNativePath,
   runNativeCommand: (await importOriginal<typeof import('@deepseek-ai/dsh-native-command')>()).runNativeCommand,
+  // 0.4.0 launches argv entries through the credential-scrubbed detached launcher,
+  // which settles on the captured spawn boundary above.
+  launchDetached: (await importOriginal<typeof import('@deepseek-ai/dsh-native-command')>()).launchDetached,
   // dsh 0.1.7 resolves Linux desktop entries through this helper. It is pure path
   // arithmetic, so the real one is used alongside the captured command boundary.
   desktopDataDirectories: (await importOriginal<typeof import('@deepseek-ai/dsh-native-command')>()).desktopDataDirectories,

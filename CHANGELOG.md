@@ -13,15 +13,18 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
-## 4.0.2 — 2026-12-26
+## 4.0.2 — 2026-12-27
 
-4.0.1 之后的维护与质量发布：预装插件刷新落地、全项目审查整改、CI 与门禁加固、锁文件跨平台修复。无新界面功能。
+4.0.1 之后的维护与质量发布：内核升级到 DSH 0.4.0-rc.1、AA 桥适配 Agents Anywhere 3.0.1、两轮预装插件刷新落地、全项目审查整改、CI 与门禁加固、锁文件跨平台修复。无新界面功能。
 
 - 预装插件：12-26 刷新轮的 7 个插件归档进入随包集合——`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`；`dsh-session-manager` `0.8.4`（会话与工作区管理）加入随包插件，`plugin/` 下共 28 个归档。
 - 审查整改：四批审计发现闭环——vendor 保留窗口清理（退役 `0.3.0-rc.1` 运行时归档）、脚本临时目录与存在性守卫收敛、非空断言改显式守卫、skin 工具链 `file:` 依赖锁跨平台哈希修复、win-arm64 打包门禁与 stable CI 接线。
 - 结构与门禁：`nonead-dsh-desktop` 主入口拆分为独立模块并加漂移审查基线；pre-commit 钩子钉住跟踪脚本、`core.hooksPath` 接线 `.githooks`、远端白名单与卫生检查；`check:ci` 门禁链覆盖双语文档、架构门禁、插件归档、vendor 运行时、inspector 兼容、图标与布局。
 - 锁文件：`yarn.lock` 全库 LF 规范化，消除 Windows/Linux 安装哈希漂移。
 - 版本同步：`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步升级到 `4.0.2`；README、更新日志与九语用户手册同步更新。
+- 内核升级：运行时升到 DSH `0.4.0-rc.1`（上游 `a27af8b2`，`dist/npm` 449 个 tarball），24 个桌面补丁全部重定基并通过校验；`vendor/dsh-runtime/0.4.0-rc.1` 入库，保留窗口退役 `0.3.0-rc.3` 运行时目录与补丁组。
+- AA 桥接：`dsh-bridge-next` 按 Agents Anywhere 3.0.1 源码树的 `_deprecated/v2` 快照重建，适配 `0.4.0-rc.1` 内核，支持 Agents Anywhere 3.0.1 及以上版本；`dsh-agent-bridge` `1.2.1`（npm 最新，内置 AA v3 连接器）原样入库，peers 已接受 rc.1。
+- 预装插件（12-27 刷新轮）：12 个插件提升版本——`task-board` `0.4.41`、`code-review` `1.0.26`、`config-manager` `0.19.1`、`cost-meter` `1.9.131`、`prompt-rewind` `0.7.0`、`ursim` `0.4.3`、`session-manager` `0.8.5`、`mcp-connector` `0.2.136`、`hyperframes` `0.15.2`、`agency-agents` `1.6.4`、`archive-manager` `1.12.1`、`superpower` `8.2.0`；`excel-chat` `0.47.2`、`find-plugins` `0.3.1`、`prime-memory` `0.37.0`、`skill-harbor` `0.9.101` 完成兼容重写；`plugin/` 共 28 个归档，全部通过 rc.1 兼容扫描。
 
 ## 4.0.1 — 2026-12-24
 
@@ -55,7 +58,7 @@
 一次围绕首次引导、远程控制与完成页的体验更新：
 
 - 首次引导：改为六步向导——欢迎、插件市场、自动电脑操作、预装插件、远程控制、恢复模式。各步骤配有插图与更清晰的说明；完整界面文案覆盖中、英、日、西、法、德、俄、葡八种语言并跟随安装器语言，长文案下「下一步」也不会与「上一步」重叠。
-- 远程控制：新增独立的向导页。全新 Profile 默认不启用可选插件 `@agents-anywhere/dsh-agent-bridge`（内置 AA 3.0 连接器）；在向导页打开开关（或之后在官方「插件」页启用）即按普通插件管理启用，要求 Agents Anywhere 3.0.0 或更高版本，关闭开关会一并停用。曾启用旧 `@agents-anywhere/dsh-bridge-next` 的 Profile 会迁移到新桥并保留启用状态，其他旧 Profile 不强制启用；桌面设置仍不另设远程控制栏目。
+- 远程控制：新增独立的向导页。全新 Profile 默认不启用可选插件 `@agents-anywhere/dsh-agent-bridge`（内置 AA 3.0 连接器）；在向导页打开开关（或之后在官方「插件」页启用）即按普通插件管理启用，要求 Agents Anywhere 3.0.1 或更高版本，关闭开关会一并停用。曾启用旧 `@agents-anywhere/dsh-bridge-next` 的 Profile 会迁移到新桥并保留启用状态，其他旧 Profile 不强制启用；桌面设置仍不另设远程控制栏目。
 - 预装插件：随包插件更新为 27 个，新增 `dsh-genui` 0.3.6、`dsh-hyperframes` 0.15.0、`dsh-skill-harbor` 0.9.101，移除 `@michengai/dsh-skills-manager`，并更新任务看板、专家库、工程技能包、配置管理、上下文洞察、MCP 连接器与分层记忆等插件。预装插件页在向导内就地安装并显示真实进度与逐插件本地化介绍；点「跳过」不会安装并直接进入恢复模式，底部提示会指引想自行安装的用户点击「跳过」后到插件市场挑选。
 - 完成页与桌面设置：完成或跳过向导后展示新版「桌面设置已完成」页，保留访问 NONEAD、开始求索与获取 DeepSeek API Key 的指引，下方新增「协作流程／使用诀窍」双板块轮播：协作流程 8 秒、使用诀窍 10 秒自动切换，悬停暂停，可手动切换或暂停；系统启用减少动态效果时不自动轮播并停用动画。桌面设置采用更统一的圆角卡片与控件样式，并修复语言切换时的重复过渡。
 - 安装包与文档：Windows x64 与 ARM64 安装包重建为 3.0.7，运行时保持 DSH `0.3.0-rc.4`。安装器语言继续同步到桌面界面；启动时清理旧版前端缓存并禁止缓存响应，避免升级后沿用旧版界面。九种语言的 README、用户手册、用户指南与发布说明已同步本版本。
@@ -391,3 +394,5 @@
 - Linux 应用内更新只检查版本、不下载安装包；升级需重新下载 AppImage。
 - Windows 安装包尚未做密码学摘要校验：下载路径支持服务端 `installerSha256`，但版本端点尚未发布该字段，当前只比对 PE 版本资源中的 `ProductName` 与 `ProductVersion`。
 - 未初始化的 `deepseek-harness` 子模块会让 `corepack yarn check:layout` 失败；常规构建、类型检查与测试不受影响。
+
+

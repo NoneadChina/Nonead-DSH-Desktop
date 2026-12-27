@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
-          Applies to 4.0.2 (DSH runtime 0.4.0-alpha.1)<br>
+          Applies to 4.0.2 (DSH runtime 0.4.0-rc.1)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
           Includes 28 curated plugins · install them in the first-run wizard as needed (see Section 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">4.0.2 · DSH 0.4.0-alpha.1</span>
+          <span class="badge badge-ver">4.0.2 · DSH 0.4.0-rc.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop User Manual</h1>
       <p class="lede lead">This is an operations manual for everyday users. It does not assume you can write code, and it does not require Node.js, pnpm, or any development tool installed beforehand — the installer bundles the whole runtime, so it works as soon as you install it.</p>
       <div class="meta">
-        <div><strong>Applies to</strong>: 4.0.2 (DSH runtime 0.4.0-alpha.1) · December 2026</div>
+        <div><strong>Applies to</strong>: 4.0.2 (DSH runtime 0.4.0-rc.1) · December 2026</div>
         <div><strong>For</strong>: users meeting this product for the first time; read the sections in order, or jump straight to the one you need</div>
       </div>
     </section>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.4.0-alpha.1</code>.</p>
+      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.4.0-rc.1</code>.</p>
 
       <table>
         <thead>
@@ -160,7 +160,7 @@
 
     <section class="flow-block">
       <h2>3. First launch</h2>
-      <p>When an uninitialized Profile starts for the first time, Desktop first shows its six-step setup wizard; only after it is completed or skipped is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. Bundled plugins installs the 28 bundled plugins in place with real progress and localized per-plugin introductions, and its bottom hint recommends Skip to users who prefer to choose plugins themselves in the Plugin market. Skip installs nothing and advances directly to Recovery mode; Finish and start on that page ends the wizard. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
+      <p>When an uninitialized Profile starts for the first time, Desktop first shows its six-step setup wizard; only after it is completed or skipped is the default Profile prepared and the Host and official DSH Web surface started. The wizard covers Welcome, Plugin market, Computer use, Bundled plugins, Remote control and Recovery mode, localized into eight languages and following the installer language. Computer use introduces the Computer Use capability built into the runtime. Bundled plugins installs the 28 bundled plugins in place with real progress and localized per-plugin introductions, and its bottom hint recommends Skip to users who prefer to choose plugins themselves in the Plugin market. Skip installs nothing and advances directly to Recovery mode; Finish and start on that page ends the wizard. The Agents Anywhere 3.0 bridge (<code>@agents-anywhere/dsh-agent-bridge</code>, containing the official AA 3.0 connector) is an ordinary optional plugin and is disabled by default in brand-new Profiles: enable its switch on Remote control (requires Agents Anywhere 3.0.1 or later), after which the official Plugins page manages it; turning the switch off also disables it. Only Profiles that enabled the legacy bridge migrate with enabled state preserved.</p>
       <table>
         <thead><tr><th class="w-20">Step</th><th class="w-46">What it introduces</th><th>How to continue</th></tr></thead>
         <tbody>

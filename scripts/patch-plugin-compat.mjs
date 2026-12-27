@@ -4,7 +4,9 @@
  * `@stardustlc/dsh-updates@0.2.12` reads `host.root`, which Cordis 4.2 rejects as
  * an un-injected property. The ffmpeg, Remotion and HyperFrames host entries wrap their
  * `registerUpdates` context so `.root` resolves to the real root context, and
- * their embedded update clients read the Cordis root symbol instead.
+ * their embedded update clients read the Cordis root symbol instead. Newer client
+ * bundles (dsh-ffmpeg 0.7.25, dsh-remotion 0.14.1, dsh-hyperframes 0.15.3) already
+ * resolve the root symbol themselves, so a compat run rewrites only their host entry.
  *
  * The archives keep their original package identity and version. Re-running is
  * idempotent. Unsupported versions are skipped; the command never overwrites an
@@ -56,25 +58,43 @@ function __registerUpdatesCompat(ctx, participant) {
 const HOST_IMPORT = "import { registerUpdates } from '@stardustlc/dsh-updates';\n"
 const CLIENT_ROOT = 'host.root || host'
 const CLIENT_ROOT_FIX = "host[Symbol.for('cordis.root')] || host"
-const ALPHA_RUNTIME = '0.4.0-alpha.1'
 
 /**
- * Bundled plugins whose manifests still exclude the Alpha runtime, keyed by package name;
- * the archive file and version come from `plugin/manifest.json` at run time. Each entry's
- * declared ranges gain only that exact runtime, never an open-ended future major. Runtime
- * loading is verified separately.
+ * Root resolution the newer dsh-updates client bundles ship themselves: the client
+ * reads `Symbol.for('cordis.root')` before falling back, so a compat run leaves
+ * such a client untouched and rewrites only the host entry.
+ */
+const CLIENT_ROOT_NATIVE = "Symbol.for('cordis.root')"
+
+/**
+ * The exact DSH runtimes the bundle must load under: the one the installer currently
+ * vendors (0.4.0-alpha.1) and the next release the plugins are being adapted to
+ * (0.4.0-rc.1). A listed range gains only these exact runtimes as alternatives, never
+ * an open-ended future major.
+ */
+const COMPAT_RUNTIMES = ['0.4.0-alpha.1', '0.4.0-rc.1']
+
+/**
+ * Bundled plugins whose manifests still exclude one of the COMPAT_RUNTIMES runtimes, keyed
+ * by package name; the archive file and version come from `plugin/manifest.json` at run
+ * time. Each entry's declared ranges gain only those exact runtimes, never an open-ended
+ * future major. Runtime loading is verified separately.
  *
  * The install gate (dsh-app-boot evaluatePluginCompatibility) matches with
- * `includePrerelease: true`, so an open upper bound such as `<0.4.0` already admits
- * 0.4.0-alpha.1 and needs no entry. Only ranges that numerically exclude the Alpha
- * (for example a `<0.4.0-0` bound, which alpha.1 outranks) are listed here.
+ * `includePrerelease: true`, so an open upper bound such as `<0.4.0` already admits both
+ * 0.4.0-alpha.1 and 0.4.0-rc.1 and needs no entry. Only ranges that numerically exclude a
+ * listed runtime (for example a `<0.4.0-0` bound, which both outrank) are listed here.
+ * @linxin666/dsh-client-ui-task-board 0.4.40 declares no engines.dsh and narrowed its
+ * `@deepseek-ai/dsh` peer to `>=0.4.0-rc.1`, which excludes the Alpha runtime the current
+ * installer vendors, so its peers are listed.
  * dsh-nonead-prompt-rewind 0.6.11 widened its engines.dsh to `<0.4.1-0`,
- * dsh-client-auto-continue 0.24.2 widened it to `>=0.1.0-rc.7`, and
- * dsh-nonead-ursim 0.4.1 widened it to `>=0.2.2 <0.5.0`; all three now admit the
- * Alpha runtime natively and stay off this table.
+ * dsh-client-auto-continue 0.24.2 widened it to `>=0.1.0-rc.7`,
+ * dsh-nonead-ursim 0.4.1 widened it to `>=0.2.2 <0.5.0`, and
+ * @wenaixi/dsh-superpower 8.2.0 widened it to `>=0.4.0-alpha.1 <=0.4.99`; all four now
+ * admit the Alpha and RC runtimes natively and stay off this table.
  */
-const ALPHA_MANIFEST_TARGETS = new Map([
-  ['@wenaixi/dsh-superpower', 'engines'],
+const COMPAT_MANIFEST_TARGETS = new Map([
+  ['@linxin666/dsh-client-ui-task-board', 'peers'],
   ['dsh-excel-chat', 'peers'],
   ['dsh-find-plugins', 'engines'],
   ['dsh-prime-memory', 'engines'],
@@ -117,9 +137,11 @@ function run(args) {
 
 /**
  * Pure patch logic for one host/client archive: swap the `registerUpdates` import for the
- * compatibility helpers and rewrite the client's `host.root` read to the Cordis root
- * symbol. Returns `patched: false` when the archive already carries the patch. Throws when
- * the expected entry points are missing instead of guessing at a replacement.
+ * compatibility helpers, rewrite the client's `host.root` read to the Cordis root symbol
+ * when the client still carries the pre-fix pattern, and leave a client that already
+ * resolves the root symbol itself untouched. Returns `patched: false` when the archive
+ * already carries the patch. Throws when the expected entry points are missing instead
+ * of guessing at a replacement.
  */
 export function applyCompatPatch(target, host, client) {
   const alreadyPatched = host.includes('__registerUpdatesCompat') && !client.includes(CLIENT_ROOT)
@@ -127,19 +149,24 @@ export function applyCompatPatch(target, host, client) {
   if (!host.includes(HOST_IMPORT) || !host.includes(target.call)) {
     throw new Error(`${target.file}: 找不到预期的 registerUpdates 入口，拒绝猜测修改`)
   }
-  if (!client.includes(CLIENT_ROOT)) {
+  let patchedClient = client
+  if (client.includes(CLIENT_ROOT)) {
+    patchedClient = client.replaceAll(CLIENT_ROOT, CLIENT_ROOT_FIX)
+  } else if (!client.includes(CLIENT_ROOT_NATIVE)) {
     throw new Error(`${target.file}: 找不到预期的 host.root 客户端读取`)
   }
   return {
     host: host.replace(HOST_IMPORT, HELPERS).replace(target.call, target.call.replace('registerUpdates(', '__registerUpdatesCompat(')),
-    client: client.replaceAll(CLIENT_ROOT, CLIENT_ROOT_FIX),
+    client: patchedClient,
     patched: true,
   }
 }
 
-export function includeAlpha(range) {
+export function includeRuntimes(range) {
   if (typeof range !== 'string' || range.trim() === '') throw new Error('需要扩展的版本范围为空')
-  return range.split('||').map(part => part.trim()).includes(ALPHA_RUNTIME) ? range : `${range} || ${ALPHA_RUNTIME}`
+  const admitted = range.split('||').map(part => part.trim())
+  const missing = COMPAT_RUNTIMES.filter(runtime => !admitted.includes(runtime))
+  return missing.length === 0 ? range : `${range} || ${missing.join(' || ')}`
 }
 
 function main() {
@@ -197,7 +224,7 @@ function main() {
   const lockPath = join(pluginDir, 'integrity.json')
   const lock = parsePluginIntegrityLock(readFileSync(lockPath, 'utf8'))
   for (const entry of manifestEntries) {
-    const kind = ALPHA_MANIFEST_TARGETS.get(entry.name)
+    const kind = COMPAT_MANIFEST_TARGETS.get(entry.name)
     if (kind === undefined) continue
     const identity = `${entry.name}@${entry.version}`
     const archive = join(pluginDir, entry.file)
@@ -213,14 +240,14 @@ function main() {
       let changed = false
       if (kind === 'engines') {
         if (typeof pkg.engines?.dsh !== 'string') throw new Error(`${identity}: 缺少 engines.dsh，拒绝猜测修改`)
-        const next = includeAlpha(pkg.engines.dsh)
+        const next = includeRuntimes(pkg.engines.dsh)
         changed = next !== pkg.engines.dsh
         pkg.engines.dsh = next
       } else {
         const peers = Object.entries(pkg.peerDependencies ?? {}).filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
         if (peers.length === 0) throw new Error(`${identity}: 缺少 dsh peerDependencies，拒绝猜测修改`)
         for (const [name, range] of peers) {
-          const next = includeAlpha(range)
+          const next = includeRuntimes(range)
           changed ||= next !== range
           pkg.peerDependencies[name] = next
         }
@@ -235,7 +262,7 @@ function main() {
           if (existsSync(temporary)) rmSync(temporary, { force: true })
         }
       }
-      console.log(`${entry.file}: Alpha 兼容范围 ${kind === 'engines' ? pkg.engines.dsh : ALPHA_RUNTIME}`)
+      console.log(`${entry.file}: 运行时兼容范围 ${kind === 'engines' ? pkg.engines.dsh : COMPAT_RUNTIMES.join(', ')}`)
       console.log(`  sha256 ${sha256(archive)} size ${readFileSync(archive).length}`)
     } finally {
       rmSync(work, { recursive: true, force: true })

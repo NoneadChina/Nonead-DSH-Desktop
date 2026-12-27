@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness",
-  "commit": "42235f1263a2e7bd2e07617d27f498dcbb77a261",
-  "version": "0.4.0-alpha.1",
+  "commit": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
+  "version": "0.4.0-rc.1",
   "files": [
     {
       "upstream": "apps/desktop/src/host-process.ts",
       "local": "src/host-process.ts",
-      "upstreamSha256": "7b07699286c3f67a64dc8b9242f10cfd3633d856c0b37315cee2839cdc7df305"
+      "upstreamSha256": "13cc109e4365d9c621723f22c05fce1621e8a9a29e93f8e7e0ea185de02b1058"
     },
     {
       "upstream": "apps/desktop/src/browser-guests.ts",
@@ -46,12 +46,12 @@
     {
       "upstream": "apps/desktop/src/single-instance.ts",
       "local": "src/single-instance.ts",
-      "upstreamSha256": "dc6a6e263a6fdedc3f1cfacb97eb6f60dd5b04ad5d3b02daae4640f2e30a5150"
+      "upstreamSha256": "0fc9bba2b19b7a5c871be19e23d83ff0248523b63745b60eba693c29e3da735f"
     },
     {
       "upstream": "apps/desktop/tests/host-process.spec.ts",
       "local": "tests/host-process.spec.ts",
-      "upstreamSha256": "d78598ac094d69f48db339906acd03e78de8caea687f181ac1fab8f46167c00e"
+      "upstreamSha256": "8016686515c1f1496fe92e63465e45acc88486def969ec94ae5dfa4ef01b1e5e"
     },
     {
       "upstream": "apps/desktop/tests/node-environment.spec.ts",
@@ -71,12 +71,12 @@
     {
       "upstream": "apps/desktop/tests/single-instance.spec.ts",
       "local": "tests/single-instance.spec.ts",
-      "upstreamSha256": "763eb83b7e2c5082ab1ee31c2a21916f636a3921de0d7fad6485de9a849bd97b"
+      "upstreamSha256": "84f3fcd91da4c0d890eb4ea0554ebdebd5ead23f92951bc921df8d9c46902f50"
     },
     {
       "upstream": "apps/desktop/src/preload-platform.ts",
       "local": "src/preload-platform.ts",
-      "upstreamSha256": "ab7e89b0a65c650a264a611f2abf3cc43346be796e2dbc9d24b0d04f7b96212f"
+      "upstreamSha256": "266a6102179a0bb790bebb8215bfb94ac282ae0c204bcc85e2dd084628f82781"
     },
     {
       "upstream": "apps/desktop/src/preload-theme.ts",
@@ -86,12 +86,12 @@
     {
       "upstream": "apps/desktop/src/preload-windows.ts",
       "local": "src/preload-windows.ts",
-      "upstreamSha256": "776cf6acd3ab4286844913a9f94bf7d3979186d846cda9f53e25a072d2f7e218"
+      "upstreamSha256": "5395ec1866374f88b584be13625af83c021034751a8bbb7284830858108fad2f"
     },
     {
       "upstream": "apps/desktop/src/preload-menu.ts",
       "local": "src/preload-menu.ts",
-      "upstreamSha256": "b99ec1d4aa3640b1f7bfbf6b627f8b8354405896758dc5b93cedf4081b85a9f7"
+      "upstreamSha256": "6907349159f41cb19cb288d9b4de386d283bdb2e38371618d606802be7a36f1e"
     },
     {
       "upstream": "apps/desktop/src/windows-layout.ts",
@@ -101,7 +101,7 @@
     {
       "upstream": "apps/desktop/src/keyboard.ts",
       "local": "src/keyboard.ts",
-      "upstreamSha256": "ccc441a001a23f52648f1172d0c68e30ea02a340e5fcf6b717e7ca5cd24872f2"
+      "upstreamSha256": "02359df06fd311e48326f129917892fac1a9ec751e72496164273000c21abfc4"
     },
     {
       "upstream": "apps/desktop/src/keybindings.ts",
@@ -121,7 +121,7 @@
     {
       "upstream": "apps/desktop/scripts/runtime-file-policy.ts",
       "local": "scripts/runtime-file-policy.ts",
-      "upstreamSha256": "d2e7ac9c4713fb7f4da4ffc681f8b42b37e4373bf219495e58d2082d83eade8c"
+      "upstreamSha256": "41d6c20a3df1f2c260600b773e82a6f1f972cd11f3cfc71996d8453e39667c5a"
     },
     {
       "upstream": "apps/desktop/tests/runtime-tree.spec.ts",
@@ -131,7 +131,7 @@
     {
       "upstream": "apps/desktop/tests/runtime-file-policy.spec.ts",
       "local": "tests/runtime-file-policy.spec.ts",
-      "upstreamSha256": "655209184e00d9d45484e97580d2627a7d17bd2fd60d0a0d488996c1ceabf0ab"
+      "upstreamSha256": "51a9892108e49e2f86ea3d0644b10300575651d47806eddb07ad1fe31f31c777"
     },
     {
       "upstream": "apps/desktop/tests/runtime-fixture.ts",
@@ -141,12 +141,12 @@
     {
       "upstream": "scripts/primary-runtime/prepare.ts",
       "local": "scripts/primary-runtime.ts",
-      "upstreamSha256": "fd2b9b1884595ffe7bc5aef361cf098b29f904496b4e06ae9400b155693d4758"
+      "upstreamSha256": "d2e2ed7b681ec75a98edac1d9daac7c381bf09e53fce3297e1e28db3de3bb707"
     },
     {
       "upstream": "scripts/primary-runtime/prepare.spec.ts",
       "local": "tests/primary-runtime.spec.ts",
-      "upstreamSha256": "eda40c802fa8b7fb141c7a2d34639781b180ab2683c38dc69641b910f6cba309"
+      "upstreamSha256": "6f1e5349d7b0cecf0575f83a86f86f9744fdeb3aad013041f8e2d7edd3ef1bf1"
     },
     {
       "upstream": "scripts/primary-runtime/prune-python-tests.ts",

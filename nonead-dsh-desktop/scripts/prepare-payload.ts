@@ -1,5 +1,6 @@
 /** Materialize the Next payload independently of Electron Builder, then seal it. */
 import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
@@ -266,6 +267,45 @@ export interface PreparePayloadOptions {
 }
 
 /**
+ * Ensure the Computer Use native helper sits in the installed `dsh-cua-windows` package for every
+ * Windows CPU of `target`. The `0.4.0-rc.1` tarball no longer ships `native/bin` (consumers build
+ * it since), while `REQUIRED_UNPACKED` in packaged-payload.ts keeps `native/` out of the asar so
+ * the .NET Framework executable detects its `exe.config`. Reuse the harness checkout's upstream
+ * `.build/prepared` artifact of the selected generation; otherwise `dotnet publish` the csproj.
+ * @param desktopRoot - Desktop application root owning `node_modules`.
+ * @param target - Packaging target; only its Windows architectures matter.
+ * @param log - Progress reporter.
+ */
+function ensureCuaWindowsNative(desktopRoot: string, target: NextPackagingTarget, log: (message: string) => void): void {
+  if (target.platform !== 'win32') return
+  const packageDir = join(desktopRoot, 'node_modules', '@deepseek-ai', 'dsh-cua-windows')
+  if (!existsSync(join(packageDir, 'package.json'))) return
+  const nativeRoot = resolve(desktopRoot, '..', 'deepseek-harness', 'packages', 'computer-use', 'cua-windows', 'native')
+  for (const arch of target.archs) {
+    if (arch !== 'x64' && arch !== 'arm64') continue
+    const destination = join(packageDir, 'native', 'bin', `win-${arch}`)
+    if (existsSync(join(destination, 'dsh-cua-windows.exe'))) continue
+    const preparedRoot = join(nativeRoot, '.build', 'prepared', arch)
+    let prepared: string | undefined
+    if (existsSync(join(preparedRoot, 'selection.json'))) {
+      const selection = JSON.parse(readFileSync(join(preparedRoot, 'selection.json'), 'utf8')) as { generation?: string }
+      if (selection.generation !== undefined && existsSync(join(preparedRoot, selection.generation, 'dsh-cua-windows.exe')))
+        prepared = join(preparedRoot, selection.generation)
+    }
+    if (prepared !== undefined) {
+      cpSync(prepared, destination, { recursive: true })
+      log(`Computer Use native helper: reused the prepared win-${arch} build`)
+      continue
+    }
+    const result = spawnSync('dotnet', ['publish', join(nativeRoot, 'entry', 'CuaWindows.csproj'),
+      '--configuration', 'Release', '--runtime', `win-${arch}`, '--self-contained', 'true',
+      '--output', destination, '-p:EnableWindowsTargeting=true'], { stdio: 'inherit' })
+    if (result.status !== 0) throw new Error(`Next payload: dotnet publish win-${arch} exited with ${String(result.status)}`)
+    log(`Computer Use native helper: published win-${arch}`)
+  }
+}
+
+/**
  * Materialize the payload: the shell files, the application manifest as electron-builder would
  * transform it, the production closure with the file policy applied and every manifest cleaned
  * the way electron-builder cleans it, then the sealed descriptor at the payload root.
@@ -286,6 +326,7 @@ export async function preparePayload(options: PreparePayloadOptions): Promise<De
   const transformMain = createTransformer(output, {}, options.extraMetadata)
   const mainManifest = await transformMain(join(output, 'package.json'))
   if (mainManifest != null) writeFileSync(join(output, 'package.json'), mainManifest)
+  ensureCuaWindowsNative(desktopRoot, target, log)
   const closure = collectProductionClosure(desktopRoot)
     .filter(pkg => nextRuntimeFileExclusion(`${pkg.destination}/package.json`, target) === undefined)
   const modules = join(output, 'node_modules')

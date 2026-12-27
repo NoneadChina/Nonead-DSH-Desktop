@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.1-4B32C3" alt="DSH runtime 0.4.0-rc.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>4.0.2</code> · DSH runtime <code>0.4.0-alpha.1</code> · Electron 44 · MIT License
+  Product <code>4.0.2</code> · DSH runtime <code>0.4.0-rc.1</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -83,16 +83,16 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 | Product version | `4.0.2` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.4.0-alpha.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.4.0-alpha.1/` (several historical version directories are kept) |
-| Upstream pin | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4` (`channels.beta` in `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` still records the `42235f12…` patch-extraction baseline) |
+| DSH runtime | `0.4.0-rc.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.4.0-rc.1/` (several historical version directories are kept) |
+| Upstream pin | `a27af8b2726eccfcbdbffc1c79b5100248bb81bc` (`channels.beta` in `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` records the same `a27af8b2…` baseline for patch provenance) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.22.3` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.88.11`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
-| Agents Anywhere connection | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (bundles the AA 3.0 connector); an ordinary optional plugin managed on the official Plugins page; disabled by default in fresh Profiles and available from the wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.0 or later); Profiles that enabled the legacy bridge migrate automatically with enabled state preserved |
+| Agents Anywhere connection | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (bundles the AA 3.0 connector); an ordinary optional plugin managed on the official Plugins page; disabled by default in fresh Profiles and available from the wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.1 or later); Profiles that enabled the legacy bridge migrate automatically with enabled state preserved |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.4.0-alpha.1` and `beta` to upstream `0.4.0-alpha.1`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.4.0-alpha.1`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.4.0-rc.1` and `beta` to upstream `0.4.0-rc.1`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.4.0-rc.1`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -121,7 +121,7 @@ Step-by-step usage, profiles and plugin commands are in the [user guide](docs/us
 | Native desktop shell | Single-instance lock, native windows and menus, system tray, Dock icon; window materials are capability-gated (macOS accepts `off`/`transparent` and defaults to `transparent`, Linux accepts both but always resolves to `off`, Windows only `off`) |
 | Local Host management | The shell spawns the Host child process and owns its lifecycle: graceful shutdown first, `SIGTERM` after 10 s, `SIGKILL` after 5 more; installer updates require a graceful shutdown and are refused otherwise |
 | Official Web UI | Binds `127.0.0.1` only, ephemeral port by default; the shell generates a 32-byte random credential per Host generation and delivers it via `x-dsh-desktop-renderer` |
-| Profiles and first-run setup | Profiles live under `$DSH_HOME/profiles/<name>`; an uninitialized Profile first shows Desktop’s six-step Setup Wizard (Welcome, Plugin market, Computer use, Bundled plugins, Remote control, Recovery mode), localized into eight languages and following the installer language. `@agents-anywhere/dsh-agent-bridge` is an ordinary optional plugin and is disabled by default in fresh Profiles; enable it with the Remote control switch (requires Agents Anywhere 3.0.0 or later), after which the official Plugins page manages it and switching it off also disables it. Profiles that enabled the legacy bridge migrate with enabled state preserved. Bundled plugins installs the 28 shipped plugins in place with real progress; Skip installs nothing and goes directly to Recovery mode. Finishing or skipping starts the Host, after which official account onboarding takes over and its Desktop setup complete page shows the switchable Collaboration flow / Tips carousel |
+| Profiles and first-run setup | Profiles live under `$DSH_HOME/profiles/<name>`; an uninitialized Profile first shows Desktop’s six-step Setup Wizard (Welcome, Plugin market, Computer use, Bundled plugins, Remote control, Recovery mode), localized into eight languages and following the installer language. `@agents-anywhere/dsh-agent-bridge` is an ordinary optional plugin and is disabled by default in fresh Profiles; enable it with the Remote control switch (requires Agents Anywhere 3.0.1 or later), after which the official Plugins page manages it and switching it off also disables it. Profiles that enabled the legacy bridge migrate with enabled state preserved. Bundled plugins installs the 28 shipped plugins in place with real progress; Skip installs nothing and goes directly to Recovery mode. Finishing or skipping starts the Host, after which official account onboarding takes over and its Desktop setup complete page shows the switchable Collaboration flow / Tips carousel |
 | Browser and LAN access | "Open in browser" only controls whether the system browser is launched and does not change exposure; LAN access is a separate opt-in that also shows the current LAN URL |
 | Built-in plugin market | DSH Community Market provides discovery / installable / installed / sources views with extensible catalog sources and reviewed adapters |
 | Brand skin | `dsh-nonead-client-skin` ships with the installer and is mounted by the Profile for every profile, with no separate installation |
@@ -311,7 +311,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| `4.0.2` | 2026-12-26 | Maintenance release: the 26-12 bundled-plugin refresh lands (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, plus `dsh-session-manager` `0.8.4`; 28 archives in total under `plugin/`); review remediation closes out vendor cleanup, script guards, the skin `file:` lock cross-platform hash fix, the win-arm64 packaging gate and stable CI wiring; the main entry is modularized with a drift-review baseline; pre-commit hooks pin tracked scripts and the `check:ci` gate chain is hardened; `yarn.lock` normalized to LF; both desktop workspaces sync to `4.0.2`, with README, changelog and the nine-language manual updated together |
+| `4.0.2` | 2026-12-27 | Runtime upgraded to DSH `0.4.0-rc.1` (upstream `a27af8b2`, 449 packages) and all 24 desktop patches rebased; the AA bridge is rebuilt against Agents Anywhere 3.0.1 and adapted to the new kernel, with `dsh-agent-bridge` 1.2.1 supporting Agents Anywhere 3.0.1 and above; after the 26-12 and 27-12 bundled-plugin refresh rounds `plugin/` ships 28 archives — 12 bumped (task-board `0.4.41`, code-review `1.0.26`, config-manager `0.19.1`, cost-meter `1.9.131`, prompt-rewind `0.7.0`, ursim `0.4.3`, session-manager `0.8.5`, mcp-connector `0.2.136`, hyperframes `0.15.2`, agency-agents `1.6.4`, archive-manager `1.12.1`, superpower `8.2.0`) and 4 compatibility rewrites (excel-chat `0.47.2`, find-plugins `0.3.1`, prime-memory `0.37.0`, skill-harbor `0.9.101`) — all passing the rc.1 compatibility scan; review remediation closes out vendor retention-window cleanup, script guards, the skin `file:` lock cross-platform hash fix, the win-arm64 packaging gate and stable CI wiring; the main entry is modularized with a drift-review baseline; pre-commit hooks pin tracked scripts and the `check:ci` gate chain is hardened; `yarn.lock` normalized to LF; both desktop workspaces sync to `4.0.2`; closing before install/uninstall, eight-language copy, install-directory reuse and logo behavior remain intact |
 | `4.0.1` | 2026-12-24 | Core upgraded to DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 packages), with desktop patches and official clients adapted to the new slots; the bundled market `dshmarket` moves to `1.88.11`, Profile-installed official markets upgrade compatibly via the `dsh-market-upgrade` mechanism and the asar install migration is fixed; all 28 bundled plugins in `plugin/` are refreshed to their latest compatible npm versions (eleven plugins refreshed across two rounds this cycle, the latest 26-12 round moving seven: `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`); the 26-12 round also adds the bundled plugin `dsh-session-manager` `0.8.4` (session and workspace management); typecheck and all workspace tests pass, and README, changelog and user manual are synchronized to `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime upgraded to DSH `0.3.0-rc.5` (upstream `42235f12`, 444 packages) and all 27 desktop patches rebased; all 27 bundled plugins in `plugin/` are updated to their latest versions and individually verified by real installation on rc.5; the app and installers keep bundling them and first-run setup retains the Bundled plugins page; eight-language copy, closing before install/uninstall, install-directory reuse and logo behavior remain intact |
 | `3.0.5` | 2026-12-18 | Runtime raised to DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 packages); all 26 desktop patches rebased and validated; 5 preinstalled plugins updated to their latest versions and validated on rc.4; AA bridge rebuilt as `rc8cd0f3c`; installer/uninstaller process closing, 8-language UI and messages, install-directory reuse, and logo behavior unchanged |
@@ -383,3 +383,4 @@ Copyright © 2026 **Nonead Corporation**. Released under the [MIT License](LICEN
 > This project is completely free and open source. If anyone sells you this software in any form, decline the transaction.
 
 > Nonead DSH Desktop is an independent community project and is not affiliated with, partnered with, licensed by, or endorsed by DeepSeek.
+

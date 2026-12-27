@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">インストールから日常の使い方まで、この一冊で「使い方」「探し方」「トラブル対処」を明確に説明する。</p>
         <div class="cover-meta">
-          適用バージョン 4.0.2（DSH ランタイム 0.4.0-alpha.1）<br>
+          適用バージョン 4.0.2（DSH ランタイム 0.4.0-rc.1）<br>
           対応プラットフォーム Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓徳科技（NONEAD）による製作 · 2026 年 12 月<br>
           厳選された 28 個のプラグインを同梱 · 初回ウィザードで必要に応じてインストール（第九節参照）
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">公式サイト</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">ダウンロード</a>
-          <span class="badge badge-ver">4.0.2 · DSH 0.4.0-alpha.1</span>
+          <span class="badge badge-ver">4.0.2 · DSH 0.4.0-rc.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -74,7 +74,7 @@
       <h1>Nonead DSH Desktop ユーザーマニュアル</h1>
       <p class="lede lead">これは一般ユーザー向けの操作マニュアルである。コードを書く必要はなく、Node.js、pnpm などの開発ツールを事前に用意する必要もない——実行環境はインストールパッケージにすべて同梱されており、インストールすればそのまま使える。</p>
       <div class="meta">
-        <div><strong>対象バージョン</strong>：4.0.2（DSH ランタイム 0.4.0-alpha.1） · 2026 年 12 月</div>
+        <div><strong>対象バージョン</strong>：4.0.2（DSH ランタイム 0.4.0-rc.1） · 2026 年 12 月</div>
         <div><strong>対象読者</strong>：本製品に初めて触れるユーザー。章の順に読むか、必要な節へ直接ジャンプしてほしい</div>
       </div>
     </section>
@@ -135,7 +135,7 @@
 
     <section class="flow-block">
       <h2>二、インストール</h2>
-      <p>製品のダウンロードページから該当プラットフォームのインストールパッケージを取得し、ダブルクリックするだけでよい。Electron、Node.js、pnpm と固定バージョンの DSH ランタイムは同梱済みで、<strong>別途環境を用意する必要はない</strong>。本版に同梱されるのは Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14、そして DSH ランタイム <code>0.4.0-alpha.1</code> である。</p>
+      <p>製品のダウンロードページから該当プラットフォームのインストールパッケージを取得し、ダブルクリックするだけでよい。Electron、Node.js、pnpm と固定バージョンの DSH ランタイムは同梱済みで、<strong>別途環境を用意する必要はない</strong>。本版に同梱されるのは Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14、そして DSH ランタイム <code>0.4.0-rc.1</code> である。</p>
 
       <table>
         <thead>
@@ -159,7 +159,7 @@
 
     <section class="flow-block">
       <h2>三、初回の起動</h2>
-      <p>未初期化の Profile を初めて起動すると、まずデスクトップの 6 ステップ設定ウィザードが表示され、完了またはスキップした後にだけ既定の Profile が用意されて Host と公式 DSH Web 画面が起動します。ウィザードは ようこそ、プラグインマーケット、PC 自動操作、同梱プラグイン、リモート操作、リカバリーモード の順で、画面テキストは 8 言語に対応しインストーラーの言語に従います。「PC 自動操作」は dsh に組み込まれた Computer Use 機能を紹介します。「同梱プラグイン」は同梱の 28 個をウィザード内でインストールし、実際の進捗とプラグインごとの翻訳済み紹介を表示します。下部のヒントは、自分で選びたい人に「スキップ」を押してプラグインマーケットへ進むよう案内します。スキップすると何もインストールせずリカバリーモードへ進み、そのページの完了ボタンでウィザードを終了します。Agents Anywhere 3.0 ブリッジ（<code>@agents-anywhere/dsh-agent-bridge</code>、公式 AA 3.0 コネクター内蔵）は通常のオプションプラグインで、新しい Profile では既定で無効です。「リモート操作」ページのスイッチで有効にでき（Agents Anywhere 3.0.0 以上が必要）、その後は公式「プラグイン」ページで管理されます。スイッチを切るとプラグインも無効になります。旧ブリッジを有効にしていた Profile だけが有効状態を保って移行します。</p>
+      <p>未初期化の Profile を初めて起動すると、まずデスクトップの 6 ステップ設定ウィザードが表示され、完了またはスキップした後にだけ既定の Profile が用意されて Host と公式 DSH Web 画面が起動します。ウィザードは ようこそ、プラグインマーケット、PC 自動操作、同梱プラグイン、リモート操作、リカバリーモード の順で、画面テキストは 8 言語に対応しインストーラーの言語に従います。「PC 自動操作」は dsh に組み込まれた Computer Use 機能を紹介します。「同梱プラグイン」は同梱の 28 個をウィザード内でインストールし、実際の進捗とプラグインごとの翻訳済み紹介を表示します。下部のヒントは、自分で選びたい人に「スキップ」を押してプラグインマーケットへ進むよう案内します。スキップすると何もインストールせずリカバリーモードへ進み、そのページの完了ボタンでウィザードを終了します。Agents Anywhere 3.0 ブリッジ（<code>@agents-anywhere/dsh-agent-bridge</code>、公式 AA 3.0 コネクター内蔵）は通常のオプションプラグインで、新しい Profile では既定で無効です。「リモート操作」ページのスイッチで有効にでき（Agents Anywhere 3.0.1 以上が必要）、その後は公式「プラグイン」ページで管理されます。スイッチを切るとプラグインも無効になります。旧ブリッジを有効にしていた Profile だけが有効状態を保って移行します。</p>
       <table>
         <thead><tr><th class="w-20">手順</th><th class="w-46">このページで紹介すること</th><th>進め方</th></tr></thead>
         <tbody>

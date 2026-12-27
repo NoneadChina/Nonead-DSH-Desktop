@@ -52,12 +52,12 @@ dsh-nonead-universal-robots/
 # actually tracked (0.2.0-rc.2 … 0.3.0-rc.5, ~767MB) had no rules at all.
 #
 # Retained set (tracked; ignore rules do not apply to tracked paths):
-#   - the current dual-channel snapshot vendor/dsh-runtime/0.4.0-alpha.1/ —
-#     upstream.json pins stable and beta to the same commit e018ed8b;
-#   - the N=3 most recent historical version directories 0.3.0-rc.3,
-#     0.3.0-rc.4 and 0.3.0-rc.5 with their patch groups — the shipped 3.0.x
-#     product generation (rc.5 = the 3.0.9 baseline per CHANGELOG), kept so
-#     the newest patch lineage stays inspectable without a re-sync;
+#   - the current dual-channel snapshot vendor/dsh-runtime/0.4.0-rc.1/ —
+#     upstream.json pins stable and beta to the same commit a27af8b2;
+#   - the N=3 most recent historical version directories 0.4.0-alpha.1,
+#     0.3.0-rc.4 and 0.3.0-rc.5 with their patch groups — alpha.1 = the 4.0.1
+#     baseline and rc.5 = the 3.0.9 baseline per CHANGELOG, kept so the newest
+#     patch lineages stay inspectable without a re-sync;
 #   - the version-independent single patches (agents-anywhere-connector-httpx,
 #     node-pty, app-builder-lib, fs-ext, open, pnpm, vscode-ripgrep).
 #
@@ -81,6 +81,7 @@ vendor/dsh-runtime/0.2.3-alpha.2/
 vendor/dsh-runtime/0.2.3-alpha.3/
 vendor/dsh-runtime/0.2.3-alpha.4/
 vendor/dsh-runtime/0.3.0-rc.1/
+vendor/dsh-runtime/0.3.0-rc.3/
 patches/*@0.2.0-rc.2.patch
 patches/*@0.2.1-rc.3.patch
 patches/*@0.2.2-alpha.2.patch
@@ -91,6 +92,7 @@ patches/*@0.2.3-alpha.2.patch
 patches/*@0.2.3-alpha.3.patch
 patches/*@0.2.3-alpha.4.patch
 patches/*@0.3.0-rc.1.patch
+patches/*@0.3.0-rc.3.patch
 
 # Superseded dshmarket patches; the consumed one is dshmarket-desktop.patch.
 .yarn/patches/dshmarket-npm-*.patch
@@ -115,6 +117,7 @@ vendor/agents-anywhere/*.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r3b1ce87d.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r7d47d227.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.r96f2f076.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data
 # (may carry credentials), build caches, and inspection output.
@@ -141,3 +144,4 @@ vendor/agents-anywhere/*.tgz
 
 # Scratch produced by local verification scripts.
 /tmp/
+

@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--alpha.1-4B32C3" alt="DSH runtime 0.4.0-alpha.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.1-4B32C3" alt="DSH runtime 0.4.0-rc.1">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Produto <code>4.0.2</code> · runtime do DSH <code>0.4.0-alpha.1</code> · Electron 44 · Licença MIT
+  Produto <code>4.0.2</code> · runtime do DSH <code>0.4.0-rc.1</code> · Electron 44 · Licença MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Download em um clique, pronto para usar.</a></h3>
@@ -83,16 +83,16 @@ Shell e Host se comunicam por exatamente um canal IPC de processo filho. Trocar 
 | Versão do produto | `4.0.2` (`nonead-dsh-desktop` e `dsh-plugin-desktop-beta` em sincronia) |
 | Workspace do canal estável | `nonead-dsh-desktop` (os scripts da raiz usam o sufixo `:stable`) |
 | Workspace do canal Beta | `dsh-plugin-desktop-beta` (os scripts da raiz usam o sufixo `:beta`) |
-| Runtime do DSH | `0.4.0-alpha.1`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
-| Runtime vendorizado | `vendor/dsh-runtime/0.4.0-alpha.1/` (vários diretórios de versões históricas são mantidos) |
-| Pin upstream | `e018ed8b99eca2bef24dcd5299146e4e9ab002c4` (`channels.beta` no `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` continua registrando a linha de base de extração de patches `42235f12…`) |
+| Runtime do DSH | `0.4.0-rc.1`, todas as dependências `@deepseek-ai/dsh*` com pin exato, runtime vendorizado |
+| Runtime vendorizado | `vendor/dsh-runtime/0.4.0-rc.1/` (vários diretórios de versões históricas são mantidos) |
+| Pin upstream | `a27af8b2726eccfcbdbffc1c79b5100248bb81bc` (`channels.beta` no `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` registra a mesma baseline `a27af8b2…` para a proveniência dos patches) |
 | Electron / empacotador | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` com patch) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Mercado de plugins | `dshmarket` `1.88.11`, além do `dsh-community-market` `0.1.0-dev.0` deste repositório |
-| Conexão Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (inclui o conector AA 3.0); plugin opcional comum gerenciado na página oficial de Plugins; desativado por padrão em perfis novos e disponível na página Controle remoto do assistente ou na página oficial de Plugins (requer Agents Anywhere 3.0.0 ou superior); perfis que ativaram a ponte antiga migram automaticamente mantendo o estado ativo |
+| Conexão Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (inclui o conector AA 3.0); plugin opcional comum gerenciado na página oficial de Plugins; desativado por padrão em perfis novos e disponível na página Controle remoto do assistente ou na página oficial de Plugins (requer Agents Anywhere 3.0.1 ou superior); perfis que ativaram a ponte antiga migram automaticamente mantendo o estado ativo |
 | Skin da marca | `dsh-nonead-client-skin` (distribuída no instalador, montada por perfil) |
 
-O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.4.0-alpha.1` e `beta` para o upstream `0.4.0-alpha.1`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.4.0-alpha.1`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
+O `upstream.json` registra duas linhas de runtime vendorizado: `stable` mapeia para o upstream `0.4.0-rc.1` e `beta` para o upstream `0.4.0-rc.1`. O que realmente vai dentro de um instalador é a linha que o workspace fixa exatamente — hoje os dois workspaces desktop fixam `0.4.0-rc.1`. **Nomes de canal descrevem linhas de runtime, não o canal de lançamento que um workspace consulta.**
 
 <a id="download"></a>
 
@@ -121,7 +121,7 @@ O uso passo a passo, os perfis e os comandos de plugins estão no [guia do usuá
 | Shell desktop nativo | Bloqueio de instância única, janelas e menus nativos, bandeja do sistema, ícone no Dock; os materiais da janela dependem da capacidade da plataforma (o macOS aceita `off`/`transparent` e usa `transparent` por padrão, o Linux aceita ambos mas sempre resolve para `off`, o Windows apenas `off`) |
 | Gerenciamento local do Host | O shell cria o processo filho Host e controla seu ciclo de vida: encerramento gracioso primeiro, `SIGTERM` após 10 s, `SIGKILL` após mais 5; instalar atualizações exige encerramento gracioso e é recusado caso contrário |
 | Interface Web oficial | Vincula apenas `127.0.0.1`, porta efêmera por padrão; o shell gera uma credencial aleatória de 32 bytes por geração do Host e a entrega via `x-dsh-desktop-renderer` |
-| Perfis e configuração inicial | Os perfis ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente do Desktop em seis etapas (Boas-vindas, Mercado de plugins, Uso do computador, Plugins incluídos, Controle remoto e Recuperação), localizado em oito idiomas e alinhado ao idioma do instalador. `@agents-anywhere/dsh-agent-bridge` é um plugin opcional comum desativado por padrão em perfis novos; ative-o pelo interruptor de Controle remoto (requer Agents Anywhere 3.0.0 ou superior), depois a página oficial de Plugins passa a gerenciá-lo e desligar o interruptor também desativa o plugin. Perfis que ativaram a ponte antiga migram mantendo o estado ativo. Plugins incluídos instala ali mesmo os 28 plugins fornecidos com progresso real; Pular não instala nada e vai direto para Recuperação. Ao concluir ou pular, o Host inicia e a configuração oficial da conta assume, exibindo em sua página de conclusão o carrossel alternável Fluxo de colaboração / Dicas de uso |
+| Perfis e configuração inicial | Os perfis ficam em `$DSH_HOME/profiles/<name>`; um perfil não inicializado mostra primeiro o assistente do Desktop em seis etapas (Boas-vindas, Mercado de plugins, Uso do computador, Plugins incluídos, Controle remoto e Recuperação), localizado em oito idiomas e alinhado ao idioma do instalador. `@agents-anywhere/dsh-agent-bridge` é um plugin opcional comum desativado por padrão em perfis novos; ative-o pelo interruptor de Controle remoto (requer Agents Anywhere 3.0.1 ou superior), depois a página oficial de Plugins passa a gerenciá-lo e desligar o interruptor também desativa o plugin. Perfis que ativaram a ponte antiga migram mantendo o estado ativo. Plugins incluídos instala ali mesmo os 28 plugins fornecidos com progresso real; Pular não instala nada e vai direto para Recuperação. Ao concluir ou pular, o Host inicia e a configuração oficial da conta assume, exibindo em sua página de conclusão o carrossel alternável Fluxo de colaboração / Dicas de uso |
 | Acesso pelo navegador e pela LAN | “Abrir no navegador” só controla se o navegador do sistema é aberto e não muda a exposição; o acesso pela LAN é uma opção separada que também mostra a URL atual da LAN |
 | Mercado de plugins integrado | O DSH Community Market oferece as visualizações de descoberta / instaláveis / instalados / fontes, com fontes de catálogo extensíveis e adaptadores revisados |
 | Skin da marca | `dsh-nonead-client-skin` acompanha o instalador e é montada pelo Perfil para cada perfil, sem instalação separada |
@@ -311,7 +311,7 @@ O histórico completo está no [registro de alterações](CHANGELOG.pt.md) ([中
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
-| `4.0.2` | 2026-12-26 | Publicação de manutenção: a atualização de plugins incluídos da rodada de 26-12 aterrissa (`task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`, além de `dsh-session-manager` `0.8.4`; 28 arquivos no total em `plugin/`); a remediação da revisão fecha a limpeza de vendor, as guardas de scripts, a correção do hash multiplataforma do lock `file:` do skin, o gate win-arm64 e o cabeamento da CI stable; a entrada principal é modularizada com uma baseline de revisão de drift; os hooks pre-commit prendem os scripts rastreados e a cadeia de gates `check:ci` é endurecida; `yarn.lock` normalizado para LF; os dois workspaces desktop sincronizam para `4.0.2`, com README, changelog e o manual em nove idiomas atualizados |
+| `4.0.2` | 2026-12-27 | Runtime atualizado para DSH `0.4.0-rc.1` (upstream `a27af8b2`, 449 pacotes) e os 24 patches desktop rebasados; a ponte AA é reconstruída contra o Agents Anywhere 3.0.1 e adaptada ao novo kernel, com `dsh-agent-bridge` 1.2.1 suportando Agents Anywhere 3.0.1 e superiores; após as rodadas de atualização de 26-12 e 27-12, `plugin/` traz 28 arquivos — 12 com versão elevada (task-board `0.4.41`, code-review `1.0.26`, config-manager `0.19.1`, cost-meter `1.9.131`, prompt-rewind `0.7.0`, ursim `0.4.3`, session-manager `0.8.5`, mcp-connector `0.2.136`, hyperframes `0.15.2`, agency-agents `1.6.4`, archive-manager `1.12.1`, superpower `8.2.0`) e 4 reescritas de compatibilidade (excel-chat `0.47.2`, find-plugins `0.3.1`, prime-memory `0.37.0`, skill-harbor `0.9.101`) — todos passando na varredura de compatibilidade rc.1; a remediação da revisão fecha a limpeza da janela de retenção de vendor, as guardas de scripts, a correção do hash multiplataforma do lock `file:` do skin, o gate win-arm64 e o cabeamento da CI stable; a entrada principal é modularizada com uma baseline de revisão de drift; os hooks pre-commit prendem os scripts rastreados e a cadeia de gates `check:ci` é endurecida; `yarn.lock` normalizado para LF; os dois workspaces desktop sincronizam para `4.0.2`; fechamento antes de instalar/desinstalar, textos em oito idiomas, reutilização da pasta e logotipo permanecem |
 | `4.0.1` | 2026-12-24 | Núcleo atualizado para DSH `0.4.0-alpha.1` (upstream `e018ed8b`, 442 pacotes), com patches desktop e clientes oficiais adaptados aos novos slots; o mercado incluído `dshmarket` sobe para `1.88.11`, mercados oficiais instalados no Profile são atualizados de forma compatível via `dsh-market-upgrade` e a migração de instalação asar foi corrigida; todos os 28 plugins incluídos em `plugin/` são atualizados para suas versões npm compatíveis mais recentes (onze plugins atualizados em duas rodadas deste ciclo; a rodada mais recente, de 26-12, atualizou sete: `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`); a rodada de 26-12 também adiciona o plugin `dsh-session-manager` `0.8.4` (gestão de sessões e workspaces); verificação de tipos e todos os testes dos workspaces passam, e README, changelog e manual do usuário são sincronizados com `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime atualizado para DSH `0.3.0-rc.5` (upstream `42235f12`, 444 pacotes) e os 27 patches desktop rebaseados; os 27 plugins incluídos em `plugin/` são atualizados para a versão mais recente e verificados um a um por instalação real no rc.5; o aplicativo e os instaladores continuam incluindo-os e a configuração inicial mantém a página de Plugins incluídos; textos em oito idiomas, fechamento antes de instalar/desinstalar, reutilização da pasta e logotipo permanecem |
 | `3.0.5` | 2026-12-18 | Runtime elevado para DSH `0.3.0-rc.4` (upstream `22a53e17`, 444 pacotes); todos os 26 patches de desktop rebaseados e validados; 5 plugins pré-instalados atualizados para as versões mais recentes e validados no rc.4; ponte AA reconstruída como `rc8cd0f3c`; fechamento de processos pelo instalador/desinstalador, interface e mensagens em 8 idiomas, reutilização do diretório de instalação e comportamento do logo inalterados |
@@ -383,3 +383,4 @@ Copyright © 2026 **Nonead Corporation**. Distribuído sob a [Licença MIT](LICE
 > Este projeto é completamente gratuito e de código aberto. Se alguém vender este software para você de qualquer forma, recuse a transação.
 
 > O Nonead DSH Desktop é um projeto independente da comunidade e não possui vínculo de subordinação, parceria, licenciamento ou endosso com a DeepSeek.
+

@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-基于固定版本上游 DeepSeek Harness **0.4.0-alpha.1** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.4.0-alpha.1/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
+基于固定版本上游 DeepSeek Harness **0.4.0-rc.1** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.4.0-rc.1/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
 
 包名为 `nonead-dsh-desktop`，产品名为 **Nonead DSH Desktop**，应用 id 为 `ai.deepseek.dsh.desktop`。早期版本以 `dsh-desktop-next`／`DSH NEXT` 发布同一个壳，本文仍沿用简称 **Next**。改名覆盖产品名、包名与目录名、`nonead-dsh-desktop:*` IPC 通道、临时目录前缀、`DSH_NONEAD_*` 环境变量前缀，以及日志与数据文件名。`src/legacy-names.ts` 让存量安装跨过改名继续可用：每个读取点先找新文件名，找不到再回退一次旧名；在拥有该文件的写入方以新名保存之前，不做任何隐式改写。
 
@@ -57,7 +57,7 @@ Next 的 macOS 打包与 Stable、Beta 一样，直接使用分层 `.icon` 源�
 - **Profile：** 首次启动和隔离的安全模式默认使用 `desktop`。已有的选择继续保留，包括此前名为 `default` 的 Profile；不会重命名或覆盖已有目录。支持新建、切换、打开目录或移除未使用的 Profile。托盘的新建入口直接聚焦名称，创建后可切换；损坏的清单或缺少 Next bundle 的 Profile 标为不可用，切换当前 Profile 不会重复重启。移除操作将文件移入恢复备份目录，当前 Profile 和 `desktop` 不可移除。Profile 分别保存插件依赖、激活列表和补丁；会话、设置和凭据仍按上游规则在同一个 Next home 内共享，不提供账号或数据隔离。
 - **首次引导：** 先按桌面端自己的 Profile 完成记录或主动重新打开请求判断是否显示桌面设置。无需显示、完成或跳过后，固定版本上游的官方账号引导再按账号、API Key 和官方进度独立判断是否显示；两者不代替对方完成或重置记录。六页引导嵌入官方容器并沿用官方主题：欢迎、插件市场、自动电脑操作、预装插件、远程控制、恢复模式。每页配有插图和更清晰的说明；界面文案覆盖中、英、日、西、法、德、俄、葡八种语言并跟随安装器语言，布局在长翻译下也保持「下一步／上一步」不重叠。自动电脑操作页介绍内核自带能力；预装插件页在向导内原地安装随包插件，显示真实进度与逐插件本地化介绍，底部提示想自行安装的用户点击「跳过」后前往插件市场。点击「跳过」不会安装并直接进入恢复模式；在恢复模式页点完成后才结束 Desktop 设置并启动 Host。远程控制页见下条。没有单独的 Host 前欢迎窗口；返回回到上一页。中断后可继续，完成的 Profile 不会自动重复，安全模式与恢复模式绕过桌面引导。**桌面设置 → 桌面工具 → 设置向导** 可在确认重启后重新打开。兼容补丁新增了延续槽位，因为固定版本上游未发布第三方 onboarding 扩展 API。
 - **插件市场：** Community Market 与 dshmarket 仍是随包可选 bundle，统一由官方**插件**页管理；桌面端不提供市场切换，也不隐藏它们各自的插件卡片。社区市场保留侧边栏入口；dshmarket 保留**设置 → 插件市场**入口。旧桌面版遗留的 `nonead-dsh-desktop.features.json` 不再作为功能开关真源读取，并会在 Agents Anywhere 迁移时移除。
-- **Agents Anywhere 3.0 连接：** 随包的可选 `@agents-anywhere/dsh-agent-bridge` 1.2.1（内置 AA 3.0 连接器）是普通可选 bundle。全新 Profile 的 `dsh.profile.bundles` 默认不包含它，因此初始为停用状态。可在首次引导的「远程控制」页打开开关（要求 Agents Anywhere 3.0.0 及以上）；开关与之后的启停都通过官方插件管理器操作这个普通插件，关闭开关会一并停用插件。启用后可继续在官方插件页或连接器自己的界面管理，连接或断开时可能需要按插件要求重启工作环境。旧 Profile 不会被强制启用：曾启用已退役 `@agents-anywhere/dsh-bridge-next` 的 Profile 会在恢复备份后迁移到 AA3 bundle，并保留启用状态；旧 overlay 和功能开关文件会被移除。AA3 保留自己的连接器状态与配置，不合并退役桥的旧状态。桌面壳仍不提供独立的远程控制设置页或栏目；向导的远程控制页是桌面端唯一提供的开关，实际启停委托官方插件管理器。
+- **Agents Anywhere 3.0 连接：** 随包的可选 `@agents-anywhere/dsh-agent-bridge` 1.2.1（内置 AA 3.0 连接器）是普通可选 bundle。全新 Profile 的 `dsh.profile.bundles` 默认不包含它，因此初始为停用状态。可在首次引导的「远程控制」页打开开关（要求 Agents Anywhere 3.0.1 及以上）；开关与之后的启停都通过官方插件管理器操作这个普通插件，关闭开关会一并停用插件。启用后可继续在官方插件页或连接器自己的界面管理，连接或断开时可能需要按插件要求重启工作环境。旧 Profile 不会被强制启用：曾启用已退役 `@agents-anywhere/dsh-bridge-next` 的 Profile 会在恢复备份后迁移到 AA3 bundle，并保留启用状态；旧 overlay 和功能开关文件会被移除。AA3 保留自己的连接器状态与配置，不合并退役桥的旧状态。桌面壳仍不提供独立的远程控制设置页或栏目；向导的远程控制页是桌面端唯一提供的开关，实际启停委托官方插件管理器。
 - **桌面工具：** 打开数据、Profile 和日志目录，刷新界面，打开开发者工具，导出诊断，以及打开 macOS/Windows 终端。终端提供当前安装的 `dsh`、`pnpm` 和基于 Electron 的 `node`；应用处于安全模式时，终端仍选择原 Profile。
 
 官方**插件**页显示普通插件卡片；桌面端不在其上方添加市场控件，也不隐藏市场 bundle。首次引导的「远程控制」页以普通可选插件的方式、通过官方插件管理器启停 Agents Anywhere 桥，启用状态记录在 Profile 的 `dsh.profile.bundles` 中。dshmarket 自身的插件停用行为不变。更早桌面版本写入的市场字段或功能标志会被忽略。

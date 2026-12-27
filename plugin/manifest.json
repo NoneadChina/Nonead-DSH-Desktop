@@ -14,13 +14,13 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.36",
-      "file": "linxin666-dsh-client-ui-task-board-0.4.36.tgz",
+      "version": "0.4.41",
+      "file": "linxin666-dsh-client-ui-task-board-0.4.41.tgz",
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
       "descriptionEn": "Host-authoritative task board for the DSH Web GUI with real session execution, Host cron scheduling, and optional cross-platform idle-sleep protection; mounted without DSH source changes.",
-      "integrity": "sha512-PevjnVK5XyfGbKkeaRvwkGtDQ0X7enhg2i3IlmY+jpqyXVrKOJmyBVh94YTRnfPhlhTeuFLCYDTnHcCxAvM/ew=="
+      "integrity": "sha512-mAqNCGAkxrpwndtpsTyPl0Bh+ZZPpDV2L7mNvTq3uEY7c9pnL2xxCyYVjgBxfKJzTR2c8j/Dr5EcIrX/sewLHQ=="
     },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
@@ -34,33 +34,33 @@
     },
     {
       "name": "@michengai/dsh-agency-agents",
-      "version": "1.6.3",
-      "file": "michengai-dsh-agency-agents-1.6.3.tgz",
+      "version": "1.6.5",
+      "file": "michengai-dsh-agency-agents-1.6.5.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
       "descriptionEn": "DSH Agency Agents — 为 DeepSeek Harness 提供 331 名可召唤的专业智能体 · 331 summonable domain experts for DeepSeek Harness",
-      "integrity": "sha512-qX9ldlVZZ0NMtgkyzVRajZc4pcjBw4IXw6Pw+iwgUNrOQeG5nrQLSVc7Fo/RYTbVnXZuLW2EbLOuYqTs+UlIFA=="
+      "integrity": "sha512-vq6QDkq+foJ+fqa0AkKwRKqgEh1Hcg++nLVkf2E/BAYtHqfA/1M0+CVRN2HFmD90cCGgLZmchH/n6bbxtfkz/Q=="
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.12.0",
-      "file": "michengai-dsh-archive-manager-1.12.0.tgz",
+      "version": "1.12.2",
+      "file": "michengai-dsh-archive-manager-1.12.2.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
       "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
-      "integrity": "sha512-dZC3+RYwld8yuy3bX7kHKyFUwqTjXsu94gVP7k+T6079Vek/4Bwv2/M36swNkDNak2QrS7Z13qKxh0na7hpKjA=="
+      "integrity": "sha512-PS4F0PU36V2ytfuNO+8/zvc4EfLkQ8kD8VmqHn7etjcj9GUc2+i7T97AyO+m/q0Ys5qlbFBA4gYNo2UItV0Xiw=="
     },
     {
       "name": "@michengai/dsh-code-review",
-      "version": "1.0.24",
-      "file": "michengai-dsh-code-review-1.0.24.tgz",
+      "version": "1.0.26",
+      "file": "michengai-dsh-code-review-1.0.26.tgz",
       "category": "engineering",
       "author": "MichengAI",
       "description": "代码审查：在当前会话发起审查，由独立子 Agent 检查 Git、源码、调用方与测试，再把报告带回主会话。可按范围或要求审查，报告支持中英文。",
       "descriptionEn": "DSH Code Review — 为 DeepSeek Harness 提供 Codex 风格代码审查、原生独立子 Agent、灵活范围选择和中英文报告 · Codex-style code review with native independent agents, flexible scope selection, and bilingual reports for DSH",
-      "integrity": "sha512-H9Tp+UQ3Bq8z/WFMI9QhXWWf3iqbmpV0us7W9IMW1mN8zAnwU6EAPWxJtqGDofYRVYQXM164JfatVn52uG7sjA=="
+      "integrity": "sha512-1Y//N7/SCE0PdmtB1UPvmBnhm/WpUH5S8nei4s2x1wl42xTM+GWK30Ie0H+w84Rrdmr0BD41LKAB1Pg53Z24Og=="
     },
     {
       "name": "@tt-a1i/archify-dsh",
@@ -74,13 +74,13 @@
     },
     {
       "name": "@wenaixi/dsh-superpower",
-      "version": "8.1.10",
-      "file": "wenaixi-dsh-superpower-8.1.10.tgz",
+      "version": "8.2.0",
+      "file": "wenaixi-dsh-superpower-8.2.0.tgz",
       "category": "agent",
       "author": "wenaixi",
       "description": "工程技能包：移植 obra/superpowers 的 15 个工程纪律技能，技能描述中英双语可切换、每个都能单独开关。适合给日常开发加上成体系的方法约束。",
       "descriptionEn": "DeepSeek Harness plugin: 15 obra/superpowers engineering skills, bilingual descriptions, per-skill toggles | DeepSeek Harness 插件：15 个 obra/superpowers 工程纪律技能，技能描述中英双语自由切换，每一个技能本身自由开关",
-      "integrity": "sha512-sXqm5A1fKwIKc4egkcmBIiYpQJ6+lTU/6zttwZhs2C3H9NAjXG8zg71sUULpr0aw0l2lSRhmbC6hv53cVXO8bQ=="
+      "integrity": "sha512-/9c9wmIxRGPlFVMEkkc8QHAqPZghg7INrmztKHQ3a6q4QnSjlzLNqCLvZG3b1BqZ/gisyumMH7zDsBvhRC+HZA=="
     },
     {
       "name": "billion-context",
@@ -114,13 +114,13 @@
     },
     {
       "name": "dsh-config-manager",
-      "version": "0.18.0",
-      "file": "dsh-config-manager-0.18.0.tgz",
+      "version": "0.19.1",
+      "file": "dsh-config-manager-0.19.1.tgz",
       "category": "integration",
       "author": "社区贡献者",
-      "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
+      "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能、Agent 预设与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
       "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。",
-      "integrity": "sha512-wN4CDnsQV53UxPNWzlWle6nIFbTIcIBcrkaiv80RoP67tEB3rlSeiZb7qrOoWwKD3rjb4PkYMM2k94XwQEYBfw=="
+      "integrity": "sha512-Kmszhjg20FKFYn+BtKZNMVUx+GnrK+4KNLj2dbKf7XjEKlysPhxUNOMI+xHtw+ZdxTRuSBfimbqVO5vdcdAwGA=="
     },
     {
       "name": "dsh-context",
@@ -134,13 +134,13 @@
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.126",
-      "file": "dsh-cost-meter-1.9.126.tgz",
+      "version": "1.9.131",
+      "file": "dsh-cost-meter-1.9.131.tgz",
       "category": "workspace",
       "author": "社区贡献者",
-      "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 170+ 模型价格目录并自动匹配。还能查 16 家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
-      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 1,000 多条渠道与模型价格记录，支持自动匹配)、主流 Coding Plan 订阅额度查询与显示(含 TokenPlus、OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 本地 Credits 计量与火山方舟 Coding Plan 与 Agent Plan 独立额度、千问 Token Plan 阿里云 AccessKey 查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (over 1,000 provider and model entries with auto-matching), Coding Plan quota queries & display for multiple providers (including TokenPlus, OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, local credits metering for the SCNet Token Plan and separate Volcano Ark Coding Plan and Agent Plan quotas, plus Qwen Token Plan via Alibaba Cloud AccessKey), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI.",
-      "integrity": "sha512-Yg3nQ813LScP2c4ma6GxwJhNx42ldTfpUUyMCHSxQGbMMXgLHXVkldAFKkKgyqD5isUpuQK0DUZRugV9fgFQEw=="
+      "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 1,000+ 条渠道与模型价格记录并自动匹配。还能查火山方舟、千问、TokenPlus 等多家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
+      "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 1,000 多条渠道与模型价格记录，支持自动匹配)、主流 Coding Plan 订阅额度查询与显示(含 TokenPlus、OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 官网用量查询和本地 Credits 估算与火山方舟 Coding Plan 与 Agent Plan 独立额度、千问 Token Plan 阿里云 AccessKey 查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (over 1,000 provider and model entries with auto-matching), Coding Plan quota queries & display for multiple providers (including TokenPlus, OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, SCNet Token Plan console usage and local credit estimates and separate Volcano Ark Coding Plan and Agent Plan quotas, plus Qwen Token Plan via Alibaba Cloud AccessKey), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI.",
+      "integrity": "sha512-X/BCL3+rGavAuMrmkJ/xXSWSXbai+YiOjKq5PrKJX+NdEOm+VV5ra84Il4LqmxahwrKjRGZS9x7jlQtCG4Vvng=="
     },
     {
       "name": "dsh-excel-chat",
@@ -150,17 +150,17 @@
       "author": "社区贡献者",
       "description": "Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。",
       "descriptionEn": "Talk to Excel in DeepSeek Harness: read, edit, clean and report on spreadsheets by conversation. Re-checks every formula after each edit, repairs silent errors, and needs no local Excel for the core work (charts and PDF export use Windows Excel).",
-      "integrity": "sha512-Ou7pZcXFGb39aEvi5zYLLBavL2v4LZVJUJwB9UCKqECJDykYMGqQhdEve9+UrB5M/8UR6rh8nAVs6U5oB2hv1Q=="
+      "integrity": "sha512-qt2VanDbRDofEb1QeWiGH1mzo1Mc3nPEljiJrLAg3Lc9sCOydIoGlgsrY93oQk8NB19Nyqnkr0AeOfh+oy5HlA=="
     },
     {
       "name": "dsh-ffmpeg",
-      "version": "0.7.24",
-      "file": "dsh-ffmpeg-0.7.24.tgz",
+      "version": "0.7.25",
+      "file": "dsh-ffmpeg-0.7.25.tgz",
       "category": "docs",
       "author": "stardustlc",
       "description": "音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。",
       "descriptionEn": "Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.",
-      "integrity": "sha512-d64GE8l7kZA1bRp1KwdYB1ixk9uGtWIg5iT5ygKhL/lAP5vdiLR3JdxpBI84Cl0PmFMWFxAvN/2NnzyoKFxM2A=="
+      "integrity": "sha512-86GSdDBrJOo0TVrClE+dnb0QargaTc8XB/dyfmADS44xCrbx1uXI2nvoRDPlEi9fyNE2zjcb9A8XTEBuHm7Tpg=="
     },
     {
       "name": "dsh-find-plugins",
@@ -170,7 +170,7 @@
       "author": "Eray114514",
       "description": "插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。",
       "descriptionEn": "Find DSH plugins across five community catalogs plus live GitHub and npm search, ranked by relevance × trust × freshness × popularity — not stars alone.",
-      "integrity": "sha512-YLhpsvAIq9dEtDMMGJg9fWmq2GkSBkJSPepEOOkrCdFPOjI5SBeiV6py+Yqmwd65PIdZkL2Aq0u5LhiYYRkPQA=="
+      "integrity": "sha512-nPyNv3Na6P7M4vsMc6CbbE9S0TJgT6NYEQU2Q3wP3sPqdLmvHkF4CcSRszQQkL7n5PQ2139GKmjXT3mWhFy0kQ=="
     },
     {
       "name": "dsh-genui",
@@ -194,43 +194,43 @@
     },
     {
       "name": "dsh-hyperframes",
-      "version": "0.15.1",
-      "file": "dsh-hyperframes-0.15.1.tgz",
+      "version": "0.15.3",
+      "file": "dsh-hyperframes-0.15.3.tgz",
       "category": "docs",
       "author": "stardustlc",
       "description": "HTML 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏、24-LED 矩阵、可擦洗多轨时间线）、官方 HyperFrames 技能、工程检索、模板库、素材排序、浏览器预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。",
       "descriptionEn": "HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.",
-      "integrity": "sha512-K+kwxaVRD+sN8IaVOGHyRuZlVDczvJT/PiZhMOiZAFIEtWynVJ6tQEw/W/QFayx2v+2PlYVznFM6EnD9ZErRnw=="
+      "integrity": "sha512-X5xGK87fWnRsvg2nVw8njNG4d0m30cWS05eSB9HOOUCz5L9tC3LZq/VmHVKwWzfbb4CEXtiKmQ3djt7tUM5n/Q=="
     },
     {
       "name": "dsh-mcp-connector",
-      "version": "0.2.135",
-      "file": "dsh-mcp-connector-0.2.135.tgz",
+      "version": "0.2.136",
+      "file": "dsh-mcp-connector-0.2.136.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。",
       "descriptionEn": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio.",
-      "integrity": "sha512-YIMrMA/ceyuFN/2YIakOGnorbwP/s8ymikR+OglP+eLdH/w2ouN+FrAC4Jd8a1edYwJmkJKrnCOi2BnrJJ/mjQ=="
+      "integrity": "sha512-CX3q0+t7/Z7+8re3PmCvvs/9d2xx3nBiN1mzd5xQWEQP3NchAaml6dw3oQCytkblUjTNaigU2sfOeucXlwTyEw=="
     },
     {
       "name": "dsh-nonead-prompt-rewind",
-      "version": "0.6.11",
-      "file": "dsh-nonead-prompt-rewind-0.6.11.tgz",
+      "version": "0.7.0",
+      "file": "dsh-nonead-prompt-rewind-0.7.0.tgz",
       "category": "integration",
       "author": "拓德科技",
       "description": "对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。",
       "descriptionEn": "In-window conversation rewind with workspace file restore",
-      "integrity": "sha512-LQzKfFekGP8hJkiblbMQ6lKjxNud+4qtXO9T7vRe6DQccWKcM6kNHv4d+JsUYK+vJ4LLox+TMhdlvUjAA5s5Rg=="
+      "integrity": "sha512-XjKxwnOgeHt3ghYUGOCd3hERRagaqAdS5HHsuonDda/CcJK6EqdyP2U/h4fjyNarOFrkQr1FvkW+zLZ9ntB8Dw=="
     },
     {
       "name": "dsh-nonead-ursim",
-      "version": "0.4.1",
-      "file": "dsh-nonead-ursim-0.4.1.tgz",
+      "version": "0.4.3",
+      "file": "dsh-nonead-ursim-0.4.3.tgz",
       "category": "robot",
       "author": "拓德科技",
       "description": "UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机。适合先把轨迹与逻辑跑通，再上真机执行。",
       "descriptionEn": "UR offline simulation: choreograph and validate Universal Robots motions in simulation without a physical robot. The real-robot channel is off by default and must be enabled explicitly. Ideal for proving trajectories and logic before moving to real hardware.",
-      "integrity": "sha512-GoAmAg2C2CYrleGqHr5Rc3LNoihz4FUXiZqQ5q7GNylO9xvIujMi8G+C+TPeLQJa99fT9Z+J0fRkLC7KwJ6yKg=="
+      "integrity": "sha512-QuFZVaxUU2pqwvtoSXzo1R4TBdE87MBJemCG33m3/C/Vyh8mAelsRGpeO8m5Qo25SH83iUU6nkofNNn6S4jeQg=="
     },
     {
       "name": "dsh-ppt-master",
@@ -250,27 +250,27 @@
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
       "descriptionEn": "Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.",
-      "integrity": "sha512-TZe48e4NdbjuG36APeP0wq/ilGdaj3BE9vaw8pcRSan8eBOgP+9djQOBuaC7qwLCMswiLMKtBt2yYxX2FNIY+A=="
+      "integrity": "sha512-XSmcnySvYf+rl+pn48S8x6rwRShof4XiXmfiwjqsudlWtBNyNkY4ZBo42zwg63rG+xivUnTbkLVHBKqo84Tbrw=="
     },
     {
       "name": "dsh-remotion",
-      "version": "0.14.0",
-      "file": "dsh-remotion-0.14.0.tgz",
+      "version": "0.14.1",
+      "file": "dsh-remotion-0.14.1.tgz",
       "category": "docs",
       "author": "stardustlc",
       "description": "视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。",
       "descriptionEn": "DeepSeek Harness React 视频创作工作台：内置 OP-DSH 实体多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间线）、官方 Remotion 技能、工程检索、模板库、素材排序、Studio 预览与本地 MP4 导出，支持 13 套明亮风格与 8 套中英双层字体搭配。欢迎提交 issues 和 PR。",
-      "integrity": "sha512-62g9BlzvKLHVZUQuyPTk99lfAhWuFkaOgbAsnjVd9WlgvKkjr1gYQGgt8z90CqeIVsS6BEPxmvqSFwRdSrs2NA=="
+      "integrity": "sha512-cnRtmIP1gyWqdZ6nzRhu3oSTsfnZ86CR9vZe8jnO+g1pDUuthVlhlm56hdn+qUY50U5h+7VtufGqGJxJq9RTvg=="
     },
     {
       "name": "dsh-session-manager",
-      "version": "0.8.4",
-      "file": "dsh-session-manager-0.8.4.tgz",
+      "version": "0.8.5",
+      "file": "dsh-session-manager-0.8.5.tgz",
       "category": "workspace",
       "author": "lesterq",
       "description": "会话与工作区管理：按工作区分组会话，检查缺失标题的异常会话，支持跨工作区移动、归档、删除、收藏、待回看、优先级、标签与备注，还能批量更换模型、设置思考等级并迁移 Agent 预设。适合会话积累多了以后统一整理与批量调参。",
       "descriptionEn": "Group DeepSeek Harness workspaces, check missing session titles, move and organize sessions. Change models, reasoning effort and Agent presets in bulk. | DSH 会话与工作区管理。支持工作区分组、异常会话检查、跨工作区移动、归档、删除、收藏、待回看、优先级、标签和备注，可批量更换模型、设置思考等级和迁移预设。",
-      "integrity": "sha512-nKYqJFuvyDuyEqlI20lO72plQhFXBQjJxN++tROFrh4LMfXSIfGL8aFa3ylIf6KXVhwAengf0rA9ThZCBpbcRA=="
+      "integrity": "sha512-lXN7IEhFYQ4WAoU2xQeV7ZoYHUb2xxc/TUpKg0A11yaK2mfREoaYHA/K9BAFbeOmtUVRH4BWXfMIpF8aShhClA=="
     },
     {
       "name": "dsh-skill-harbor",
@@ -280,7 +280,7 @@
       "author": "社区贡献者",
       "description": "技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。",
       "descriptionEn": "Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.",
-      "integrity": "sha512-cUYxkuZinorLF7q+VZC0D7c2mxdZP529yvESEV8+CNubM2nzrLfffSO7hx7jcKBeyWVqWfFXeab0d+L4lHzb/g=="
+      "integrity": "sha512-ZpUZmcpff4WTM/a8RT1hVfLKeNJfORqd8QoD4lP1ih+nEjhrrjgpACHH/QKyxiab4ThkHP2ALtA/OmG9Zk3mKg=="
     }
   ]
 }
