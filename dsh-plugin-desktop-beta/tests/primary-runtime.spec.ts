@@ -6,7 +6,7 @@ import { zipSync } from 'fflate'
 import { expect, it } from 'vitest'
 import {
   downloadPrimaryRuntimeAsset, machOArchitectures, parsePrimaryRuntimeLock, prepareOfficeSkillAssets, primaryRuntimePayloadDigest,
-  readPrimaryRuntimeLock, smokePrimaryRuntime, unpackPrimaryRuntimeWheel, type PrimaryRuntimeLock,
+  prunePrimaryRuntimePythonExtras, readPrimaryRuntimeLock, smokePrimaryRuntime, unpackPrimaryRuntimeWheel, type PrimaryRuntimeLock,
 } from '../scripts/primary-runtime.ts'
 
 type Mutable<T> = { -readonly [K in keyof T]: Mutable<T[K]> }
@@ -187,5 +187,33 @@ it('reads the CPU of thin Mach-O files and every slice of a fat archive', async 
     expect(machOArchitectures(join(root, 'fat'))).toEqual(['x64', 'arm64'])
     expect(machOArchitectures(join(root, 'script.py'))).toEqual([])
     expect(machOArchitectures(join(root, 'short'))).toEqual([])
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+it('prunes unused Tk, IDE, header and test modules from the Python runtime but keeps importable pieces', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-python-prune-'))
+  const python = join(root, 'dependencies', 'python')
+  const kept = ['Lib/site-packages/numpy/__init__.py', 'Lib/site-packages/pip/__init__.py', 'Lib/encodings/__init__.py',
+    'Lib/pydoc_data/topics.py', 'Lib/ensurepip/__init__.py', 'DLLs/sqlite3.dll', 'DLLs/unicodedata.pyd', 'python.exe',
+    'lib/python3.12/site-packages/numpy/__init__.py', 'lib/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so', 'lib/libpython3.12.so.1.0']
+  const removed = ['Lib/idlelib/idle.py', 'Lib/tkinter/__init__.py', 'Lib/turtledemo/turtle.py',
+    'Lib/test/test_os.py', 'tcl/tcl8.6/init.tcl', 'include/Python.h', 'libs/python312.lib',
+    'DLLs/_tkinter.pyd', 'DLLs/tcl86t.dll', 'DLLs/tk86t.dll', 'DLLs/_testcapi.pyd', 'DLLs/_ctypes_test.pyd', 'DLLs/_testconsole.pyd',
+    'lib/python3.12/tkinter/__init__.py', 'lib/python3.12/idlelib/idle.py', 'lib/python3.12/lib-dynload/_tkinter.cpython-312-x86_64-linux-gnu.so',
+    'lib/python3.12/lib-dynload/_ctypes_test.cpython-312-x86_64-linux-gnu.so', 'lib/tcl8.6/init.tcl', 'lib/tk8.6/tk.tcl', 'lib/libtcl8.6.so', 'lib/itcl4.2.4/pkgIndex.tcl']
+  try {
+    for (const file of [...kept, ...removed]) {
+      await mkdir(join(python, ...file.split('/').slice(0, -1)), { recursive: true })
+      await writeFile(join(python, ...file.split('/')), 'x')
+    }
+    const pruned = prunePrimaryRuntimePythonExtras(root, '3.12.14')
+    expect(pruned).toEqual(expect.arrayContaining(['Lib/idlelib', 'Lib/tkinter', 'Lib/turtledemo', 'Lib/test', 'tcl', 'include', 'libs',
+      'DLLs/_tkinter.pyd', 'DLLs/tcl86t.dll', 'DLLs/tk86t.dll', 'DLLs/_testcapi.pyd', 'DLLs/_ctypes_test.pyd', 'DLLs/_testconsole.pyd',
+      'lib/python3.12/tkinter', 'lib/python3.12/idlelib', 'lib/python3.12/lib-dynload/_tkinter.cpython-312-x86_64-linux-gnu.so',
+      'lib/python3.12/lib-dynload/_ctypes_test.cpython-312-x86_64-linux-gnu.so', 'lib/tcl8.6', 'lib/tk8.6', 'lib/libtcl8.6.so', 'lib/itcl4.2.4']))
+    for (const file of kept) await expect(stat(join(python, ...file.split('/')))).resolves.toBeTruthy()
+    for (const file of removed) await expect(stat(join(python, ...file.split('/')))).rejects.toThrow()
+    expect(prunePrimaryRuntimePythonExtras(root, '3.12.14')).toEqual([])
+    expect(prunePrimaryRuntimePythonExtras(join(root, 'missing'), '3.12.14')).toEqual([])
   } finally { await rm(root, { recursive: true, force: true }) }
 })

@@ -42,7 +42,10 @@ function workspace(): { root: string; desktop: string; market: string } {
   const nestedUser = writePackage(modules, 'nested-user', { dependencies: { conflict: '2.0.0' },
     _resolved: 'https://registry.example/nested-user.tgz', bugs: { url: 'https://issues.example' }, scripts: { postinstall: 'node -e 0' } })
   writePackage(join(nestedUser, 'node_modules'), 'conflict', { version: '2.0.0' }, 'export const version = 2\n')
-  writePackage(modules, 'peer-user', { peerDependencies: { '@deepseek-ai/dsh-base': '*', 'absent-peer': '*' }, peerDependenciesMeta: { 'absent-peer': { optional: true } } })
+  writePackage(modules, 'peer-user', { peerDependencies: { '@deepseek-ai/dsh-base': '*', 'absent-peer': '*', electron: '*' },
+    peerDependenciesMeta: { 'absent-peer': { optional: true } } })
+  // Electron's npm package is a development binary downloader; the host provides require('electron').
+  writePackage(modules, 'electron', { version: '44.0.0', devDependencies: { '@electron-internal/extract-zip': '*' } })
   writeFileSync(join(modules, '@deepseek-ai', 'dsh', 'index.js.map'), '{}')
   writeFileSync(join(modules, '@deepseek-ai', 'dsh', 'index.d.ts'), 'export {}\n')
   writeFileSync(join(modules, '.yarn-state.yml'), 'version: 1\n')
@@ -85,6 +88,7 @@ it('places the production closure like an installer and copies one version once'
   expect(closure.map(pkg => pkg.name)).not.toContain('dev-only')
   expect(closure.map(pkg => pkg.name)).not.toContain('missing-optional')
   expect(closure.map(pkg => pkg.name)).not.toContain('absent-peer')
+  expect(closure.map(pkg => pkg.name)).not.toContain('electron')
   expect(closure.map(pkg => pkg.name)).toContain('peer-user')
 })
 
@@ -98,6 +102,7 @@ it('materializes, cleans and seals the payload the archive is later checked agai
   for (const absent of ['src', 'tests', 'README.md', '.nonead-dsh-desktop', 'build/app-icon.icns', 'lib/main.js.map', 'lib/main.d.ts', 'assets/.DS_Store',
     'node_modules/dev-only', 'node_modules/.yarn-state.yml', 'node_modules/conflict/.DS_Store',
     'node_modules/@deepseek-ai/dsh/index.js.map', 'node_modules/@deepseek-ai/dsh/index.d.ts',
+    'node_modules/electron', 'node_modules/@electron-internal',
     'node_modules/dsh-community-market/src', 'node_modules/dsh-community-market/tests', 'node_modules/dsh-community-market/tsconfig.json',
     'node_modules/dsh-community-market/lib/index.d.ts', 'node_modules/dsh-community-market/node_modules/@deepseek-ai',
     'node_modules/dsh-community-market/node_modules/only-here']) {
@@ -110,6 +115,8 @@ it('materializes, cleans and seals the payload the archive is later checked agai
     expect(existsSync(join(output, ...present.split('/'))), present).toBe(true)
   }
   expect(readFileSync(join(output, 'node_modules', 'conflict', 'index.js'), 'utf8')).toBe('export const version = 1\n')
+  // The macOS-only dock icon is dropped from non-darwin payloads.
+  expect(existsSync(join(output, 'build', 'app-icon-mac.png'))).toBe(target.platform === 'darwin')
   expect(readFileSync(join(output, 'node_modules', 'dsh-community-market', 'node_modules', 'conflict', 'index.js'), 'utf8')).toBe('export const version = 2\n')
   expect(readFileSync(join(output, 'node_modules', '@deepseek-ai', 'dsh-base', 'index.js'), 'utf8')).toBe('export const identity = {}\n')
   expect(lstatSync(join(output, 'node_modules', 'dsh-community-market')).isSymbolicLink()).toBe(false)

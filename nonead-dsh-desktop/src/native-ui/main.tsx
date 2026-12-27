@@ -3,8 +3,8 @@ import { CSPProvider } from '@base-ui/react/csp-provider'
 import { createRoot } from 'react-dom/client'
 import { useEffect, useMemo, useState } from 'react'
 import { RecoveryApp, type RecoveryState } from '../../../dsh-plugin-desktop-beta/src/native-ui/recovery/App.tsx'
-import { ProfileCreateApp } from '../../../dsh-plugin-desktop-beta/src/native-ui/profile-create/App.tsx'
-import { ProfileSelectorApp } from '../../../dsh-plugin-desktop-beta/src/native-ui/profile-selector/App.tsx'
+import { ProfileCreateApp } from './profile-create/App.tsx'
+import { ProfileSelectorApp } from './profile-selector/App.tsx'
 import { DesktopFrame } from '../../../dsh-plugin-desktop-beta/src/native-ui/shared/DesktopFrame.tsx'
 import { Alert, AlertDescription } from '../../../dsh-plugin-desktop-beta/src/native-ui/components/ui/alert.tsx'
 import { desktopRecoveryCopy } from '../../../dsh-plugin-desktop-beta/src/recovery-copy.ts'
@@ -14,10 +14,11 @@ import type { DesktopCommand } from '../desktop-contract.ts'
 import { recoverySupport } from '../recovery-support-copy.ts'
 import './theme.css'
 import { desktopText } from '../desktop-i18n.ts'
+import { localizeCopyStrings } from './localize-copy.ts'
 
 function App() {
   const adapter = useMemo(() => window.desktopNext ? new NextSettingsAdapter(window.desktopNext) : undefined, [])
-  if (!adapter) return <Alert variant="destructive"><AlertDescription>Desktop controls could not load. Restart Nonead DSH Desktop.</AlertDescription></Alert>
+  if (!adapter) return <Alert variant="destructive"><AlertDescription>{desktopText(new URLSearchParams(location.search).get('locale') ?? 'en', '桌面控件加载失败，请重新启动 Nonead DSH Desktop。', 'Desktop controls could not load. Restart Nonead DSH Desktop.')}</AlertDescription></Alert>
   return <NativePages adapter={adapter} />
 }
 
@@ -86,7 +87,7 @@ function NativePages({ adapter }: { adapter: NextSettingsAdapter }) {
     return () => document.removeEventListener('click', navigate)
   }, [adapter, busy, state])
   if (!state) return <><DesktopFrame /><main className="dshNativeContent p-6"><Alert><AlertDescription>{t('正在读取桌面状态…', 'Loading Desktop state…')}</AlertDescription></Alert></main></>
-  if (page === 'create-profile') return <ProfileCreateApp onCancel={() => { void perform({ type: 'close-controls' }) }} onCreate={async name => {
+  if (page === 'create-profile') return <ProfileCreateApp locale={requestedLocale} onCancel={() => { void perform({ type: 'close-controls' }) }} onCreate={async name => {
     await adapter.command({ type: 'create', name })
     await adapter.command({ type: 'switch', name })
     const updated = await adapter.refresh()
@@ -95,15 +96,15 @@ function NativePages({ adapter }: { adapter: NextSettingsAdapter }) {
   }} />
   const notice = failure ? { tone: 'error' as const, title: t('操作未完成', 'Action failed'), body: failure } : undefined
   const profiles = state.profiles.map(name => ({ name, current: name === state.selected, selectable: !state.unavailableProfiles.includes(name) }))
-  if (page === 'profiles') return <ProfileSelectorApp state={{ locale, profiles, busy: busy || state.busy, restartReady: false, ...(notice ? { notice } : {}) }} />
+  if (page === 'profiles') return <ProfileSelectorApp locale={requestedLocale} state={{ locale, profiles, busy: busy || state.busy, restartReady: false, ...(notice ? { notice } : {}) }} />
   // Recovery, first-run setup and Profile tools work without a Host. Settings live in the app.
-  const copy = { ...desktopRecoveryCopy(locale),
+  const copy = localizeCopyStrings(requestedLocale, { ...desktopRecoveryCopy(locale),
     restart: state.safeMode ? t('退出安全模式并重启', 'Exit Safe Mode and Restart') : t('退出并重启', 'Quit and restart'),
     safeModeBody: t('使用独立的临时环境，不载入原环境的插件、补丁和凭据。退出安全模式后移除临时数据，返回原 Profile。', 'Use a temporary environment without the original plugins, patches or credentials. Leaving Safe Mode removes temporary data and returns to the original Profile.'),
     safeModeActiveBody: t('当前主窗口使用临时环境。可在恢复助手中检查和修复原 Profile。退出安全模式并重启后，将返回原 Profile，临时数据不会保留。', 'The main window is using a temporary environment. Use the recovery assistant to inspect and repair the original Profile. Exiting Safe Mode and restarting returns to that Profile and removes the temporary data.'),
     rollbackGuideBody: t('将当前 Profile 的配置恢复到最近一次成功启动的状态。', 'Restore this Profile to its last successful-start configuration.'),
     rollbackBody: t('还原所选检查点的 Profile 配置并安装所需插件依赖，不回滚共享数据。', 'Restore the selected Profile configuration and install its required plugin dependencies, without reverting shared data.'),
-  }
+  })
   const recovery: RecoveryState = {
     locale, failureStage: state.failureStage ?? 'host-boot', failureDetail: state.failure, requested: !state.failure,
     snapshot: { profileName: state.selected, bundles: state.recovery?.bundles ?? [], checkpoints: (['slot-1', 'slot-2', 'slot-3'] as const).map((slotId, index) => {
@@ -119,7 +120,8 @@ function NativePages({ adapter }: { adapter: NextSettingsAdapter }) {
     terminalAvailable: state.platform === 'darwin' || state.platform === 'win32', safeModeAvailable: !state.safeMode, safeModeActive: state.safeMode,
     notice: notice ?? (busy ? undefined : state.recovery?.notice),
   }
-  return <RecoveryApp state={recovery} copy={copy} support={recoverySupport(locale)} />
+  return <RecoveryApp state={recovery} copy={copy} support={{ ...recoverySupport(locale), label: t('联系我们', 'Contact us'),
+    hint: t('反馈问题时，请提供下方完整报错和“诊断”中的相关日志，避免只截取最后一行。分享前请检查并隐藏密钥、令牌等敏感信息。', 'When reporting a problem, include the full error below and relevant logs from Diagnostics, not just the last line. Review and redact API keys, tokens and other sensitive information before sharing.') }} />
 }
 
 createRoot(document.getElementById('root')!).render(<CSPProvider disableStyleElements><App /></CSPProvider>)

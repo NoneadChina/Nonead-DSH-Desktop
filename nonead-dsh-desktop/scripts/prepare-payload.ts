@@ -6,7 +6,7 @@ import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { nextRuntimeFileExclusion, type NextPackagingTarget } from './runtime-file-policy.ts'
+import { HOST_PROVIDED_PACKAGES, nextRuntimeFileExclusion, type NextPackagingTarget } from './runtime-file-policy.ts'
 import { nextPackagingTarget, nextPayloadRelease, PAYLOAD_DIR, verifyNextPayload } from './packaged-payload.ts'
 import { DESKTOP_RUNTIME_FILE, physicalPayload, sealPayload, verifyPayload, type DesktopRuntimeDescriptor } from '../src/runtime-tree.ts'
 
@@ -152,7 +152,10 @@ export function collectProductionClosure(desktopRoot: string): ClosurePackage[] 
     const required = [...Object.keys(manifest.dependencies ?? {}),
       ...Object.keys(manifest.peerDependencies ?? {}).filter(name => optionalPeers[name]?.optional !== true)]
     const optional = Object.keys(manifest.optionalDependencies ?? {})
-    for (const name of new Set([...required, ...optional])) {
+    // The packaged host hands its own `electron` module to `require('electron')`; the npm package is
+    // a development binary downloader and never part of the runtime closure.
+    const dependencies = [...required, ...optional].filter(name => !HOST_PROVIDED_PACKAGES.has(name))
+    for (const name of new Set(dependencies)) {
       const installed = resolvePackageDir(name, real)
       if (installed === undefined) {
         if (required.includes(name)) throw new Error(`Next payload: dependency ${name} required by ${dependent} is not installed`)
@@ -320,6 +323,7 @@ export async function preparePayload(options: PreparePayloadOptions): Promise<De
   for (const entry of SHELL_ENTRIES) {
     const source = join(desktopRoot, ...entry.split('/'))
     if (!existsSync(source)) throw new Error(`Next payload: missing shell entry ${entry}`)
+    if (nextRuntimeFileExclusion(entry, target) !== undefined) continue
     copyTree(source, join(output, ...entry.split('/')), (path, name) => !IGNORED_NAMES.has(name) && nextRuntimeFileExclusion(`${entry}/${path}`, target) === undefined)
   }
   writeFileSync(join(output, 'package.json'), readFileSync(join(desktopRoot, 'package.json')))

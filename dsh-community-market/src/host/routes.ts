@@ -701,8 +701,10 @@ export function registerMarketRoutes(
         if (q !== undefined) query.q = q
         const categories = requestUrl.searchParams.getAll('category')
         if (categories.length) query.category = categories
-        const limit = Number(requestUrl.searchParams.get('limit') ?? 50)
-        if (Number.isInteger(limit)) query.limit = limit
+        const limitRaw = requestUrl.searchParams.get('limit')
+        const limit = Number(limitRaw ?? 50)
+        if (!Number.isInteger(limit) || limit < 1) throw new Error('invalid catalog limit')
+        query.limit = limit
         const sort = requestUrl.searchParams.get('sort')
         if (sort) query.sort = sort
         const locale = requestUrl.searchParams.get('locale')

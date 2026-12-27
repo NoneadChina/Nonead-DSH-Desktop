@@ -17,14 +17,15 @@ import { pt } from './pt.ts'
 import { onboardingPt } from './onboarding-pt.ts'
 import { ru } from './ru.ts'
 import { onboardingRu } from './onboarding-ru.ts'
+import { nativePageDictionaries } from './native-pages.ts'
 import type { DesktopDictionary, DesktopLocale } from '../desktop-i18n.ts'
 
 /** Dictionaries by language; `zh` and `en` come straight from the authored pairs. */
 export const dictionaries: Partial<Record<DesktopLocale, DesktopDictionary>> = {
-  ja: { ...ja, ...onboardingJa },
-  es: { ...es, ...onboardingEs },
-  fr: { ...fr, ...onboardingFr },
-  de: { ...de, ...onboardingDe },
-  ru: { ...ru, ...onboardingRu },
-  pt: { ...pt, ...onboardingPt },
+  ja: { ...ja, ...onboardingJa, ...nativePageDictionaries.ja },
+  es: { ...es, ...onboardingEs, ...nativePageDictionaries.es },
+  fr: { ...fr, ...onboardingFr, ...nativePageDictionaries.fr },
+  de: { ...de, ...onboardingDe, ...nativePageDictionaries.de },
+  ru: { ...ru, ...onboardingRu, ...nativePageDictionaries.ru },
+  pt: { ...pt, ...onboardingPt, ...nativePageDictionaries.pt },
 }

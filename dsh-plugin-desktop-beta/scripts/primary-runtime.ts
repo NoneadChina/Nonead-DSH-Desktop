@@ -3,7 +3,7 @@
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { closeSync, cpSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, cpSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, readSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -216,6 +216,53 @@ export async function prepareOfficeSkillAssets(source: string, destination: stri
   await cp(source, destination, { recursive: true, dereference: true })
 }
 
+/**
+ * Remove interpreter components the Desktop runtime never imports: the Tk GUI toolkit with its
+ * Tcl/Tk libraries, the bundled IDE and demos, the embedding headers and import libraries, and
+ * CPython's extension test modules. Locked wheels, pip (the runtime smoke check still runs
+ * `pip check`), ``ensurepip`` (``python -m venv`` bootstraps pip through it) and the interpreters
+ * themselves stay untouched.
+ * @param root - Staged payload root that contains `dependencies/python`.
+ * @param pythonVersion - Locked interpreter version, selecting the POSIX library directory.
+ * @returns Removed entries relative to the Python root.
+ */
+export function prunePrimaryRuntimePythonExtras(root: string, pythonVersion: string): string[] {
+  const python = join(root, 'dependencies', 'python')
+  if (!existsSync(python)) return []
+  const minor = pythonVersion.split('.').slice(0, 2).join('.')
+  const removed: string[] = []
+  for (const path of ['Lib/idlelib', 'Lib/tkinter', 'Lib/turtledemo', 'Lib/test',
+    `lib/python${minor}/idlelib`, `lib/python${minor}/tkinter`, `lib/python${minor}/turtledemo`, `lib/python${minor}/test`,
+    'tcl', 'include', 'libs']) {
+    const target = join(python, ...path.split('/'))
+    if (!existsSync(target)) continue
+    rmSync(target, { recursive: true, force: true })
+    removed.push(path)
+  }
+  for (const [directory, pattern] of [
+    ['DLLs', /^(?:_test[^.]*|_ctypes_test|_tkinter|tcl\d+t?|tk\d+t?)\.(?:pyd|dll)$/iu],
+    [`lib/python${minor}/lib-dynload`, /^(?:_test[^.]*|_ctypes_test|_tkinter)\..*\.so$/iu],
+  ] as const) {
+    const folder = join(python, ...directory.split('/'))
+    if (!existsSync(folder)) continue
+    for (const entry of readdirSync(folder)) {
+      if (!pattern.test(entry)) continue
+      rmSync(join(folder, entry), { force: true })
+      removed.push(`${directory}/${entry}`)
+    }
+  }
+  // POSIX builds keep Tcl/Tk as shared libraries and scripted packages under lib/.
+  const lib = join(python, 'lib')
+  if (existsSync(lib)) {
+    for (const entry of readdirSync(lib)) {
+      if (!/^(?:(?:tcl|tk|tdbc|itcl|thread)\d|lib(?:tcl|tk|tdbc|itcl)[^/]*\.so)/iu.test(entry)) continue
+      rmSync(join(lib, entry), { recursive: true, force: true })
+      removed.push(`lib/${entry}`)
+    }
+  }
+  return removed
+}
+
 /** Resource preparation inputs. */
 export interface PreparePrimaryRuntimeOptions {
   /** Upstream download lock. */
@@ -257,6 +304,7 @@ export async function preparePrimaryRuntime(options: PreparePrimaryRuntimeOption
     const pnpmVersion = (JSON.parse(readFileSync(pnpmManifest, 'utf8')) as { version: string }).version
     await cp(dirname(pnpmManifest), join(dependencies, 'pnpm'), { recursive: true, dereference: true })
     await extractTar({ file: await pythonArchive(target, paths.downloads, lock), cwd: dependencies })
+    prunePrimaryRuntimePythonExtras(output, lock.pythonVersion)
     const manifest: PrimaryRuntimeManifest = {
       desktopVersion: options.version,
       platform: target === 'win-x64' ? 'win32' : target.startsWith('linux-') ? 'linux' : 'darwin',

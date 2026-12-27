@@ -586,37 +586,51 @@ export class MarketInstallService {
     }
     this.candidates.set(candidate.key, candidate)
     this.trim(this.candidates, this.maxCandidates)
-    let verification: MarketPackageVerification
-    try { verification = await this.verifier.verify(candidate, operationSignal) }
-    catch (cause) {
+    try {
+      let verification: MarketPackageVerification
+      try { verification = await this.verifier.verify(candidate, operationSignal) }
+      catch (cause) {
+        operationSignal.throwIfAborted()
+        throw cause
+      }
       operationSignal.throwIfAborted()
+      this.assertOpen()
+      if (this.candidates.get(candidate.key) !== candidate) {
+        throw new MarketInstallError('not-available', 'The package could not be kept for confirmation. Try again.')
+      }
+      const packageName = verification.packageName ?? candidate.packageName
+      if (packageName === undefined || !safePackageName(packageName)) {
+        throw new MarketInstallError('verification-failed', 'The verified package name is invalid.')
+      }
+      // Validate the verified name and installed state before issuing the confirmation token:
+      // a rejected preview must not leave a redeemable intent behind.
+      await this.assertNotInstalled(packageName)
+      operationSignal.throwIfAborted()
+      this.assertOpen()
+      if (this.candidates.get(candidate.key) !== candidate) {
+        throw new MarketInstallError('not-available', 'The package could not be kept for confirmation. Try again.')
+      }
+      const expiresAt = this.now() + this.intentTtlMs
+      const token = this.issueIntent({
+        kind: 'install',
+        candidate,
+        verification,
+        profile,
+        expiresAt,
+      })
+      return {
+        intent: token,
+        action: 'install',
+        profileName: profile.name,
+        packageName,
+        version: verification.version,
+        displayName: candidate.displayName,
+        expiresAt: new Date(expiresAt).toISOString(),
+      }
+    } catch (cause) {
+      // A failed preview must not leave its synthetic candidate behind.
+      if (this.candidates.get(candidate.key) === candidate) this.candidates.delete(candidate.key)
       throw cause
-    }
-    operationSignal.throwIfAborted()
-    this.assertOpen()
-    if (this.candidates.get(candidate.key) !== candidate) {
-      throw new MarketInstallError('not-available', 'The package could not be kept for confirmation. Try again.')
-    }
-    const token = this.issueIntent({
-      kind: 'install',
-      candidate,
-      verification,
-      profile,
-      expiresAt: this.now() + this.intentTtlMs,
-    })
-    const packageName = verification.packageName ?? candidate.packageName
-    if (packageName === undefined || !safePackageName(packageName)) {
-      throw new MarketInstallError('verification-failed', 'The verified package name is invalid.')
-    }
-    await this.assertNotInstalled(packageName)
-    return {
-      intent: token,
-      action: 'install',
-      profileName: profile.name,
-      packageName,
-      version: verification.version,
-      displayName: candidate.displayName,
-      expiresAt: new Date(this.now() + this.intentTtlMs).toISOString(),
     }
   }
 

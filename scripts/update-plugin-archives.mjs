@@ -113,15 +113,18 @@ for (const plugin of manifest.plugins) {
     verifyPluginIntegrity(bytes, meta.dist?.integrity)
     const temporary = `${targetPath}.download`
     writeFileSync(temporary, bytes)
-    const identity = archivedIdentity(pluginDir, `${targetFile}.download`)
-    if (!identity || identity.name !== plugin.name || identity.version !== version) {
-      unlinkSync(temporary)
-      throw new Error(`downloaded archive identity mismatch (${JSON.stringify(identity)})`)
+    try {
+      const identity = archivedIdentity(pluginDir, `${targetFile}.download`)
+      if (!identity || identity.name !== plugin.name || identity.version !== version) {
+        throw new Error(`downloaded archive identity mismatch (${JSON.stringify(identity)})`)
+      }
+      // The downloaded bytes already matched registry SRI. rename replaces a same-name corrupt
+      // archive atomically (libuv MoveFileEx on Windows), so a failure never leaves the plugin
+      // directory without a target archive or with a stray `.download` file.
+      renameSync(temporary, targetPath)
+    } finally {
+      if (existsSync(temporary)) unlinkSync(temporary)
     }
-    // The downloaded bytes already matched registry SRI. Replacing a same-name corrupt archive
-    // is intentional: without removing it first, rename cannot repair the on-disk copy.
-    if (existsSync(targetPath)) unlinkSync(targetPath)
-    renameSync(temporary, targetPath)
     pinnedArchives[targetFile] = pluginIntegrity(bytes)
     const unreadable = []
     for (const file of readdirSync(pluginDir).filter(name => ARCHIVE.test(name) && name !== targetFile)) {

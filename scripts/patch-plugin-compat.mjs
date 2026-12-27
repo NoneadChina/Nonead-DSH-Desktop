@@ -174,6 +174,7 @@ function main() {
   const manifestPath = join(pluginDir, 'manifest.json')
   const manifestEntries = JSON.parse(readFileSync(manifestPath, 'utf8')).plugins
   const entryByName = new Map(manifestEntries.map(entry => [entry.name, entry]))
+  const rewritten = new Set()
 
   for (const spec of TARGETS) {
     const entry = entryByName.get(spec.name)
@@ -202,6 +203,7 @@ function main() {
       const clientFile = join(work, target.client)
       const { host, client, patched } = applyCompatPatch(target, readFileSync(hostFile, 'utf8'), readFileSync(clientFile, 'utf8'))
       if (patched) {
+        rewritten.add(target.file)
         writeFileSync(hostFile, host)
         writeFileSync(clientFile, client)
         const temporary = `${archive}.patch-tmp`
@@ -253,6 +255,7 @@ function main() {
         }
       }
       if (changed) {
+        rewritten.add(entry.file)
         writeFileSync(packageFile, `${JSON.stringify(pkg, null, 2)}\n`)
         const temporary = `${archive}.compat-tmp`
         try {
@@ -269,17 +272,25 @@ function main() {
     }
   }
 
-  // Both patch loops above rewrite archives in place, so the lock is reconciled against the bytes
-  // on disk instead of trusting a patch bookkeeping set: any archive whose digest moved (including
-  // one patched by an earlier run whose lock entry went stale) is refreshed here, and the manifest
-  // is rebuilt only when something actually changed, keeping re-runs idempotent.
+  // The lock records the reviewed digest of every archive. Only a file this run rewrote with a
+  // recognized compatibility patch may receive a new digest; an unexpected archive whose bytes no
+  // longer match the lock fails the run instead of being silently re-signed. Entries for archives
+  // that no longer exist are dropped so the lock cannot keep stale digests.
   const lockChanged = []
-  for (const file of readdirSync(pluginDir).filter(name => name.endsWith('.tgz')).sort()) {
+  const present = new Set(readdirSync(pluginDir).filter(name => name.endsWith('.tgz')))
+  for (const file of [...present].sort()) {
     const integrity = pluginIntegrity(readFileSync(join(pluginDir, file)))
-    if (lock.archives[file] !== integrity) {
-      lock.archives[file] = integrity
-      lockChanged.push(file)
+    if (lock.archives[file] === integrity) continue
+    if (!rewritten.has(file)) {
+      throw new Error(`${file}: 归档摘要与 integrity.json 不符，且本次没有兼容补丁改写它，拒绝自动重签`)
     }
+    lock.archives[file] = integrity
+    lockChanged.push(file)
+  }
+  for (const file of Object.keys(lock.archives)) {
+    if (present.has(file)) continue
+    delete lock.archives[file]
+    lockChanged.push(`${file} (已不存在，移除条目)`)
   }
   if (lockChanged.length > 0) {
     writeFileSync(lockPath, renderPluginIntegrityLock(lock.archives))
