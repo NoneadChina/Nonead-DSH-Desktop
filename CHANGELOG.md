@@ -24,7 +24,7 @@
 - 版本同步：`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步升级到 `4.0.2`；README、更新日志与九语用户手册同步更新。
 - 内核升级：运行时升到 DSH `0.4.0-rc.1`（上游 `a27af8b2`，`dist/npm` 449 个 tarball），24 个桌面补丁全部重定基并通过校验；`vendor/dsh-runtime/0.4.0-rc.1` 入库，保留窗口退役 `0.3.0-rc.3` 运行时目录与补丁组。
 - AA 桥接：`dsh-bridge-next` 按 Agents Anywhere 3.0.1 源码树的 `_deprecated/v2` 快照重建，适配 `0.4.0-rc.1` 内核，支持 Agents Anywhere 3.0.1 及以上版本；`dsh-agent-bridge` `1.2.1`（npm 最新，内置 AA v3 连接器）原样入库，peers 已接受 rc.1。
-- 预装插件（12-27 刷新轮）：12 个插件提升版本——`task-board` `0.4.41`、`code-review` `1.0.26`、`config-manager` `0.19.1`、`cost-meter` `1.9.131`、`prompt-rewind` `0.7.0`、`ursim` `0.4.3`、`session-manager` `0.8.5`、`mcp-connector` `0.2.136`、`hyperframes` `0.15.2`、`agency-agents` `1.6.4`、`archive-manager` `1.12.1`、`superpower` `8.2.0`；`excel-chat` `0.47.2`、`find-plugins` `0.3.1`、`prime-memory` `0.37.0`、`skill-harbor` `0.9.101` 完成兼容重写；`plugin/` 共 28 个归档，全部通过 rc.1 兼容扫描。
+- 预装插件（12-27 刷新轮）：12 个插件提升版本——`task-board` `0.4.41`、`code-review` `1.0.26`、`config-manager` `0.19.1`、`cost-meter` `1.9.131`、`prompt-rewind` `0.7.0`、`ursim` `0.4.3`、`session-manager` `0.8.5`、`mcp-connector` `0.2.136`、`hyperframes` `0.15.3`、`agency-agents` `1.6.5`、`archive-manager` `1.12.2`、`superpower` `8.2.0`；`excel-chat` `0.47.2`、`find-plugins` `0.3.1`、`prime-memory` `0.37.0`、`skill-harbor` `0.9.101` 完成兼容重写；`plugin/` 共 28 个归档，全部通过 rc.1 兼容扫描。
 
 - 侧边栏底部：底部动作按钮（费用、MCP 连接器、会话与工作区配对、市场、设置）不再因横向溢出被挤出窗口——紧凑入口共用首行，会话/工作区配对独占一行并排。
 - Inspector：修复内置检查器插件卡片启动时报 “globalThis.fetch is an accessor” 且捕获不生效的问题——fetch 属性改经访问器观察，停止时恢复原描述符。
