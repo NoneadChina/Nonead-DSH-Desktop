@@ -26,6 +26,9 @@ A maintenance and quality release after 4.0.1: the runtime upgrades to DSH 0.4.0
 - AA bridge: `dsh-bridge-next` is rebuilt from the `_deprecated/v2` snapshot of the Agents Anywhere 3.0.1 source tree and adapted to the `0.4.0-rc.1` kernel, supporting Agents Anywhere 3.0.1 and later; `dsh-agent-bridge` `1.2.1` (npm latest, bundling the AA v3 connector) is vendored verbatim, and its peers already accept rc.1.
 - Bundled plugins (27-12 refresh round): 12 plugins are bumped — `task-board` `0.4.41`, `code-review` `1.0.26`, `config-manager` `0.19.1`, `cost-meter` `1.9.131`, `prompt-rewind` `0.7.0`, `ursim` `0.4.3`, `session-manager` `0.8.5`, `mcp-connector` `0.2.136`, `hyperframes` `0.15.2`, `agency-agents` `1.6.4`, `archive-manager` `1.12.1`, `superpower` `8.2.0`; `excel-chat` `0.47.2`, `find-plugins` `0.3.1`, `prime-memory` `0.37.0` and `skill-harbor` `0.9.101` receive compatibility rewrites; 28 archives in total under `plugin/`, all passing the rc.1 compatibility scan.
 
+- Sidebar footer: the bottom action buttons (cost, MCP connector, session & workspace pair, market, settings) no longer overflow the window horizontally — compact entries share the first row and the session/workspace pair takes its own row side by side.
+- Inspector: fixed the bundled inspector plugin card failing at boot with “globalThis.fetch is an accessor” — the fetch property is now observed through an accessor and the original descriptor is restored on stop.
+
 ## 4.0.1 — 2026-12-24
 
 A runtime upgrade and compatibility release:

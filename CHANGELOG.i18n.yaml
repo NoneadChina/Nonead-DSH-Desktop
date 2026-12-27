@@ -1,11 +1,10 @@
 # Multi-language document consistency record. Every language carries equal authority.
 # Update every file and record their Git blob hashes after editing any side.
-CHANGELOG.md: 028b4fc77db5f0e87607755b9e78d5d2bae8ef26
-CHANGELOG.en.md: d888f181d3d4e018db55335502adb674ef248c49
-CHANGELOG.ja.md: 49b3e3e0ea8edf1a973b85f87f03a5dadc701886
-CHANGELOG.es.md: a15ecdecdc5842fea7a40eaacdff4dbf6f8ed717
-CHANGELOG.fr.md: b967965193c1be97dbe47e1caab708bf404a68a5
-CHANGELOG.de.md: e2f1ac4b991282d8b999698dab03c7a72539e853
-CHANGELOG.ru.md: 102c48c51c4f9369936cb0124ab27b2010636ae5
-CHANGELOG.pt.md: 6d209c4702c56ddbd16adf0a4ba94be6659e4dca
-
+CHANGELOG.md: 53895dadda195f8ba25e068be63539bc89a52d4d
+CHANGELOG.en.md: b9d3da2d67aa2db731c6626d15212781345ee035
+CHANGELOG.ja.md: d2d36813ade8ec4d883cb7ea8163397f71c28baa
+CHANGELOG.es.md: 42d85bd5d6c1a6f84c4c06f4190a28e2d890459d
+CHANGELOG.fr.md: 61b3ab86cd6e337a3d64c14a0e9360089b79621c
+CHANGELOG.de.md: ef63a2f0c86f60c637483c02f26358eb453aa139
+CHANGELOG.ru.md: aa8a74193442e57981b602047b2d1738dc0829cb
+CHANGELOG.pt.md: eaf05c62b7095fb0f25f711009f178ce483cd06b

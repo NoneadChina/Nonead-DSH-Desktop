@@ -26,6 +26,9 @@ Ein Wartungs- und Qualitätsrelease nach 4.0.1: die Laufzeit aktualisiert auf DS
 - AA-Brücke: `dsh-bridge-next` wird aus dem `_deprecated/v2`-Snapshot des Agents-Anywhere-3.0.1-Quellbaums neu aufgebaut und an den `0.4.0-rc.1`-Kern angepasst (Unterstützung ab Agents Anywhere 3.0.1); `dsh-agent-bridge` `1.2.1` (npm-aktuellste, mit AA-v3-Connector) wird wortgetreu vendort, und seine Peers akzeptieren bereits rc.1.
 - Mitgelieferte Plugins (Aktualisierungsrunde 27-12): 12 Plugins werden angehoben — `task-board` `0.4.41`, `code-review` `1.0.26`, `config-manager` `0.19.1`, `cost-meter` `1.9.131`, `prompt-rewind` `0.7.0`, `ursim` `0.4.3`, `session-manager` `0.8.5`, `mcp-connector` `0.2.136`, `hyperframes` `0.15.2`, `agency-agents` `1.6.4`, `archive-manager` `1.12.1`, `superpower` `8.2.0`; `excel-chat` `0.47.2`, `find-plugins` `0.3.1`, `prime-memory` `0.37.0` und `skill-harbor` `0.9.101` erhalten Kompatibilitäts-Umschreibungen; insgesamt 28 Archive unter `plugin/`, alle bestehen den rc.1-Kompatibilitätsscan.
 
+- Seitenleisten-Footer: die unteren Aktionsbuttons (Kosten, MCP-Konnektor, Sitzungs- und Workspace-Paar, Markt, Einstellungen) laufen nicht mehr seitlich über das Fenster hinaus — kompakte Einträge teilen die erste Zeile, das Sitzungs-/Workspace-Paar belegt eine eigene Zeile nebeneinander.
+- Inspector: die mitgelieferte Inspector-Plugin-Karte meldet beim Start nicht mehr „globalThis.fetch is an accessor“ — die fetch-Eigenschaft wird jetzt über einen Accessor beobachtet und beim Stop der ursprüngliche Deskriptor wiederhergestellt.
+
 ## 4.0.1 — 2026-12-24
 
 Diese Version widmet sich dem Laufzeit-Upgrade und der Anpassung an den neuen Kern:

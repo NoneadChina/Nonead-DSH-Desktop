@@ -26,6 +26,9 @@ Publicação de manutenção e qualidade após 4.0.1: o runtime é atualizado pa
 - Ponte AA: `dsh-bridge-next` é reconstruída a partir do snapshot `_deprecated/v2` da árvore de fontes do Agents Anywhere 3.0.1 e adaptada ao kernel `0.4.0-rc.1`, com suporte a Agents Anywhere 3.0.1 e posteriores; `dsh-agent-bridge` `1.2.1` (a mais recente do npm, com o conector AA v3 incluído) é vendored verbatim, e seus peers já aceitam rc.1.
 - Plugins incluídos (rodada de atualização de 27-12): 12 plugins sobem de versão — `task-board` `0.4.41`, `code-review` `1.0.26`, `config-manager` `0.19.1`, `cost-meter` `1.9.131`, `prompt-rewind` `0.7.0`, `ursim` `0.4.3`, `session-manager` `0.8.5`, `mcp-connector` `0.2.136`, `hyperframes` `0.15.2`, `agency-agents` `1.6.4`, `archive-manager` `1.12.1`, `superpower` `8.2.0`; `excel-chat` `0.47.2`, `find-plugins` `0.3.1`, `prime-memory` `0.37.0` e `skill-harbor` `0.9.101` recebem reescritas de compatibilidade; 28 arquivos no total sob `plugin/`, todos passando na varredura de compatibilidade rc.1.
 
+- Rodapé da barra lateral: os botões de ação inferiores (custo, conector MCP, par de sessão e workspace, mercado, configurações) não extrapolam mais a janela horizontalmente — entradas compactas compartilham a primeira linha e o par de sessão/workspace ocupa sua própria linha lado a lado.
+- Inspector: corrigido o cartão do plugin inspector integrado que falhava na inicialização com «globalThis.fetch is an accessor» — a propriedade fetch agora é observada via accessor e o descritor original é restaurado ao parar.
+
 ## 4.0.1 — 2026-12-24
 
 Esta versão é dedicada à atualização do núcleo e à adaptação ao novo runtime:

@@ -26,6 +26,9 @@
 - AA ブリッジ：`dsh-bridge-next` を Agents Anywhere 3.0.1 ソースツリーの `_deprecated/v2` スナップショットから再ビルドし、`0.4.0-rc.1` カーネルに対応（Agents Anywhere 3.0.1 以上をサポート）。`dsh-agent-bridge` `1.2.1`（npm 最新、AA v3 コネクタ内蔵）はそのままの形で vendor 登録済みで、peers は既に rc.1 を受理。
 - 同梱プラグイン（12-27 更新ラウンド）：12 プラグインをバージョン更新 — `task-board` `0.4.41`、`code-review` `1.0.26`、`config-manager` `0.19.1`、`cost-meter` `1.9.131`、`prompt-rewind` `0.7.0`、`ursim` `0.4.3`、`session-manager` `0.8.5`、`mcp-connector` `0.2.136`、`hyperframes` `0.15.2`、`agency-agents` `1.6.4`、`archive-manager` `1.12.1`、`superpower` `8.2.0`。`excel-chat` `0.47.2`、`find-plugins` `0.3.1`、`prime-memory` `0.37.0`、`skill-harbor` `0.9.101` は互換書き換え。`plugin/` 合計 28 アーカイブ、すべて rc.1 互換スキャン合格。
 
+- サイドバー下部：下部アクションボタン（コスト、MCP コネクタ、セッションとワークスペースのペア、マーケット、設定）が横方向のオーバーフローでウィンドウ外へ押し出されなくなった——コンパクトな入口は最初の行を共有し、セッション/ワークスペースのペアは単独行で横並びになる。
+- Inspector：同梱のインスペクタ插件カードが起動時に “globalThis.fetch is an accessor” を報告しキャプチャが効かなかった問題を修正——fetch プロパティはアクセスター経由で観察し、停止時に元のディスクリプタを復元する。
+
 ## 4.0.1 — 2026-12-24
 
 本リリースはランタイム更新と新しいコアへの適合を中心としています：
