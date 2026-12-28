@@ -110,7 +110,29 @@ it('requires the downloaded installer and installed application to share a trust
   expect(command?.env?.DSH_INSTALLED_EXE).toBe('C:/app/Nonead DSH Desktop.exe')
   expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Publisher', InstalledStatus: 'Valid', InstalledSubject: 'CN=Other' })).toThrow('does not match')
   expect(() => assertNextWindowsSignature({ InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'Valid', InstalledSubject: 'CN=Publisher' })).toThrow('downloaded installer')
-  expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Other', InstalledStatus: 'NotSigned', InstalledSubject: 'CN=Other' })).toThrow('installed application')
+  // The installed application is the publisher baseline. Unsigned Windows builds (the shipped
+  // policy: package-inno.ts passes win.signExecutable=false) report NotSigned on both sides, so
+  // there is nothing to compare: the feed-pinned SHA-256 gate already established identity.
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'NotSigned', InstalledSubject: '' })).not.toThrow()
+  // An unsigned install may also step up to a signed release; the comparison stays vacuous.
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'Valid', InstallerSubject: 'CN=Other', InstalledStatus: 'NotSigned', InstalledSubject: '' })).not.toThrow()
+  // A broken signature status is not the unsigned policy and still fails.
+  expect(() => assertNextWindowsSignature({ InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'HashMismatch', InstalledSubject: '' })).toThrow('installed application')
+})
+
+// The v4.0.1 install reported NotSigned on both sides, so prepare threw before the update could
+// ever reach the Install action — "downloaded, then nothing happened". The whole unsigned path
+// must work end to end: prepare accepts it, and launch keeps the digest/version re-checks while
+// yielding only the publisher comparison.
+it('prepares and launches an unsigned Windows update without a publisher comparison', async () => {
+  Object.assign(control.signature, { InstallerStatus: 'NotSigned', InstallerSubject: '', InstalledStatus: 'NotSigned', InstalledSubject: '' })
+  const installer = await preparedWindowsInstaller()
+  await expect(installer.launch()).resolves.toBeUndefined()
+  const [launch] = launchCalls()
+  expect(launch).toBeDefined()
+  expect(launch!.script).toContain('ComputeHash')
+  expect(launch!.script).toContain('[string]$a.Status -ne "NotSigned"')
+  expect(launch!.script).toContain('Start-Process -FilePath $env:DSH_UPDATE_INSTALLER')
 })
 
 it('rejects a prepared Windows installer without a SHA-256 digest', async () => {
