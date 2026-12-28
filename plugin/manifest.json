@@ -94,13 +94,13 @@
     },
     {
       "name": "dsh-better-sidebar",
-      "version": "0.36.0",
-      "file": "dsh-better-sidebar-0.36.0.tgz",
+      "version": "0.37.0",
+      "file": "dsh-better-sidebar-0.37.0.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "增强侧边栏：把文件树、编辑器、改动、任务与侧边聊天收进同一列，并且每个会话独立。还向其他插件开放侧栏标签与文件查看器注册服务，适合边聊边改文件。",
       "descriptionEn": "A genuinely better sidebar & bottom workbench for DeepSeek Harness — an out-of-the-box dev workbench, deeply customizable in Settings → Side card with one-click fallback to official tabs.",
-      "integrity": "sha512-/AQvbWJmKMkCLJuyw7N1m8hpq9SOz1tL/P1a0ExYrHFkllcwJZ8DhLMOLDfqFLx57/4EzUoiZnQoALV6F33enQ=="
+      "integrity": "sha512-075mhJt7zeXyOoms9l2d2UDyhLfHEs9SQ1VceZkiX7rCHEFm/kNqoorRXJkxOqkelliyGpFHai5yt2tqN5fR3w=="
     },
     {
       "name": "dsh-client-auto-continue",
@@ -114,43 +114,43 @@
     },
     {
       "name": "dsh-config-manager",
-      "version": "0.19.1",
-      "file": "dsh-config-manager-0.19.1.tgz",
+      "version": "0.19.3",
+      "file": "dsh-config-manager-0.19.3.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能、Agent 预设与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
       "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。",
-      "integrity": "sha512-Kmszhjg20FKFYn+BtKZNMVUx+GnrK+4KNLj2dbKf7XjEKlysPhxUNOMI+xHtw+ZdxTRuSBfimbqVO5vdcdAwGA=="
+      "integrity": "sha512-M6+LBRph7x9nxZN1iZ9s1KTlUTukvEqJF9LhpnwjAY/Sp/x9OX4CBC+3ndm8xFzL9UtnDELTEOs0eI2rX5uf9g=="
     },
     {
       "name": "dsh-context",
-      "version": "0.100.1",
-      "file": "dsh-context-0.100.1.tgz",
+      "version": "0.101.1",
+      "file": "dsh-context-0.101.1.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
       "descriptionEn": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
-      "integrity": "sha512-bJyMJsG9acc3DE+J2UR/S0uU0a6lbWyCFqaJGTXDHGN2RhW63+c/+wP0vLKdR4AWlEETAFq4QTmQMJAjRlHsiA=="
+      "integrity": "sha512-IBGgAHnHUOm8o7gMPG4JyhOHAvBgg7yiTwut7efCJwb4vDJbrQSaOxp8JTW3n7Bfx6UR/AzmYQRcfdEkL166DQ=="
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.131",
-      "file": "dsh-cost-meter-1.9.131.tgz",
+      "version": "1.9.136",
+      "file": "dsh-cost-meter-1.9.136.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 1,000+ 条渠道与模型价格记录并自动匹配。还能查火山方舟、千问、TokenPlus 等多家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
       "descriptionEn": "DeepSeek Harness 会话费用统计插件:本会话成本、当日费用、历史记录与官方价格同步,支持多厂商多模型价格计费(内置 1,000 多条渠道与模型价格记录，支持自动匹配)、主流 Coding Plan 订阅额度查询与显示(含 TokenPlus、OpenKodo、Ollama Cloud、WorkBuddy 官方积分、OpenDesign 工作区查询、含小米 MiMo Token Plan 控制台 Cookie 查询、SCNet Token Plan 官网用量查询和本地 Credits 估算与火山方舟 Coding Plan 与 Agent Plan 独立额度、千问 Token Plan 阿里云 AccessKey 查询)、自定义 Provider 余额查询(可配任意 HTTP 端点)与余额进度条、峰谷计价时段显示与切换前弹窗/系统通知提醒(位置/提前量/类型可配),界面中英双语。Session cost tracking plugin for DeepSeek Harness: per-conversation cost, daily totals, history and official price sync, with multi-vendor model pricing (over 1,000 provider and model entries with auto-matching), Coding Plan quota queries & display for multiple providers (including TokenPlus, OpenKodo, Ollama Cloud, WorkBuddy official credits, OpenDesign workspace queries, Xiaomi MiMo Token Plan via console cookie, SCNet Token Plan console usage and local credit estimates and separate Volcano Ark Coding Plan and Agent Plan quotas, plus Qwen Token Plan via Alibaba Cloud AccessKey), plan/API dual-track billing with per-1% & full-window Token Plan usage estimates, custom provider balance lookup (configurable HTTP endpoint) and balance progress bar, plus peak/off-peak pricing display with pre-switch popup & system-notification alerts (position / lead time / type configurable), in a bilingual (Chinese/English) UI.",
-      "integrity": "sha512-X/BCL3+rGavAuMrmkJ/xXSWSXbai+YiOjKq5PrKJX+NdEOm+VV5ra84Il4LqmxahwrKjRGZS9x7jlQtCG4Vvng=="
+      "integrity": "sha512-q2tfo96Qe9qip8B95IBsMuCAYey8viFLldHiAUMC0TlrOrN3v8/48YZuvUUJdb4J40YEVrBIJh8KxvMfLhaTSg=="
     },
     {
       "name": "dsh-excel-chat",
-      "version": "0.47.2",
-      "file": "dsh-excel-chat-0.47.2.tgz",
+      "version": "0.48.0",
+      "file": "dsh-excel-chat-0.48.0.tgz",
       "category": "docs",
       "author": "社区贡献者",
       "description": "Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。",
-      "descriptionEn": "Talk to Excel in DeepSeek Harness: read, edit, clean and report on spreadsheets by conversation. Re-checks every formula after each edit, repairs silent errors, and needs no local Excel for the core work (charts and PDF export use Windows Excel).",
-      "integrity": "sha512-qt2VanDbRDofEb1QeWiGH1mzo1Mc3nPEljiJrLAg3Lc9sCOydIoGlgsrY93oQk8NB19Nyqnkr0AeOfh+oy5HlA=="
+      "descriptionEn": "ExcelChat for DeepSeek Harness. Recover editable Excel workbooks from screenshots with ReSheet, verify formulas, run what-if scenarios and export XLSX files.",
+      "integrity": "sha512-xEykBXzUjfg8rZtodYC7LZ7n7i62axU0iq01CE3AOlqUSNtm5YolXQcGDOTjZbWcWsuP090qYr3vi31walywFA=="
     },
     {
       "name": "dsh-ffmpeg",
@@ -244,13 +244,13 @@
     },
     {
       "name": "dsh-prime-memory",
-      "version": "0.37.0",
-      "file": "dsh-prime-memory-0.37.0.tgz",
+      "version": "0.37.1",
+      "file": "dsh-prime-memory-0.37.1.tgz",
       "category": "core",
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
       "descriptionEn": "Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.",
-      "integrity": "sha512-XSmcnySvYf+rl+pn48S8x6rwRShof4XiXmfiwjqsudlWtBNyNkY4ZBo42zwg63rG+xivUnTbkLVHBKqo84Tbrw=="
+      "integrity": "sha512-iCMh2nYW3XTaI7k4opvL14DLPr7M/t0CIwnqa/E5MC22BksFVdUt+XG4RxJx9pk46+VQOo+CdZne9BeTeBV6Cg=="
     },
     {
       "name": "dsh-remotion",
