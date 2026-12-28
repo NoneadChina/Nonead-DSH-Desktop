@@ -13,9 +13,9 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
-## 4.0.2 — 2026-12-27
+## 4.0.2 — 2026-12-28
 
-4.0.1 之后的维护与质量发布：内核升级到 DSH 0.4.0-rc.1、AA 桥适配 Agents Anywhere 3.0.1、两轮预装插件刷新落地、全项目审查整改、CI 与门禁加固、锁文件跨平台修复。无新界面功能。
+4.0.1 之后的维护与质量发布：内核升级到 DSH 0.4.0-rc.1、AA 桥适配 Agents Anywhere 3.0.1、三轮预装插件刷新落地、全项目审查整改、CI 与门禁加固、锁文件跨平台修复。无新界面功能。
 
 - 预装插件：12-26 刷新轮的 7 个插件归档进入随包集合——`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`；`dsh-session-manager` `0.8.4`（会话与工作区管理）加入随包插件，`plugin/` 下共 28 个归档。
 - 审查整改：四批审计发现闭环——vendor 保留窗口清理（退役 `0.3.0-rc.1` 运行时归档）、脚本临时目录与存在性守卫收敛、非空断言改显式守卫、skin 工具链 `file:` 依赖锁跨平台哈希修复、win-arm64 打包门禁与 stable CI 接线。
@@ -25,6 +25,7 @@
 - 内核升级：运行时升到 DSH `0.4.0-rc.1`（上游 `a27af8b2`，`dist/npm` 449 个 tarball），24 个桌面补丁全部重定基并通过校验；`vendor/dsh-runtime/0.4.0-rc.1` 入库，保留窗口退役 `0.3.0-rc.3` 运行时目录与补丁组。
 - AA 桥接：`dsh-bridge-next` 按 Agents Anywhere 3.0.1 源码树的 `_deprecated/v2` 快照重建，适配 `0.4.0-rc.1` 内核，支持 Agents Anywhere 3.0.1 及以上版本；`dsh-agent-bridge` `1.2.1`（npm 最新，内置 AA v3 连接器）原样入库，peers 已接受 rc.1。
 - 预装插件（12-27 刷新轮）：12 个插件提升版本——`task-board` `0.4.41`、`code-review` `1.0.26`、`config-manager` `0.19.1`、`cost-meter` `1.9.131`、`prompt-rewind` `0.7.0`、`ursim` `0.4.3`、`session-manager` `0.8.5`、`mcp-connector` `0.2.136`、`hyperframes` `0.15.3`、`agency-agents` `1.6.5`、`archive-manager` `1.12.2`、`superpower` `8.2.0`；`excel-chat` `0.47.2`、`find-plugins` `0.3.1`、`prime-memory` `0.37.0`、`skill-harbor` `0.9.101` 完成兼容重写；`plugin/` 共 28 个归档，全部通过 rc.1 兼容扫描。
+- 预装插件（12-28 刷新轮）：6 个插件提升到 npm 最新——`dsh-better-sidebar` `0.37.0`（新增内置图片像素查看器）、`dsh-config-manager` `0.19.3`、`dsh-context` `0.101.1`、`dsh-cost-meter` `1.9.136`（自定义额度服务商与快捷接入模型）、`dsh-excel-chat` `0.48.0`（新增 ReSheet 截图复活）、`dsh-prime-memory` `0.37.1`；`plugin/` 共 28 个归档，全部通过 rc.1 兼容扫描。
 
 - 侧边栏底部：底部动作按钮（费用、MCP 连接器、会话与工作区配对、市场、设置）不再因横向溢出被挤出窗口——紧凑入口共用首行，会话/工作区配对独占一行并排。
 - Inspector：修复内置检查器插件卡片启动时报 “globalThis.fetch is an accessor” 且捕获不生效的问题——fetch 属性改经访问器观察，停止时恢复原描述符。

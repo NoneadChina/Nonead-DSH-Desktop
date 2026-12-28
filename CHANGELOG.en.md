@@ -13,9 +13,9 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
-## 4.0.2 — 2026-12-27
+## 4.0.2 — 2026-12-28
 
-A maintenance and quality release after 4.0.1: the runtime upgrades to DSH 0.4.0-rc.1, the AA bridge adapts to Agents Anywhere 3.0.1, two bundled-plugin refresh rounds land, the full-project review remediation closes out, CI and gates are hardened, and the lockfile receives a cross-platform fix. No new interface features.
+A maintenance and quality release after 4.0.1: the runtime upgrades to DSH 0.4.0-rc.1, the AA bridge adapts to Agents Anywhere 3.0.1, three bundled-plugin refresh rounds land, the full-project review remediation closes out, CI and gates are hardened, and the lockfile receives a cross-platform fix. No new interface features.
 
 - Bundled plugins: the archives of the 7 plugins from the 26-12 refresh round join the shipped set — `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`; `dsh-session-manager` `0.8.4` (session and workspace management) joins the bundled plugins, for 28 archives in total under `plugin/`.
 - Review remediation: the findings of four audit batches close out — vendored-retention-window cleanup (retiring the `0.3.0-rc.1` runtime archive), converged script temp-directory and existence guards, non-null assertions replaced with explicit guards, a cross-platform hash fix for the skin toolchain's `file:` dependency lock, and win-arm64 packaging gates wired into stable CI.
@@ -25,6 +25,7 @@ A maintenance and quality release after 4.0.1: the runtime upgrades to DSH 0.4.0
 - Kernel upgrade: the runtime moves to DSH `0.4.0-rc.1` (upstream `a27af8b2`, 449 tarballs in `dist/npm`) and all 24 desktop patches are rebased and verified; `vendor/dsh-runtime/0.4.0-rc.1` lands, and the retention window retires the `0.3.0-rc.3` runtime directory and patch group.
 - AA bridge: `dsh-bridge-next` is rebuilt from the `_deprecated/v2` snapshot of the Agents Anywhere 3.0.1 source tree and adapted to the `0.4.0-rc.1` kernel, supporting Agents Anywhere 3.0.1 and later; `dsh-agent-bridge` `1.2.1` (npm latest, bundling the AA v3 connector) is vendored verbatim, and its peers already accept rc.1.
 - Bundled plugins (27-12 refresh round): 12 plugins are bumped — `task-board` `0.4.41`, `code-review` `1.0.26`, `config-manager` `0.19.1`, `cost-meter` `1.9.131`, `prompt-rewind` `0.7.0`, `ursim` `0.4.3`, `session-manager` `0.8.5`, `mcp-connector` `0.2.136`, `hyperframes` `0.15.3`, `agency-agents` `1.6.5`, `archive-manager` `1.12.2`, `superpower` `8.2.0`; `excel-chat` `0.47.2`, `find-plugins` `0.3.1`, `prime-memory` `0.37.0` and `skill-harbor` `0.9.101` receive compatibility rewrites; 28 archives in total under `plugin/`, all passing the rc.1 compatibility scan.
+- Bundled plugins (28-12 refresh round): 6 plugins move to npm latest — `dsh-better-sidebar` `0.37.0` (new built-in image pixel viewer), `dsh-config-manager` `0.19.3`, `dsh-context` `0.101.1`, `dsh-cost-meter` `1.9.136` (custom quota providers and quick model hookup), `dsh-excel-chat` `0.48.0` (new ReSheet screenshot revival), `dsh-prime-memory` `0.37.1`; all 28 archives in `plugin/` pass the rc.1 compatibility scan.
 
 - Sidebar footer: the bottom action buttons (cost, MCP connector, session & workspace pair, market, settings) no longer overflow the window horizontally — compact entries share the first row and the session/workspace pair takes its own row side by side.
 - Inspector: fixed the bundled inspector plugin card failing at boot with “globalThis.fetch is an accessor” — the fetch property is now observed through an accessor and the original descriptor is restored on stop.
