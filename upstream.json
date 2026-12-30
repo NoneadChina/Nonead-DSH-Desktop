@@ -1,20 +1,20 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
   "activeChannel": "beta",
-  "_note": "Both channels pin upstream dsh-v0.4.0-rc.1 (a27af8b2726eccfcbdbffc1c79b5100248bb81bc); stable and beta move together until upstream publishes a release that separates them again.",
+  "_note": "Both channels pin upstream dsh-v0.4.0-rc.2 (29eacede0b60be1d4943f53ab40854d55a207ffd); stable and beta move together until upstream publishes a release that separates them again.",
   "channels": {
     "stable": {
-      "commit": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
-      "sourceVersion": "0.4.0-rc.1",
-      "runtimePackageVersion": "0.4.0-rc.1",
-      "runtimeSource": "vendor/dsh-runtime/0.4.0-rc.1/manifest.json",
+      "commit": "29eacede0b60be1d4943f53ab40854d55a207ffd",
+      "sourceVersion": "0.4.0-rc.2",
+      "runtimePackageVersion": "0.4.0-rc.2",
+      "runtimeSource": "vendor/dsh-runtime/0.4.0-rc.2/manifest.json",
       "package": "nonead-dsh-desktop"
     },
     "beta": {
-      "commit": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
-      "sourceVersion": "0.4.0-rc.1",
-      "runtimePackageVersion": "0.4.0-rc.1",
-      "runtimeSource": "vendor/dsh-runtime/0.4.0-rc.1/manifest.json",
+      "commit": "29eacede0b60be1d4943f53ab40854d55a207ffd",
+      "sourceVersion": "0.4.0-rc.2",
+      "runtimePackageVersion": "0.4.0-rc.2",
+      "runtimeSource": "vendor/dsh-runtime/0.4.0-rc.2/manifest.json",
       "package": "dsh-plugin-desktop-beta"
     }
   }
