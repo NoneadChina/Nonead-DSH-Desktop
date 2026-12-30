@@ -48,10 +48,10 @@ test('applyCompatPatch refuses to guess when the entry points are missing', () =
 })
 
 test('includeRuntimes appends each missing runtime once and keeps existing coverage', () => {
-  assert.equal(includeRuntimes('>=0.1.0 <0.4.0-0'), '>=0.1.0 <0.4.0-0 || 0.4.0-alpha.1 || 0.4.0-rc.1')
-  assert.equal(includeRuntimes('0.4.0-alpha.1'), '0.4.0-alpha.1 || 0.4.0-rc.1')
-  assert.equal(includeRuntimes('>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1'), '>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1')
-  assert.equal(includeRuntimes('>=0.4.0-alpha.1 <=0.4.99'), '>=0.4.0-alpha.1 <=0.4.99 || 0.4.0-alpha.1 || 0.4.0-rc.1')
+  assert.equal(includeRuntimes('>=0.1.0 <0.4.0-0'), '>=0.1.0 <0.4.0-0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2')
+  assert.equal(includeRuntimes('0.4.0-alpha.1'), '0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2')
+  assert.equal(includeRuntimes('>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1'), '>=0.1.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2')
+  assert.equal(includeRuntimes('>=0.4.0-alpha.1 <=0.4.99'), '>=0.4.0-alpha.1 <=0.4.99 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2')
   assert.throws(() => includeRuntimes(''), /需要扩展的版本范围为空/u)
   assert.throws(() => includeRuntimes(42), /需要扩展的版本范围为空/u)
 })
