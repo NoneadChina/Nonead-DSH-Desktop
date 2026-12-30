@@ -13,6 +13,16 @@ Konventionen für die Pflege:
 - Einträge halten ausschließlich Änderungen fest, die Nutzer wahrnehmen können, sowie Grenzänderungen, die Maintainer kennen müssen; reine Refactorings erhalten keinen eigenen Eintrag.
 - Die frühere Historie findet sich in den Git-Tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) und in der Commit-Historie.
 
+## 4.0.3 — 2026-12-30
+
+Kernel-Upgrade-Release nach 4.0.2: DSH 0.4.0-rc.2, die AA-Brücke gegen die neuen Kernel-Peers re-staged, der Plugin-Refresh vom 12-30 und ein verschobenes Vendor-Beibehaltungsfenster. Keine neuen UI-Funktionen.
+
+- Kernel: Das Runtime wechselt auf DSH `0.4.0-rc.2` (Upstream `29eacede`, 449 Tarballs in `dist/npm`); alle 24 Desktop-Patches auf rc.2 re-based und verifiziert — drei einzeilige minifizierte Bundles (settings-account, settings-general, sidebar) per Zeichen-Drei-Wege-Merges, der `dsh-web-frontend`-Patch nach dem Upstream-Chunk-Rename (index-BhM5BQUM → index-B4LutSwI) portiert. `vendor/dsh-runtime/0.4.0-rc.2` landet im Baum; das Beibehaltungsfenster retired das `0.3.0-rc.4`-Runtime-Verzeichnis und die Patch-Gruppe.
+- AA-Brücke: `dsh-bridge-next` bleibt auf Agents Anywhere v3.0.1 gepinnt (Commit `ad2a9272`) und wird als `2.2.0-desktop.cad2a92726e35.r376cbd87` gegen die `0.4.0-rc.2`-Kernel-Peers re-staged; `dsh-agent-bridge` `1.2.1` (npm latest, mit dem AA-v3-Connector) unverändert.
+- Mitgelieferte Plugins (Refresh 12-30): 16 Plugins auf npm latest — `task-board` `0.4.43`, `agency-agents` `1.6.6`, `archive-manager` `1.12.3`, `code-review` `1.0.27`, `config-manager` `0.20.0`, `dsh-context` `0.101.3`, `cost-meter` `1.9.143`, `excel-chat` `0.48.1`, `ffmpeg` `0.7.26`, `find-plugins` `0.3.2`, `hyperframes` `0.15.5`, `mcp-connector` `0.2.137`, `prime-memory` `0.38.0`, `remotion` `0.15.0`, `session-manager` `0.8.7`, `skill-harbor` `0.9.102`; `plugin/` behält 28 Archive, alle bestehen den rc.2-Kompatibilitätsscan (engines/peers admitted `0.4.0-rc.2`; die Kompatibilitätstabelle gewinnt dieses Runtime).
+- Installer: Die Windows-x64- und ARM64-Single-File-NSIS-Installer werden auf `4.0.3` neu gebaut; das Schließen der laufenden App vor Installation/Deinstallation, die achtsprachigen Hinweise, das Folgen der Windows-Anzeigesprache, die Verzeichnisübernahme und das app-icon.png-Logo unverändert.
+- Versionssync: `nonead-dsh-desktop` und `dsh-plugin-desktop-beta` wechseln gemeinsam auf `4.0.3`; README, Changelog und das neunsprachige Benutzerhandbuch entsprechend aktualisiert.
+
 ## 4.0.2 — 2026-12-28
 
 Ein Wartungs- und Qualitätsrelease nach 4.0.1: die Laufzeit aktualisiert auf DSH 0.4.0-rc.1, die AA-Brücke an Agents Anywhere 3.0.1 angepasst, drei Aktualisierungsrunden der mitgelieferten Plugins gelandet, die Review-Nachbesserung des gesamten Projekts abgeschlossen, CI und Gates gehärtet, und die Lockdatei erhält einen Cross-Platform-Fix. Keine neuen Oberflächen-Funktionen.

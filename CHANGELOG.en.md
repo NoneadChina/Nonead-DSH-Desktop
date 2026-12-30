@@ -13,6 +13,16 @@ Maintenance conventions:
 - Entries record only changes users can perceive and boundary changes maintainers must know about; pure refactors do not get their own entry.
 - Earlier history lives in the Git tags (`v1.7.3`, `v2.0.7`, `v2.0.8`, `v2.1.3`, `v2.1.4`, `v2.1.5`, `v2.3.8`) and in the commit log.
 
+## 4.0.3 — 2026-12-30
+
+Kernel-upgrade release after 4.0.2: DSH 0.4.0-rc.2, the AA bridge re-staged against the new kernel peers, the 12-30 bundled-plugin refresh, and a moved vendor retention window. No new UI features.
+
+- Kernel: the runtime moves to DSH `0.4.0-rc.2` (upstream `29eacede`, 449 tarballs in `dist/npm`); all 24 desktop patches were re-based onto rc.2 and verified — three single-line minified bundles (settings-account, settings-general, sidebar) via character-level three-way merges, and the `dsh-web-frontend` patch ported across the upstream chunk rename (index-BhM5BQUM → index-B4LutSwI). `vendor/dsh-runtime/0.4.0-rc.2` lands in the tree; the retention window retires the `0.3.0-rc.4` runtime directory and patch group.
+- AA bridge: `dsh-bridge-next` stays pinned to Agents Anywhere v3.0.1 (commit `ad2a9272`) and is re-staged as `2.2.0-desktop.cad2a92726e35.r376cbd87` against the `0.4.0-rc.2` kernel peers; `dsh-agent-bridge` `1.2.1` (npm latest, with the AA v3 connector) is unchanged.
+- Bundled plugins (12-30 refresh): 16 plugins move to npm latest — `task-board` `0.4.43`, `agency-agents` `1.6.6`, `archive-manager` `1.12.3`, `code-review` `1.0.27`, `config-manager` `0.20.0`, `dsh-context` `0.101.3`, `cost-meter` `1.9.143`, `excel-chat` `0.48.1`, `ffmpeg` `0.7.26`, `find-plugins` `0.3.2`, `hyperframes` `0.15.5`, `mcp-connector` `0.2.137`, `prime-memory` `0.38.0`, `remotion` `0.15.0`, `session-manager` `0.8.7`, `skill-harbor` `0.9.102`; `plugin/` keeps 28 archives, all passing the rc.2 compatibility scan (engines/peers all admit `0.4.0-rc.2`; the compat table gains that runtime).
+- Installer: the Windows x64 and ARM64 single-file NSIS installers are rebuilt at `4.0.3`; closing the running app before install/uninstall, the eight-language "cannot close" notices, following the Windows display language, the install-directory adoption and the app-icon.png logo behavior are unchanged.
+- Version sync: `nonead-dsh-desktop` and `dsh-plugin-desktop-beta` move to `4.0.3` together; README, changelog and the nine-language user manual are updated in kind.
+
 ## 4.0.2 — 2026-12-28
 
 A maintenance and quality release after 4.0.1: the runtime upgrades to DSH 0.4.0-rc.1, the AA bridge adapts to Agents Anywhere 3.0.1, three bundled-plugin refresh rounds land, the full-project review remediation closes out, CI and gates are hardened, and the lockfile receives a cross-platform fix. No new interface features.

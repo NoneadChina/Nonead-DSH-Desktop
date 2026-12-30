@@ -1,4 +1,4 @@
 # Bilingual-pair consistency record. Both languages carry equal authority.
 # Update both files and record their Git blob hashes after editing either side.
-architecture.md: 974eea6aa5200a537657eb0883daf0655ab32f42
-architecture.en.md: 7f98c935dfc7751c305e2779fa8a0ad843a7e837
+architecture.md: 4af752fae62bdc7dd5c75948f9666e7eb3215d61
+architecture.en.md: 51cb0f08b0eb2adf05cd67d4434c715550ea47bb

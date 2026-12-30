@@ -13,6 +13,16 @@
 - エントリには「ユーザーが認識できる変更」と「メンテナーが知っておくべき境界の変更」だけを書き、単なるリファクタリングは独立した項目にしません。
 - それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）とコミットログを参照してください。
 
+## 4.0.3 — 2026-12-30
+
+4.0.2 後のカーネルアップグレードリリース：DSH 0.4.0-rc.2 への変更、新カーネル peers への AA ブリッジ再 staging、12-30 同梱プラグイン リフレッシュ、vendor 保持ウィンドウの移動。新しい UI 機能なし。
+
+- カーネル：ランタイムを DSH `0.4.0-rc.2`（上流 `29eacede`、`dist/npm` 449 個の tarball）へ更新。24 個のデスクトップパッチすべてを rc.2 に再ベースし検証——単一行ミニファイ bundle 3 個（settings-account、settings-general、sidebar）は文字レベルの三方マージで移植、`dsh-web-frontend` パッチは上流の chunk 改名（index-BhM5BQUM → index-B4LutSwI）を越えて移植。`vendor/dsh-runtime/0.4.0-rc.2` を取り込み、保持ウィンドウは `0.3.0-rc.4` のランタイム ディレクトリとパッチ グループを退役。
+- AA ブリッジ：`dsh-bridge-next` は Agents Anywhere v3.0.1（commit `ad2a9272`）に釘付けのまま、`0.4.0-rc.2` カーネル peers として `2.2.0-desktop.cad2a92726e35.r376cbd87` に再 staging。`dsh-agent-bridge` `1.2.1`（npm 最新、AA v3 コネクタ内蔵）はそのまま。
+- 同梱プラグイン（12-30 リフレッシュ）：16 個を npm 最新へ——`task-board` `0.4.43`, `agency-agents` `1.6.6`, `archive-manager` `1.12.3`, `code-review` `1.0.27`, `config-manager` `0.20.0`, `dsh-context` `0.101.3`, `cost-meter` `1.9.143`, `excel-chat` `0.48.1`, `ffmpeg` `0.7.26`, `find-plugins` `0.3.2`, `hyperframes` `0.15.5`, `mcp-connector` `0.2.137`, `prime-memory` `0.38.0`, `remotion` `0.15.0`, `session-manager` `0.8.7`, `skill-harbor` `0.9.102`。`plugin/` は計 28 アーカイブで、すべて rc.2 互換スキャンに合格（engines/peers いずれも `0.4.0-rc.2` を含む；互換表に当該ランタイムを追加）。
+- インストーラ：Windows x64 と ARM64 の single-file NSIS インストーラを `4.0.3` で再ビルド。インストール/アンインストール前の実行中アプリの終了、8 言語の「終了できない」通知、Windows 表示言語への追従、インストール ディレクトリの引き継ぎ、app-icon.png ロゴの挙動はそのまま。
+- バージョン同期：`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` を同時に `4.0.3` へ；README、CHANGELOG、9 言語ユーザーマニュアルを同期更新。
+
 ## 4.0.2 — 2026-12-28
 
 4.0.1 以降のメンテナンスと品質リリース：ランタイムを DSH 0.4.0-rc.1 へ更新、AA ブリッジを Agents Anywhere 3.0.1 に対応、同梱プラグイン更新ラウンド 3 度を反映、プロジェクト全体にわたるレビュー指摘の是正をクローズ、CI とゲートを強化、ロックファイルのクロスプラットフォーム修正。新しいインターフェース機能はありません。

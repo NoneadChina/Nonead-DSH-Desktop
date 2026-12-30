@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">从安装到日常使用，一册讲清怎么用、去哪里找、出问题怎么办。</p>
         <div class="cover-meta">
-          适用版本 4.0.2（DSH 运行时 0.4.0-rc.1）<br>
+          适用版本 4.0.3（DSH 运行时 0.4.0-rc.2）<br>
           支持 Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           拓德科技（NONEAD）出品 · 2026 年 12 月<br>
           预装 28 个精选插件 · 在首次向导中按需安装（见第九节）
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">官网</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">下载</a>
-          <span class="badge badge-ver">4.0.2 · DSH 0.4.0-rc.1</span>
+          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop 用户使用手册</h1>
       <p class="lede lead">这是一份给普通使用者的操作手册。它不要求你会写代码，也不需要事先安装 Node.js、pnpm 或任何开发工具——安装包里已经带好了全部运行环境，装完就能用。</p>
       <div class="meta">
-        <div><strong>适用版本</strong>：4.0.2（DSH 运行时 0.4.0-rc.1） · 2026 年 12 月</div>
+        <div><strong>适用版本</strong>：4.0.3（DSH 运行时 0.4.0-rc.2） · 2026 年 12 月</div>
         <div><strong>适用对象</strong>：第一次接触本产品的使用者；按章节顺序读，或直接跳到需要的那一节</div>
       </div>
     </section>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>二、安装</h2>
-      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14，以及 DSH 运行时 <code>0.4.0-rc.1</code>。</p>
+      <p>到产品下载页取对应平台的安装包，双击即可。安装包已经内置 Electron、Node.js、pnpm 和固定版本的 DSH 运行时，<strong>不需要另外装任何环境</strong>。本版内置的是 Electron 44.0.0、Node.js 24.22.3、pnpm 11.28.5、Python 3.12.14，以及 DSH 运行时 <code>0.4.0-rc.2</code>。</p>
 
       <table>
         <thead>
@@ -357,7 +357,7 @@
         <li><code>dsh-nonead-prompt-rewind</code>——对话回退：一键就地回退到任意更早的用户消息，目标消息自动回填输入框。还能一并还原写类工具改过的文件，不依赖 git，适合走错路时重来。</li>
         <li><code>dsh-nonead-ursim</code>——UR 离线仿真：在仿真里编排与验证 Universal Robots 机械臂动作，不用连真机；真机通道默认关闭，需要时显式开启。适合先把轨迹与逻辑跑通，再上真机执行。</li>
         <li><code>dsh-ppt-master</code>——PPT 生成工作流：按内容生成可编辑的 PPTX，也能输出 SVG 快照、填充原生模板并做 PPTX 增强。适合把大纲或文章快速变成演示文稿。</li>
-        <li><code>dsh-prime-memory</code>——分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。</li>
+        <li><code>dsh-prime-memory</code>——分层蒸馏记忆：自动捕获会话（L0）、抽取原子记忆（L1）、整合场景块（L2）并蒸馏核心画像（L3），在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。</li>
         <li><code>dsh-remotion</code>——视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。</li>
 <li><code>dsh-session-manager</code>——会话与工作区管理：按工作区分组会话，检查缺失标题的异常会话，支持跨工作区移动、归档、删除、收藏、待回看、优先级、标签与备注，还能批量更换模型、设置思考等级并迁移 Agent 预设。适合会话积累多了以后统一整理与批量调参。</li>
         <li><code>dsh-skill-harbor</code>——技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。</li>

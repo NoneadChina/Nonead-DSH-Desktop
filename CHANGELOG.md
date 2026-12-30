@@ -13,6 +13,16 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
+## 4.0.3 — 2026-12-30
+
+4.0.2 之后的内核升级发布：内核升级到 DSH 0.4.0-rc.2、AA 桥按新内核 peers 重新 staging、预装插件 12-30 刷新轮落地、vendor 保留窗口移动。无新界面功能。
+
+- 内核升级：运行时升到 DSH `0.4.0-rc.2`（上游 `29eacede`，`dist/npm` 449 个 tarball），24 个桌面补丁全部重定基到 rc.2 并通过校验——其中 3 个单行压缩 bundle（settings-account、settings-general、sidebar）以字符级三方合并移植，`dsh-web-frontend` 补丁随上游 chunk 改名（index-BhM5BQUM → index-B4LutSwI）移植；`vendor/dsh-runtime/0.4.0-rc.2` 入库，保留窗口退役 `0.3.0-rc.4` 运行时目录与补丁组。
+- AA 桥接：`dsh-bridge-next` 仍钉住 Agents Anywhere v3.0.1（commit `ad2a9272`），按 `0.4.0-rc.2` 内核 peers 重新 staging 为 `2.2.0-desktop.cad2a92726e35.r376cbd87`；`dsh-agent-bridge` `1.2.1`（npm 最新，内置 AA v3 连接器）保持不变。
+- 预装插件（12-30 刷新轮）：16 个插件提升到 npm 最新——`task-board` `0.4.43`, `agency-agents` `1.6.6`, `archive-manager` `1.12.3`, `code-review` `1.0.27`, `config-manager` `0.20.0`, `dsh-context` `0.101.3`, `cost-meter` `1.9.143`, `excel-chat` `0.48.1`, `ffmpeg` `0.7.26`, `find-plugins` `0.3.2`, `hyperframes` `0.15.5`, `mcp-connector` `0.2.137`, `prime-memory` `0.38.0`, `remotion` `0.15.0`, `session-manager` `0.8.7`, `skill-harbor` `0.9.102`；`plugin/` 共 28 个归档，全部通过 rc.2 兼容扫描（engines/peers 均容纳 `0.4.0-rc.2`，兼容表新增该运行时）。
+- 安装包：Windows x64 与 ARM64 的 single-file NSIS 安装包按 `4.0.3` 重建；安装/卸载前关闭运行中的程序、八语言「关不掉程序」提示、跟随 Windows 显示语言、默认安装目录沿用及 app-icon.png logo 行为保持不变。
+- 版本同步：`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步升级到 `4.0.3`；README、更新日志与九语用户手册同步更新。
+
 ## 4.0.2 — 2026-12-28
 
 4.0.1 之后的维护与质量发布：内核升级到 DSH 0.4.0-rc.1、AA 桥适配 Agents Anywhere 3.0.1、三轮预装插件刷新落地、全项目审查整改、CI 与门禁加固、锁文件跨平台修复。无新界面功能。

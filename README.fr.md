@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.1-4B32C3" alt="DSH runtime 0.4.0-rc.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.2-4B32C3" alt="DSH runtime 0.4.0-rc.2">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Version du produit <code>4.0.2</code> · Runtime DSH <code>0.4.0-rc.1</code> · Electron 44 · Licence MIT
+  Version du produit <code>4.0.3</code> · Runtime DSH <code>0.4.0-rc.2</code> · Electron 44 · Licence MIT
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">Téléchargement en un clic, prêt à l’emploi.</a></h3>
@@ -80,19 +80,19 @@ L’enveloppe et le Host ne communiquent que par un unique canal IPC de processu
 
 | Élément | Valeur |
 | --- | --- |
-| Version du produit | `4.0.2` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
+| Version du produit | `4.0.3` (`nonead-dsh-desktop` et `dsh-plugin-desktop-beta` synchronisés) |
 | Espace de travail du canal stable | `nonead-dsh-desktop` (les scripts racine utilisent le suffixe `:stable`) |
 | Espace de travail du canal Beta | `dsh-plugin-desktop-beta` (les scripts racine utilisent le suffixe `:beta`) |
-| Runtime DSH | `0.4.0-rc.1`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
-| Runtime vendored | `vendor/dsh-runtime/0.4.0-rc.1/` (plusieurs répertoires de versions historiques sont conservés) |
-| Pin en amont | `a27af8b2726eccfcbdbffc1c79b5100248bb81bc` (`channels.beta` dans `upstream.json` ; `nonead-dsh-desktop/upstream-reference.json` consigne la même référence `a27af8b2…` pour la provenance des correctifs) |
+| Runtime DSH | `0.4.0-rc.2`, chaque dépendance `@deepseek-ai/dsh*` épinglée exactement, runtime vendored |
+| Runtime vendored | `vendor/dsh-runtime/0.4.0-rc.2/` (plusieurs répertoires de versions historiques sont conservés) |
+| Pin en amont | `29eacede0b60be1d4943f53ab40854d55a207ffd` (`channels.beta` dans `upstream.json` ; `nonead-dsh-desktop/upstream-reference.json` consigne la même référence `29eacede…` pour la provenance des correctifs) |
 | Electron / outil de packaging | Electron `44.0.0` / electron-builder `26.17.0` (`app-builder-lib` patché) |
 | Node / Yarn | Node `^24.22.3` ou `>=26.13.1` ; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Marché de plugins | `dshmarket` `1.88.11`, ainsi que `dsh-community-market` `0.1.0-dev.0` de ce dépôt |
 | Connexion Agents Anywhere | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (intègre le connecteur AA 3.0) ; plugin optionnel ordinaire géré sur la page officielle Plugins, désactivé par défaut dans les nouveaux profils et disponible depuis la page Contrôle à distance de l’assistant ou la page officielle Plugins (nécessite Agents Anywhere 3.0.1 ou ultérieur) ; les profils qui avaient activé l’ancien pont migrent automatiquement en conservant leur état actif |
 | Habillage de marque | `dsh-nonead-client-skin` (fourni avec l’installateur, monté par profil) |
 
-`upstream.json` consigne deux lignes de runtime vendored : `stable` correspond à l’amont `0.4.0-rc.1` et `beta` à l’amont `0.4.0-rc.1`. Ce qui est réellement embarqué dans un installateur est la ligne épinglée exactement par un espace de travail — actuellement, les deux espaces de travail de bureau épinglent `0.4.0-rc.1`. **Les noms de canal décrivent des lignes de runtime, pas le canal de publication interrogé par un espace de travail.**
+`upstream.json` consigne deux lignes de runtime vendored : `stable` correspond à l’amont `0.4.0-rc.2` et `beta` à l’amont `0.4.0-rc.2`. Ce qui est réellement embarqué dans un installateur est la ligne épinglée exactement par un espace de travail — actuellement, les deux espaces de travail de bureau épinglent `0.4.0-rc.2`. **Les noms de canal décrivent des lignes de runtime, pas le canal de publication interrogé par un espace de travail.**
 
 <a id="download"></a>
 
@@ -311,6 +311,7 @@ L’historique complet se trouve dans le [journal des modifications](CHANGELOG.f
 
 | Version | Date | Points clés |
 | --- | --- | --- |
+| `4.0.3` | 2026-12-30 | Mise à niveau du noyau vers DSH `0.4.0-rc.2` (upstream `29eacede`, 449 paquets) ; les 24 correctifs de bureau re-basés et vérifiés — trois bundles minifiés sur une ligne (settings-account/general, sidebar) portés par fusion à trois voies au niveau du caractère, le correctif `dsh-web-frontend` porté après un renommage de chunk upstream ; le bridge AA reste épinglé sur Agents Anywhere v3.0.1 et re-stagé avec les peers rc.2 (`2.2.0-desktop.cad2a92726e35.r376cbd87`), `dsh-agent-bridge` 1.2.1 inchangé ; le rafraîchissement de plugins du 12-30 fait passer 16 plugins en npm latest (task-board `0.4.43`, cost-meter `1.9.143`, prime-memory `0.38.0`, remotion `0.15.0`, hyperframes `0.15.5`, ffmpeg `0.7.26`, excel-chat `0.48.1`, config-manager `0.20.0`, dsh-context `0.101.3`, find-plugins `0.3.2`, skill-harbor `0.9.102`, session-manager `0.8.7`, mcp-connector `0.2.137`, agency-agents `1.6.6`, archive-manager `1.12.3`, code-review `1.0.27`), les 28 archives passent le scan de compatibilité rc.2 ; la fenêtre de rétention vendor retire `0.3.0-rc.4` ; les deux espaces de travail bureau synchronisent vers `4.0.3` ; fermeture de l'app avant installation/désinstallation, avis en huit langues, adoption du répertoire et logo inchangés |
 | `4.0.2` | 2026-12-28 | Runtime mis à niveau vers DSH `0.4.0-rc.1` (amont `a27af8b2`, 449 paquets) et les 24 correctifs de bureau rebasés ; le pont AA est reconstruit contre Agents Anywhere 3.0.1 et adapté au nouveau noyau, `dsh-agent-bridge` 1.2.1 prenant en charge Agents Anywhere 3.0.1 et au-delà ; après les rondes d’actualisation des 26-12, 27-12 et 28-12, `plugin/` embarque 28 archives — 12 dont la version est élevée (task-board `0.4.41`, code-review `1.0.26`, config-manager `0.19.1`, cost-meter `1.9.131`, prompt-rewind `0.7.0`, ursim `0.4.3`, session-manager `0.8.5`, mcp-connector `0.2.136`, hyperframes `0.15.3`, agency-agents `1.6.5`, archive-manager `1.12.2`, superpower `8.2.0`) et 4 réécritures de compatibilité (excel-chat `0.47.2`, find-plugins `0.3.1`, prime-memory `0.37.0`, skill-harbor `0.9.101`); la ronde du 28-12 élève 6 de plus (dsh-better-sidebar `0.37.0`, dsh-config-manager `0.19.3`, dsh-context `0.101.1`, dsh-cost-meter `1.9.136`, dsh-excel-chat `0.48.0`, dsh-prime-memory `0.37.1`) — toutes passant le scan de compatibilité rc.1 ; la remédiation post-revue boucle le nettoyage de la fenêtre de rétention vendor, les gardes de scripts, la correction du hash multiplateforme du verrou `file:` de skin, la porte win-arm64 et le câblage de la CI stable ; l’entrée principale est modularisée avec une base de revue de dérive ; les hooks pre-commit épinglent les scripts suivis et la chaîne de portes `check:ci` est renforcée ; `yarn.lock` normalisé en LF ; les deux espaces de bureau se synchronisent sur `4.0.2` ; la fermeture avant installation/désinstallation, l’interface en huit langues, la réutilisation du dossier et le logo sont conservés |
 | `4.0.1` | 2026-12-24 | Noyau mis à niveau vers DSH `0.4.0-alpha.1` (amont `e018ed8b`, 442 paquets), avec les correctifs de bureau et les clients officiels adaptés aux nouveaux emplacements ; la boutique embarquée `dshmarket` passe à `1.88.11`, les boutiques officielles installées dans le Profile se mettent à niveau de façon compatible via `dsh-market-upgrade` et la migration d'installation asar est corrigée ; les 28 plugins inclus de `plugin/` passent à leurs dernières versions npm compatibles (onze plugins actualisés en deux séries ce cycle ; la série la plus récente, du 26-12, en a mis à jour sept : `task-board` `0.4.36`, `archive-manager` `1.12.0`, `config-manager` `0.18.0`, `dsh-context` `0.100.1`, `dsh-genui` `0.3.7`, `hyperframes` `0.15.1`, `mcp-connector` `0.2.135`) ; la série du 26-12 ajoute aussi le plugin `dsh-session-manager` `0.8.4` (gestion des sessions et des espaces de travail) ; la vérification de types et tous les tests des espaces de travail réussissent, README, journal des modifications et manuel utilisateur synchronisés sur `4.0.1` |
 | `3.0.9` | 2026-12-24 | Runtime mis à niveau vers DSH `0.3.0-rc.5` (amont `42235f12`, 444 paquets) et les 27 correctifs de bureau rebasés ; les 27 plugins inclus de `plugin/` passent à leur dernière version et sont vérifiés un par un par installation réelle sur rc.5 ; l’application et les installateurs les embarquent toujours et la configuration initiale conserve la page « Plugins inclus » ; l’interface en huit langues, la fermeture avant installation/désinstallation, la réutilisation du dossier et le logo sont conservés |

@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.1-4B32C3" alt="DSH runtime 0.4.0-rc.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.0--rc.2-4B32C3" alt="DSH runtime 0.4.0-rc.2">
   <img src="https://img.shields.io/badge/node-%5E24.22.3%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  产品版本 <code>4.0.2</code> · DSH 运行时 <code>0.4.0-rc.1</code> · Electron 44 · MIT License
+  产品版本 <code>4.0.3</code> · DSH 运行时 <code>0.4.0-rc.2</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">一键下载，开箱即用。</a></h3>
@@ -80,19 +80,19 @@ Nonead DSH Desktop 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 | 项 | 值 |
 | --- | --- |
-| 产品版本 | `4.0.2`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
+| 产品版本 | `4.0.3`（`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步） |
 | 稳定通道工作区 | `nonead-dsh-desktop`（根脚本 `:stable` 后缀） |
 | Beta 通道工作区 | `dsh-plugin-desktop-beta`（根脚本 `:beta` 后缀） |
-| DSH 运行时 | `0.4.0-rc.1`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
-| 已 vendored 运行时 | `vendor/dsh-runtime/0.4.0-rc.1/`（另有若干历史版本目录保留） |
-| 上游 pin | `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（`upstream.json` 的 `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` 记录同一 `a27af8b2…` 基线，供补丁溯源） |
+| DSH 运行时 | `0.4.0-rc.2`，所有 `@deepseek-ai/dsh*` 依赖精确 pin，运行时就地 vendored |
+| 已 vendored 运行时 | `vendor/dsh-runtime/0.4.0-rc.2/`（另有若干历史版本目录保留） |
+| 上游 pin | `29eacede0b60be1d4943f53ab40854d55a207ffd`（`upstream.json` 的 `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` 记录同一 `29eacede…` 基线，供补丁溯源） |
 | Electron / 打包器 | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` 带补丁） |
 | Node / Yarn | Node `^24.22.3` 或 `>=26.13.1`；Yarn `4.18.0`（经 Corepack，`nodeLinker: node-modules`） |
 | 插件市场 | `dshmarket` `1.88.11`，另有本仓库的 `dsh-community-market` `0.1.0-dev.0` |
 | Agents Anywhere 连接 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（内置 AA 3.0 连接器）；普通可选插件，由官方插件页管理；全新 Profile 默认不启用，可在首次引导的「远程控制」页或官方插件页启用（要求 Agents Anywhere 3.0.1 及以上）；曾启用旧桥的 Profile 自动迁移并保留启用状态 |
 | 品牌皮肤 | `dsh-nonead-client-skin`（随安装包分发，按 profile 组合加载） |
 
-`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.4.0-rc.1`，`beta` 对应上游 `0.4.0-rc.1`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.4.0-rc.1`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
+`upstream.json` 记录两条 vendored 运行时线：`stable` 对应上游 `0.4.0-rc.2`，`beta` 对应上游 `0.4.0-rc.2`；真正打进安装包的是工作区精确 pin 的那一条，当前两个桌面工作区都 pin 在 `0.4.0-rc.2`。**通道名描述的是"运行时线"，不是工作区查询的发布通道。**
 
 <a id="download"></a>
 
@@ -311,6 +311,7 @@ Nonead DSH Desktop 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 | 版本 | 日期 | 要点 |
 | --- | --- | --- |
+| `4.0.3` | 2026-12-30 | 内核升级至 DSH `0.4.0-rc.2`（上游 `29eacede`，449 个包），24 个桌面补丁全部重定基并通过校验——3 个单行压缩 bundle（settings-account/general、sidebar）以字符级三方合并移植，`dsh-web-frontend` 补丁随上游 chunk 改名移植；AA 桥仍钉 Agents Anywhere v3.0.1、按 rc.2 peers 重新 staging（`2.2.0-desktop.cad2a92726e35.r376cbd87`），`dsh-agent-bridge` 1.2.1 不变；12-30 预装插件刷新轮提升 16 个（task-board `0.4.43`、cost-meter `1.9.143`、prime-memory `0.38.0`、remotion `0.15.0`、hyperframes `0.15.5`、ffmpeg `0.7.26`、excel-chat `0.48.1`、config-manager `0.20.0`、dsh-context `0.101.3`、find-plugins `0.3.2`、skill-harbor `0.9.102`、session-manager `0.8.7`、mcp-connector `0.2.137`、agency-agents `1.6.6`、archive-manager `1.12.3`、code-review `1.0.27`），28 个归档全部通过 rc.2 兼容扫描；vendor 保留窗口退役 `0.3.0-rc.4`；两个桌面工作区同步至 `4.0.3`；安装/卸载前关闭程序、八语言文案、安装目录沿用及 logo 行为保持不变 |
 | `4.0.2` | 2026-12-28 | 内核升级至 DSH `0.4.0-rc.1`（上游 `a27af8b2`，449 个包），24 个桌面补丁重定基；AA 桥按 Agents Anywhere 3.0.1 重建并适配新内核，`dsh-agent-bridge` 1.2.1 支持 3.0.1 及以上；12-26/12-27/12-28 三轮预装插件刷新后 `plugin/` 共 28 个归档（task-board `0.4.41`、code-review `1.0.26`、config-manager `0.19.1`、cost-meter `1.9.131`、prompt-rewind `0.7.0`、ursim `0.4.3`、session-manager `0.8.5`、mcp-connector `0.2.136`、hyperframes `0.15.3`、agency-agents `1.6.5`、archive-manager `1.12.2`、superpower `8.2.0` 等 12 个提升，excel-chat `0.47.2`、find-plugins `0.3.1`、prime-memory `0.37.0`、skill-harbor `0.9.101` 兼容重写；12-28 轮再提升 6 个：better-sidebar `0.37.0`、config-manager `0.19.3`、dsh-context `0.101.1`、cost-meter `1.9.136`、excel-chat `0.48.0`、prime-memory `0.37.1`），全部通过 rc.1 兼容扫描；审查整改闭环 vendor 保留窗口清理、脚本守卫、skin `file:` 锁跨平台哈希修复、win-arm64 门禁与 stable CI 接线；主入口模块化并加漂移基线；pre-commit 钩子钉住跟踪脚本、`check:ci` 门禁链加固；`yarn.lock` LF 规范化；两个桌面工作区同步至 `4.0.2`；安装/卸载前关闭程序、八语言文案、安装目录沿用及 logo 行为保持不变 |
 | `4.0.1` | 2026-12-24 | 内核升级至 DSH `0.4.0-alpha.1`（上游 `e018ed8b`，442 个包），桌面补丁与官方客户端适配新版槽位；随包市场 `dshmarket` 升级到 `1.88.11`，Profile 内官方市场经 `dsh-market-upgrade` 机制兼容升级、asar 安装迁移修复；`plugin/` 下 28 个预装插件全部更新到 npm 最新兼容版本（本周期两轮共刷新 11 个，最新一轮 12-26 的 7 个：`task-board` `0.4.36`、`archive-manager` `1.12.0`、`config-manager` `0.18.0`、`dsh-context` `0.100.1`、`dsh-genui` `0.3.7`、`hyperframes` `0.15.1`、`mcp-connector` `0.2.135`）；12-26 另新增预装插件 `dsh-session-manager` `0.8.4`（会话与工作区管理）；类型检查与全部工作区测试通过，README、更新日志与用户手册同步至 `4.0.1` |
 | `3.0.9` | 2026-12-24 | 内核升级至 DSH `0.3.0-rc.5`（上游 `42235f12`，444 个包），27 个桌面补丁重定基；`plugin/` 下 27 个预装插件全部更新到最新版本并逐个完成 rc.5 真实安装验证，应用与安装包继续随附并在首次引导保留「预装插件」页；八语言文案、安装/卸载前关闭程序、安装目录沿用及 logo 行为保持不变 |
