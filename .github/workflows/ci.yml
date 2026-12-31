@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - name: Classify changed paths
         id: scope
         shell: bash
@@ -84,7 +84,7 @@ jobs:
       - uses: ./.github/actions/setup-dsh
         if: needs.changes.outputs.product == 'true'
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - if: needs.changes.outputs.product == 'true'
         run: yarn check:ci
       - name: Verify Beta Profile onboarding flow
@@ -126,7 +126,7 @@ jobs:
           submodules: recursive
       - uses: ./.github/actions/setup-dsh
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       # Typecheck is platform-neutral and already gated by `check`.
       - run: yarn workspace ${{ matrix.workspace }} check:win-package:platform
       # AA profile smoke: green on this platform (the linux check job omits it
@@ -181,7 +181,7 @@ jobs:
           submodules: recursive
       - uses: ./.github/actions/setup-dsh
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: yarn workspace ${{ matrix.workspace }} check:linux-package:platform
       - name: Build Linux AppImage and Debian package
         env:
@@ -218,7 +218,7 @@ jobs:
           submodules: recursive
       - uses: ./.github/actions/setup-dsh
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: yarn workspace ${{ matrix.workspace }} check:mac-package:platform
       - name: Build macOS smoke artifact
         env:
@@ -248,6 +248,6 @@ jobs:
       # the Yarn cache warm for the upstream shim smoke below.
       - uses: ./.github/actions/setup-dsh
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: yarn check:layout
       - run: yarn upstream:version

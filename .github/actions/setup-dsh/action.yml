@@ -12,7 +12,7 @@ inputs:
   node-version:
     description: Node.js version handed to actions/setup-node.
     required: true
-    default: '24.22.3'
+    default: '24.24.0'
   cache-key-suffix:
     description: >-
       Suffix appended to the Yarn cache key so one job can shard its cache

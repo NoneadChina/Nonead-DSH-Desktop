@@ -199,7 +199,7 @@ function assertWindowsPackageHost(options: WindowsPackageOptions, artifact: stri
     throw new Error(
       `Windows ${artifact} requires Node 22.19+ or Node 24.x with bundled Corepack; received ${options.nodeVersion}. ` +
         'The packaging host gate deliberately tracks the Corepack-bundled lines instead of the engines range ' +
-        '(^24.22.3 || >=26.13.1): packaging is only proven on the CI-pinned 24.22.3 until a Node 26 run says otherwise.',
+        '(^24.24.0): packaging is only proven on the CI-pinned 24.24.0 until a Node 26 run says otherwise.',
     )
   }
 }

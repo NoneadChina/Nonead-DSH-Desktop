@@ -22,6 +22,11 @@ it('pins the Darwin and Windows targets Desktop packages and the distributions t
   for (const name of ['numpy', 'pandas', 'python-docx', 'python-pptx', 'openpyxl', 'Pillow', 'lxml', 'XlsxWriter']) expect(lock.pythonPackages).toHaveProperty(name)
 })
 
+it('pins Node 24.24.0 across the merged runtime lock with a digest for every target', () => {
+  expect(lock.nodeVersion).toBe('24.24.0')
+  for (const artifact of Object.values(lock.targets)) expect(artifact.nodeSha256).toMatch(/^[0-9a-f]{64}$/u)
+})
+
 it('rejects a lock missing a pinned target or carrying a malformed digest', () => {
   const missing = mutableLock()
   Reflect.deleteProperty(missing.targets, 'mac-x64')
