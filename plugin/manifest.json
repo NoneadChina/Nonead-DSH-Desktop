@@ -14,13 +14,13 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.43",
-      "file": "linxin666-dsh-client-ui-task-board-0.4.43.tgz",
+      "version": "0.4.45",
+      "file": "linxin666-dsh-client-ui-task-board-0.4.45.tgz",
       "category": "workspace",
       "author": "linxin666",
       "description": "任务看板：卡片由 Host 托管并真实开 DSH 会话执行，支持 cron 定时与跨平台休眠抑制。适合让审查、巡检与定时流水线无人值守地跑。",
       "descriptionEn": "Host-authoritative task board for the DSH Web GUI with real session execution, Host cron scheduling, and optional cross-platform idle-sleep protection; mounted without DSH source changes.",
-      "integrity": "sha512-jgDMMmWHJXKG/SpYsV12m0Ff/P3Tg+oodFHLuHCatVwOvVrSmk2iG3oRdFrFeqPtvruF3sO2sdQoJqOZZKGNBA=="
+      "integrity": "sha512-hyBDH3kSoBSenL0yKQFACC0wXNDHRotCB2klWbNf3wALtppFFkavqUXVqyF3JnXeS07PEnITL4jYUUFZar4YqA=="
     },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
@@ -34,23 +34,23 @@
     },
     {
       "name": "@michengai/dsh-agency-agents",
-      "version": "1.6.6",
-      "file": "michengai-dsh-agency-agents-1.6.6.tgz",
+      "version": "1.6.7",
+      "file": "michengai-dsh-agency-agents-1.6.7.tgz",
       "category": "agent",
       "author": "MichengAI",
       "description": "专家库：内置 331 位可召唤的专业智能体与 5 个专家团，按能力分工处理各类任务。也支持自定义协作方式，适合需要专业视角时直接点名。",
-      "descriptionEn": "DSH Agency Agents — 为 DeepSeek Harness 提供 331 名可召唤的专业智能体 · 331 summonable domain experts for DeepSeek Harness",
-      "integrity": "sha512-mpIrVsA5ruNr4HGRh/TjM3BBfcIwP/wXEUzRGEBE4UsOtoVHUGinfDfRmSI6cgFQEEH5kARbG4ly8EHDxZIy5Q=="
+      "descriptionEn": "DSH Agency Agents — 为 DeepSeek Harness 提供 335 名可召唤的专业智能体 · 335 summonable domain experts for DeepSeek Harness",
+      "integrity": "sha512-Rw5gVcYtEvb5UdPxTYhyeecCGMcuBkzmzeRqS+6tdVJY8oDw9nChV8KZ6CDJTH9V3qp0mNn/78fXo/BVjgUZSQ=="
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.12.3",
-      "file": "michengai-dsh-archive-manager-1.12.3.tgz",
+      "version": "1.12.4",
+      "file": "michengai-dsh-archive-manager-1.12.4.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
       "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
-      "integrity": "sha512-BvWx4k+f21U3oXBHyNXaOvNl/K8u9B/wFg0Uwofs23zHWm51VnACDXGrpd3MNx/gQnlThPamPxgd9HS1l4UWBg=="
+      "integrity": "sha512-QbBBZibqG4yM160eKQD6UGP8+lhNhjgymB7yv9aPvttpMkThCplWLezpJ/GLyes25W+KqXwevVoh7vw3K7fPlA=="
     },
     {
       "name": "@michengai/dsh-code-review",
@@ -104,13 +104,13 @@
     },
     {
       "name": "dsh-client-auto-continue",
-      "version": "0.24.2",
-      "file": "dsh-client-auto-continue-0.24.2.tgz",
+      "version": "0.24.3",
+      "file": "dsh-client-auto-continue-0.24.3.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。",
       "descriptionEn": "Automatically resume interrupted DSH conversations, with an optional autonomous loop.",
-      "integrity": "sha512-EyqiClCWybK2FARdFzj7klqjNFoFifAbl6dj3eY944MPYFks6PrPzkrXdZOafFdIpHuPEp13CiZPlLGifRriTA=="
+      "integrity": "sha512-AKafcaL9cHc5marywDf0V9HEt5vno/rG0oAN6bT/hRJmKy3unFqx7VkNuYAnCLtm6cJdSpNZceEp3OYhcU/kQA=="
     },
     {
       "name": "dsh-config-manager",
@@ -150,7 +150,7 @@
       "author": "社区贡献者",
       "description": "Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。",
       "descriptionEn": "ExcelChat for DeepSeek Harness. Recover editable Excel workbooks from screenshots with ReSheet, verify formulas, run what-if scenarios and export XLSX files.",
-      "integrity": "sha512-RaOZRdJw087utU51keUa2Lr9tksTyNETZEGmAwKehZ9VXLiDGZef8Rp3cTA3+BA8VMcJLy99XGjjs1RzOlpC/w=="
+      "integrity": "sha512-ezOFEbt7C38oHOji0LJsuzW3FMU9nG/sBCeyR7ZhTzXsVqEjT61j8AqIIUPPnHIoMMw6DgBL/tYfQklCDhCClA=="
     },
     {
       "name": "dsh-ffmpeg",
@@ -170,7 +170,7 @@
       "author": "Eray114514",
       "description": "插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。",
       "descriptionEn": "Find DSH plugins across five community catalogs plus live GitHub and npm search, ranked by relevance × trust × freshness × popularity — not stars alone.",
-      "integrity": "sha512-G45/o7GoE0jOmJkZoXlPsxII2n42BJGRXqtDDE32MzsUUwS+gM3t9kprPBwqtE3TcH/9RTc0mZwIfM6fzGxpuw=="
+      "integrity": "sha512-s/c+BuIeVL+n61wrpZ45y1DHhCStk/ueumnM3S1UChskU0Ng2NtE0xUSBqgyPAYzzyuX2E6xhHAVPK1XkZ3vqA=="
     },
     {
       "name": "dsh-genui",
@@ -250,7 +250,7 @@
       "author": "drscrewdriver",
       "description": "分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。",
       "descriptionEn": "Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.",
-      "integrity": "sha512-sJDIl2NVQHcn+Xh0bDT6/oCESWlBx3DswkPx7cJQpMiRPKcrkRPE7+p6X9tckSu3otDkxeG2qnBLWsD6O2g7yA=="
+      "integrity": "sha512-zd7SXwg6CEfJV0LhE64YTZyPTX5vmWTPxhGsuaPHEMp9begWEYASq96MwoZT5tZx7EJVm8EzUGdRN9kDwsRvDQ=="
     },
     {
       "name": "dsh-remotion",
@@ -280,7 +280,7 @@
       "author": "社区贡献者",
       "description": "技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。",
       "descriptionEn": "Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.",
-      "integrity": "sha512-fqPB5stKqPZzXZ6RXSSZ2ZbXBotD/HS1XyRvdrkqP8xiy8b8XwHeSVcEDV3LKVvSHAWZm7Sf+BWkn/cs9Ul9og=="
+      "integrity": "sha512-sfh16DwisSvrcs4IDaln/Po+sXKpS5cjXlOWmjBdPrGH8nX6lgQNo8RomIqIMg/469sueuZcxMBzIPG/G4fuYg=="
     }
   ]
 }

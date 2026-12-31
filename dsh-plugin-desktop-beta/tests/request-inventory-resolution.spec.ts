@@ -24,7 +24,9 @@ it('prepares request inventory for Desktop-owned entries and private-manifest pl
         let provider;
         warnings = [];
         const tree = { ctx: { baseUrl }, entries: () => names.map(name => ({
-          options: { name }, fiber: { state: 2 }, parent: { tree }
+          // 0.4.1 filters active entries through fiber.isReady; the raw state number no
+          // longer selects them, so the fixture reports both shapes.
+          options: { name }, fiber: { state: 2, isReady: true }, parent: { tree }
         })) };
         // 0.1.6 asks the Host for the active package index. A standalone
         // Profile has none, which keeps the upstream filesystem lookup.

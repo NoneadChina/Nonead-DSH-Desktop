@@ -271,7 +271,7 @@ export interface PreparePayloadOptions {
 
 /**
  * Ensure the Computer Use native helper sits in the installed `dsh-cua-windows` package for every
- * Windows CPU of `target`. The `0.4.0-rc.2` tarball no longer ships `native/bin` (consumers build
+ * Windows CPU of `target`. The `0.4.1-alpha.1` tarball no longer ships `native/bin` (consumers build
  * it since), while `REQUIRED_UNPACKED` in packaged-payload.ts keeps `native/` out of the asar so
  * the .NET Framework executable detects its `exe.config`. Reuse the harness checkout's upstream
  * `.build/prepared` artifact of the selected generation; otherwise `dotnet publish` the csproj.

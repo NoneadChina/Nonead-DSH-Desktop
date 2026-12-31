@@ -68,11 +68,11 @@ const CLIENT_ROOT_NATIVE = "Symbol.for('cordis.root')"
 
 /**
  * The exact DSH runtimes the bundle must load under: the one the installer currently
- * vendors (0.4.0-rc.2) and the historical releases the plugin archives keep admitting
- * (0.4.0-alpha.1, 0.4.0-rc.1). A listed range gains only these exact runtimes as
+ * vendors (0.4.1-alpha.1) and the historical releases the plugin archives keep admitting
+ * (0.4.0-alpha.1, 0.4.0-rc.1, 0.4.0-rc.2). A listed range gains only these exact runtimes as
  * alternatives, never an open-ended future major.
  */
-const COMPAT_RUNTIMES = ['0.4.0-alpha.1', '0.4.0-rc.1', '0.4.0-rc.2']
+const COMPAT_RUNTIMES = ['0.4.0-alpha.1', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1']
 
 /**
  * Bundled plugins whose manifests still exclude one of the COMPAT_RUNTIMES runtimes, keyed

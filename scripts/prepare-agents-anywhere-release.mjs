@@ -141,7 +141,11 @@ function cloneSource(stagingRoot, commit) {
   const localSource = process.env.DSH_AA_SOURCE_DIR
   if (localSource !== undefined) {
     const source = resolve(localSource)
-    for (const required of ['dsh-bridge-next/package.json', 'connector']) {
+    // AA v3.0.1 moved the 2.x bridge line under `_deprecated/v2`; accept either layout.
+    const layout = existsSync(join(source, 'dsh-bridge-next'))
+      ? ['dsh-bridge-next/package.json', 'connector']
+      : ['_deprecated/v2/dsh-bridge-next/package.json', '_deprecated/v2/connector']
+    for (const required of layout) {
       if (!existsSync(join(source, required))) throw new Error(`DSH_AA_SOURCE_DIR is missing ${required}`)
     }
     copySourceTree(source, checkout)
@@ -207,12 +211,16 @@ function prepare() {
   try {
     const checkout = cloneSource(stagingRoot, commit)
     const buildRoot = join(stagingRoot, 'build')
-    const packageRoot = join(buildRoot, 'dsh-bridge-next')
-    const packRoot = join(stagingRoot, 'pack')
-    mkdirSync(buildRoot)
-    mkdirSync(packRoot)
-    copySourceTree(join(checkout, 'dsh-bridge-next'), packageRoot)
-    copySourceTree(join(checkout, 'connector'), join(buildRoot, 'connector'))
+  const packageRoot = join(buildRoot, 'dsh-bridge-next')
+  const packRoot = join(stagingRoot, 'pack')
+  mkdirSync(buildRoot)
+  mkdirSync(packRoot)
+  // The pinned AA v3.0.1 release keeps the 2.x bridge under `_deprecated/v2`; the
+  // top-level directories only exist in older AA trees, so fall back to the snapshot.
+  const bridgeSource = existsSync(join(checkout, 'dsh-bridge-next')) ? 'dsh-bridge-next' : join('_deprecated', 'v2', 'dsh-bridge-next')
+  const connectorSource = existsSync(join(checkout, 'connector')) ? 'connector' : join('_deprecated', 'v2', 'connector')
+  copySourceTree(join(checkout, bridgeSource), packageRoot)
+  copySourceTree(join(checkout, connectorSource), join(buildRoot, 'connector'))
 
     desktopVersion = versionForCommit(readJson(join(packageRoot, 'package.json')).version, commit, peerRanges)
     artifactName = `agents-anywhere-dsh-bridge-next-${desktopVersion}.tgz`
@@ -242,7 +250,7 @@ function prepare() {
       repository: sourceRepository,
       branch: /^[0-9a-f]{40}$/iu.test(sourceRef) ? (process.env.DSH_AA_SOURCE_BRANCH ?? 'main') : sourceRef,
       commit,
-      packageDirectory: 'dsh-bridge-next',
+      packageDirectory: bridgeSource.replaceAll('\\', '/'),
       sourceVersion,
       desktopVersion,
       artifact: artifactName,
@@ -281,7 +289,11 @@ function prepare() {
     if (leakingTypeRoots.length > 0) console.error(typeRootAdvice)
     throw error
   } finally {
-    rmSync(stagingRoot, { recursive: true, force: true })
+    // A locked file under the staging tree (Windows handles, antivirus) must not replace
+    // the real failure: report the cleanup problem and let the original error propagate.
+    try { rmSync(stagingRoot, { recursive: true, force: true }) } catch (cleanupError) {
+      console.error(`AA staging cleanup left ${stagingRoot}: ${cleanupError instanceof Error ? cleanupError.message : String(cleanupError)}`)
+    }
   }
 }
 

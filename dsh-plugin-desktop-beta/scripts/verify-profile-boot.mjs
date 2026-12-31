@@ -270,10 +270,21 @@ try {
   }
   // The legacy import runs off `loader.await()`, so the preset choice lands after
   // this profile has finished mounting. Waiting for it here is what proves the
-  // section and field renames reached a namespace the settings service accepts.
+  // section and field renames reached a namespace the settings service accepts:
+  // the fixture's 0.1.6 `agent-presets.default: minimal` must arrive as
+  // `agent-preset-registry.selectedDefault: minimal`.
   const importDeadline = Date.now() + 15_000
-  while (agentPresets.defaultId !== 'minimal' && Date.now() < importDeadline) await delay(50)
-  if (agentPresets.defaultId !== 'minimal') {
+  while (agentPresets.config.selectedDefault.get() !== 'minimal' && Date.now() < importDeadline) await delay(50)
+  if (agentPresets.config.selectedDefault.get() !== 'minimal') {
+    throw new Error(`assembled Windows profile lost the imported preset default ${String(agentPresets.config.selectedDefault.get())}`)
+  }
+  // 0.4.1 hides `minimal` from the new-session picker: a saved choice the picker no
+  // longer offers falls back to the profile's deployed default — the web-app bundle
+  // pins `ptc`. The import assertion above still proves the rename reached the
+  // namespace; this one pins the fallback the kernel now performs.
+  const defaultDeadline = Date.now() + 15_000
+  while (agentPresets.defaultId !== 'ptc' && Date.now() < defaultDeadline) await delay(50)
+  if (agentPresets.defaultId !== 'ptc') {
     throw new Error(`assembled Windows profile selected unexpected default ${agentPresets.defaultId}`)
   }
   const minimalPreset = await agentPresets.resolve('minimal')

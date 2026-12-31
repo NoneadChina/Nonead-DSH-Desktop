@@ -1,0 +1,36 @@
+diff --git a/lib/index.js b/lib/index.js
+index 7f4e90e..118fc20 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -41,7 +41,7 @@ async function fileOperation(request, env) {
+ 	const fits = (units) => env.limits === void 0 || units * 2 + 4096 <= env.limits.maxMessageBytes;
+ 	const tooLarge = (verb, display) => fail("FS_TOO_LARGE", `cannot ${verb} "${display}": larger than the execution host connection carries`);
+ 	const changed = (verb, display) => fail("FS_STALE_VERSION", `cannot ${verb} "${display}": file changed since it was read`);
+-	const versionOf = (info) => `${info.dev}:${info.ino}:${info.size}:${info.mtimeNs}:${info.ctimeNs}`;
++	const versionOf = (info) => `${info.dev}:${info.ino}:${info.size}:${info.mtimeNs ?? info.mtimeMs}:${info.ctimeNs ?? info.ctimeMs}`;
+ 	/** The entry type one metadata read reports, most specific classification first. */
+ 	const typeOfEntry = (info) => {
+ 		if (info.isSymbolicLink()) return "symlink";
+@@ -49,11 +49,12 @@ async function fileOperation(request, env) {
+ 		if (info.isDirectory()) return "directory";
+ 		return "other";
+ 	};
++	const modeBits = (info) => Number(info.mode) & 511;
+ 	const describe = (info) => ({
+ 		version: versionOf(info),
+ 		type: typeOfEntry(info),
+ 		size: Number(info.size),
+-		mode: Number(info.mode & 511n)
++		mode: modeBits(info)
+ 	});
+ 	const probe = async (path, follow = true) => {
+ 		try {
+@@ -295,7 +296,7 @@ async function fileOperation(request, env) {
+ 				finalMode = (await handle.stat()).mode & publication.createMode;
+ 			} else {
+ 				handle = await fs.open(tempPath, "wx", 384);
+-				if (publication.kind !== "create") finalMode = Number(publication.preserveFrom.mode & 511n);
++				if (publication.kind !== "create") finalMode = Number(publication.preserveFrom.mode) & 511;
+ 			}
+ 			await handle.chmod(384);
+ 			if (platform === "win32" && existingDestination) await hooks.copyFileDacl?.(path, tempPath);

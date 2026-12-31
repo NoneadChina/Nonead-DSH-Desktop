@@ -52,11 +52,11 @@ dsh-nonead-universal-robots/
 # actually tracked (0.2.0-rc.2 … 0.3.0-rc.5, ~767MB) had no rules at all.
 #
 # Retained set (tracked; ignore rules do not apply to tracked paths):
-#   - the current dual-channel snapshot vendor/dsh-runtime/0.4.0-rc.2/ —
-#     upstream.json pins stable and beta to the same commit 29eacede;
-#   - the N=3 most recent historical version directories 0.4.0-rc.1,
-#     0.4.0-alpha.1 and 0.3.0-rc.5 with their patch groups — rc.1 = the 4.0.2
-#     baseline, alpha.1 = the 4.0.1 baseline and rc.5 = the 3.0.9 baseline per
+#   - the current dual-channel snapshot vendor/dsh-runtime/0.4.1-alpha.1/ —
+#     upstream.json pins stable and beta to the same commit c66d0951;
+#   - the N=3 most recent historical version directories 0.4.0-rc.2,
+#     0.4.0-rc.1 and 0.4.0-alpha.1 with their patch groups — rc.2 = the 4.0.3
+#     baseline, rc.1 = the 4.0.2 baseline and alpha.1 = the 4.0.1 baseline per
 #     CHANGELOG, kept so the newest patch lineages stay inspectable without a
 #     re-sync;
 #   - the version-independent single patches (agents-anywhere-connector-httpx,
@@ -84,6 +84,7 @@ vendor/dsh-runtime/0.2.3-alpha.4/
 vendor/dsh-runtime/0.3.0-rc.1/
 vendor/dsh-runtime/0.3.0-rc.3/
 vendor/dsh-runtime/0.3.0-rc.4/
+vendor/dsh-runtime/0.3.0-rc.5/
 patches/*@0.2.0-rc.2.patch
 patches/*@0.2.1-rc.3.patch
 patches/*@0.2.2-alpha.2.patch
@@ -96,6 +97,7 @@ patches/*@0.2.3-alpha.4.patch
 patches/*@0.3.0-rc.1.patch
 patches/*@0.3.0-rc.3.patch
 patches/*@0.3.0-rc.4.patch
+patches/*@0.3.0-rc.5.patch
 
 # Superseded dshmarket patches; the consumed one is dshmarket-desktop.patch.
 .yarn/patches/dshmarket-npm-*.patch
@@ -106,10 +108,12 @@ patches/*@0.3.0-rc.4.patch
 #     (caa12e7a2c181), kept tracked per the 2026-12-26 retention audit;
 #   - …r7d47d227.tgz — earlier release-build artifact of the same AA commit
 #     (caa12e7a2c181), kept tracked;
-#   - …r96f2f076.tgz — the rc.1-peers release build of the pinned AA commit
+#   - …r376cbd87.tgz — the rc.2-peers release build of the same pinned commit
 #     (cad2a92726e35), kept tracked as the previous build;
-#   - …r376cbd87.tgz — the rc.2-peers release build of the same pinned commit,
-#     now referenced by package.json resolutions + yarn.lock + provenance.json;
+#   - …reee905de.tgz — the 0.4.1-alpha.1-peers release build of the same pinned
+#     commit, now referenced by package.json resolutions + yarn.lock +
+#     provenance.json; the two-generations-back rc.1-peers build r96f2f076 was
+#     removed from disk and index in the 4.1.1 round;
 #   - agent-bridge-1.2.1.tgz — the AA v3 connector bridge pinned by
 #     package.json + yarn.lock + agent-bridge-provenance.json.
 # Every tgz kept in the tree must also be negated here, otherwise a re-add
@@ -124,8 +128,8 @@ vendor/agents-anywhere/*.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r3b1ce87d.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.caa12e7a2c181.r7d47d227.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz
-!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.r96f2f076.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.r376cbd87.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.reee905de.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data
 # (may carry credentials), build caches, and inspection output.
