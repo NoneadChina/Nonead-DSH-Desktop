@@ -97,7 +97,7 @@ it('locates the payload beside the packaged application or under the development
     .toEqual({ source: join(packageRoot, '.desktop-build', 'runtime', 'x64', 'primary-runtime'), required: false })
 })
 
-it('mounts Office only for a prepared development payload and requires it for a packaged Host', async () => {
+it('defers the Office skill provider to the Web composition and requires a prepared payload for a packaged Host', async () => {
   const root = await mkdtemp(join(tmpdir(), 'desktop-office-config-'))
   try {
     const home = join(root, 'home')
@@ -108,7 +108,11 @@ it('mounts Office only for a prepared development payload and requires it for a 
     await mkdir(source, { recursive: true })
     await writeFile(join(source, 'runtime.json'), '{}')
     const expected = { source, root: join(home, 'dsh-runtimes', PRIMARY_RUNTIME_INSTALL_NAME) }
-    expect(resolveDesktopOfficeConfig({ source, required: false }, home)).toEqual({ ...expected, mountSkills: true })
+    // The official Web composition mounts the `skill-office` row unconditionally in every mode
+    // (the row has shipped in dsh-web-app since 0.4.0-rc.1), so this composition must never
+    // register a second `dsh-office` provider — a duplicate aborts Host startup with
+    // `a skill provider named "dsh-office" is already registered`.
+    expect(resolveDesktopOfficeConfig({ source, required: false }, home)).toEqual({ ...expected, mountSkills: false })
     expect(resolveDesktopOfficeConfig({ source, required: true }, home)).toEqual({ ...expected, mountSkills: false })
     // The official Desktop installs its payload as dsh-primary-runtime in the shared ~/.dsh; an edition must not replace it.
     expect(PRIMARY_RUNTIME_INSTALL_NAME).toBe(`${DESKTOP_PACKAGE_NAME}-primary-runtime`)

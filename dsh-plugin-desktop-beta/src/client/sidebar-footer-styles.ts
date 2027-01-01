@@ -41,6 +41,10 @@ body [data-slot="sidebar.footer.action"] {
   display: flex !important;
   box-sizing: border-box;
   flex-direction: column;
+  /* A plugin sheet (dsh-session-manager) re-wraps the anchor through a :has() selector that
+   * outranks this rule; on a vertical column that wraps sideways and grows a horizontal
+   * scrollbar. The stack owns the axis: one entry per line, vertical scroll when tall. */
+  flex-wrap: nowrap !important;
   align-items: center;
   gap: 6px;
   min-width: 0;

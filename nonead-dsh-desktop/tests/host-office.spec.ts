@@ -62,7 +62,7 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
   }
 })
 
-it('mounts Office only for a prepared development payload and always for a packaged Host', async () => {
+it('defers the Office skill provider to the Web composition and requires a prepared payload for a packaged Host', async () => {
   const root = await mkdtemp(join(tmpdir(), 'next-office-config-'))
   try {
     const home = join(root, 'home')
@@ -73,7 +73,11 @@ it('mounts Office only for a prepared development payload and always for a packa
     expect(resolveOfficeConfig(root, source, home, platform)).toBeUndefined()
     await mkdir(source, { recursive: true })
     await writeFile(join(source, 'runtime.json'), '{}')
-    expect(resolveOfficeConfig(root, source, home, platform)).toEqual({ source, root: join(home, 'dsh-runtimes', PRIMARY_RUNTIME_INSTALL_NAME), mountSkills: true })
+    // The official Web composition mounts the `skill-office` row unconditionally in every mode
+    // (the row has shipped in dsh-web-app since 0.4.0-rc.1), so this composition must never
+    // register a second `dsh-office` provider — a duplicate aborts Host startup with
+    // `a skill provider named "dsh-office" is already registered`.
+    expect(resolveOfficeConfig(root, source, home, platform)).toEqual({ source, root: join(home, 'dsh-runtimes', PRIMARY_RUNTIME_INSTALL_NAME), mountSkills: false })
     const archive = join(root, 'Resources', 'app.asar')
     const packaged = join(root, 'Resources', 'runtime', 'x64', 'primary-runtime')
     expect(() => resolveOfficeConfig(archive, undefined, home, platform)).toThrow('requires the bundled primary runtime path')

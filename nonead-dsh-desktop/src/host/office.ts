@@ -17,9 +17,12 @@ export interface Config {
   /** Directory under the Next home receiving the installed payload. */
   readonly root: string
   /**
-   * Whether this composition registers the Office skill provider itself. A packaged Host loads the
-   * official Web composition, which already mounts `@deepseek-ai/dsh-skill-office`; registering the
-   * same `dsh-office` provider twice aborts Host startup.
+   * Whether this composition registers the Office skill provider itself. The official Web
+   * composition mounts the `skill-office` row unconditionally in every mode (development and
+   * packaged alike — the row has shipped in `dsh-web-app` since 0.4.0-rc.1), so registering the
+   * same `dsh-office` provider a second time aborts Host startup; `resolveOfficeConfig` therefore
+   * always defers to it. The switch stays for compositions that mount this plugin without the
+   * official rows.
    */
   readonly mountSkills?: boolean
 }
@@ -55,7 +58,10 @@ export function resolveOfficeConfig(runtimeDir: string, source: string | undefin
     return undefined
   }
   if (!packaged && !existsSync(join(source, 'runtime.json'))) return undefined
-  return { source, root: join(home, 'dsh-runtimes', PRIMARY_RUNTIME_INSTALL_NAME), mountSkills: !packaged }
+  // The official Web composition owns the `dsh-office` provider in every mode (its `skill-office`
+  // row is unconditional); a second registration here aborts Host startup. This composition only
+  // installs the bundled payload and mounts the workspace-dependencies tool.
+  return { source, root: join(home, 'dsh-runtimes', PRIMARY_RUNTIME_INSTALL_NAME), mountSkills: false }
 }
 
 /**
@@ -65,8 +71,9 @@ export function resolveOfficeConfig(runtimeDir: string, source: string | undefin
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
   await ctx.plugin(workspaceDependencies, config)
-  // The packaged Host loads the official Web composition, which already mounts the Office skills; a
-  // second `dsh-office` provider registration aborts Host startup.
+  // The official Web composition already mounts the Office skills in every mode; a second
+  // `dsh-office` provider registration aborts Host startup. Compositions without those rows opt
+  // back in by leaving `mountSkills` unset.
   if (config.mountSkills === false) return
   // The CLI runs under the bundled standalone Node, which reads no archive; its package closure is unpacked beside the archive.
   const manifest = fileURLToPath(import.meta.resolve('@deepseek-ai/libreoffice-kit/package.json'))
