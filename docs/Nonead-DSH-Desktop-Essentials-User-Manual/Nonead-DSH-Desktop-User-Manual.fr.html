@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">De l'installation à l'usage quotidien : ce manuel explique comment faire, où chercher, et que faire en cas de problème.</p>
         <div class="cover-meta">
-          Version applicable 4.0.3 (runtime DSH 0.4.0-rc.2)<br>
+          Version applicable 4.1.1 (runtime DSH 0.4.1-alpha.1)<br>
           Windows x64 · macOS Universal · Linux x64 · Windows ARM64 pris en charge<br>
           Édité par Tuode Technology (NONEAD) · décembre 2026<br>
           Comprend 28 plugins sélectionnés · installez-les selon vos besoins dans l'assistant de première utilisation (voir section 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site web</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Télécharger</a>
-          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
+          <span class="badge badge-ver">4.1.1 · DSH 0.4.1-alpha.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -74,7 +74,7 @@
       <h1>Manuel utilisateur de Nonead DSH Desktop</h1>
       <p class="lede lead">Ce manuel s'adresse aux utilisateurs ordinaires. Il ne suppose aucune connaissance de la programmation, ni l'installation préalable de Node.js, pnpm ou d'un quelconque outil de développement : l'installeur embarque déjà tout l'environnement d'exécution, et l'application fonctionne dès l'installation.</p>
       <div class="meta">
-        <div><strong>Version applicable</strong> : 4.0.3 (runtime DSH 0.4.0-rc.2) · décembre 2026</div>
+        <div><strong>Version applicable</strong> : 4.1.1 (runtime DSH 0.4.1-alpha.1) · décembre 2026</div>
         <div><strong>Public visé</strong> : utilisateurs découvrant ce produit ; lisez dans l'ordre, ou allez directement à la section voulue</div>
       </div>
     </section>
@@ -135,7 +135,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 et le runtime DSH <code>0.4.0-rc.2</code>.</p>
+      <p>Prenez sur la page de téléchargement du produit l'installeur correspondant à votre plateforme, puis double-cliquez dessus. L'installeur intègre déjà Electron, Node.js, pnpm et une version figée du runtime DSH ; <strong>aucune installation d'environnement supplémentaire n'est nécessaire</strong>. Cette version embarque Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 et le runtime DSH <code>0.4.1-alpha.1</code>.</p>
 
       <table>
         <thead>
@@ -228,7 +228,7 @@
           <tr><td>Quitter le mode sans échec et redémarrer…</td><td>Uniquement en mode sans échec ; retour au démarrage normal</td></tr>
           <tr><td>Profile : &lt;nom&gt;</td><td>Sous-menu : changer de Profile, Nouveau Profile, Gérer les Profiles</td></tr>
           <tr><td>Réglages…</td><td>Ouvre la page des réglages du bureau</td></tr>
-          <tr><td>Vérifier les mises à jour…</td><td>N'apparaît que si une mise à jour existe ; devient « Télécharger la mise à jour » puis « Installer et redémarrer »</td></tr>
+          <tr><td>Vérifier les mises à jour…</td><td>N'apparaît que si une mise à jour existe ; dès qu'elle est trouvée, le téléchargement démarre en silence puis l'entrée devient « Installer et redémarrer »</td></tr>
           <tr><td>Ouvrir dans le navigateur</td><td>Ouvre l'interface dans le navigateur système ; apparaît une fois l'accès navigateur activé</td></tr>
           <tr><td>Assistant de récupération…</td><td>Ouvre la récupération sans charger le Profile ni les plugins actuels</td></tr>
           <tr><td>Quitter</td><td>Quitte vraiment l'application ; le service en arrière-plan s'arrête aussi</td></tr>
@@ -249,7 +249,7 @@
           <tr><td>Apparence de la fenêtre</td><td>Matériau de fenêtre (uni / verre) sous macOS uniquement ; Windows et Linux n'ont pas cette section</td><td>Redémarrage automatique après enregistrement</td></tr>
           <tr><td>Navigateur et réseau local</td><td>Autoriser l'ouverture dans un navigateur, accès local ou réseau local, empreinte du CA local et export du certificat</td><td>Immédiat ou redémarrage</td></tr>
           <tr><td>Notifications du bureau</td><td>Interrupteur principal ; les interrupteurs par événement (tour, tâche d'arrière-plan, automatisation) se trouvent dans les réglages de l'application web officielle</td><td>Immédiat</td></tr>
-          <tr><td>Mises à jour de l'application</td><td>Version actuelle, vérification, téléchargement et installation ; installer redémarre l'application et interrompt les tâches en cours</td><td>Immédiat</td></tr>
+          <tr><td>Mises à jour de l'application</td><td>Version actuelle, vérification ; une nouvelle version se télécharge en silence (avec reprise côté serveur), puis vous cliquez sur « Installer et redémarrer » ; installer redémarre l'application et interrompt les tâches en cours</td><td>Immédiat</td></tr>
           <tr><td>Démarrage</td><td>Lancer à l'ouverture de session</td><td>Immédiat</td></tr>
           <tr><td>Fonctionnement en arrière-plan</td><td>Continuer après la fermeture de la fenêtre ; rouvrir depuis le plateau</td><td>Immédiat</td></tr>
           <tr><td>Outils du bureau</td><td>Assistant de configuration, ouvrir les répertoires données / Profile / journaux, outils de développement, niveau de journalisation, journal de développement, ouvrir l'assistant de récupération</td><td>Immédiat</td></tr>
@@ -529,6 +529,10 @@
 <li><strong>Nettoyer les restes d'installation</strong> : un échec de mise à jour vient souvent d'une ancienne instance qui occupe les fichiers. Quittez l'application depuis le plateau et relancez l'installeur ; inutile de supprimer des répertoires à la main.</li>
 <li><strong>Revenir en arrière</strong>: Pour retrouver le dernier état démarrable, utilisez « Rollback » dans l’assistant de récupération ; pour revenir à une version antérieure, téléchargez son installateur et installez-le par-dessus la version actuelle.</li>
 </ul>
+
+      <div class="callout">
+        Dès qu'une vérification trouve une nouvelle version (démarrage, vérification en arrière-plan toutes les 6 heures, barre des tâches ou vérification manuelle), l'installeur se télécharge tout seul en silence — inutile de cliquer d'abord sur « Télécharger la mise à jour ». Les téléchargements reprennent là où ils s'étaient arrêtés côté serveur : une interruption, y compris une fermeture/redémarrage de l'application, continue depuis le fichier partiel conservé au lieu de recommencer. Une fois le téléchargement vérifié, la carte de mise à jour attend « Installer et redémarrer » jusqu'à ce que vous cliquiez. Ignorer une version, les notes de version et le nouvel essai après un échec d'installation restent inchangés.
+      </div>
 
       <div class="callout">
         La mise à jour ne touche ni vos profils, ni vos plugins, ni vos sessions : tout cela vit dans le répertoire de données, et l'installeur ne remplace que le programme lui-même.

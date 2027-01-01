@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">Da instalação ao uso diário: como usar, onde encontrar e o que fazer quando algo dá errado.</p>
         <div class="cover-meta">
-          Versão aplicável 4.0.3 (runtime DSH 0.4.0-rc.2)<br>
+          Versão aplicável 4.1.1 (runtime DSH 0.4.1-alpha.1)<br>
           Compatível com Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           NONEAD · dezembro de 2026<br>
           Inclui 28 plugins selecionados · instale-os conforme necessário no assistente de primeira execução (ver secção 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Site</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Baixar</a>
-          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
+          <span class="badge badge-ver">4.1.1 · DSH 0.4.1-alpha.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Manual do usuário do Nonead DSH Desktop</h1>
       <p class="lede lead">Este é um manual de operação para usuários comuns. Ele não exige que você saiba programar nem que instale antes Node.js, pnpm ou qualquer ferramenta de desenvolvimento — o pacote de instalação já traz todo o ambiente de execução; depois de instalar, é só usar.</p>
       <div class="meta">
-        <div><strong>Versão aplicável</strong>: 4.0.3 (runtime DSH 0.4.0-rc.2) · dezembro de 2026</div>
+        <div><strong>Versão aplicável</strong>: 4.1.1 (runtime DSH 0.4.1-alpha.1) · dezembro de 2026</div>
         <div><strong>Para quem</strong>: quem está tendo o primeiro contato com o produto; leia na ordem dos capítulos ou vá direto à seção de que precisa</div>
       </div>
     </section>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>Dois, instalação</h2>
-      <p>Na página de download do produto, pegue o pacote da sua plataforma e execute-o com dois cliques. O pacote já embute Electron, Node.js, pnpm e o runtime DSH em versão fixa — <strong>nenhum ambiente precisa ser instalado à parte</strong>. Esta versão traz Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 e o runtime DSH <code>0.4.0-rc.2</code>.</p>
+      <p>Na página de download do produto, pegue o pacote da sua plataforma e execute-o com dois cliques. O pacote já embute Electron, Node.js, pnpm e o runtime DSH em versão fixa — <strong>nenhum ambiente precisa ser instalado à parte</strong>. Esta versão traz Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 e o runtime DSH <code>0.4.1-alpha.1</code>.</p>
 
       <table>
         <thead>
@@ -229,7 +229,7 @@
           <tr><td>Sair do modo de segurança e reiniciar…</td><td>Só no modo de segurança; volta ao arranque normal</td></tr>
           <tr><td>Profile: &lt;nome&gt;</td><td>Submenu: mudar de Profile, Novo Profile, Gerir Profiles</td></tr>
           <tr><td>Configurações…</td><td>Abre a página de configurações do desktop</td></tr>
-          <tr><td>Verificar atualizações…</td><td>Só aparece quando há atualização; passa a «Transferir atualização» e «Instalar e reiniciar»</td></tr>
+          <tr><td>Verificar atualizações…</td><td>Só aparece quando há atualização; assim que é encontrada, a transferência começa em silêncio e o item passa a «Instalar e reiniciar»</td></tr>
           <tr><td>Abrir no navegador</td><td>Abre a interface no navegador do sistema; aparece depois de ativar o acesso pelo navegador</td></tr>
           <tr><td>Assistente de recuperação…</td><td>Abre a recuperação sem carregar o Profile nem os plugins atuais</td></tr>
           <tr><td>Sair</td><td>Sai mesmo da aplicação; o serviço em segundo plano também termina</td></tr>
@@ -250,7 +250,7 @@
           <tr><td>Aspeto da janela</td><td>Material da janela (sólido / vidro) só no macOS; Windows e Linux não têm esta secção</td><td>Reinício automático ao guardar</td></tr>
           <tr><td>Navegador e rede local</td><td>Permitir abrir no navegador, só este computador ou rede local, impressão digital do CA local e exportação do certificado</td><td>Imediato ou reinício</td></tr>
           <tr><td>Notificações do desktop</td><td>Interruptor geral; os interruptores por evento (execução, tarefa em segundo plano, automatização) ficam nas configurações da aplicação web oficial</td><td>Imediato</td></tr>
-          <tr><td>Atualizações da aplicação</td><td>Versão atual, verificar atualizações, transferir e instalar; instalar reinicia a aplicação e interrompe tarefas em curso</td><td>Imediato</td></tr>
+          <tr><td>Atualizações da aplicação</td><td>Versão atual, verificar atualizações; um novo lançamento transfere-se em silêncio (com continuação no servidor) e depois clicas em «Instalar e reiniciar»; instalar reinicia a aplicação e interrompe tarefas em curso</td><td>Imediato</td></tr>
           <tr><td>Arranque</td><td>Abrir ao iniciar sessão</td><td>Imediato</td></tr>
           <tr><td>Segundo plano</td><td>Continua a correr depois de fechar a janela; reabre-se pela bandeja</td><td>Imediato</td></tr>
           <tr><td>Ferramentas do desktop</td><td>Assistente de configuração, abrir as pastas de dados / Profile / registos, ferramentas de programador, nível de registo, registo de programador, abrir o assistente de recuperação</td><td>Imediato</td></tr>
@@ -528,6 +528,10 @@
 <li><strong>Limpar restos de instalação</strong>: uma atualização que falha geralmente é arquivo preso por uma instância antiga. Saia pelo menu da bandeja e rode o instalador de novo; não é preciso apagar diretório à mão.</li>
 <li><strong>Voltar atrás</strong>: Para regressar ao último estado que arrancava, use «Rollback» no assistente de recuperação; para mudar para uma versão anterior, descarregue o instalador respetivo e instale por cima.</li>
 </ul>
+
+      <div class="callout">
+        Assim que qualquer verificação encontra um novo lançamento (na inicialização, na verificação em segundo plano a cada 6 horas, na bandeja ou manual — todas disparam), o instalador começa a ser transferido em silêncio automaticamente — não é preciso clicar primeiro em «Transferir atualização». As transferências suportam continuação no servidor: uma transferência interrompida — inclusive após sair e reabrir a aplicação — continua do arquivo parcial conservado em vez de recomeçar do zero. Depois de a transferência ser verificada, o cartão de atualização espera em «Instalar e reiniciar» até você clicar. Pular versões, as notas de versão e a nova tentativa após falha de instalação seguem como antes.
+      </div>
 
       <div class="callout">
         Atualizar não mexe nos seus Profiles, plugins e dados de sessão: tudo isso fica no diretório de dados, e o instalador só substitui o programa.

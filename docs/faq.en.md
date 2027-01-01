@@ -1,6 +1,6 @@
 # Nonead DSH Desktop FAQ
 
-This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 4.0.3. The feature scope follows the [latest GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
+This page answers common questions about installation, platforms, runtime requirements, plugins, updates, and networking for the current version 4.1.1. The feature scope follows the [latest GitHub Release](https://github.com/NoneadChina/Nonead-DSH-Desktop/releases/latest) and the [user guide](user-guide.en.md); the user guide describes the interface flows and limits in more detail.
 
 ## What is Nonead DSH Desktop?
 
@@ -16,7 +16,7 @@ The release scripts for official installers cover Windows x64, Windows ARM64, an
 
 ## Do I need to install Node.js, pnpm, or DSH first?
 
-No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.4.0-rc.2`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
+No. The installer already contains Electron, Node.js, pnpm, and a pinned DSH runtime (currently DSH `0.4.1-alpha.1`). You can start right after installing, and Desktop does not modify the global PATH or your shell configuration.
 
 ## Does the first launch download a runtime?
 
@@ -24,7 +24,7 @@ No. The runtime and pinned dependencies ship inside the installer, which is why 
 
 ## Does Nonead DSH Desktop modify official Harness?
 
-No. The repository imports the unmodified official Harness at a pinned upstream commit (the stable and Beta channel pins are both `29eacede0b60be1d4943f53ab40854d55a207ffd`, corresponding to DSH `0.4.0-rc.2`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
+No. The repository imports the unmodified official Harness at a pinned upstream commit (the stable and Beta channel pins are both `c66d0951286d8351e85186dc50d660ae2703ba4c`, corresponding to DSH `0.4.1-alpha.1`, recorded in the root `upstream.json`). Compatibility mode runs the upstream default Web client below a separate desktop frame; the extended and advanced modes install the Desktop-owned root registration through plugin and profile composition boundaries while still hosting the official occupants. No mode edits upstream source.
 
 ## Is my data stored locally?
 
@@ -64,7 +64,7 @@ Yes. The application claims the `dsh-desktop://` scheme, so `dsh-desktop://setti
 
 ## How does the application update?
 
-Packaged applications check the version in the background (endpoint `https://www.nonead.com/software/ndsh-desktop/version`), sending the installed version, the channel (`stable` or `beta`), and a randomly generated, locally persisted installation identifier in the request headers. Background failures are silent and never interrupt use, and a newer version only updates the tray state without opening a download confirmation by itself. The tray update item checks the current channel manually and displays a result. Nonead DSH Desktop downloads into the application cache, verifies the package, and installs it; DSH Desktop Beta first opens a native save dialog for the installer location, and cancelling it starts no download. A version response may carry release notes: the update card in settings shows them, and Beta's download confirmation dialog includes them too. Installers come from the fixed URLs `https://www.nonead.com/software/ndsh-desktop/downloads/mac` and `.../windows`; the download request and its redirects carry neither the installation identifier nor the current version.
+Packaged applications check the version in the background (endpoint `https://www.nonead.com/software/ndsh-desktop/version`), sending the installed version, the channel (`stable` or `beta`), and a randomly generated, locally persisted installation identifier in the request headers. Background failures are silent and never interrupt use. The tray update item checks the current channel manually and displays a result. As soon as any check in Nonead DSH Desktop (startup, the every-6-hours background check, the tray, or a manual one) finds a new release, the installer starts downloading silently on its own — no need to click "Download update" first; downloads support server resume, continuing from the retained partial file after an interruption or an app quit/restart; after the download verifies, the update card waits at "Install and restart" for the user to click. DSH Desktop Beta still first opens a native save dialog for the installer location, and cancelling it starts no download. A version response may carry release notes: the update card in settings shows them, and Beta's download confirmation dialog includes them too. Installers come from the fixed URLs `https://www.nonead.com/software/ndsh-desktop/downloads/mac` and `.../windows`; the download request and its redirects carry neither the installation identifier nor the current version.
 
 ## How do I skip a release?
 

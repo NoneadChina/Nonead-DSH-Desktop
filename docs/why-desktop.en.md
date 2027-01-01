@@ -1,6 +1,6 @@
 # Why a desktop edition
 
-This document explains why Nonead DSH Desktop exists: which work that arguably belongs to the operating system it takes over, why that work has to be added as plugins and profiles on top of an unmodified upstream Harness, and what it deliberately does not do. The current version is 4.0.3.
+This document explains why Nonead DSH Desktop exists: which work that arguably belongs to the operating system it takes over, why that work has to be added as plugins and profiles on top of an unmodified upstream Harness, and what it deliberately does not do. The current version is 4.1.1.
 
 ## The problem we solve
 
@@ -31,7 +31,7 @@ Harness itself does not care which monitor a window belongs on, whether an updat
 - **Windows**: the main window position and size are remembered, and before restoring they are checked against the mounted displays so unplugging an external monitor never restores the window offscreen.
 - **Tray and native interaction**: closing the window hides it to the tray by default, and confirmations, warnings, and results use separate native dialogs instead of intruding into the official page.
 - **Open at login**: the switch reads the state the operating system actually recorded, and shows disabled honestly when the system refuses registration.
-- **Updates**: release notes can be shown, "skip this version" persists, a failed installation can be retried without downloading again, and configuration can be rolled back to any saved snapshot.
+- **Updates**: release notes can be shown, "skip this version" persists, a new release is pre-downloaded silently when found (with server resume), a failed installation can be retried without downloading again, and configuration can be rolled back to any saved snapshot.
 - **Entry points**: the `dsh-desktop://` scheme is claimed, so a link such as `dsh-desktop://settings/general` opens settings directly.
 - **Environment**: `.env` is strictly layered, filling only variables the Host child process is missing, never replacing an existing environment, and never rewriting `process.env`.
 - **Concurrency safety**: reading, modifying, and writing profile configuration is serialized through a single writer, so saving several settings at once cannot leave a half-written file.

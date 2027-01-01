@@ -2,7 +2,7 @@
 
 DSH Desktop is a desktop product built around the **unmodified DeepSeek Harness upstream**: an Electron shell plus a Host process that runs the official Web application, with the upstream renderer as the front end. This repository does not change upstream semantics; it fills in what a desktop form factor needs at the process boundary, in profile composition, packaging and the release channel.
 
-This document describes the code as it stands (HEAD, product version 4.0.3, DSH runtime `0.4.0-rc.2`). Where it disagrees with the code, the code wins.
+This document describes the code as it stands (HEAD, product version 4.1.1, DSH runtime `0.4.1-alpha.1`). Where it disagrees with the code, the code wins.
 
 ## Overview
 
@@ -29,7 +29,7 @@ There are two shells in this repository and they are **two different implementat
 | Control channel | Private RPC (`{ kind, id, method, args }`) | Node named IPC messages (`process.send`) |
 | Renderer credential | 32 bytes per generation, base64url, same HTTP header | Same header, constant lives in `src/desktop-contract.ts` |
 
-Both shells are at version 4.0.3 and their feature sets largely match, but their Host lifecycles are entirely different. Before relying on any statement below, check which shell it applies to.
+Both shells are at version 4.1.1 and their feature sets largely match, but their Host lifecycles are entirely different. Before relying on any statement below, check which shell it applies to.
 
 ## Startup order
 
@@ -159,6 +159,7 @@ Recovery mode operates on profile snapshots under that same lock and can return 
 
 - **Release notes** appear in the update card, the tray hint and the native dialog. The summary is the first non-empty line, whitespace collapsed, cut at 120 code points; with no notes the stored text stays consistent with the previous state instead of becoming `undefined`. Native dialogs cannot be cancelled, so they are only opened once the abortable version request and file state are ready.
 - **Skipped versions** persist in `<userData>/next-updates/skipped-version.json` and are read once per process. A version must match `\d+.\d+.\d+` plus an optional pre-release suffix; a corrupt record reads as "nothing skipped" so bad data cannot block updates. Clearing a skip **writes an empty object** instead of deleting the file, keeping the "regular files only" guarantee.
+- **Silent pre-download**: in the Stable shell, any check (startup, the every-6-hours background poll, the tray, or a manual one) that offers an installable new release starts one silent download by itself — no user click on "Download update" needed; the download carries `resumePartialPath` for server resume (Range/206 continuation), continuing from the retained partial file after an interruption or an app quit/restart, with a superseded version's old partial cleared before starting; once the download verifies, the card waits at "Install and restart" for the user to click. The Beta shell does not auto-download and keeps the native save dialog.
 - **Install retry**: `retryInstall` reuses the downloaded package instead of downloading again.
 - **Window state** persists into a private directory: default 1280×840, minimum 800×580. A saved position is only reused if it overlaps some mounted display's work area by at least 160×80; otherwise it falls back to the default position. Moves and resizes coalesce into a 500ms write, and corrupt or out-of-range records fall back to defaults.
 - **Strict `.env` layering**: the desktop only **fills in missing variables** for the Host child; it never overrides existing values. Only `KEY=VALUE` is accepted — no expansion, escapes or inline comments — the first assignment of a key wins, and every skipped line produces a warning with its line number rather than being swallowed.
@@ -183,8 +184,8 @@ Four boundaries:
 
 | Channel | Vendored runtime | Upstream commit | Workspace package |
 | --- | --- | --- | --- |
-| stable | `0.4.0-rc.2` | `29eacede0b60be1d4943f53ab40854d55a207ffd` | `nonead-dsh-desktop` |
-| beta | `0.4.0-rc.2` | `29eacede0b60be1d4943f53ab40854d55a207ffd` | `dsh-plugin-desktop-beta` |
+| stable | `0.4.1-alpha.1` | `c66d0951286d8351e85186dc50d660ae2703ba4c` | `nonead-dsh-desktop` |
+| beta | `0.4.1-alpha.1` | `c66d0951286d8351e85186dc50d660ae2703ba4c` | `dsh-plugin-desktop-beta` |
 
 Two boundaries to keep straight:
 

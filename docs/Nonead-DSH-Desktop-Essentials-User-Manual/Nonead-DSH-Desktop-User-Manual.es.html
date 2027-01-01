@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">De la instalación al uso diario: cómo se usa, dónde buscar cada cosa y qué hacer cuando algo falla.</p>
         <div class="cover-meta">
-          Versión aplicable 4.0.3 (tiempo de ejecución de DSH 0.4.0-rc.2)<br>
+          Versión aplicable 4.1.1 (tiempo de ejecución de DSH 0.4.1-alpha.1)<br>
           Compatible con Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Producto de NONEAD · diciembre de 2026<br>
           Incluye 28 complementos seleccionados · instálalos según los necesites en el asistente inicial (ver sección 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Sitio web</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Descargar</a>
-          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
+          <span class="badge badge-ver">4.1.1 · DSH 0.4.1-alpha.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Manual de usuario de Nonead DSH Desktop</h1>
       <p class="lede lead">Este es un manual pensado para quien usa el producto, no para quien programa. No hace falta saber escribir código ni tener instalados Node.js, pnpm o cualquier otra herramienta de desarrollo: el instalador ya trae todo el entorno necesario, así que funciona nada más instalarlo.</p>
       <div class="meta">
-        <div><strong>Versión cubierta</strong>: 4.0.3 (tiempo de ejecución de DSH 0.4.0-rc.2) · diciembre de 2026</div>
+        <div><strong>Versión cubierta</strong>: 4.1.1 (tiempo de ejecución de DSH 0.4.1-alpha.1) · diciembre de 2026</div>
         <div><strong>Para quién</strong>: quien se acerca al producto por primera vez; léelo en orden o salta directamente a la sección que necesites</div>
       </div>
     </section>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>2. Instalación</h2>
-      <p>Descarga el instalador de tu plataforma desde la página del producto y haz doble clic: no hay nada más que preparar. El instalador ya incluye Electron, Node.js, pnpm y una versión fija del tiempo de ejecución de DSH, así que <strong>no necesitas instalar ningún entorno aparte</strong>. Esta versión trae Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 y el tiempo de ejecución de DSH <code>0.4.0-rc.2</code>.</p>
+      <p>Descarga el instalador de tu plataforma desde la página del producto y haz doble clic: no hay nada más que preparar. El instalador ya incluye Electron, Node.js, pnpm y una versión fija del tiempo de ejecución de DSH, así que <strong>no necesitas instalar ningún entorno aparte</strong>. Esta versión trae Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14 y el tiempo de ejecución de DSH <code>0.4.1-alpha.1</code>.</p>
 
       <table>
         <thead>
@@ -229,7 +229,7 @@
           <tr><td>Salir del modo seguro y reiniciar…</td><td>Solo en modo seguro; vuelve al arranque normal</td></tr>
           <tr><td>Profile: &lt;nombre&gt;</td><td>Submenú: cambiar de Profile, Nuevo Profile, Gestionar Profiles</td></tr>
           <tr><td>Configuración…</td><td>Abre la página de configuración del escritorio</td></tr>
-          <tr><td>Buscar actualizaciones…</td><td>Solo aparece si hay actualización; pasa a «Descargar actualización» y «Instalar y reiniciar»</td></tr>
+          <tr><td>Buscar actualizaciones…</td><td>Solo aparece si hay actualización; en cuanto se encuentra, la descarga empieza en silencio y pasa a «Instalar y reiniciar»</td></tr>
           <tr><td>Abrir en el navegador</td><td>Abre la interfaz en el navegador del sistema; aparece al habilitar el acceso por navegador</td></tr>
           <tr><td>Asistente de recuperación…</td><td>Abre la recuperación sin cargar el Profile ni los plugins actuales</td></tr>
           <tr><td>Salir</td><td>Cierra la aplicación de verdad; el servicio en segundo plano también termina</td></tr>
@@ -250,7 +250,7 @@
           <tr><td>Aspecto de ventana</td><td>Material de ventana (sólido / cristal) solo en macOS; Windows y Linux no ofrecen esta sección</td><td>Reinicio automático al guardar</td></tr>
           <tr><td>Navegador y red local</td><td>Permitir abrir en el navegador, solo este equipo o LAN, huella del CA local y exportación del certificado</td><td>Inmediato o reinicio</td></tr>
           <tr><td>Notificaciones de escritorio</td><td>Interruptor general; los interruptores por evento (ronda, tarea en segundo plano, automatización) están en la configuración de la app web oficial</td><td>Inmediato</td></tr>
-          <tr><td>Actualizaciones de la app</td><td>Versión actual, buscar actualizaciones, descargar e instalar; instalar reinicia la app e interrumpe las tareas en curso</td><td>Inmediato</td></tr>
+          <tr><td>Actualizaciones de la app</td><td>Versión actual, buscar actualizaciones; una versión nueva se descarga en silencio (con reanudación del servidor) y luego pulsas «Instalar y reiniciar»; instalar reinicia la app e interrumpe las tareas en curso</td><td>Inmediato</td></tr>
           <tr><td>Inicio</td><td>Abrir al iniciar sesión</td><td>Inmediato</td></tr>
           <tr><td>Segundo plano</td><td>Sigue en marcha al cerrar la ventana; se reabre desde la bandeja</td><td>Inmediato</td></tr>
           <tr><td>Herramientas del escritorio</td><td>Asistente de configuración, abrir los directorios de datos / Profile / registros, herramientas de desarrollo, nivel de registro, registro de desarrollo, abrir el asistente de recuperación</td><td>Inmediato</td></tr>
@@ -531,6 +531,10 @@
 <li><strong>Limpiar restos de instalación</strong>: cuando una actualización falla suele ser porque la instancia anterior tiene los archivos ocupados. Sal de la aplicación desde la bandeja y vuelve a ejecutar el instalador; no hace falta borrar directorios a mano.</li>
 <li><strong>Volver atrás</strong>: Para regresar al último estado que arrancaba, usa «Rollback» en el asistente de recuperación; para cambiar a una versión anterior, descarga su instalador e instálalo encima.</li>
 </ul>
+
+      <div class="callout">
+        En cuanto una comprobación encuentra una versión nueva (al iniciar, en la comprobación en segundo plano cada 6 horas, desde la bandeja o manualmente), el instalador empieza a descargarse en silencio sin necesidad de pulsar «Descargar actualización» primero. Las descargas admiten reanudación del servidor: una descarga interrumpida — incluido cerrar y reabrir la aplicación — continúa desde el archivo parcial conservado en vez de empezar de cero. Cuando la descarga se verifica, la tarjeta de actualización espera en «Instalar y reiniciar» hasta que pulsas. Omitir versiones, las notas de la versión y el reintento tras un fallo de instalación siguen igual.
+      </div>
 
       <div class="callout">
         Actualizar no toca tus Profile, complementos ni sesiones: todo eso vive en el directorio de datos y el instalador solo reemplaza el programa.

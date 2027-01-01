@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">From installation to everyday use: how to use it, where to look, and what to do when something goes wrong.</p>
         <div class="cover-meta">
-          Applies to 4.0.3 (DSH runtime 0.4.0-rc.2)<br>
+          Applies to 4.1.1 (DSH runtime 0.4.1-alpha.1)<br>
           Supports Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Made by NONEAD · December 2026<br>
           Includes 28 curated plugins · install them in the first-run wizard as needed (see Section 9)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">Website</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">Download</a>
-          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
+          <span class="badge badge-ver">4.1.1 · DSH 0.4.1-alpha.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -75,7 +75,7 @@
       <h1>Nonead DSH Desktop User Manual</h1>
       <p class="lede lead">This is an operations manual for everyday users. It does not assume you can write code, and it does not require Node.js, pnpm, or any development tool installed beforehand — the installer bundles the whole runtime, so it works as soon as you install it.</p>
       <div class="meta">
-        <div><strong>Applies to</strong>: 4.0.3 (DSH runtime 0.4.0-rc.2) · December 2026</div>
+        <div><strong>Applies to</strong>: 4.1.1 (DSH runtime 0.4.1-alpha.1) · December 2026</div>
         <div><strong>For</strong>: users meeting this product for the first time; read the sections in order, or jump straight to the one you need</div>
       </div>
     </section>
@@ -136,7 +136,7 @@
 
     <section class="flow-block">
       <h2>2. Installation</h2>
-      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.4.0-rc.2</code>.</p>
+      <p>Grab the package for your platform from the product download page and double-click it. The installer already bundles Electron, Node.js, pnpm, and a pinned version of the DSH runtime, so <strong>you don't need to install anything else</strong>. This version bundles Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, and DSH runtime <code>0.4.1-alpha.1</code>.</p>
 
       <table>
         <thead>
@@ -229,7 +229,7 @@
           <tr><td>Exit Safe Mode and Restart…</td><td>Only in Safe Mode; returns to normal startup</td></tr>
           <tr><td>Profile: &lt;name&gt;</td><td>Submenu: switch Profile, New Profile, Manage Profiles</td></tr>
           <tr><td>Settings…</td><td>Open the desktop settings page</td></tr>
-          <tr><td>Check for updates…</td><td>Appears only when an update exists; then becomes "Download update" and "Install and restart"</td></tr>
+          <tr><td>Check for updates…</td><td>Appears only when an update exists; the installer then downloads silently on its own and the item becomes "Install and restart"</td></tr>
           <tr><td>Open in Browser</td><td>Open the current interface in your system browser; appears once browser access is enabled</td></tr>
           <tr><td>Recovery Assistant…</td><td>Open recovery without loading the current Profile or plugins</td></tr>
           <tr><td>Quit</td><td>Actually quit the app and its background service</td></tr>
@@ -250,7 +250,7 @@
           <tr><td>Window appearance</td><td>Window material (solid / glass) on macOS only; Windows and Linux do not offer this section</td><td>Auto-restart after saving</td></tr>
           <tr><td>Browser and local network</td><td>Allow opening in a browser, loopback or LAN only, LAN CA fingerprint and certificate export</td><td>Immediate or restart</td></tr>
           <tr><td>Desktop notifications</td><td>Master switch; per-event toggles (turn, background job, automation) live in the official web app settings</td><td>Immediate</td></tr>
-          <tr><td>App updates</td><td>Current version, check for updates, download and install; installing restarts the app and interrupts running tasks</td><td>Immediate</td></tr>
+          <tr><td>App updates</td><td>Current version, check for updates; a new release downloads silently on its own (with server resume), then click "Install and restart"; installing restarts the app and interrupts running tasks</td><td>Immediate</td></tr>
           <tr><td>Startup</td><td>Open at login</td><td>Immediate</td></tr>
           <tr><td>Background operation</td><td>Keep running after the window is closed; reopen from the tray</td><td>Immediate</td></tr>
           <tr><td>Desktop tools</td><td>Setup wizard, open the data / Profile / log directories, Developer Tools, log level, developer logging, open recovery assistant</td><td>Immediate</td></tr>
@@ -528,6 +528,10 @@
 <li><strong>Clear installation leftovers</strong>: a failed update is usually an old instance holding on to the files. Quit from the tray and run the installer again — there is no need to delete directories by hand.</li>
 <li><strong>Go back</strong>: To return to the last state that could start, use “Rollback” in the Recovery Assistant; to switch to an older release, download that installer and install it over the current version.</li>
 </ul>
+
+      <div class="callout">
+        As soon as a check finds a new release (startup, the every-6-hours background check, the tray, or a manual one all trigger it), the installer starts downloading silently on its own — no need to click "Download update" first. Downloads support server resume: an interrupted download, including an app quit/restart, continues from the retained partial file instead of starting over. After the download verifies, the update card waits at "Install and restart" for you to click before the upgrade begins. Skip-version, release notes and install-failure retry behave as before.
+      </div>
 
       <div class="callout">
         An update never touches your Profiles, plugins or session data — they live in the data directory, and the installer only replaces the program itself.

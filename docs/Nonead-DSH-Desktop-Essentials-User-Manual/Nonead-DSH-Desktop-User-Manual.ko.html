@@ -36,7 +36,7 @@
         <h1 class="cover-title">Nonead DSH Desktop</h1>
         <p class="cover-subtitle">설치부터 일상 사용까지 — 사용법, 찾아갈 곳, 문제가 생겼을 때의 대처를 한 권에 정리했습니다.</p>
         <div class="cover-meta">
-          적용 버전 4.0.3 (DSH 런타임 0.4.0-rc.2)<br>
+          적용 버전 4.1.1 (DSH 런타임 0.4.1-alpha.1)<br>
           지원 Windows x64 · macOS Universal · Linux x64 · Windows ARM64<br>
           Suzhou Nonead Robot Technology Co., Ltd. 제작 · 2026년 12월<br>
           엄선된 28개 플러그인 포함 · 첫 실행 마법사에서 필요에 따라 설치(제9장 참조)
@@ -49,7 +49,7 @@
           <a href="https://gitcode.com/nonead/Nonead-DSH-Desktop" target="_blank" rel="noopener">GitCode</a>
           <a href="https://www.nonead.com" target="_blank" rel="noopener">공식 웹사이트</a>
           <a href="https://www.nonead.com" data-download="auto" target="_blank" rel="noopener">다운로드</a>
-          <span class="badge badge-ver">4.0.3 · DSH 0.4.0-rc.2</span>
+          <span class="badge badge-ver">4.1.1 · DSH 0.4.1-alpha.1</span>
           <span class="badge">MIT</span>
         </div>
         <div class="doc-langs">
@@ -74,7 +74,7 @@
       <h1>Nonead DSH Desktop 사용자 매뉴얼</h1>
       <p class="lede lead">이 문서는 일반 사용자를 위한 조작 설명서입니다. 코드를 쓸 줄 몰라도 되고, Node.js나 pnpm 같은 개발 도구를 미리 설치할 필요도 없습니다. 설치 패키지에 실행 환경이 모두 들어 있어서 설치하면 바로 쓸 수 있습니다.</p>
       <div class="meta">
-        <div><strong>적용 버전</strong>: 4.0.3 (DSH 런타임 0.4.0-rc.2) · 2026년 12월</div>
+        <div><strong>적용 버전</strong>: 4.1.1 (DSH 런타임 0.4.1-alpha.1) · 2026년 12월</div>
         <div><strong>대상 독자</strong>: 이 제품을 처음 접하는 사용자. 장 순서대로 읽어도 되고, 필요한 절로 바로 건너뛰어도 됩니다.</div>
       </div>
     </section>
@@ -135,7 +135,7 @@
 
     <section class="flow-block">
       <h2>2. 설치</h2>
-      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, 그리고 DSH 런타임 <code>0.4.0-rc.2</code>입니다.</p>
+      <p>제품 다운로드 페이지에서 해당 플랫폼의 설치 패키지를 받아 두 번 누르면 됩니다. 설치 패키지에 Electron, Node.js, pnpm과 고정 버전의 DSH 런타임이 이미 들어 있어서 <strong>다른 환경을 따로 설치할 필요가 없습니다</strong>. 이 버전에 포함된 것은 Electron 44.0.0, Node.js 24.22.3, pnpm 11.28.5, Python 3.12.14, 그리고 DSH 런타임 <code>0.4.1-alpha.1</code>입니다.</p>
 
       <table>
         <thead>
@@ -228,7 +228,7 @@
           <tr><td>안전 모드 종료 후 재시작…</td><td>안전 모드 전용. 정상 시작으로 복귀</td></tr>
           <tr><td>Profile: &lt;이름&gt;</td><td>하위 메뉴: Profile 전환, 새 Profile, Profile 관리</td></tr>
           <tr><td>설정…</td><td>데스크톱 설정 페이지 열기</td></tr>
-          <tr><td>업데이트 확인…</td><td>새 버전이 있을 때만 표시. 확인 뒤 「업데이트 다운로드」「설치 후 재시작」으로 바뀜</td></tr>
+          <tr><td>업데이트 확인…</td><td>새 버전이 있을 때만 표시. 발견되면 자동으로 조용히 내려받고 「설치 후 재시작」으로 바뀜</td></tr>
           <tr><td>브라우저에서 열기</td><td>시스템 브라우저로 현재 화면 열기. 브라우저 접근을 켜면 표시됨</td></tr>
           <tr><td>복구 도우미…</td><td>현재 Profile과 플러그인을 불러오지 않고 복구 열기</td></tr>
           <tr><td>종료</td><td>앱을 실제로 종료. 백그라운드 서비스도 함께 종료</td></tr>
@@ -249,7 +249,7 @@
           <tr><td>창 모양</td><td>창 재질(단색 / 유리)은 macOS 전용. Windows와 Linux에는 이 구역이 없음</td><td>저장 후 자동 재시작</td></tr>
           <tr><td>브라우저와 LAN</td><td>브라우저에서 열기 허용, 이 PC만 또는 LAN, LAN CA 인증서 지문과 내보내기</td><td>즉시 또는 재시작</td></tr>
           <tr><td>데스크톱 알림</td><td>전체 스위치. 이벤트별(실행, 백그라운드 작업, 자동화) 스위치는 공식 웹 앱 설정에 있음</td><td>즉시</td></tr>
-          <tr><td>앱 업데이트</td><td>현재 버전, 업데이트 확인, 다운로드 및 설치. 설치하면 앱이 재시작되고 실행 중인 작업은 중단됨</td><td>즉시</td></tr>
+          <tr><td>앱 업데이트</td><td>현재 버전, 업데이트 확인. 새 버전이 발견되면 자동으로 조용히 내려받고(이어 받기 지원) 완료 후 「설치 후 재시작」을 클릭. 설치하면 앱이 재시작되고 실행 중인 작업은 중단됨</td><td>즉시</td></tr>
           <tr><td>시작</td><td>로그인 시 자동 시작</td><td>즉시</td></tr>
           <tr><td>백그라운드 실행</td><td>창을 닫아도 계속 실행, 트레이에서 다시 열기</td><td>즉시</td></tr>
           <tr><td>데스크톱 도구</td><td>설정 마법사, 데이터 / Profile / 로그 디렉터리 열기, 개발자 도구, 로그 수준, 개발자 로그, 복구 도우미 열기</td><td>즉시</td></tr>
@@ -527,6 +527,10 @@
 <li><strong>설치 잔여물 정리</strong>: 업데이트 실패는 보통 이전 인스턴스가 파일을 잡고 있어서 생깁니다. 트레이에서 앱을 종료한 뒤 설치 패키지를 다시 실행하면 되고, 디렉터리를 직접 지울 필요는 없습니다.</li>
 <li><strong>되돌리기</strong>：직전의 정상 시작 상태로만 돌아가려면 복구 도우미의 「롤백」을 사용합니다. 이전 버전으로 바꾸려면 해당 버전 설치 프로그램을 내려받아 덮어 설치하면 됩니다.</li>
 </ul>
+
+      <div class="callout">
+        새 버전이 확인되면(시작 시, 6시간마다의 백그라운드 확인, 트레이, 직접 확인 모두 해당), 설치 패키지가 「업데이트 다운로드」를 누르지 않아도 자동으로 조용히 내려받기 시작합니다. 내려받기는 서버 이어 받기를 지원해, 중단되거나 앱을 종료한 뒤에도 남아 있는 부분 파일부터 이어서 진행합니다. 내려받기와 검증이 끝나면 업데이트 카드는 「설치 후 재시작」에서 기다리며, 사용자가 눌러야 업그레이드가 시작됩니다. 버전 건너뛰기, 릴리스 노트, 설치 실패 시 재시도는 이전과 동일합니다.
+      </div>
 
       <div class="callout">
         업데이트는 여러분의 Profile, 플러그인, 세션 데이터를 건드리지 않습니다. 그것들은 데이터 디렉터리에 있고, 설치 패키지는 프로그램 본체만 교체합니다.

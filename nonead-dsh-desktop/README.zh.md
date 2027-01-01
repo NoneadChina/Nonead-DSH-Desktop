@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-基于固定版本上游 DeepSeek Harness **0.4.0-rc.2** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.4.0-rc.2/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
+基于固定版本上游 DeepSeek Harness **0.4.1-alpha.1** 构建的独立包：渠道与 pin 记录在 `upstream.json`，配套运行时包随附在 `vendor/dsh-runtime/0.4.1-alpha.1/`。主窗口直接加载官方发布的 `@deepseek-ai/dsh-web-frontend`，复用官方 Web 应用、插件管理器和基本桌面样式；在此之上还提供系统托盘、桌面设置和工具、Profile、恢复、随包提供的可选 Agents Anywhere 3.0 连接桥、社区市场、dshmarket，以及随安装包分发的品牌皮肤。
 
 包名为 `nonead-dsh-desktop`，产品名为 **Nonead DSH Desktop**，应用 id 为 `ai.deepseek.dsh.desktop`。早期版本以 `dsh-desktop-next`／`DSH NEXT` 发布同一个壳，本文仍沿用简称 **Next**。改名覆盖产品名、包名与目录名、`nonead-dsh-desktop:*` IPC 通道、临时目录前缀、`DSH_NONEAD_*` 环境变量前缀，以及日志与数据文件名。`src/legacy-names.ts` 让存量安装跨过改名继续可用：每个读取点先找新文件名，找不到再回退一次旧名；在拥有该文件的写入方以新名保存之前，不做任何隐式改写。
 
@@ -150,7 +150,7 @@ Host 挂载上游的 Office 组合：`load_workspace_dependencies` 工具首次�
 
 签名的 macOS 发布版在运行 electron-builder 之前先给载荷签名，与上游桌面端一致：每个 Mach-O 文件都获得带 hardened runtime、时间戳和逐文件标识符的 Developer ID 签名，安全时间戳请求失败的签名最多尝试三次；独立 Node 获得 V8 所需的 JIT 权限，x64 的 Node 额外获得 `com.apple.security.cs.allow-unsigned-executable-memory` 以便使用可执行代码页，包括在 Rosetta 下运行时；Python 及其扩展模块不带任何权限。`signIgnore` 阻止 electron-builder 用继承的应用权限重新签名载荷，universal 合并规则则让它们在两个 CPU 构建之间保持一致。没有这一步，Python 的 `.so` 扩展模块会保持未签名，因为 osx-sign 只签无扩展名的二进制、`.dylib` 和 `.node` 文件，而公证会拒绝未签名的 Mach-O 代码。通过 `MAC_CERT_P12_BASE64` 提供的 PKCS#12 证书会在这一步导入临时钥匙串；登录钥匙串中的身份直接使用。`verify-mac-release.ts` 在挂载的镜像中检查签名、权限策略和本机载荷的导入。
 
-桌面设置和托盘均可检查更新。安装版启动后延迟检查，之后每 6 小时检查一次；只有用户点击下载才下载。托盘显示字节数或百分比，完成后点击“安装并重启”。安装前先隐藏窗口并停止 Host；Windows 的安装器在退出流程开始前就已经启动，所以即使关停超出宽限期，接管安装的窗口也已经出现。macOS 校验 Next 身份、版本和签名团队，将已下载 DMG 中的应用封装为本地 ZIP，交给 Electron 的 Squirrel.Mac 原生更新器验证和替换；不会改写应用目录或降低签名要求。身份和版本校验读取挂载镜像中的 `Contents/Resources/app/package.json`，归档后的发布版正是为这一步保留了归档内清单的副本。Windows 校验 Next 安装器身份和版本，然后以可见窗口启动下载到的 Inno Setup 安装器完成就地升级，不再静默安装，也不向安装器传任何开关（Inno 会拒绝它不认识的参数，安装向导自己收集选项）。开发运行只允许检查，不替换源码或 Electron 开发运行时。
+桌面设置和托盘均可检查更新。安装版启动后延迟检查，之后每 6 小时检查一次；任何检查发现可安装的新版本后，安装包自动开始静默下载，中断或退出应用后从保留的 partial 文件断点续传，而不是从头下载。托盘显示字节数或百分比，完成后点击“安装并重启”。安装前先隐藏窗口并停止 Host；Windows 的安装器在退出流程开始前就已经启动，所以即使关停超出宽限期，接管安装的窗口也已经出现。macOS 校验 Next 身份、版本和签名团队，将已下载 DMG 中的应用封装为本地 ZIP，交给 Electron 的 Squirrel.Mac 原生更新器验证和替换；不会改写应用目录或降低签名要求。身份和版本校验读取挂载镜像中的 `Contents/Resources/app/package.json`，归档后的发布版正是为这一步保留了归档内清单的副本。Windows 校验 Next 安装器身份和版本，然后以可见窗口启动下载到的 Inno Setup 安装器完成就地升级，不再静默安装，也不向安装器传任何开关（Inno 会拒绝它不认识的参数，安装向导自己收集选项）。开发运行只允许检查，不替换源码或 Electron 开发运行时。
 
 版本契约：`GET https://www.nonead.com/software/ndsh-desktop/version`，请求头 `X-DSH-Desktop-Channel: stable`，当前版本放在 `X-DSH-Desktop-Version`；安装标识只发给版本接口。下载仍使用 `https://www.nonead.com/software/ndsh-desktop/downloads/mac` 或 `/software/ndsh-desktop/downloads/windows`，固定 `X-DSH-Desktop-Target-Version`，跨存储重定向不携带这些请求头。本通道仅接受纯 SemVer 版本，服务提供 SHA-256 时强制校验；错误、空渠道和旧版服务均不会显示“已是最新版本”。服务端必须把本应用发布在 stable 通道并配置真实产物，且版本与包内版本一致（纯 `x.y.z`）。
 
