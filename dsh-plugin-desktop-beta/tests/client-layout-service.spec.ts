@@ -81,7 +81,7 @@ describe('installDesktopLayout', () => {
     const layout = new DesktopLayoutState(id => panels.has(id))
 
     installDesktopLayout(ctx as never, layout as never)
-    expect(ctx.reflect.get).toHaveBeenCalledWith('layout', false)
+    expect(ctx.reflect.get).toHaveBeenCalledWith('layout')
     expect(ctx.reflect.provide).toHaveBeenCalledWith('layout', layout)
     const { hooks: { panelInfo } } = ctx.slots.provideRoot.mock.calls[0]![0] as {
       hooks: { panelInfo: { getSnapshot(): unknown; subscribe(fn: () => void): () => void } }

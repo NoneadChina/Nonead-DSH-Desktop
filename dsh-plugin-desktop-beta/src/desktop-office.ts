@@ -9,6 +9,13 @@ import { DESKTOP_PACKAGE_NAME } from './product-identity.ts'
 /** Loader identity for the application-owned Office composition. */
 export const name = 'desktop-office'
 
+/**
+ * Scheduling: `apply` mounts `dsh-tool-workspace-dependencies`, which injects `tools`. Declaring
+ * the same inject keeps the loader from starting this row before the tools provider chain settles,
+ * so the nested `ctx.use` never awaits a pending fiber.
+ */
+export const inject = ['tools']
+
 /** Application-selected bundled payload and installation directories. */
 export interface Config {
   /** Bundled payload directory; the sibling `office-skills` directory holds the skill resources. Missing resources fail Host startup. */

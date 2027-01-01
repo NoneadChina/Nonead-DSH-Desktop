@@ -37,9 +37,11 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     // 0.3 projects session state from the `sessionData` service, so a concrete provider must be
     // live before the projection registry mounts. The persisted provider keeps events in memory
     // while no session persistence backend is mounted, which is what this fixture needs.
+    // 0.4.1-alpha.2 adds `sessionProjections` to the Agent and SystemPrompt inject lists, so the
+    // registry must mount before both of them.
     await ctx.use(PersistedSessionDataService)
-    await ctx.use(AgentRegistry)
     await ctx.use(SessionProjectionRegistry)
+    await ctx.use(AgentRegistry)
     await ctx.use(SystemPrompt)
     await ctx.use(ToolRuntime)
     await ctx.use(ToolRegistryNative)

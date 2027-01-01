@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.1--alpha.1-4B32C3" alt="DSH runtime 0.4.1-alpha.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.1--alpha.2-4B32C3" alt="DSH runtime 0.4.1-alpha.2">
   <img src="https://img.shields.io/badge/node-%5E24.24.0%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  Product <code>4.1.1</code> · DSH runtime <code>0.4.1-alpha.1</code> · Electron 44 · MIT License
+  Product <code>4.1.2</code> · DSH runtime <code>0.4.1-alpha.2</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">One-click download, ready to use out of the box.</a></h3>
@@ -80,19 +80,19 @@ Shell and Host communicate over exactly one child-process IPC channel. Switching
 
 | Item | Value |
 | --- | --- |
-| Product version | `4.1.1` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
+| Product version | `4.1.2` (`nonead-dsh-desktop` and `dsh-plugin-desktop-beta` in lockstep) |
 | Stable-channel workspace | `nonead-dsh-desktop` (root scripts use the `:stable` suffix) |
 | Beta-channel workspace | `dsh-plugin-desktop-beta` (root scripts use the `:beta` suffix) |
-| DSH runtime | `0.4.1-alpha.1`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
-| Vendored runtime | `vendor/dsh-runtime/0.4.1-alpha.1/` (several historical version directories are kept) |
-| Upstream pin | `c66d0951286d8351e85186dc50d660ae2703ba4c` (`channels.beta` in `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` records the same `c66d0951…` baseline for patch provenance) |
+| DSH runtime | `0.4.1-alpha.2`, every `@deepseek-ai/dsh*` dependency pinned exactly, runtime vendored |
+| Vendored runtime | `vendor/dsh-runtime/0.4.1-alpha.2/` (several historical version directories are kept) |
+| Upstream pin | `361c7c02f1cdfd9afb63042cbbdf7f909d127754` (`channels.beta` in `upstream.json`; `nonead-dsh-desktop/upstream-reference.json` records the same `361c7c02…` baseline for patch provenance) |
 | Electron / packager | Electron `44.0.0` / electron-builder `26.17.0` (patched `app-builder-lib`) |
 | Node / Yarn | Node `^24.24.0` or `>=26.13.1`; Yarn `4.18.0` via Corepack (`nodeLinker: node-modules`) |
 | Plugin market | `dshmarket` `1.89.4`, plus this repository's `dsh-community-market` `0.1.0-dev.0` |
 | Agents Anywhere connection | `@agents-anywhere/dsh-agent-bridge` `1.2.1` (bundles the AA 3.0 connector); an ordinary optional plugin managed on the official Plugins page; disabled by default in fresh Profiles and available from the wizard’s Remote control page or the official Plugins page (requires Agents Anywhere 3.0.1 or later); Profiles that enabled the legacy bridge migrate automatically with enabled state preserved |
 | Brand skin | `dsh-nonead-client-skin` (shipped in the installer, mounted per profile) |
 
-`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.4.1-alpha.1` and `beta` to upstream `0.4.1-alpha.1`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.4.1-alpha.1`. **Channel names describe runtime lines, not the release channel a workspace queries.**
+`upstream.json` records two vendored runtime lines: `stable` maps to upstream `0.4.1-alpha.2` and `beta` to upstream `0.4.1-alpha.2`. What actually ships inside an installer is the line a workspace pins exactly — currently both desktop workspaces pin `0.4.1-alpha.2`. **Channel names describe runtime lines, not the release channel a workspace queries.**
 
 <a id="download"></a>
 
@@ -311,6 +311,7 @@ The full history is in the [changelog](CHANGELOG.en.md) ([中文](CHANGELOG.md))
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| `4.1.2` | 2027-01-02 | Kernel upgrade to DSH `0.4.1-alpha.2` (upstream `361c7c02`, 453 packages — `dsh-file-lock` added over alpha.1); all 24 desktop patches re-based and verified — 16 ported cleanly, 5 minified bundles via character-level three-way merges, `dsh-app-boot`/`dsh-hmr` via three-way merges, `dsh-web-frontend` remapped across the upstream asset renames; the vendor retention window retires `0.4.0-alpha.1` and keeps `rc.2`/`rc.1`/`alpha.1` as the N=3 history window; the cordis family upgrades to alpha.3 (`cordis` `4.3.1-alpha.3`, group/include/loader `1.3.1-alpha.3`, timer `1.4.1-alpha.3`, `schemastery` `3.21.1-alpha.3`, `cosmokit` `1.11.1-alpha.3`) with the desktop shells adapting in step to API changes such as `on()` returning `Disposable<void>` and single-argument `reflect.get()`, and beta typecheck plus 1876 tests all green; bundled plugin `dsh-cost-meter` updated to `1.9.156` with the other 20 confirmed at npm latest; the AA bridge re-staged against alpha.2 peers (`2.2.0-desktop.cad2a92726e35.rc4268111`, still pinned to Agents Anywhere v3.0.1); `upstream-reference.json` updated to the new baseline; both workspaces sync to `4.1.2`; README, changelog and the nine-language user manual updated in sync |
 | `4.1.1` | 2027-01-01 | Kernel upgrade to DSH `0.4.1-alpha.1` (upstream `c66d0951`, 452 packages — three more than rc.2, as the shell executor hierarchy split out `dsh-shell-local`); all 24 desktop patches re-based and verified — 16 ported cleanly, `dsh-web-frontend` and `dsh` ported across upstream chunk renames, 5 single-line minified bundles via narrowed/chunked three-way merges; the vendor retention window retires `0.3.0-rc.5` and keeps `0.4.0-rc.2`/`rc.1`/`alpha.1` as the N=3 history window; both workspaces add the `dsh-shell-local` peer and the 36 provenance digests in `upstream-reference.json` are recomputed; bundled plugins rebased to 21 — the 12-31 refresh first lifts 4 to npm latest, then 8 bundled plugins are removed (`plugin/` archives drop to 20 with them), then 5 more are updated — `dsh-genui` `0.3.7` replaced by `@changfenhuang/dsh-genui` `0.23.2`, `dsh-config-manager` `0.21.0`, `dsh-context` `0.103.0`, `dsh-cost-meter` `1.9.152`, `@michengai/dsh-archive-manager` `1.12.5` — and `@furongjun1999/dsh-memory` `0.12.1` added (Lingshu cognitive graph), and the compat table gains `0.4.1-alpha.1`; bundled market `dshmarket` `1.89.4` with its `dshmarket-desktop` patch rebased; wizard completion default-enables the Session Search experimental plugin and fresh Profiles default-enable Chat Mode and Legacy Mode; the sidebar footer gains a blank-line guard (launcher outer margin zeroed, empty cost rows collapsed); the AA bridge stays pinned to Agents Anywhere v3.0.1 and is re-staged against alpha.1 peers; new silent update pre-download — any check that finds a new release downloads the installer automatically (with server resume), then waits at "Install and restart" for the user; both desktop workspaces sync to `4.1.1` |
 | `4.0.3` | 2026-12-30 | Kernel upgrade to DSH `0.4.0-rc.2` (upstream `29eacede`, 449 packages); all 24 desktop patches re-based and verified — three single-line minified bundles (settings-account/general, sidebar) ported via character-level three-way merges, the `dsh-web-frontend` patch ported across an upstream chunk rename; the AA bridge stays pinned to Agents Anywhere v3.0.1 and is re-staged against rc.2 peers (`2.2.0-desktop.cad2a92726e35.r376cbd87`), `dsh-agent-bridge` 1.2.1 unchanged; the 12-30 bundled-plugin refresh lifts 16 plugins to npm latest (task-board `0.4.43`, cost-meter `1.9.143`, prime-memory `0.38.0`, remotion `0.15.0`, hyperframes `0.15.5`, ffmpeg `0.7.26`, excel-chat `0.48.1`, config-manager `0.20.0`, dsh-context `0.101.3`, find-plugins `0.3.2`, skill-harbor `0.9.102`, session-manager `0.8.7`, mcp-connector `0.2.137`, agency-agents `1.6.6`, archive-manager `1.12.3`, code-review `1.0.27`), all 28 archives passing the rc.2 compatibility scan; the vendor retention window retires `0.3.0-rc.4`; both desktop workspaces sync to `4.0.3`; install/uninstall app-closing, eight-language notices, directory adoption and logo behavior unchanged |
 | `4.0.2` | 2026-12-28 | Runtime upgraded to DSH `0.4.0-rc.1` (upstream `a27af8b2`, 449 packages) and all 24 desktop patches rebased; the AA bridge is rebuilt against Agents Anywhere 3.0.1 and adapted to the new kernel, with `dsh-agent-bridge` 1.2.1 supporting Agents Anywhere 3.0.1 and above; after the 26-12, 27-12 and 28-12 bundled-plugin refresh rounds `plugin/` ships 28 archives — 12 bumped (task-board `0.4.41`, code-review `1.0.26`, config-manager `0.19.1`, cost-meter `1.9.131`, prompt-rewind `0.7.0`, ursim `0.4.3`, session-manager `0.8.5`, mcp-connector `0.2.136`, hyperframes `0.15.3`, agency-agents `1.6.5`, archive-manager `1.12.2`, superpower `8.2.0`) and 4 compatibility rewrites (excel-chat `0.47.2`, find-plugins `0.3.1`, prime-memory `0.37.0`, skill-harbor `0.9.101`); the 28-12 round bumps 6 more (dsh-better-sidebar `0.37.0`, dsh-config-manager `0.19.3`, dsh-context `0.101.1`, dsh-cost-meter `1.9.136`, dsh-excel-chat `0.48.0`, dsh-prime-memory `0.37.1`) — all passing the rc.1 compatibility scan; review remediation closes out vendor retention-window cleanup, script guards, the skin `file:` lock cross-platform hash fix, the win-arm64 packaging gate and stable CI wiring; the main entry is modularized with a drift-review baseline; pre-commit hooks pin tracked scripts and the `check:ci` gate chain is hardened; `yarn.lock` normalized to LF; both desktop workspaces sync to `4.0.2`; closing before install/uninstall, eight-language copy, install-directory reuse and logo behavior remain intact |

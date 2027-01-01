@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
+import * as cordis from '@deepseek-ai/cordis'
 import { expect, it, vi } from 'vitest'
 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
@@ -50,6 +51,8 @@ function fixture() {
           actions: Object.fromEntries(Object.entries(actions).map(([name, action]) => [name, (...args: unknown[]) => (action as any)(state, ...args)])) }
       } }),
     }
+    // 0.4.1-alpha.2 起的官方客户端 bundle 通过 require 取 Cordis 命名空间（Context.services 服务键）。
+    if (id === '@deepseek-ai/cordis') return cordis
     throw new Error(`Unexpected browser dependency: ${id}`)
   }
   Object.assign(require, { asset: (reference: string) => reference })
@@ -71,6 +74,8 @@ function fixture() {
       return () => {}
     } },
   }
+  // 0.4.1-alpha.2 的 bundle 经 ctx[Context.services].provide 发布导航服务；替身按同键提供。
+  ctx[cordis.Context.services] = { provide: noop }
   ctx.inject = (_dependencies: unknown, callback: (scope: typeof ctx) => void) => {
     callback({ ...ctx, inputTriggers: { register: noop, registerSource: noop() }, uiConversation: { userText: { register: noop } } })
     return noop()

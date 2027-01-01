@@ -13,6 +13,19 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
+## 4.1.2 — 2027-01-02
+
+4.1.1 之后的内核升级发布：内核升级到 DSH 0.4.1-alpha.2、24 个桌面补丁全部重定基、cordis 家族升级到 alpha.3 并适配桌面壳 API、AA 桥按新内核 peers 重新 staging、预装插件 dsh-cost-meter 更新；vendor 保留窗口移动。无其他新界面功能。
+
+- 内核升级：运行时升到 DSH `0.4.1-alpha.2`（上游 `361c7c02`，official profile 共 453 个 tarball，较 alpha.1 新增 `dsh-file-lock` 文件锁包——会话持久化改用它做文件锁），`upstream.json` 两通道同步 pin；`vendor/dsh-runtime/0.4.1-alpha.2` 入库，根 `resolutions` 与两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖族随之重写。
+- 补丁重定基：24 个桌面补丁全部移植到 `0.4.1-alpha.2` 并逐一通过应用校验——16 个干净移植；5 个压缩单行 bundle（plugin-manager、primitives、settings-account、settings-general、sidebar）以字符级三方合并移植，settings-account 同时保留桌面 `DSH_CLIENT_VERSION` 覆盖层与 onboarding 槽位注册；`dsh-app-boot` 与 `dsh-hmr` 以三方合并移植（Nonead 的 unmount 根包含与 public-loader embedding 监视语义与上游 shutting-down 标记并存）；`dsh-web-frontend` 随上游资产改名重映射（boot wordmark「NONEAD DEEPSEEK HARNESS」改写进新 chunk）。
+- 保留窗口移动：退役 `0.4.0-alpha.1` 运行时目录与其补丁组；`0.4.0-rc.2`、`0.4.0-rc.1`、`0.4.1-alpha.1` 作为 N=3 历史窗口保留。
+- Cordis 家族升级：`cordis` `4.3.1-alpha.3`、cordis-plugin-group/include/loader `1.3.1-alpha.3`、cordis-plugin-timer `1.4.1-alpha.3`、`schemastery` `3.21.1-alpha.3`、`cosmokit` `1.11.1-alpha.3`——根 `resolutions` 新增 14 键，两壳与 market 的 peer/dev 链同步；桌面壳适配上游 API 变化（`ctx.on()` 改返 `Disposable<void>`、`reflect.get()` 改单参），`desktop-office` 插件补声明 `inject: ['tools']` 修复 loader 调度（避免嵌套 `ctx.use` 等待 pending fiber），相关测试同步更新；beta 全部检查（typecheck + vitest 1876 用例）通过。
+- AA 桥接：`dsh-bridge-next` 仍钉住 Agents Anywhere v3.0.1（commit `ad2a9272`），按 `0.4.1-alpha.2` 内核 peers 重新 staging 为 `2.2.0-desktop.cad2a92726e35.rc4268111`；`dsh-agent-bridge` `1.2.1` 保持不变；`aa:check` 通过。
+- 预装插件：`dsh-cost-meter` `1.9.152` → `1.9.156`，manifest 与 integrity 随之重建；其余 20 个经 `plugins:check-updates` 确认已是 npm 最新（钉住的 `dsh-ppt-master` `6.1.0` 不变）；`THIRD_PARTY_NOTICES.md` 按新依赖图再生。
+- 来源溯源：`nonead-dsh-desktop/upstream-reference.json` 更新至 `361c7c02` / `0.4.1-alpha.2` 基线。
+- 版本同步：`nonead-dsh-desktop` 与 `dsh-plugin-desktop-beta` 同步升级到 `4.1.2`；README、更新日志与九语用户手册同步更新。
+
 ## 4.1.1 — 2027-01-01
 
 4.0.3 之后的内核升级发布：内核升级到 DSH 0.4.1-alpha.1、24 个桌面补丁全部重定基、预装插件重定基至 21 个、安装向导与 Profile 默认开启项落地（会话搜索、聊天模式、传统模式）、AA 桥按新内核 peers 重新 staging、vendor 保留窗口移动；新增「应用更新静默预下载」能力。无其他新界面功能。

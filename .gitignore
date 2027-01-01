@@ -28,6 +28,7 @@ dsh-plugin-desktop-beta/.desktop-build/
 # Local scratch directories and runtime logs: not product source.
 .tmp-investigate/
 .tmp_*
+.tmp-*.log
 /.tmp-*/
 .pnpm-store/
 /.tmp/
@@ -103,7 +104,7 @@ patches/*@0.3.0-rc.5.patch
 .yarn/patches/dshmarket-npm-*.patch
 
 # Agents Anywhere artifacts accumulate one file per release build; the
-# retention set is exactly the five tgz negated below:
+# retention set is exactly the six tgz negated below:
 #   - …r3b1ce87d.tgz — release-build artifact of the AA v2 commit
 #     (caa12e7a2c181), kept tracked per the 2026-12-26 retention audit;
 #   - …r7d47d227.tgz — earlier release-build artifact of the same AA commit
@@ -111,9 +112,11 @@ patches/*@0.3.0-rc.5.patch
 #   - …r376cbd87.tgz — the rc.2-peers release build of the same pinned commit
 #     (cad2a92726e35), kept tracked as the previous build;
 #   - …reee905de.tgz — the 0.4.1-alpha.1-peers release build of the same pinned
-#     commit, now referenced by package.json resolutions + yarn.lock +
-#     provenance.json; the two-generations-back rc.1-peers build r96f2f076 was
-#     removed from disk and index in the 4.1.1 round;
+#     commit, kept tracked as the previous build;
+#   - …rc4268111.tgz — the 0.4.1-alpha.2-peers release build, now referenced by
+#     the Desktop shells' package.json + yarn.lock + provenance.json; the
+#     two-generations-back rc.1-peers build r96f2f076 was removed from disk and
+#     index in the 4.1.1 round;
 #   - agent-bridge-1.2.1.tgz — the AA v3 connector bridge pinned by
 #     package.json + yarn.lock + agent-bridge-provenance.json.
 # Every tgz kept in the tree must also be negated here, otherwise a re-add
@@ -130,6 +133,7 @@ vendor/agents-anywhere/*.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-agent-bridge-1.2.1.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.r376cbd87.tgz
 !vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.reee905de.tgz
+!vendor/agents-anywhere/agents-anywhere-dsh-bridge-next-2.2.0-desktop.cad2a92726e35.rc4268111.tgz
 
 # Local-only scratch that must never enter the repository: copied Profile data
 # (may carry credentials), build caches, and inspection output.

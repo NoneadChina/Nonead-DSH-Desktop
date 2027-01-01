@@ -1,6 +1,6 @@
 /** Persist reported agent failures, with their whole `cause` chain, to the desktop log files. */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context, Disposable } from '@deepseek-ai/cordis'
 // Pulls in the `agent/error` entry that `@deepseek-ai/dsh-agent` merges into
 // Cordis' `Events` interface; without it the event name does not type-check.
 import type {} from '@deepseek-ai/dsh-agent'
@@ -131,7 +131,7 @@ export function formatAgentErrorLine(
  * @param ctx - the Host context whose logger owns the desktop file exporter.
  * @returns a disposer removing the listener; the owning fiber also unloads it.
  */
-export function installAgentErrorLogging(ctx: Context): () => boolean {
+export function installAgentErrorLogging(ctx: Context): Disposable<void> {
   const logger = ctx.logger(AGENT_ERROR_LOGGER)
   return ctx.on('agent/error', ({ agent, turn, step, error }) => {
     try {

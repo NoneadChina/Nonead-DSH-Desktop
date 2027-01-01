@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness",
-  "commit": "c66d0951286d8351e85186dc50d660ae2703ba4c",
-  "version": "0.4.1-alpha.1",
+  "commit": "361c7c02f1cdfd9afb63042cbbdf7f909d127754",
+  "version": "0.4.1-alpha.2",
   "files": [
     {
       "upstream": "apps/desktop/src/host-process.ts",

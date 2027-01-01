@@ -1343,7 +1343,8 @@ describe('published package surface', () => {
     })
     expect(windowsInstallRequiredModule).toBe(false)
     expect(installedSessionRuntime).not.toContain('import { flock } from "fs-ext";')
-    expect(installedSessionRuntime).toContain('@deepseek-ai/node-addon-system/flock')
+    expect(installedSessionRuntime).toContain('@deepseek-ai/dsh-file-lock')
+    expect(installedSessionRuntime).not.toContain('@deepseek-ai/node-addon-system/flock')
   })
 
   it('starts the private runner in Electron Node mode on every platform without changing target environment', () => {

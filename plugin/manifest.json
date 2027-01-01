@@ -124,13 +124,13 @@
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.152",
-      "file": "dsh-cost-meter-1.9.152.tgz",
+      "version": "1.9.156",
+      "file": "dsh-cost-meter-1.9.156.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 1,000+ 条渠道与模型价格记录并自动匹配。还能查火山方舟、千问、TokenPlus 等多家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
       "descriptionEn": "DeepSeek Harness 会话费用统计插件。查看会话与每日费用、预算、历史记录、服务商余额和 Coding Plan 额度。支持多厂商模型价格自动匹配、官方价格同步、峰谷计价提醒及 30 种界面语言。Track session and daily costs, budgets, history, balances and Coding Plan quotas. Includes model price matching, price sync, peak and off-peak alerts and 30 interface languages. Учёт расходов в DeepSeek Harness за сеанс и за день, бюджет, история, балансы провайдеров, лимиты Coding Plan, синхронизация официальных цен и уведомления о смене тарифа. Интерфейс на 30 языках.",
-      "integrity": "sha512-TNYchkeDlkNSE7Cx64Sv+55k82/pwGpVT2+rC1gLhuKSIz7zQwEnriPon9IswpC7XXFukI7Mhv7+WyblrDGD1A=="
+      "integrity": "sha512-TIk7Mhz1B8SPJ8vzjLBx2fIPq++csNZ/2nwtbG7bsW/7/W1l6HdCmfGO3znQ7PkAZi8Ef6zIWiX+SJ4mA6O4Rg=="
     },
     {
       "name": "dsh-ffmpeg",

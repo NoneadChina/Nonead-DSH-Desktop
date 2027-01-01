@@ -13,6 +13,18 @@
 - エントリには「ユーザーが認識できる変更」と「メンテナーが知っておくべき境界の変更」だけを書き、単なるリファクタリングは独立した項目にしません。
 - それ以前の履歴は Git タグ（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）とコミットログを参照してください。
 
+## 4.1.2 — 2027-01-02
+
+4.1.1 後のカーネルアップグレードリリース：カーネルを DSH 0.4.1-alpha.2 へ更新、24 個のデスクトップ パッチすべてを再ベース、cordis 家族を alpha.3 へ更新してデスクトップ シェル API に適合、AA ブリッジの新カーネル peers への再 staging、同梱プラグイン dsh-cost-meter の更新；vendor 保持ウィンドウの移動。その他の新しい UI 機能なし。
+
+- カーネル：ランタイムを DSH `0.4.1-alpha.2` へ更新（上流 `361c7c02`、official profile は計 453 個の tarball——alpha.1 より 1 多く `dsh-file-lock` ファイルロック パッケージが新規追加され、セッションの永続化がこれをファイルロックに使う）。`upstream.json` の 2 チャネルもそろって pin を更新；`vendor/dsh-runtime/0.4.1-alpha.2` を取り込み、ルート `resolutions` と両デスクトップ ワークスペースの全 `@deepseek-ai/dsh*` 依存族もあわせて書き換え。
+- パッチ再ベース：24 個のデスクトップ パッチすべてを `0.4.1-alpha.2` へ移植し、1 件ずつ適用検証に合格——16 件はクリーンに移植；単一行ミニファイ bundle 5 件（plugin-manager、primitives、settings-account、settings-general、sidebar）は文字レベル三方マージで移植し、settings-account はデスクトップの `DSH_CLIENT_VERSION` オーバーレイと onboarding スロット登録の両方を保持；`dsh-app-boot` と `dsh-hmr` は三方マージで移植（Nonead の unmount ルート包含と public-loader embedding の監視セマンティクスが上流の shutting-down マーカーと共存）；`dsh-web-frontend` は上流の資産改名を越えて再マッピング（boot wordmark「NONEAD DEEPSEEK HARNESS」を新 chunk へ書き込み）。
+- 保持ウィンドウの移動：`0.4.0-alpha.1` のランタイム ディレクトリとそのパッチ グループを退役；`0.4.0-rc.2`、`0.4.0-rc.1`、`0.4.1-alpha.1` を N=3 の歴史ウィンドウとして保持。
+- Cordis 家族のアップグレード：`cordis` `4.3.1-alpha.3`、cordis-plugin-group/include/loader `1.3.1-alpha.3`、cordis-plugin-timer `1.4.1-alpha.3`、`schemastery` `3.21.1-alpha.3`、`cosmokit` `1.11.1-alpha.3`——ルート `resolutions` に 14 キーを新規追加し、両シャルと market の peer/dev チェーンも同期；デスクトップ シェルは上流 API の変化に適合（`ctx.on()` が `Disposable<void>` を返すように、`reflect.get()` が単一引数になる）；`desktop-office` プラグインは `inject: ['tools']` の宣言を追加して loader のスケジューリングを修正（入れ子の `ctx.use` が pending fiber を待たないようにする）、関連テストも同期更新；beta の全チェック（typecheck + vitest 1876 ケース）に合格。
+- AA ブリッジ：`dsh-bridge-next` は Agents Anywhere v3.0.1（commit `ad2a9272`）に釘付けのまま、`0.4.1-alpha.2` カーネル peers として `2.2.0-desktop.cad2a92726e35.rc4268111` に再 staging；`dsh-agent-bridge` `1.2.1` はそのまま；`aa:check` に合格。
+- 同梱プラグイン：`dsh-cost-meter` を `1.9.152` → `1.9.156` へ、manifest と integrity もあわせて再構築；残りの 20 個は `plugins:check-updates` で npm 最新を確認済み（釘付けの `dsh-ppt-master` `6.1.0` は不変）；`THIRD_PARTY_NOTICES.md` を新しい依存グラフで再生成。
+- 出所トレーサビリティ：`nonead-dsh-desktop/upstream-reference.json` を `361c7c02` / `0.4.1-alpha.2` ベースラインへ更新。
+- バージョン同期：`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` を同時に `4.1.2` へ；README、CHANGELOG、9 言語ユーザーマニュアルを同期更新。
 ## 4.1.1 — 2027-01-01
 
 4.0.3 後のカーネルアップグレードリリース：カーネルを DSH 0.4.1-alpha.1 へ更新、24 個のデスクトップ パッチすべてを再ベース、同梱プラグインの 21 個への再ベース、ウィザードとプロファイルの既定有効化（セッション検索、チャットモード、レガシーモード）の着地、AA ブリッジの新カーネル peers への再 staging、vendor 保持ウィンドウの移動；「アプリ更新のサイレント事前ダウンロード」機能を追加。その他の新しい UI 機能なし。

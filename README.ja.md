@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6" alt="Windows, macOS, Linux">
   <img src="https://img.shields.io/badge/Electron-44-47848F?logo=electron&amp;logoColor=white" alt="Electron 44">
-  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.1--alpha.1-4B32C3" alt="DSH runtime 0.4.1-alpha.1">
+  <img src="https://img.shields.io/badge/DSH%20runtime-0.4.1--alpha.2-4B32C3" alt="DSH runtime 0.4.1-alpha.2">
   <img src="https://img.shields.io/badge/node-%5E24.24.0%20%7C%20%3E%3D26.13.1-339933?logo=node.js&amp;logoColor=white" alt="Node.js">
 </p>
 
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  製品バージョン <code>4.1.1</code> · DSH ランタイム <code>0.4.1-alpha.1</code> · Electron 44 · MIT License
+  製品バージョン <code>4.1.2</code> · DSH ランタイム <code>0.4.1-alpha.2</code> · Electron 44 · MIT License
 </p>
 
 <h3 align="center"><a href="https://www.nonead.com">ワンクリックでダウンロード、すぐに使えます。</a></h3>
@@ -80,19 +80,19 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | 項目 | 値 |
 | --- | --- |
-| 製品バージョン | `4.1.1`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
+| 製品バージョン | `4.1.2`（`nonead-dsh-desktop` と `dsh-plugin-desktop-beta` が同期） |
 | 安定チャネルのワークスペース | `nonead-dsh-desktop`（ルートスクリプトは `:stable` 接尾辞） |
 | Beta チャネルのワークスペース | `dsh-plugin-desktop-beta`（ルートスクリプトは `:beta` 接尾辞） |
-| DSH ランタイム | `0.4.1-alpha.1`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
-| vendored 済みランタイム | `vendor/dsh-runtime/0.4.1-alpha.1/`（過去バージョンのディレクトリもいくつか保持） |
-| 上流の pin | `c66d0951286d8351e85186dc50d660ae2703ba4c`（`upstream.json` の `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` も同じ `c66d0951…` ベースラインを記録し、パッチの出所追跡に使う） |
+| DSH ランタイム | `0.4.1-alpha.2`、すべての `@deepseek-ai/dsh*` 依存を厳密に pin し、ランタイムは vendored |
+| vendored 済みランタイム | `vendor/dsh-runtime/0.4.1-alpha.2/`（過去バージョンのディレクトリもいくつか保持） |
+| 上流の pin | `361c7c02f1cdfd9afb63042cbbdf7f909d127754`（`upstream.json` の `channels.beta`；`nonead-dsh-desktop/upstream-reference.json` も同じ `361c7c02…` ベースラインを記録し、パッチの出所追跡に使う） |
 | Electron / パッケージャー | Electron `44.0.0` / electron-builder `26.17.0`（`app-builder-lib` にパッチあり） |
 | Node / Yarn | Node `^24.24.0` または `>=26.13.1`、Yarn `4.18.0`（Corepack 経由、`nodeLinker: node-modules`） |
 | プラグインマーケット | `dshmarket` `1.89.4`、加えて本リポジトリの `dsh-community-market` `0.1.0-dev.0` |
 | Agents Anywhere 接続 | `@agents-anywhere/dsh-agent-bridge` `1.2.1`（AA 3.0 コネクターを内蔵）。公式プラグインページで管理する通常のオプションプラグインで、新しいプロファイルでは既定で無効です。初回ウィザードの［リモート操作］ページまたは公式プラグインページから有効化でき、Agents Anywhere 3.0.1 以降が必要です。旧ブリッジを有効にしていたプロファイルは有効状態を保って自動移行します |
 | ブランドスキン | `dsh-nonead-client-skin`（インストーラーに同梱、プロファイルごとに組み込み読み込み） |
 
-`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.4.1-alpha.1`、`beta` は上流 `0.4.1-alpha.1` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.4.1-alpha.1` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
+`upstream.json` は vendored された 2 本のランタイム系列を記録しています。`stable` は上流 `0.4.1-alpha.2`、`beta` は上流 `0.4.1-alpha.2` に対応します。実際にインストーラーに含まれるのは、ワークスペースが厳密に pin している系列です。現在は 2 つのデスクトップワークスペースがともに `0.4.1-alpha.2` を pin しています。**チャネル名が表すのは「ランタイム系列」であり、ワークスペースが参照するリリースチャネルではありません。**
 
 <a id="download"></a>
 
@@ -311,6 +311,7 @@ Nonead DSH Desktop は、[DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 | バージョン | 日付 | ポイント |
 | --- | --- | --- |
+| `4.1.2` | 2027-01-02 | カーネルを DSH `0.4.1-alpha.2` へ更新（上流 `361c7c02`、453 パッケージ——alpha.1 より `dsh-file-lock` が追加）；24 個のデスクトップ パッチすべてを再ベースし検証——16 個はクリーン移植、ミニファイ bundle 5 件は文字レベル三方マージで移植、`dsh-app-boot`/`dsh-hmr` は三方マージで移植、`dsh-web-frontend` は上流の資産改名を越えて再マッピング；vendor 保持ウィンドウは `0.4.0-alpha.1` を退役し `rc.2`/`rc.1`/`alpha.1` を N=3 の歴史ウィンドウとして保持；cordis 家族を alpha.3 へ（`cordis` `4.3.1-alpha.3`、group/include/loader `1.3.1-alpha.3`、timer `1.4.1-alpha.3`、`schemastery` `3.21.1-alpha.3`、`cosmokit` `1.11.1-alpha.3`）、デスクトップ シェルも `on()` が `Disposable<void>` を返す・`reflect.get()` 単一引数化などの API 変化に同期適合し、beta の typecheck と 1876 テストはすべてグリーン；同梱プラグイン `dsh-cost-meter` を `1.9.156` へ更新、残り 20 個は npm 最新を確認；AA ブリッジは alpha.2 peers へ再 staging（`2.2.0-desktop.cad2a92726e35.rc4268111`、Agents Anywhere v3.0.1 のまま釘付け）；`upstream-reference.json` を新ベースラインへ更新；両ワークスペースを `4.1.2` へ同期；README、更新履歴、9 言語ユーザーマニュアルも同期更新 |
 | `4.1.1` | 2027-01-01 | カーネルを DSH `0.4.1-alpha.1` へ更新（上流 `c66d0951`、452 パッケージ——rc.2 より 3 多く、shell 実行器の階層が `dsh-shell-local` として分離）；24 個のデスクトップ パッチすべてを再ベースし検証——16 個はクリーン移植、`dsh-web-frontend` と `dsh` は上流 chunk 改名を越えて移植、単一行ミニファイ bundle 5 件は切り詰め/分割三方マージで移植；vendor 保持ウィンドウは `0.3.0-rc.5` を退役し `0.4.0-rc.2`/`rc.1`/`alpha.1` を N=3 歴史ウィンドウとして保持；両ワークスペースに `dsh-shell-local` peer を追加し `upstream-reference.json` の 36 ダイジェストを再計算；同梱プラグインを 21 個へ再ベース——12-31 リフレッシュでまず 4 個を npm 最新へ引き上げ、続いて 8 個を削除（`plugin/` のアーカイブも 20 個に）、さらに 5 個を更新——`dsh-genui` `0.3.7` を `@changfenhuang/dsh-genui` `0.23.2` が置き換え、`dsh-config-manager` `0.21.0`、`dsh-context` `0.103.0`、`dsh-cost-meter` `1.9.152`、`@michengai/dsh-archive-manager` `1.12.5`、加えて `@furongjun1999/dsh-memory` `0.12.1`（霊枢認知グラフ）を新規追加し、互換表に `0.4.1-alpha.1` を追加；同梱マーケット `dshmarket` `1.89.4` とその `dshmarket-desktop` パッチを再ベース；ウィザードの完了で「セッション検索」実験プラグインを既定有効化、新しいプロファイルは「チャットモード」と「レガシーモード」を既定有効化；サイドバー下部に空行ガードを追加（launcher の外側マージン ゼロ化、空のコスト行は折りたたみ）；AA ブリッジは Agents Anywhere v3.0.1 のまま alpha.1 peers へ再 staging；「アプリ更新のサイレント事前ダウンロード」を追加——どのチェックでも新バージョンを見つければインストーラーが自動ダウンロード（途中再開対応）、完了後は「インストールして再起動」でユーザーを待つ；両デスクトップ ワークスペースを `4.1.1` へ同期 |
 | `4.0.3` | 2026-12-30 | カーネルを DSH `0.4.0-rc.2`（上流 `29eacede`、449 パッケージ）へ更新；24 個のデスクトップパッチすべてを再ベースし検証——単一行ミニファイ bundle 3 個（settings-account/general、sidebar）は文字レベル三方マージで移植、`dsh-web-frontend` パッチは上流 chunk 改名を越えて移植；AA ブリッジは Agents Anywhere v3.0.1 に釘付けのまま rc.2 peers へ再 staging（`2.2.0-desktop.cad2a92726e35.r376cbd87`）、`dsh-agent-bridge` 1.2.1 はそのまま；12-30 同梱プラグイン リフレッシュで 16 個を npm 最新へ（task-board `0.4.43`、cost-meter `1.9.143`、prime-memory `0.38.0`、remotion `0.15.0`、hyperframes `0.15.5`、ffmpeg `0.7.26`、excel-chat `0.48.1`、config-manager `0.20.0`、dsh-context `0.101.3`、find-plugins `0.3.2`、skill-harbor `0.9.102`、session-manager `0.8.7`、mcp-connector `0.2.137`、agency-agents `1.6.6`、archive-manager `1.12.3`、code-review `1.0.27`）、28 アーカイブすべて rc.2 互換スキャンに合格；vendor 保持ウィンドウは `0.3.0-rc.4` を退役；両デスクトップ ワークスペースを `4.0.3` へ同期；インストール/アンインストール時のアプリ終了、8 言語通知、ディレクトリ引き継ぎ、ロゴの挙動はそのまま |
 | `4.0.2` | 2026-12-28 | ランタイムを DSH `0.4.0-rc.1`（上流 `a27af8b2`、449 パッケージ）へ更新し、デスクトップ用 24 パッチをすべて再ベース。AA ブリッジを Agents Anywhere 3.0.1 で再ビルドし新カーネルに対応、`dsh-agent-bridge` 1.2.1 は Agents Anywhere 3.0.1 以上をサポート。12-26・12-27・12-28 の同梱プラグイン更新ラウンド後、`plugin/` は 28 アーカイブを同梱 — 12 個をバージョン更新（task-board `0.4.41`、code-review `1.0.26`、config-manager `0.19.1`、cost-meter `1.9.131`、prompt-rewind `0.7.0`、ursim `0.4.3`、session-manager `0.8.5`、mcp-connector `0.2.136`、hyperframes `0.15.3`、agency-agents `1.6.5`、archive-manager `1.12.2`、superpower `8.2.0`）、4 個を互換書き換え（excel-chat `0.47.2`、find-plugins `0.3.1`、prime-memory `0.37.0`、skill-harbor `0.9.101`）；12-28 ラウンドでさらに 6 個を更新（dsh-better-sidebar `0.37.0`、dsh-config-manager `0.19.3`、dsh-context `0.101.1`、dsh-cost-meter `1.9.136`、dsh-excel-chat `0.48.0`、dsh-prime-memory `0.37.1`）— すべて rc.1 互換スキャン合格。レビュー是正で vendor 保持ウィンドウのクリーンアップ、スクリプトガード、skin `file:` ロックのクロスプラットフォームハッシュ修正、win-arm64 ゲートと stable CI への接続を完結。メインエントリのモジュール化とドリフトレビュー基線の追加。pre-commit フックによる追跡スクリプトの固定と `check:ci` ゲートチェーンの強化。`yarn.lock` の LF 正規化。両デスクトップワークスペースを `4.0.2` へ同期。インストール/アンインストール前の終了、8 言語の文言、既存ディレクトリの沿用、ロゴの動作も維持 |

@@ -299,7 +299,7 @@ describe('dsh-market Desktop install compatibility', () => {
 
   it.each([undefined, '9999.0.0'])('does not reject a host-provided market update for a pre-existing missing bundle (compatVersion=%s)', async (compatVersion) => {
     registryFetch.mockImplementation(async () => new Response(
-      JSON.stringify({ version: '9999.0.0' }),
+      JSON.stringify({ name: 'dshmarket', version: '9999.0.0', dsh: { bundle: { patch: './cordis.patch.yml' } } }),
       { status: 200, headers: { 'content-type': 'application/json' } },
     ))
     const profileDir = mkdtempSync(join(tmpdir(), 'dshmarket-trial-baseline-'))
@@ -333,13 +333,14 @@ describe('dsh-market Desktop install compatibility', () => {
     const result = await invokeUpdate(route, compatVersion)
     dispose()
 
-    expect(result.status).toBe(200)
-    expect(result.body).toMatchObject({ ok: true })
-    expect(runPlugin).toHaveBeenCalledOnce()
-    expect(runPlugin.mock.calls[0]?.[1]).toContain('dshmarket@9999.0.0')
+    // dshmarket 1.89.4 (#1502): rolling back the target cannot repair another package that was
+    // already missing, so the update is refused before anything is queued.
+    expect(result.status).toBe(422)
+    expect(result.body).toMatchObject({ ok: false, failureCode: 'MISSING_OTHER_BUNDLE', orphanBundles: ['orphan'] })
+    expect(runPlugin).not.toHaveBeenCalled()
     expect(JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8'))).toMatchObject({
-      dependencies: { dshmarket: '^9999.0.0' },
-      dsh: { profile: { bundles: ['orphan', 'dshmarket'] } },
+      dependencies: {},
+      dsh: { profile: { bundles: ['orphan'] } },
     })
   })
 

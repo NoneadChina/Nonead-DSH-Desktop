@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
+import * as cordis from '@deepseek-ai/cordis'
 import { expect, it, vi } from 'vitest'
 
 /** Run the installed official view; only React scheduling and external services are replaced. */
@@ -16,6 +17,8 @@ function fixture(nativeBridge = true, lastVisible: unknown = null, apiKeyBridge?
     if (id === 'react-dom') return { createPortal: (value: any) => value }
     if (id === '@deepseek-ai/dsh-client-store') return { createSnapshotStore: (value: any) => ({ getSnapshot: () => value }) }
     if (id === '@deepseek-ai/dsh-client-ui-primitives' || id === '@deepseek-ai/dsh-client-ui-primitives/client') return { Button: 'button' }
+    // 0.4.1-alpha.2 起的官方客户端 bundle 通过 require 取 Cordis 命名空间（Context.services 服务键）。
+    if (id === '@deepseek-ai/cordis') return cordis
     throw new Error(`Unexpected dependency ${id}`)
   }
   // 0.2.2-alpha.2 起的官方客户端会通过 require.asset 解析资源引用（真实 loader 默认原样返回）。

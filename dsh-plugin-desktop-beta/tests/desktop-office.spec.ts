@@ -35,8 +35,6 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     ctx.baseUrl = pathToFileURL(root).href + '/'
     await ctx.use(Loader)
     ctx.loader.builtins.include = Include
-    // 0.2.3 requires a registry before any agent tools can be listed.
-    await ctx.use(ToolRegistryNative)
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
     const modules = new Map<string, unknown>([
@@ -62,6 +60,8 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(config).href } })
     await ctx.loader.await()
     for (const entry of ctx.loader.entries()) await entry.fiber?.await()
+    // The native registry injects `tools`, so it can only mount after the composition provides them.
+    await ctx.use(ToolRegistryNative)
     expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(['office'])
     expect((await ctx.skills.get('office'))?.resourceBase).toEqual({
       kind: 'directory',
