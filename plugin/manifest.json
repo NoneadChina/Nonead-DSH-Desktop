@@ -1,7 +1,27 @@
 {
   "schema": "nonead-dsh-desktop/plugin-bundle/v5",
-  "count": 20,
+  "count": 21,
   "plugins": [
+    {
+      "name": "@changfenhuang/dsh-genui",
+      "version": "0.23.2",
+      "file": "changfenhuang-dsh-genui-0.23.2.tgz",
+      "category": "workspace",
+      "author": "omdsh-dev",
+      "description": "生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。",
+      "descriptionEn": "GenUI for DeepSeek Harness: interactive UI components rendered inline in assistant replies via the ```dsh-ui fence — layout, charts, plots, forms, quizzes, mermaid, 3D scenes, and an action event loop back to the model. Ships the fence-teaching host plugin, the browser renderer (client half), and the genui skill.",
+      "integrity": "sha512-fJOR6ioq6/E1PYpa7aZsM3ksyT5QpEQSFkRGMECcQrGdYGYdeUMiH5YzyiLEZMtsoUZqWIadTW/hJ/KjpF/JqA=="
+    },
+    {
+      "name": "@furongjun1999/dsh-memory",
+      "version": "0.12.1",
+      "file": "furongjun1999-dsh-memory-0.12.1.tgz",
+      "category": "core",
+      "author": "FuRongJun-1999",
+      "description": "灵枢认知图：把会话自动沉淀成 md_cg 认知图与语义时空图，为 Agent 提供长期记忆、知识飞轮、自我认知与递归反思，并带记忆验证、预测命中跟踪与白箱审计。适合跨会话积累项目知识与用户偏好。",
+      "descriptionEn": "Lingshu cognitive graph: distils every session into md_cg knowledge graphs and a semantic spatiotemporal graph, giving the agent long-term memory, a knowledge flywheel, self-awareness and recursive reflection — with memory verification, prediction-hit tracking and a white-box audit trail. Use it to accumulate project knowledge and user preferences across sessions.",
+      "integrity": "sha512-58abpHzTefjk0ZxTomy92T4/gh2pB1v1SHCjttcQrBfIiiyCS7RYDJf5PhPOLrs4M/5FF51f3eQWFRu4/w9BSw=="
+    },
     {
       "name": "@memef1f1y/dsh-plugin-tts",
       "version": "0.13.2",
@@ -24,13 +44,13 @@
     },
     {
       "name": "@michengai/dsh-archive-manager",
-      "version": "1.12.4",
-      "file": "michengai-dsh-archive-manager-1.12.4.tgz",
+      "version": "1.12.5",
+      "file": "michengai-dsh-archive-manager-1.12.5.tgz",
       "category": "workspace",
       "author": "MichengAI",
       "description": "会话归档管理：归档、恢复、收藏与永久删除会话，还能诊断损坏的会话日志。适合清理历史记录，或找回误归档的对话。",
       "descriptionEn": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。 · Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
-      "integrity": "sha512-QbBBZibqG4yM160eKQD6UGP8+lhNhjgymB7yv9aPvttpMkThCplWLezpJ/GLyes25W+KqXwevVoh7vw3K7fPlA=="
+      "integrity": "sha512-1t5mEkeMBiQPnLuPFXTwmP4zmKsFVoVm4O0aYofWjAb+9clw0akztAjn+3nl6svG36Pgt5F8A4/SmE3FaBVU0w=="
     },
     {
       "name": "@michengai/dsh-code-review",
@@ -84,33 +104,33 @@
     },
     {
       "name": "dsh-config-manager",
-      "version": "0.20.0",
-      "file": "dsh-config-manager-0.20.0.tgz",
+      "version": "0.21.0",
+      "file": "dsh-config-manager-0.21.0.tgz",
       "category": "integration",
       "author": "社区贡献者",
       "description": "配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能、Agent 预设与工作区。适合换机器时把整套环境搬过去，也支持定时备份。",
       "descriptionEn": "Backup, restore, export, import, migrate and sync your DeepSeek Harness (DSH) configuration: settings, plugins, MCP servers, skills, agent presets and workspaces. One-click migration to another machine. DSH 配置一键备份、恢复、导出、导入、迁移与同步插件。",
-      "integrity": "sha512-XDshK+RlKiekqcP8DwHub/FX1cJtwQB5X5geNGvKT88nZhA2QgNCLzAwdWPRyezB1MhYHzHxjvfRd6la4hrSlg=="
+      "integrity": "sha512-yEfjd4rZ+xunql56+gGef93fHXRdlNlhXQtlm++jH7FKnqkj5GaRQJfrSckCVkJjcdgmrEbwSJ811H74buYqZQ=="
     },
     {
       "name": "dsh-context",
-      "version": "0.101.3",
-      "file": "dsh-context-0.101.3.tgz",
+      "version": "0.103.0",
+      "file": "dsh-context-0.103.0.tgz",
       "category": "core",
       "author": "bowenliang123",
       "description": "上下文洞察与管理：用仪表板查看上下文由什么组成、怎么增长，并在需要时压缩。提供 /context 命令与侧边栏面板，适合排查上下文被谁占满。",
       "descriptionEn": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
-      "integrity": "sha512-snPRdr37t4VXeWjHR0ng0jmtWVA3sFSQA27fUNfn3gfjDbryuZLsAmWO8rIWCES0ESx6nviuSYcmj98iFFLglA=="
+      "integrity": "sha512-xbbfIHO2580YmGvmG5YqPsCEzghrdf0lJJGJ6B4qwpel5EB7iTpkk2il4UhsOgwktWk/IBcrGTRToiK5+Z4Zfw=="
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.9.143",
-      "file": "dsh-cost-meter-1.9.143.tgz",
+      "version": "1.9.152",
+      "file": "dsh-cost-meter-1.9.152.tgz",
       "category": "workspace",
       "author": "社区贡献者",
       "description": "费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 1,000+ 条渠道与模型价格记录并自动匹配。还能查火山方舟、千问、TokenPlus 等多家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。",
       "descriptionEn": "DeepSeek Harness 会话费用统计插件。查看会话与每日费用、预算、历史记录、服务商余额和 Coding Plan 额度。支持多厂商模型价格自动匹配、官方价格同步、峰谷计价提醒及 30 种界面语言。Track session and daily costs, budgets, history, balances and Coding Plan quotas. Includes model price matching, price sync, peak and off-peak alerts and 30 interface languages. Учёт расходов в DeepSeek Harness за сеанс и за день, бюджет, история, балансы провайдеров, лимиты Coding Plan, синхронизация официальных цен и уведомления о смене тарифа. Интерфейс на 30 языках.",
-      "integrity": "sha512-2SX7A0YcXC1+xhHr3DwE+PCgLY6YKYR/9kM9TsS7irm3eIAo1vIcbKy4YrTChE5fqtYCYl6DCZRpUOCyK57V4g=="
+      "integrity": "sha512-TNYchkeDlkNSE7Cx64Sv+55k82/pwGpVT2+rC1gLhuKSIz7zQwEnriPon9IswpC7XXFukI7Mhv7+WyblrDGD1A=="
     },
     {
       "name": "dsh-ffmpeg",
@@ -121,16 +141,6 @@
       "description": "音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。",
       "descriptionEn": "Audio and video processing: probes the local FFmpeg install, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs. Useful for batch material handling or hitting a platform delivery spec.",
       "integrity": "sha512-RRnIODSC/IpRegAS1idpV3XP6E+hgqKXZ89DFCiJgh+QRDS8TaJHqkGdKaEW/0WiAT9NmZqkGFMyH9DDLPN+rA=="
-    },
-    {
-      "name": "dsh-genui",
-      "version": "0.3.7",
-      "file": "dsh-genui-0.3.7.tgz",
-      "category": "workspace",
-      "author": "omdsh-dev",
-      "description": "生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。",
-      "descriptionEn": "GenUI for DeepSeek Harness: interactive charts, forms, calculators, dashboards, and mini apps rendered inline in assistant replies, with actions that flow back to the model.",
-      "integrity": "sha512-Ic5PKC9bR6Ql1gj6kmIBMkgYdJQ4WMiNqNzGHspsB1nGqmVnhRjeoz4F7+NUw1W5eGOG2HGtzeqjUdIxUd4sdw=="
     },
     {
       "name": "dsh-hyperframes",

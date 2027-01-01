@@ -246,7 +246,7 @@
     "dsh-community-market": "0.1.0-dev.0",
     "dsh-nonead-client-skin": "portal:../dsh-nonead-client-skin",
     "dsh-plugin-desktop-beta": "4.1.1",
-    "dshmarket": "1.88.11",
+    "dshmarket": "1.89.4",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-string": "^4.0.0",

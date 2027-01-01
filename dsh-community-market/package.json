@@ -77,7 +77,7 @@
     "prepack": "yarn run check"
   },
   "dependencies": {
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "semver": "^7.7.3",
     "sharp": "0.35.5",

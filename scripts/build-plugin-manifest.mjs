@@ -28,6 +28,7 @@ const CATEGORY_BY_NAME = {
   'dsh-prime-memory': 'core',
   'billion-context': 'core',
   'dsh-context': 'core',
+  '@furongjun1999/dsh-memory': 'core',
   // 界面与工作区
   'dshmarket': 'workspace',
   '@memef1f1y/dsh-plugin-tts': 'workspace',
@@ -37,7 +38,7 @@ const CATEGORY_BY_NAME = {
   'dsh-client-auto-continue': 'workspace',
   'dsh-cost-meter': 'workspace',
   'dsh-find-plugins': 'workspace',
-  'dsh-genui': 'workspace',
+  '@changfenhuang/dsh-genui': 'workspace',
   '@michengai/dsh-archive-manager': 'workspace',
   'dsh-session-manager': 'workspace',
   // 智能体与技能
@@ -73,7 +74,9 @@ const CATEGORY_BY_NAME = {
 const AUTHOR_BY_NAME = {
   'dsh-superagent': 'DeepSeek Harness Team',
   'dsh-univer-office': 'DreamNum',
-  'dsh-genui': 'omdsh-dev',
+  '@changfenhuang/dsh-genui': 'omdsh-dev',
+  // The package ships no author field; FuRongJun-1999 is the npm scope owner and the repo owner.
+  '@furongjun1999/dsh-memory': 'FuRongJun-1999',
   // The package ships no author field; lesterq is the npm maintainer and the repo owner.
   'dsh-session-manager': 'lesterq',
 }
@@ -120,7 +123,8 @@ const DESCRIPTION_ZH = {
   'dsh-cost-meter': '费用与额度看板：统计本会话、当日与历史的 token 和成本，内置 1,000+ 条渠道与模型价格记录并自动匹配。还能查火山方舟、千问、TokenPlus 等多家 Coding Plan 订阅额度与自定义 Provider 余额，并在峰谷计价切换前提醒。',
   'dsh-excel-chat': 'Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。',
   'dsh-find-plugins': '插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。',
-  'dsh-genui': '生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。',
+  '@changfenhuang/dsh-genui': '生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。',
+  '@furongjun1999/dsh-memory': '灵枢认知图：把会话自动沉淀成 md_cg 认知图与语义时空图，为 Agent 提供长期记忆、知识飞轮、自我认知与递归反思，并带记忆验证、预测命中跟踪与白箱审计。适合跨会话积累项目知识与用户偏好。',
   'dsh-github-skills': 'GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。',
   'dsh-image-gen': '图片生成：在 DSH 里用说话的方式画图，支持 Gemini、OpenAI、Seedream、DashScope 与本地 ComfyUI 等渠道，也支持订阅账号免 Key 使用。适合出配图、改图或批量生成素材。',
   'dsh-mcp-connector': 'MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。',
@@ -155,6 +159,7 @@ const DESCRIPTION_ZH = {
  */
 const DESCRIPTION_EN = {
   'dsh-prime-memory': 'Layered distillation memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), then recalls the relevant ones before every model step. Stored locally in SQLite with vector search, so a long project survives across sessions.',
+  '@furongjun1999/dsh-memory': 'Lingshu cognitive graph: distils every session into md_cg knowledge graphs and a semantic spatiotemporal graph, giving the agent long-term memory, a knowledge flywheel, self-awareness and recursive reflection — with memory verification, prediction-hit tracking and a white-box audit trail. Use it to accumulate project knowledge and user preferences across sessions.',
   'dsh-skill-harbor': 'Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.',
   'dsh-hyperframes': 'HTML video creation workbench: built-in OP-DSH physical multi-track director console with live monitor, 24-LED matrix and scrubbable multitrack timeline, official HyperFrames skills, project search, template library, asset ordering, browser preview and local MP4 export, with 13 bright styles and 8 Chinese–English dual-layer font pairings.',
   '@memef1f1y/dsh-plugin-tts': 'Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.',

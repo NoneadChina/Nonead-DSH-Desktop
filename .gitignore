@@ -156,3 +156,11 @@ vendor/agents-anywhere/*.tgz
 
 # Scratch produced by local verification scripts.
 /tmp/
+
+# Local scratch: upstream DSH source clone, desktop build temp, ACL repair
+# reports and one-off sidebar screenshots — none belong to the release tree.
+/deepseek-harness/
+/.desktop-build/
+/.dsh-acl/
+/footer-crop.png
+/footer-row-zoom.png

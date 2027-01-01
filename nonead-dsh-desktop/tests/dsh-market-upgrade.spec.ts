@@ -26,7 +26,7 @@ function writePackage(directory: string, manifest: Record<string, unknown>, file
 }
 
 /** A bundled market with one nested module and one hoisted module with its own dependency. */
-function bundledMarket(version = '1.88.11') {
+function bundledMarket(version = '1.89.4') {
   const app = scratch('nonead-market-bundle-')
   const modules = join(app, 'node_modules')
   const market = join(modules, DSH_MARKET_PACKAGE)

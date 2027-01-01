@@ -47,7 +47,7 @@ it('upgrades the market from an asar-packed bundle without copyFileSync on the a
   const modules = join(app, 'node_modules')
   const bundled = join(modules, DSH_MARKET_PACKAGE)
   writePackage(bundled, {
-    name: DSH_MARKET_PACKAGE, version: '1.88.11', main: 'index.cjs',
+    name: DSH_MARKET_PACKAGE, version: '1.89.4', main: 'index.cjs',
     dependencies: { 'yaml-fixture': '^4.0.0' },
   }, {
     'index.cjs': "module.exports = { version: require('./package.json').version, yaml: require('yaml-fixture').load() }\n",
@@ -71,8 +71,8 @@ it('upgrades the market from an asar-packed bundle without copyFileSync on the a
 
   manager.ensure('desktop')
 
-  expect(JSON.parse(readFileSync(manifestFile, 'utf8')).dependencies).toMatchObject({ [DSH_MARKET_PACKAGE]: '1.88.11' })
-  expect(JSON.parse(readFileSync(join(target, 'package.json'), 'utf8')).version).toBe('1.88.11')
+  expect(JSON.parse(readFileSync(manifestFile, 'utf8')).dependencies).toMatchObject({ [DSH_MARKET_PACKAGE]: '1.89.4' })
+  expect(JSON.parse(readFileSync(join(target, 'package.json'), 'utf8')).version).toBe('1.89.4')
   expect(readFileSync(join(target, 'lib/new-only.txt'), 'utf8')).toBe('new implementation')
   expect(readFileSync(join(target, 'node_modules/yaml-fixture/index.cjs'), 'utf8')).toContain('packed-dependency')
 })
