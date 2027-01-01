@@ -750,7 +750,13 @@ describe('sidebar footer stacking', () => {
       // border-box width keeps the scroll container's clip edge off their
       // rounded corners.
       expect(css).toMatch(/body \[data-slot="sidebar\.footer\.action"\] \{[^}]*width: calc\(100% \+ 8px\);[^}]*margin-inline: -4px;/)
-      expect(css).toMatch(/body \[data-slot="sidebar\.footer\.action"\] > \* \{\s*flex: none;\s*min-width: 0;\s*\}/)
+      expect(css).toMatch(/body \[data-slot="sidebar\.footer\.action"\] > \* \{\s*flex: none;\s*min-width: 0;/)
+      // Wrappers also sit flush: a launcher's own top margin or padding
+      // would open a blank band above the next seat.
+      expect(css).toMatch(/body \[data-slot="sidebar\.footer\.action"\] > \* \{[^}]*margin-top: 0 !important;[^}]*padding-top: 0 !important;\s*\}/)
+      // Cost-meter rows whose widget data is missing render empty boxes;
+      // collapsing them removes the blank band without touching filled rows.
+      expect(css).toMatch(/body \[data-slot="sidebar\.footer\.action"\] \.cm-footer-stack > :empty \{\s*display: none !important;\s*\}/)
       // Forcing a width on the children also hits the Tooltip bubbles React
       // renders inside this anchor, stretching them to the viewport.
       expect(css).not.toMatch(/> \* \{[^}]*\swidth:/)

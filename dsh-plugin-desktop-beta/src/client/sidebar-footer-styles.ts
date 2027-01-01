@@ -58,6 +58,18 @@ body [data-slot="sidebar.footer.action"] {
 body [data-slot="sidebar.footer.action"] > * {
   flex: none;
   min-width: 0;
+  /* A launcher wrapper that opens its own top margin or padding leaves a blank
+   * band between the cost stack and the next seat; the stack already spaces
+   * its rows, so every wrapper sits flush. */
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+/* Cost-meter pushes a row per enabled widget; a widget whose data is missing
+ * still renders an empty box that keeps its 32px height and the stack gap.
+ * Collapse any child that renders no node at all so the band disappears. */
+body [data-slot="sidebar.footer.action"] .cm-footer-stack > :empty {
+  display: none !important;
 }
 `
 
