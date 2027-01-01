@@ -13,19 +13,21 @@
 - 条目只写"用户能感知的变化"与"维护者必须知道的边界变化"；纯重构不单独成条。
 - 更早的历史见 Git 标签（`v1.7.3`、`v2.0.7`、`v2.0.8`、`v2.1.3`、`v2.1.4`、`v2.1.5`、`v2.3.8`）与提交记录。
 
-## 4.1.1 — 2026-12-31
+## 4.1.1 — 2027-01-01
 
-4.0.3 之后的内核升级发布：内核升级到 DSH 0.4.1-alpha.1、24 个桌面补丁全部重定基、预装插件刷新轮落地、AA 桥按新内核 peers 重新 staging、vendor 保留窗口移动；新增「应用更新静默预下载」能力。无其他新界面功能。
+4.0.3 之后的内核升级发布：内核升级到 DSH 0.4.1-alpha.1、24 个桌面补丁全部重定基、预装插件重定基至 21 个、安装向导与 Profile 默认开启项落地（会话搜索、聊天模式、传统模式）、AA 桥按新内核 peers 重新 staging、vendor 保留窗口移动；新增「应用更新静默预下载」能力。无其他新界面功能。
 
 - 内核升级：运行时升到 DSH `0.4.1-alpha.1`（上游 `c66d0951`，official profile 共 452 个 tarball，较 rc.2 新增 `dsh-shell-local` 等 3 个包——shell 执行器层级拆分出独立包），`upstream.json` 两通道同步 pin；`vendor/dsh-runtime/0.4.1-alpha.1` 入库，根 `resolutions` 与两个桌面工作区的全部 `@deepseek-ai/dsh*` 依赖族随之重写。harness 源码树经 Git blob SHA 全量核对（27228 个文件，0 缺失 0 差异），清除 11 个旧批次遗留孤儿文件，并以 clean 重建修复了陈旧 rc.2 构建产物导致的增量编译假错。
 - 补丁重定基：24 个桌面补丁全部移植到 `0.4.1-alpha.1` 并逐一通过应用校验——16 个干净移植；`dsh-web-frontend` 与 `dsh` 随上游 chunk 改名移植（index-B4LutSwI → index-v44a7eEM、bin/profile-boot 新 chunk 名）；5 个压缩单行 bundle（plugin-manager、primitives、settings-account、settings-general、sidebar）以行内收窄与分块三方合并移植，settings-account 同时保留上游版本串改动与桌面 `DSH_CLIENT_VERSION` 覆盖层及 onboarding 槽位注册；util-file-operations 两处 hunk 干净移植，publish 调用点 hunk 被上游重构吸收，余下 BigInt mode 位点以 `modeBits` 等价替换收口。
 - 保留窗口移动：退役 `0.3.0-rc.5` 运行时目录与 27 个补丁；`0.4.0-rc.2`、`0.4.0-rc.1`、`0.4.0-alpha.1` 作为 N=3 历史窗口保留。
 - 桌面工作区适配：两个工作区补充 `@deepseek-ai/dsh-shell-local` peer 依赖（执行器层级拆分后 `SandboxPwshExecutor` 基类链所需）；`nonead-dsh-desktop/upstream-reference.json` 的 36 个来源摘要按新树重算；PLAN.md 参考版本同步。
-- 预装插件（12-31 刷新轮）：4 个插件提升到 npm 最新——`task-board` `0.4.45`、`agency-agents` `1.6.7`、`archive-manager` `1.12.4`、`client-auto-continue` `0.24.3`；其余 24 个已是最新（`dsh-ppt-master` 钉住本地维护的 `6.1.0`）；兼容运行时段表新增 `0.4.1-alpha.1`，`plugin/` 共 28 个归档，manifest 与 integrity 随之重建。
+- 预装插件重定基（21 个）：12-31 刷新轮先把 4 个插件提升到 npm 最新——`task-board` `0.4.45`、`agency-agents` `1.6.7`、`archive-manager` `1.12.4`、`client-auto-continue` `0.24.3`；随后 `0d19c8bd` 移除 8 个预装插件——`dsh-client-auto-continue`、`dsh-excel-chat`、`dsh-find-plugins`、`dsh-github-skills`、`dsh-prime-memory`、`dsh-skill-harbor`、`@linxin666/dsh-client-ui-git-graph`、`@linxin666/dsh-client-ui-task-board`，`plugin/` 归档减到 20 个；收尾整备再更新 5 个——`dsh-genui` `0.3.7` 由 `@changfenhuang/dsh-genui` `0.23.2` 取代，`dsh-config-manager` `0.21.0`、`dsh-context` `0.103.0`、`dsh-cost-meter` `1.9.152`、`@michengai/dsh-archive-manager` `1.12.5`，并新增 `@furongjun1999/dsh-memory` `0.12.1`（灵枢认知图），共 21 个；`dsh-ppt-master` 仍钉住本地维护的 `6.1.0`；兼容运行时段表新增 `0.4.1-alpha.1`，manifest 与 integrity 随之重建。
+- 随包市场：`dshmarket` `1.88.11` → `1.89.4`（两个桌面工作区同步）；`.yarn/patches/dshmarket-desktop.patch` 重定基，`THIRD_PARTY_NOTICES.md` 随之同步；`dsh-community-market` 的 `ajv` 依赖 `^8.20.0` → `^8.21.0`。
+- 向导与 Profile 默认开启项：完成首次设置向导会把 `@deepseek-ai/dsh-experimental-session-search` 追加进实验插件包清单（`ONBOARDING_EXPERIMENTAL_BUNDLES` 第 14 项）并写入 profile bundles——插件页「实验性」分组的「会话搜索」默认开启，其依赖已随 `0.4.1-alpha.1` 内核内置；新建 Profile 另经用户补丁行覆盖默认开启「聊天模式」（`ui-agent-preset` 行、`@deepseek-ai/dsh-client-ui-agent-preset` 模块）与「传统模式」（`agent-preset-registry` 行、`@deepseek-ai/dsh-agent-preset-registry` 模块），与既有「自动电脑操作」默认同一机制。
 - AA 桥接：`dsh-bridge-next` 仍钉住 Agents Anywhere v3.0.1（commit `ad2a9272`），按 `0.4.1-alpha.1` 内核 peers 重新 staging 为 `2.2.0-desktop.cad2a92726e35.reee905de`；`dsh-agent-bridge` `1.2.1` 保持不变。
 - 应用更新静默预下载：设置 → 桌面设置 → 应用更新中，只要检查（启动、每 6 小时后台、托盘或手动）发现新版本就自动开始下载安装包，无需先点「下载更新」；下载走服务器断点续传——中断或退出应用后，保留的 partial 文件让下一次下载从断点继续；下载并校验完成后卡片停在「安装并重启」，等用户点击才进入升级流程。跳过版本、发行说明与安装失败重试行为不变。
 - Node 运行时：主运行时 `24.22.3` → `24.24.0`——六平台运行时 SHA（harness 锁、打包门禁、CI 矩阵、`setup-dsh` action）、两壳 engines 与全部捆绑运行时同步重打包并复验。
-- 侧边栏底部换行：footer 动作区（费用 / 会话与工作区 / 已归档 / MCP 连接器 / 市场 / 设置）由横向滚动改为 `flex-wrap` 自动换行，窄侧边栏下条目折成多行仍可直接点击；同时修复 office skill provider 双重注册导致的 dev 启动致命错误。
+- 侧边栏底部换行：footer 动作区（费用 / 会话与工作区 / 已归档 / MCP 连接器 / 市场 / 设置）由横向滚动改为 `flex-wrap` 自动换行，窄侧边栏下条目折成多行仍可直接点击；同时修复 office skill provider 双重注册导致的 dev 启动致命错误；底部另加空行守卫——launcher 外边距归零、空成本行折叠，侧边栏底部不再出现空白行。
 - 更新误报修复：4.0.2→4.0.3 升级时四段 ProductVersion（如 `4.0.3.0`）与三段版本号比较而误报「更新未完成，请重试」；比较前裁剪并复验签名与 SHA，静默下载与安装走通。
 - 桌面设置核查：设置 → 桌面设置 的每项功能（浏览器打开、局域网 HTTPS、窗口模式与材质、标题栏动作、版本/重启、开发者工具、槽位注册）对照实现与 27+10 条 spec 及实机 CDP 走查核实；零代码修复。
 - Cordis 迁移：两壳 49 处弃用 `ctx.plugin(` 调用点迁至 `ctx.use`（cordis `4.3.1-alpha.1`）；Fiber 生命周期与 `ctx.serial()/bail()` 契约核实，原生模块（node-pty、better-sqlite3、cua helper）在 Node 24.24.0 上复确认。
