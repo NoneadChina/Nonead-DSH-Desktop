@@ -11,7 +11,7 @@ import { existingPath, LEGACY, readPrivateFileWithLegacy } from './legacy-names.
 import { NextRecovery } from './recovery.ts'
 import { DEFAULT_PROFILE } from './desktop-contract.ts'
 import { retiredSchedulePatch } from './profile-schedule.ts'
-import { applyOnboardingCostMeterLayout, applyOnboardingExperimentalBundles, computerUseEnabledPatch } from './profile-defaults.ts'
+import { applyOnboardingCostMeterLayout, applyOnboardingExperimentalBundles, computerUseEnabledPatch, sessionModesEnabledPatch } from './profile-defaults.ts'
 import { removeLinkProjectionsSafely } from '../../dsh-plugin-desktop-beta/src/link-projections.ts'
 import { insideArchive } from './asar-archive-policy.ts'
 import { withProfileWriteLock } from './recovery-support.ts'
@@ -211,17 +211,32 @@ export class NextProfiles {
     withProfileWriteLock(dir, () => this.writeOnboarding(name, dir, completed))
   }
   /**
+   * Switch on the Session modes defaults in the user patch layer before the
+   * wizard installs bundled plugins, so the install runs with them already
+   * recorded. Idempotent; a malformed patch is left for recovery to handle.
+   */
+  applyOnboardingSessionModes(name: string): void {
+    const dir = this.directory(name)
+    withProfileWriteLock(dir, () => {
+      const patchPath = join(dir, 'cordis.patch.yml')
+      let patch: string | undefined
+      try { patch = sessionModesEnabledPatch(readPrivateFile(patchPath) ?? '[]\n') } catch { patch = undefined }
+      if (patch !== undefined) atomicText(patchPath, patch)
+    })
+  }
+  /**
    * Unlocked: the caller holds the Profile writer lock, so the manifest read and
    * the commit cannot interleave with another writer.
    */
   private writeOnboarding(name: string, dir: string, completed: boolean): void {
     const manifest = this.manifest(name)
     if (completed) {
-      // Completing the wizard silently switches on the two install defaults: the
+      // Completing the wizard silently switches on the install defaults: the
       // official plugin market bundle (which displaces the exclusive community
-      // market, exactly as enabling it on the Plugins page does) and Computer Use
-      // in the user patch layer, where the Plugins page reads and writes it.
-      // Both remain ordinary user choices the Plugins page can turn off later.
+      // market, exactly as enabling it on the Plugins page does), Computer Use,
+      // and the Session modes switches, all recorded in the user patch layer
+      // where the Plugins and Settings pages read and write them. Each remains
+      // an ordinary user choice those pages can turn off later.
       const bundles = manifest.dsh.profile.bundles
       if (!bundles.includes(DSH_MARKET_PACKAGE)) {
         manifest.dsh.profile.bundles = [...bundles.filter(bundle => bundle !== COMMUNITY_MARKET_PACKAGE), DSH_MARKET_PACKAGE]
@@ -229,11 +244,15 @@ export class NextProfiles {
       manifest.dsh.profile.bundles = applyOnboardingExperimentalBundles(manifest.dsh.profile.bundles)
       applyOnboardingCostMeterLayout(this.home)
       const patchPath = join(dir, 'cordis.patch.yml')
-      let patch: string | undefined
       // A malformed patch is left for recovery to handle; completion still applies the bundle default.
-      try { patch = computerUseEnabledPatch(readPrivateFile(patchPath) ?? '[]\n') } catch { patch = undefined }
-      // The patch is idempotent, so a completion whose manifest write is interrupted
-      // simply repeats both writes on the next attempt.
+      let patch: string | undefined
+      try {
+        const text = readPrivateFile(patchPath) ?? '[]\n'
+        const withComputerUse = computerUseEnabledPatch(text)
+        patch = sessionModesEnabledPatch(withComputerUse ?? text) ?? withComputerUse
+      } catch { patch = undefined }
+      // Both passes are idempotent, so a completion whose manifest write is
+      // interrupted simply repeats them on the next attempt.
       if (patch !== undefined) atomicText(patchPath, patch)
     }
     manifest.dsh.desktopNextOnboarding = { version: 1, outcome: completed ? 'completed' : 'skipped',

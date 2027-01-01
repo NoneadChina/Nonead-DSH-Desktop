@@ -351,6 +351,9 @@ export function createCommandRunner(ctx: DesktopContext, deps: CommandRunnerDeps
       if (ctx.runtime.busy || ctx.quitting) throw new Error(ctx.t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
       assertOnboardingAvailable(input)
       if (ctx.bundledPluginInstall !== undefined) throw new Error(ctx.t('另一项操作正在进行，请稍候。', 'Another operation is in progress.'))
+      // The Session modes defaults are recorded before the wizard runs the
+      // bundled install; the completion restart is what applies them to the Host.
+      ctx.runtime.profiles.applyOnboardingSessionModes(ctx.runtime.selected)
       const controller = new AbortController()
       const install: BundledPluginInstall = { profile: ctx.runtime.selected, controller, done: Promise.resolve(undefined) }
       ctx.bundledPluginInstall = install

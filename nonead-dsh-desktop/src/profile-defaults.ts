@@ -7,6 +7,11 @@ import { atomicJson } from './private-files.ts'
 /** The Computer Use row mounted by the Web composition, and the module it names. */
 export const COMPUTER_USE_ROW = 'ui-cua'
 export const COMPUTER_USE_MODULE = '@deepseek-ai/dsh-cua'
+/** The Chat-mode and Legacy-mode rows behind Settings → Session modes → Advanced, and the modules they name. */
+export const CHAT_MODE_ROW = 'ui-agent-preset'
+export const CHAT_MODE_MODULE = '@deepseek-ai/dsh-client-ui-agent-preset'
+export const LEGACY_MODE_ROW = 'agent-preset-registry'
+export const LEGACY_MODE_MODULE = '@deepseek-ai/dsh-agent-preset-registry'
 /** Experimental bundles switched on when the onboarding wizard completes. */
 export const ONBOARDING_EXPERIMENTAL_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-experimental-voice-input-bundle',
@@ -63,43 +68,71 @@ export function applyOnboardingCostMeterLayout(home: string): void {
 }
 
 /**
- * Switch Computer Use on in the Profile's user patch layer, which is where the
- * official configuration form records it: a row override carrying only the
- * `enabled` config field, because the Web composition inserts the row itself.
- * The official manager renders the switch from this saved value, so a fresh
- * Profile otherwise shows it off even though the runtime defaults it to true.
- * Existing overrides keep their comments and other fields.
- * Throws when the patch is malformed or not a YAML sequence, leaving it for
- * recovery rather than rewriting it here. Returns undefined without touching a
- * matching override whose `config` is neither absent nor a mapping.
+ * A user-patch row override and the config field onboarding switches on.
  */
-export function computerUseEnabledPatch(text: string): string | undefined {
+interface RowDefault { id: string; name: string; field: string }
+
+/**
+ * Switch each listed config field on in the Profile's user patch layer, which is
+ * where the official configuration form records it: a row override carrying only
+ * that field, because the Web composition inserts the row itself. The official
+ * manager renders the switch from this saved value, so a fresh Profile otherwise
+ * shows it off even though the runtime defaults it differently. Existing
+ * overrides keep their comments and other fields. Throws when the patch is
+ * malformed or not a YAML sequence, leaving it for recovery rather than
+ * rewriting it here. Returns undefined without touching a matching override
+ * whose `config` is neither absent nor a mapping.
+ */
+function rowDefaultsPatch(text: string, defaults: readonly RowDefault[]): string | undefined {
   const document = parseDocument(text, YAML_OPTIONS)
   if (document.errors[0]) throw document.errors[0]
   if (!isSeq(document.contents)) throw new Error('Profile patch must be a YAML sequence')
   const rows = document.contents
-  const index = rows.items.findLastIndex((item, candidate) => isMap(item)
-    && !item.has('insert')
-    && document.getIn([candidate, 'id']) === COMPUTER_USE_ROW
-    && (!item.has('name') || document.getIn([candidate, 'name']) === COMPUTER_USE_MODULE))
-  if (index < 0) {
-    // `[]` parses as a flow sequence; append in block style like the manager's own writes.
-    rows.flow = false
-    document.addIn([], { id: COMPUTER_USE_ROW, name: COMPUTER_USE_MODULE, config: { enabled: true } })
-  } else {
-    const row = rows.items[index]
-    if (!isMap(row)) return undefined
-    const config = document.getIn([index, 'config'], true)
-    if (isMap(config)) {
-      config.set('enabled', true)
-      // Computer Use is enabled by the entry's config, but a row-level
-      // `disabled: true` still wins in the runtime. Remove only that switch
-      // from the matching row so onboarding's default actually takes effect.
-      row.delete('disabled')
-    } else if (config === undefined) {
-      document.setIn([index, 'config'], document.createNode({ enabled: true }))
-      row.delete('disabled')
-    } else return undefined
+  for (const { id, name, field } of defaults) {
+    const index = rows.items.findLastIndex((item, candidate) => isMap(item)
+      && !item.has('insert')
+      && document.getIn([candidate, 'id']) === id
+      && (!item.has('name') || document.getIn([candidate, 'name']) === name))
+    if (index < 0) {
+      // `[]` parses as a flow sequence; append in block style like the manager's own writes.
+      rows.flow = false
+      document.addIn([], { id, name, config: { [field]: true } })
+    } else {
+      const row = rows.items[index]
+      if (!isMap(row)) return undefined
+      const config = document.getIn([index, 'config'], true)
+      if (isMap(config)) {
+        config.set(field, true)
+        // The entry's config enables the row, but a row-level `disabled: true`
+        // still wins in the runtime. Remove only that switch from the matching
+        // row so onboarding's default actually takes effect.
+        row.delete('disabled')
+      } else if (config === undefined) {
+        document.setIn([index, 'config'], document.createNode({ [field]: true }))
+        row.delete('disabled')
+      } else return undefined
+    }
   }
   return String(document)
+}
+
+/**
+ * Switch Computer Use on in the Profile's user patch layer. A fresh Profile
+ * otherwise shows the switch off even though the runtime defaults it to true.
+ */
+export function computerUseEnabledPatch(text: string): string | undefined {
+  return rowDefaultsPatch(text, [{ id: COMPUTER_USE_ROW, name: COMPUTER_USE_MODULE, field: 'enabled' }])
+}
+
+/**
+ * Switch on Chat mode and Legacy mode from Settings → Session modes → Advanced
+ * in the user patch layer, where the Settings page records them, so the wizard's
+ * defaults exist before the bundled plugins install and the completion restart
+ * is what applies them to the running Host.
+ */
+export function sessionModesEnabledPatch(text: string): string | undefined {
+  return rowDefaultsPatch(text, [
+    { id: CHAT_MODE_ROW, name: CHAT_MODE_MODULE, field: 'chatEnabled' },
+    { id: LEGACY_MODE_ROW, name: LEGACY_MODE_MODULE, field: 'legacyEnabled' },
+  ])
 }

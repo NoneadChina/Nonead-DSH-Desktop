@@ -230,6 +230,55 @@ it('appends the Computer Use default once while keeping a hand-written patch int
   expect(readFileSync(patchPath, 'utf8').match(/name: "@deepseek-ai\/dsh-cua"/g)).toHaveLength(1)
 })
 
+it('completes onboarding with Chat and Legacy session modes switched on', () => {
+  const manager = profiles()
+  const dir = manager.ensure('desktop')
+  const patchPath = join(dir, 'cordis.patch.yml')
+  writeFileSync(patchPath, [
+    '- id: ui-agent-preset',
+    '  name: "@deepseek-ai/dsh-client-ui-agent-preset"',
+    '  config:',
+    '    chatEnabled: false # user turned it off earlier',
+    '- id: agent-preset-registry',
+    '  name: "@deepseek-ai/dsh-agent-preset-registry"',
+    '  config:',
+    '    legacyEnabled: false',
+    '    selectedDefault: ptc',
+    '',
+  ].join('\n'))
+
+  manager.finishOnboarding('desktop')
+
+  const saved = readFileSync(patchPath, 'utf8')
+  expect(saved).toContain('chatEnabled: true # user turned it off earlier')
+  expect(saved).toContain('legacyEnabled: true')
+  expect(saved).toContain('selectedDefault: ptc')
+  expect(saved.match(/id: ui-agent-preset/g)).toHaveLength(1)
+  const profile = loadNextProfile(dir, manager.home)
+  const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
+  expect(rows.find(item => item.id === 'ui-agent-preset')?.config).toMatchObject({ chatEnabled: true })
+  expect(rows.find(item => item.id === 'agent-preset-registry')?.config).toMatchObject({ legacyEnabled: true, selectedDefault: 'ptc' })
+  // Completion cannot be repeated: a second finish would be a fresh write, never a duplicate override.
+  manager.finishOnboarding('desktop')
+  expect(readFileSync(patchPath, 'utf8').match(/id: agent-preset-registry/g)).toHaveLength(1)
+})
+
+it('records the session-mode defaults before completion without duplicating rows', () => {
+  const manager = profiles()
+  const dir = manager.ensure('desktop')
+  const patchPath = join(dir, 'cordis.patch.yml')
+  manager.applyOnboardingSessionModes('desktop')
+  const recorded = readFileSync(patchPath, 'utf8')
+  expect(recorded).toContain('id: ui-agent-preset\n  name: "@deepseek-ai/dsh-client-ui-agent-preset"\n  config:\n    chatEnabled: true')
+  expect(recorded).toContain('id: agent-preset-registry\n  name: "@deepseek-ai/dsh-agent-preset-registry"\n  config:\n    legacyEnabled: true')
+  manager.finishOnboarding('desktop')
+  const saved = readFileSync(patchPath, 'utf8')
+  expect(saved.match(/id: ui-agent-preset/g)).toHaveLength(1)
+  expect(saved.match(/id: agent-preset-registry/g)).toHaveLength(1)
+  expect(saved).toContain('chatEnabled: true')
+  expect(saved).toContain('legacyEnabled: true')
+})
+
 it('switches on the onboarding experimental bundles and icon cost-meter layout on completion', () => {
   const manager = profiles()
   const dir = manager.ensure('desktop')
