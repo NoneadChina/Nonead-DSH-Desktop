@@ -22,6 +22,7 @@ export const ONBOARDING_EXPERIMENTAL_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-experimental-badge-skill-bundle',
   '@deepseek-ai/dsh-office-frame-forwarding-bundle',
   '@deepseek-ai/dsh-session-auto-resume',
+  '@deepseek-ai/dsh-experimental-session-search',
 ]
 /** The cost-meter setting named "Icon layout" in Settings → Cost → Display. */
 export const ONBOARDING_COST_METER_SIDEBAR_STYLE = 'icons'
