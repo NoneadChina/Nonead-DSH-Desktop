@@ -173,11 +173,11 @@ export async function main(): Promise<void> {
   if (office === undefined) hostLog({ source: 'host', event: 'office.unavailable', level: 'warn', fields: { source: primaryRuntime } })
   else {
     const mounted = hostOperation('host', 'office.mount', { source: office.source })
-    try { await ctx.plugin(desktopOffice, office); mounted() } catch (error) { mounted(error); throw error }
+    try { await ctx.use(desktopOffice, office); mounted() } catch (error) { mounted(error); throw error }
   }
   // The Desktop provider must be mounted before the single `ready` message, because the shell
   // forwards every Host request with the private credential from that point on.
-  await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
+  await ctx.use(DesktopAuthentication, { readSecret: () => secret }).await()
   const admission = ctx.connection.authentication.authenticate({
     headers: { cookie: `dsh-desktop-session=${secret}` },
   })

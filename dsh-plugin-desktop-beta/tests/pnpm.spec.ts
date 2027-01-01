@@ -75,7 +75,7 @@ async function harness(children: ControlledSubprocess[]): Promise<{
   })
   ctx.provide('desktopPnpmBootstrap', bootstrap())
   ctx.provide('subprocess', { spawn } as unknown as SubprocessRuntime)
-  const fiber = ctx.plugin({ name, inject, apply })
+  const fiber = ctx.use({ name, inject, apply })
   await fiber
   return { ctx, service: ctx.desktopPnpm, spawn, dispose: fiber.dispose }
 }

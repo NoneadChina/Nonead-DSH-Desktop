@@ -24,7 +24,7 @@ const ok = () => (_request: unknown, response: PlainResponse) => {
 }
 
 async function start(context: Context): Promise<NextWebServer> {
-  await context.plugin(NextWebServer, { host: '127.0.0.1', port: 0 })
+  await context.use(NextWebServer, { host: '127.0.0.1', port: 0 })
   const webServer = context.get('webServer')
   if (!(webServer instanceof NextWebServer)) throw new Error('Next WebServer did not start')
   return webServer

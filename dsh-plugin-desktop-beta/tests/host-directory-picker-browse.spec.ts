@@ -42,7 +42,7 @@ async function browseFixture(): Promise<BrowseFixture> {
     import('@deepseek-ai/dsh-host-directory-picker-browse'),
   ])
   const ctx = new Context()
-  const fiber = ctx.plugin(BrowseDirectoryPicker)
+  const fiber = ctx.use(BrowseDirectoryPicker)
   await fiber.await()
   const capability = ctx.get('directoryPicker')?.capability()
   if (capability?.kind !== 'browse') throw new Error('browse directory picker was not installed')

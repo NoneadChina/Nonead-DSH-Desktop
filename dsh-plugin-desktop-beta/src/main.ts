@@ -1722,18 +1722,18 @@ async function start(): Promise<void> {
             'dsh-plugin-desktop: profile package resolution',
           )
           // Official plugin metadata and package lookups read the packages this resolver loads.
-          await hostCtx.plugin(DesktopPluginPackages)
+          await hostCtx.use(DesktopPluginPackages)
           hostCtx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, desktopLaunchEnvironment)
           hostCtx.provide('desktopBrowserAccess', browserAccess)
           hostCtx.provide('desktopLanHttps', lanHttps)
           hostCtx.provide('desktopRuntime', runtime)
           hostCtx.provide('desktopPnpmBootstrap', desktopPnpmBootstrap)
-          await hostCtx.plugin(DesktopActionsService, {
+          await hostCtx.use(DesktopActionsService, {
             openTerminal: () => { runtime.openTerminal() },
             requestRestart: () => runtime.requestRestart(),
           })
           if (prepared.market.effective === 'community-market') {
-            await hostCtx.plugin(DesktopPluginsService, {
+            await hostCtx.use(DesktopPluginsService, {
               profileName: activeProfileName,
               homeDir,
               statePath: pluginManagementStatePath,
@@ -1752,10 +1752,10 @@ async function start(): Promise<void> {
           if (office === undefined) {
             hostCtx.logger.warn(`${BIN_NAME}: Office skills are unavailable; run yarn prepare:runtime to prepare the primary runtime`)
           } else {
-            await hostCtx.plugin(desktopOffice, office)
+            await hostCtx.use(desktopOffice, office)
             hostCtx.logger.info(`${BIN_NAME}: Office skills mounted from ${office.source}`)
           }
-          await hostCtx.plugin(DesktopProfileService, {
+          await hostCtx.use(DesktopProfileService, {
             current: {
               name: activeProfileName,
               dir: prepared.profile.dir,

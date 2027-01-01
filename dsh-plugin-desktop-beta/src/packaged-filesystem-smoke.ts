@@ -9,7 +9,7 @@ export async function verifyBundledSkills(applicationRoot: string): Promise<void
   const skillsRoot = join(applicationRoot, 'node_modules', '@deepseek-ai', 'dsh-agent-preset', 'skills')
   const ctx = new Context()
   try {
-    await ctx.plugin(LocalFileSystem, { cwd: applicationRoot })
+    await ctx.use(LocalFileSystem, { cwd: applicationRoot })
     for (const path of [dirname(applicationRoot), applicationRoot, skillsRoot]) {
       const target = await ctx.fs.resolve(path)
       const first = await ctx.fs.stat(target)
@@ -22,8 +22,8 @@ export async function verifyBundledSkills(applicationRoot: string): Promise<void
       }
       await ctx.fs.listDir(target)
     }
-    await ctx.plugin(SkillRegistry)
-    await ctx.plugin(SkillFileSystem, {
+    await ctx.use(SkillRegistry)
+    await ctx.use(SkillFileSystem, {
       includeDefaultRoots: false, bundledSkillDir: skillsRoot, watch: false,
     })
     const snapshot = await ctx.skills.snapshot()

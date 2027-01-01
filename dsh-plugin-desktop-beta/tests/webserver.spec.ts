@@ -34,7 +34,7 @@ async function startWebServer(access?: DesktopBrowserAccess): Promise<DesktopWeb
   const context = new Context()
   contexts.push(context)
   if (access !== undefined) context.provide('desktopBrowserAccess', access)
-  await context.plugin(DesktopWebServer, { host: '127.0.0.1', port: 0 })
+  await context.use(DesktopWebServer, { host: '127.0.0.1', port: 0 })
   const server = context.get('webServer')
   if (!(server instanceof DesktopWebServer)) throw new Error('Desktop WebServer did not start')
   return server
@@ -77,7 +77,7 @@ describe('Desktop WebServer port policy', () => {
 
     // dsh 0.2.1-alpha.2's webserver schema rejects wildcard binds before the
     // Desktop policy runs; either refusal keeps the bind closed.
-    await expect(context.plugin(DesktopWebServer, { host: '0.0.0.0', port: 0 }))
+    await expect(context.use(DesktopWebServer, { host: '0.0.0.0', port: 0 }))
       .rejects.toThrow(/requires loopback until LAN HTTPS is available|unspecified \(wildcard\) address, which is not supported/u)
   })
 
@@ -86,7 +86,7 @@ describe('Desktop WebServer port policy', () => {
     const context = new Context()
     contexts.push(context)
 
-    await context.plugin(DesktopWebServer, { host: '127.0.0.1', port: blocked.port })
+    await context.use(DesktopWebServer, { host: '127.0.0.1', port: blocked.port })
 
     const selectedPort = context.get('webServer')?.port ?? 0
     expect(selectedPort).toBeGreaterThan(blocked.port)
@@ -97,7 +97,7 @@ describe('Desktop WebServer port policy', () => {
     const context = new Context()
     contexts.push(context)
 
-    await context.plugin(DesktopWebServer, { host: '127.0.0.1', port: 0 })
+    await context.use(DesktopWebServer, { host: '127.0.0.1', port: 0 })
 
     expect(context.get('webServer')?.port).toBeGreaterThan(0)
   })

@@ -33,10 +33,10 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     await mkdir(nodeDirectory, { recursive: true })
     await cp(process.execPath, join(nodeDirectory, nodeName))
     ctx.baseUrl = pathToFileURL(root).href + '/'
-    await ctx.plugin(Loader)
+    await ctx.use(Loader)
     ctx.loader.builtins.include = Include
     // 0.2.3 requires a registry before any agent tools can be listed.
-    await ctx.plugin(ToolRegistryNative)
+    await ctx.use(ToolRegistryNative)
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
     const modules = new Map<string, unknown>([

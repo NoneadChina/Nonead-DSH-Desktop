@@ -70,7 +70,7 @@ export function resolveOfficeConfig(runtimeDir: string, source: string | undefin
  * @param config - Bundled payload source and installation root.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
-  await ctx.plugin(workspaceDependencies, config)
+  await ctx.use(workspaceDependencies, config)
   // The official Web composition already mounts the Office skills in every mode; a second
   // `dsh-office` provider registration aborts Host startup. Compositions without those rows opt
   // back in by leaving `mountSkills` unset.
@@ -78,7 +78,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // The CLI runs under the bundled standalone Node, which reads no archive; its package closure is unpacked beside the archive.
   const manifest = fileURLToPath(import.meta.resolve('@deepseek-ai/libreoffice-kit/package.json'))
   const packageRoot = dirname(insideArchive(manifest) ? unpackedPath(manifest) : manifest)
-  await ctx.plugin(officeSkills, {
+  await ctx.use(officeSkills, {
     assetRoot: join(dirname(config.source), 'office-skills'),
   })
 }

@@ -51,7 +51,7 @@ async function mount(bootstrap: DesktopProfileServiceBootstrap): Promise<{
   readonly dispose: () => Promise<unknown>
 }> {
   const ctx = new Context()
-  const fiber = ctx.plugin(DesktopProfileService, bootstrap)
+  const fiber = ctx.use(DesktopProfileService, bootstrap)
   await fiber
   return {
     ctx,
@@ -290,9 +290,9 @@ describe('desktop profile service', () => {
 
   it('rejects a second service registration for the same Cordis key', async () => {
     const ctx = new Context()
-    await ctx.plugin(DesktopProfileService, createBootstrap())
+    await ctx.use(DesktopProfileService, createBootstrap())
 
-    await expect(ctx.plugin(DesktopProfileService, createBootstrap()))
+    await expect(ctx.use(DesktopProfileService, createBootstrap()))
       .rejects.toThrow(/service "desktopProfiles" has been registered/)
   })
 })

@@ -124,7 +124,7 @@ describe('community market and official plugin manager integration', () => {
       // The Market needs only what every dsh Host supplies: the official manager and the profile it manages.
       ctx.provide('profileContext', { name: 'web', dir: profileDir } as never)
       ctx.provide('pluginManager', pluginManager as never)
-      await ctx.plugin({ name: market.name, inject: market.inject, apply: market.apply })
+      await ctx.use({ name: market.name, inject: market.inject, apply: market.apply })
 
       await expect(webServer.get(market.marketRoutes.installations)).resolves.toMatchObject({
         status: 200,

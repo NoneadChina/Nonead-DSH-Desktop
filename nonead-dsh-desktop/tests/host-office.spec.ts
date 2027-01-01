@@ -31,20 +31,20 @@ it('loads Office skills from the bundled payload and removes them on disposal', 
     await mkdir(nodeDirectory, { recursive: true })
     await cp(process.execPath, join(nodeDirectory, nodeName))
     ctx.baseUrl = pathToFileURL(root).href + '/'
-    await ctx.plugin(Loader)
+    await ctx.use(Loader)
     expect('default' in desktopOffice).toBe(false)
     expect(ctx.loader.unwrapExports(desktopOffice)).toBe(desktopOffice)
     // 0.3 projects session state from the `sessionData` service, so a concrete provider must be
     // live before the projection registry mounts. The persisted provider keeps events in memory
     // while no session persistence backend is mounted, which is what this fixture needs.
-    await ctx.plugin(PersistedSessionDataService)
-    await ctx.plugin(AgentRegistry)
-    await ctx.plugin(SessionProjectionRegistry)
-    await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ToolRuntime)
-    await ctx.plugin(ToolRegistryNative)
-    await ctx.plugin(SkillRegistry)
-    const officeFiber = ctx.plugin(desktopOffice, { source, root: join(root, 'installed') })
+    await ctx.use(PersistedSessionDataService)
+    await ctx.use(AgentRegistry)
+    await ctx.use(SessionProjectionRegistry)
+    await ctx.use(SystemPrompt)
+    await ctx.use(ToolRuntime)
+    await ctx.use(ToolRegistryNative)
+    await ctx.use(SkillRegistry)
+    const officeFiber = ctx.use(desktopOffice, { source, root: join(root, 'installed') })
     await officeFiber
     expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(['office'])
     expect((await ctx.skills.get('office'))?.resourceBase).toEqual({ kind: 'directory', path: join(assets, 'office').split(sep).join('/') })

@@ -40,7 +40,7 @@ it('migrates a released code session through the installed V4 worker and preserv
   try {
     await mkdir(directory, { recursive: true })
     await writeFile(join(directory, 'session.v2.jsonl'), source)
-    await ctx.plugin(JsonlSessionPersistence, { root, compression: 'none' })
+    await ctx.use(JsonlSessionPersistence, { root, compression: 'none' })
     const handle = await ctx.sessionPersistence.open(id, 'write')
     try {
       expect(handle.header).toMatchObject({ version: 4, agentPreset: 'ptc' })

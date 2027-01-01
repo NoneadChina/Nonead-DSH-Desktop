@@ -8,7 +8,7 @@ async function mount(bootstrap: DesktopActionsBootstrap): Promise<{
   dispose(): Promise<unknown>
 }> {
   const ctx = new Context()
-  const fiber = ctx.plugin(DesktopActionsService, bootstrap)
+  const fiber = ctx.use(DesktopActionsService, bootstrap)
   await fiber
   return { ctx, service: ctx.desktopActions as DesktopActionsService, dispose: fiber.dispose }
 }

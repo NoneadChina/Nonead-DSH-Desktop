@@ -14,7 +14,7 @@ async function environment(developerLogging = true) {
   const written: string[] = []
   vi.spyOn(process.stdout, 'write').mockImplementation((chunk: any) => { written.push(String(chunk)); return true })
   const ctx = new Context(); contexts.push(ctx)
-  const fiber = ctx.plugin({ name: 'test-next-logging', apply: installHostLogging })
+  const fiber = ctx.use({ name: 'test-next-logging', apply: installHostLogging })
   await fiber.await()
   expect(fiber.state).toBe(2)
   const records = () => written.filter(line => line.startsWith(HOST_LOG_PREFIX)).map(line => JSON.parse(line.slice(HOST_LOG_PREFIX.length)))

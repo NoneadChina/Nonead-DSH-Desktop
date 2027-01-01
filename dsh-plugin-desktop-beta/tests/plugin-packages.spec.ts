@@ -52,7 +52,7 @@ async function fixture() {
   const profileBaseUrl = pathToFileURL(join(profileDirectory, 'package.json')).href
   cleanups.push(installProfilePackageResolver(profileBaseUrl))
   const ctx = new Context()
-  const fiber = ctx.plugin(DesktopPluginPackages)
+  const fiber = ctx.use(DesktopPluginPackages)
   await fiber.await()
   cleanups.push(() => ctx.fiber.dispose())
   const packages = ctx.get('pluginPackages')

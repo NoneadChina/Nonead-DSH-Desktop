@@ -15,7 +15,7 @@ async function environment(developerLogging = true) {
   const written: string[] = []
   initializeDeveloperLogging((_level, line) => { written.push(line) }, 'test-run')
   const ctx = new Context(); contexts.push(ctx)
-  const fiber = ctx.plugin({ name: 'test-next-logging', apply: installHostDeveloperLogging })
+  const fiber = ctx.use({ name: 'test-next-logging', apply: installHostDeveloperLogging })
   await fiber.await()
   expect(fiber.state).toBe(2)
   const records = () => written.map(line => JSON.parse(line))

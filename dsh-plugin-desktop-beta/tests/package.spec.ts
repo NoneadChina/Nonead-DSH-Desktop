@@ -593,7 +593,7 @@ describe('published package surface', () => {
   it('injects profile creation into the generation-scoped Host service without selecting it', () => {
     const main = readFileSync(new URL('src/main.ts', packageRoot), 'utf8')
     const profileImport = main.indexOf('createDesktopWebProfile,')
-    const profileService = main.indexOf('await hostCtx.plugin(DesktopProfileService, {')
+    const profileService = main.indexOf('await hostCtx.use(DesktopProfileService, {')
     const create = main.indexOf('create: name => createFreshDesktopProfile(name),', profileService)
     const list = main.indexOf('list: () => listDesktopProfiles(homeDir),', profileService)
     const persist = main.indexOf('persistSelection: name => { selectDesktopProfile(selectionStatePath, homeDir, name) },', profileService)

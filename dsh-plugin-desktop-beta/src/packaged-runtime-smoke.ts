@@ -70,7 +70,7 @@ async function smokeSessionMigration(): Promise<void> {
   try {
     mkdirSync(directory, { recursive: true })
     writeFileSync(join(directory, 'session.v2.jsonl'), source)
-    await ctx.plugin(JsonlSessionPersistence, { root, compression: 'none' })
+    await ctx.use(JsonlSessionPersistence, { root, compression: 'none' })
     const handle = await ctx.sessionPersistence.open(id, 'write')
     try {
       assert(handle.header.version === 4 && handle.header.agentPreset === 'ptc', 'did not migrate the legacy preset through the upstream worker')

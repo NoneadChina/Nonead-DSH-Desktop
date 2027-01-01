@@ -106,7 +106,7 @@ function bootstrap(root: string, now?: () => number): DesktopPluginsBootstrap {
 
 async function createHarness(options: DesktopPluginsBootstrap): Promise<Harness> {
   const ctx = new Context()
-  const fiber = ctx.plugin(DesktopPluginsService, options)
+  const fiber = ctx.use(DesktopPluginsService, options)
   await fiber
   const service = ctx.get('desktopPlugins')
   if (service === undefined) throw new Error('desktopPlugins did not mount')
