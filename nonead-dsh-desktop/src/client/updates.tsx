@@ -1,6 +1,6 @@
 import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { DesktopCommand, DesktopState } from '../desktop-contract.ts'
-import { MANUAL_UPDATE_DOWNLOADS, updateAction, updateLabel } from '../update-state.ts'
+import { MANUAL_UPDATE_DOWNLOADS, canSkipUpdate, updateAction, updateLabel } from '../update-state.ts'
 import { desktopTemplate, desktopText } from '../desktop-i18n.ts'
 
 export function NextUpdateSettings({ state, language, run }: { state: DesktopState; language: string; run(command: DesktopCommand): void }) {
@@ -52,7 +52,10 @@ export function NextUpdateSettings({ state, language, run }: { state: DesktopSta
         {action === 'install-update' ? t('安装并重启', 'Install and restart') : action === 'retry-install-update' ? t('重试安装', 'Retry install') : action === 'download-update' ? t('下载更新', 'Download update') : t('检查更新', 'Check for updates')}
       </Button>
       {update.phase === 'available' && <Button variant="outline" size="sm" disabled={busy} onClick={() => run({ type: 'check-updates' })}>{t('重新检查', 'Check again')}</Button>}
-      {update.phase === 'available' && update.version !== undefined && <Button variant="outline" size="sm" disabled={busy} onClick={() => run({ type: 'skip-update' })}>{t('跳过此版本', 'Skip this version')}</Button>}
+      {/* The silent pre-download makes "available" a passing state: the skip action covers
+          every phase that still carries an offered release, and stays live during the
+          download it aborts. Only a running installation keeps it disabled. */}
+      {canSkipUpdate(update) && <Button variant="outline" size="sm" disabled={state.busy || update.phase === 'installing'} onClick={() => run({ type: 'skip-update' })}>{t('跳过此版本', 'Skip this version')}</Button>}
       {update.phase === 'skipped' && <Button variant="outline" size="sm" disabled={busy} onClick={() => run({ type: 'clear-skipped-update' })}>{t('不再跳过', 'Stop skipping')}</Button>}
       {failedInstall && manualDownload !== undefined && <Button variant="outline" size="sm" onClick={() => { window.open(manualDownload, '_blank', 'noopener,noreferrer') }}>{t('手动下载安装包', 'Download installer manually')}</Button>}
     </div>

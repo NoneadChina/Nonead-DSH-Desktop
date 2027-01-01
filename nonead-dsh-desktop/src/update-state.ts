@@ -75,3 +75,20 @@ export function updateAction(state: NextUpdateState): 'check-updates' | 'downloa
   if (['idle', 'current', 'error', 'skipped'].includes(state.phase)) return 'check-updates'
   return undefined
 }
+
+/**
+ * Whether the card may offer "skip this version" for the state's recorded release.
+ *
+ * The silent pre-download makes "available" a passing state, so every phase that still
+ * carries an offered version can be skipped — including a download in flight (which the
+ * skip aborts) and a failed one the user does not want retried. Phases without a version
+ * (idle, checking, current) and the already-dismissed or installing states cannot.
+ */
+export function canSkipUpdate(state: NextUpdateState): boolean {
+  if (state.version === undefined) return false
+  if (['idle', 'checking', 'current', 'skipped', 'installing'].includes(state.phase)) return false
+  if (state.phase === 'error') {
+    return state.error !== 'service' && state.error !== 'development' && state.error !== 'unsupported'
+  }
+  return true
+}

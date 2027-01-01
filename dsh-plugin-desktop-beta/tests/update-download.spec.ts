@@ -408,6 +408,109 @@ describe('desktop update installer download', () => {
     await expectNoPartialFiles(directory)
   })
 
+  it('continues a retained partial download with a Range request', async () => {
+    const directory = await temporaryDirectory()
+    const artifact = dmgArtifact()
+    const digest = createHash('sha256').update(artifact).digest('hex')
+    const destination = destinationPath(directory, 'darwin', '2.10.0')
+    const partial = join(directory, 'installer.partial')
+    // An interrupted first attempt keeps the bytes it already wrote.
+    await writeFile(partial, artifact.subarray(0, 400))
+    const ranges: (string | null)[] = []
+    const progress = vi.fn()
+    let sent = false
+    const request = vi.fn<UpdateArtifactRequest>(async (_url, init) => {
+      ranges.push(new Headers(init.headers).get('range'))
+      const response = new Response(new ReadableStream<Uint8Array>({
+        pull(controller) {
+          if (sent) { controller.close(); return }
+          sent = true
+          controller.enqueue(artifact.subarray(400))
+        },
+      }), { status: 206, headers: { 'content-length': '624', 'content-range': 'bytes 400-1023/1024' } })
+      return { response, finalUrl: 'https://www.nonead.com/software/ndsh-desktop/downloads/mac' }
+    })
+
+    const result = await downloadDesktopUpdate({
+      platform: 'darwin',
+      version: '2.10.0',
+      destinationPath: destination,
+      request,
+      expectedSha256: digest,
+      resumePartialPath: partial,
+      onProgress: progress,
+    })
+
+    expect(ranges).toEqual(['bytes=400-'])
+    expect(result).toBe(destination)
+    expect(await readFile(result)).toEqual(Buffer.from(artifact))
+    // Whole-file progress: the continuation reports the retained bytes plus the new ones.
+    expect(progress).toHaveBeenLastCalledWith(1024, 1024)
+    // The consumed partial is gone; only the completed installer remains.
+    await expect(access(partial)).rejects.toMatchObject({ code: 'ENOENT' })
+    expect(await readdir(directory)).toEqual(['Nonead-DSH-Desktop-2.10.0-mac.dmg'])
+  })
+
+  it('restarts from zero when the service ignores the Range header', async () => {
+    const directory = await temporaryDirectory()
+    const artifact = dmgArtifact()
+    const digest = createHash('sha256').update(artifact).digest('hex')
+    const destination = destinationPath(directory, 'darwin', '2.10.1')
+    const partial = join(directory, 'installer.partial')
+    await writeFile(partial, artifact.subarray(0, 400))
+    const ranges: (string | null)[] = []
+    const request = vi.fn<UpdateArtifactRequest>(async (_url, init) => {
+      ranges.push(new Headers(init.headers).get('range'))
+      return chunkedResponse([artifact], { 'content-length': '1024' })
+    })
+
+    const result = await downloadDesktopUpdate({
+      platform: 'darwin',
+      version: '2.10.1',
+      destinationPath: destination,
+      request,
+      expectedSha256: digest,
+      resumePartialPath: partial,
+    })
+
+    expect(ranges).toEqual(['bytes=400-'])
+    expect(await readFile(result)).toEqual(Buffer.from(artifact))
+    await expect(access(partial)).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
+  it('restarts from zero when the retained partial outranks the published installer', async () => {
+    const directory = await temporaryDirectory()
+    const artifact = dmgArtifact()
+    const digest = createHash('sha256').update(artifact).digest('hex')
+    const destination = destinationPath(directory, 'darwin', '2.10.2')
+    const partial = join(directory, 'installer.partial')
+    // A partial left by a superseded release: the service answers 416 to the stale range.
+    await writeFile(partial, artifact)
+    const ranges: (string | null)[] = []
+    let first = true
+    const request = vi.fn<UpdateArtifactRequest>(async (_url, init) => {
+      ranges.push(new Headers(init.headers).get('range'))
+      if (first) {
+        first = false
+        return { response: new Response(null, { status: 416 }), finalUrl: 'https://www.nonead.com/software/ndsh-desktop/downloads/mac' }
+      }
+      return chunkedResponse([artifact], { 'content-length': '1024' })
+    })
+
+    const result = await downloadDesktopUpdate({
+      platform: 'darwin',
+      version: '2.10.2',
+      destinationPath: destination,
+      request,
+      expectedSha256: digest,
+      resumePartialPath: partial,
+    })
+
+    expect(ranges).toEqual(['bytes=1024-', null])
+    expect(await readFile(result)).toEqual(Buffer.from(artifact))
+    await expect(access(partial)).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('normalizes request aborts and transport failures without creating an artifact', async () => {
     const directory = await temporaryDirectory()
     await expectFailure(downloadDesktopUpdate({

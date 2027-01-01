@@ -77,6 +77,15 @@ export interface DownloadDesktopUpdateOptions {
   readonly expectedSha256?: string
   /** Progress after each bounded chunk; omitted by existing Desktop callers. */
   readonly onProgress?: (received: number, total: number | undefined) => void
+  /**
+   * Retained partial file this download may continue. When it exists the request
+   * carries `Range: bytes=<size>-` and a 206 answer appends to the same bytes,
+   * so an interrupted installer download resumes instead of restarting. The
+   * partial is consumed (renamed into place) on success and kept for a later
+   * continuation when the transfer fails; a partial that outranks the installer
+   * cap or fails its final validation is dropped and the download restarts once.
+   */
+  readonly resumePartialPath?: string
 }
 
 /** Typed failure from installer request, validation, or cancellation. */
@@ -116,6 +125,8 @@ const PE_MAGIC = Buffer.from([0x50, 0x45, 0x00, 0x00])
 interface DownloadPaths {
   readonly completed: string
   readonly temporary: string
+  /** Bytes already on disk at `temporary`; a continuation resumes from this offset. */
+  readonly resumeFrom: number
 }
 
 /** Downloaded installer tracked until the upgraded application resolves retention. */
@@ -141,30 +152,84 @@ export async function downloadDesktopUpdate(options: DownloadDesktopUpdateOption
   validatedVersion(options.version, channel)
   const destinationPath = validatedArtifactPath(options.destinationPath, platform)
   const expectedSha256 = normalizedExpectedDigest(options.expectedSha256)
-  const paths = await prepareDownloadPaths(destinationPath)
+  const paths = await prepareDownloadPaths(destinationPath, options.resumePartialPath)
   throwIfAborted(options.signal)
+  return transferInstaller(paths, options, platform, channel, expectedSha256, true)
+}
 
+/**
+ * One transfer attempt plus its single from-zero restart. A continuation whose bytes turn
+ * out to be untrustworthy (a failed shape or digest check, a rejected answer) is dropped
+ * and the installer downloads from zero once; every other failure keeps the caller's
+ * partial on disk — including the bytes a fresh attempt already wrote — so the next
+ * attempt, or the next application start, resumes from it. A shapeless caller without a
+ * partial path leaves its random temporary file behind on no failure at all.
+ */
+async function transferInstaller(
+  paths: DownloadPaths,
+  options: DownloadDesktopUpdateOptions,
+  platform: DesktopDownloadPlatform,
+  channel: string,
+  expectedSha256: string | undefined,
+  allowResumeRestart: boolean,
+): Promise<string> {
+  try {
+    return await runTransfer(paths, options, platform, channel, expectedSha256)
+  } catch (cause) {
+    const untrustworthy = cause instanceof UpdateDownloadError
+      && (cause.code === 'invalid-artifact' || cause.code === 'empty-body' || cause.code === 'http-status' || cause.code === 'response-too-large')
+    if (untrustworthy) {
+      await unlinkIfPresent(paths.temporary)
+      if (allowResumeRestart && paths.resumeFrom > 0) {
+        return transferInstaller({ ...paths, resumeFrom: 0 }, options, platform, channel, expectedSha256, false)
+      }
+    } else if (options.resumePartialPath === undefined) {
+      await unlinkIfPresent(paths.temporary)
+    }
+    throw cause
+  }
+}
+
+async function runTransfer(
+  paths: DownloadPaths,
+  options: DownloadDesktopUpdateOptions,
+  platform: DesktopDownloadPlatform,
+  channel: string,
+  expectedSha256: string | undefined,
+): Promise<string> {
   let response: Response
   let finalUrl: string
-  try {
-    const settled = await options.request(DESKTOP_DOWNLOAD_URLS[platform], {
-      method: 'GET',
-      headers: {
-        [DESKTOP_RELEASE_CHANNEL_HEADER]: channel,
-        [DESKTOP_TARGET_VERSION_HEADER]: options.version,
-      },
-      cache: 'no-store',
-      redirect: 'follow',
-      ...(options.signal === undefined ? {} : { signal: options.signal }),
-    })
-    response = settled.response
-    finalUrl = settled.finalUrl
-  } catch (cause) {
-    if (options.signal?.aborted === true || isAbortFailure(cause)) throw aborted(cause)
-    throw new UpdateDownloadError('network', 'The update installer could not be downloaded.', { cause })
+  let offset = paths.resumeFrom
+  for (;;) {
+    try {
+      const settled = await options.request(DESKTOP_DOWNLOAD_URLS[platform], {
+        method: 'GET',
+        headers: {
+          [DESKTOP_RELEASE_CHANNEL_HEADER]: channel,
+          [DESKTOP_TARGET_VERSION_HEADER]: options.version,
+          ...(offset > 0 ? { Range: `bytes=${String(offset)}-` } : {}),
+        },
+        cache: 'no-store',
+        redirect: 'follow',
+        ...(options.signal === undefined ? {} : { signal: options.signal }),
+      })
+      response = settled.response
+      finalUrl = settled.finalUrl
+    } catch (cause) {
+      if (options.signal?.aborted === true || isAbortFailure(cause)) throw aborted(cause)
+      throw new UpdateDownloadError('network', 'The update installer could not be downloaded.', { cause })
+    }
+    // A 416 means the retained partial outranks the published installer (a superseded
+    // release or a truncated answer): restart from zero once instead of failing the offer.
+    if (response.status === 416 && offset > 0) {
+      await discardResponseBody(response)
+      offset = 0
+      continue
+    }
+    break
   }
 
-  if (response.status !== 200) {
+  if (response.status !== 200 && response.status !== 206) {
     await discardResponseBody(response)
     throw new UpdateDownloadError(
       'http-status',
@@ -172,6 +237,8 @@ export async function downloadDesktopUpdate(options: DownloadDesktopUpdateOption
       { status: response.status },
     )
   }
+  // A 200 answer ignores the Range header and resends the whole installer.
+  if (response.status === 200) offset = 0
   if (response.body === null) {
     throw new UpdateDownloadError('empty-body', 'The update download service returned an empty body.')
   }
@@ -186,9 +253,12 @@ export async function downloadDesktopUpdate(options: DownloadDesktopUpdateOption
   let failure: unknown
   try {
     const declared = Number(response.headers.get('content-length'))
+    const remaining = Number.isFinite(declared) && declared > 0 ? declared : undefined
+    // A 206 continuation declares only the remaining bytes; progress and totals stay whole-file.
+    const total = remaining === undefined ? undefined : offset + remaining
     await writeResponseBody(paths.temporary, response.body, options.signal, received => {
-      options.onProgress?.(received, Number.isFinite(declared) && declared > 0 ? declared : undefined)
-    })
+      options.onProgress?.(received, total)
+    }, offset)
     throwIfAborted(options.signal)
     await validateArtifact(paths.temporary, platform)
     // The digest stays optional here: this helper is also used by callers that only validate an
@@ -201,13 +271,6 @@ export async function downloadDesktopUpdate(options: DownloadDesktopUpdateOption
   } catch (cause) {
     failure = options.signal?.aborted === true || isAbortFailure(cause) ? aborted(cause) : cause
     throw failure
-  } finally {
-    try {
-      await unlinkIfPresent(paths.temporary)
-    } catch (cleanupCause) {
-      if (failure === undefined) throw cleanupCause
-      throw new AggregateError([failure, cleanupCause], 'Failed to download and clean up the update installer.')
-    }
   }
 }
 
@@ -329,6 +392,7 @@ function validatedUserDataPath(userDataPath: string): string {
 
 async function prepareDownloadPaths(
   destinationPath: string,
+  resumePartialPath: string | undefined,
 ): Promise<DownloadPaths> {
   const directory = dirname(destinationPath)
   const directoryStat = await lstat(directory)
@@ -341,10 +405,27 @@ async function prepareDownloadPaths(
       throw new UpdateDownloadError('invalid-options', 'The completed update path is not a regular file.')
     }
   }
-
+  // A caller that names a partial file always downloads into it — even from zero — so an
+  // interrupted first attempt leaves a continuation behind. Only shapeless callers fall back
+  // to the random private temporary file.
+  if (resumePartialPath !== undefined) {
+    const partialStat = await lstatOptional(resumePartialPath)
+    if (partialStat !== undefined && (!partialStat.isFile() || isLinkedPath(resumePartialPath))) {
+      throw new UpdateDownloadError('invalid-options', 'The retained download partial is not a regular file.')
+    }
+    if (partialStat !== undefined && partialStat.size > MAX_UPDATE_DOWNLOAD_BYTES) {
+      // A partial that outranks the installer cap can never continue; drop it and start fresh.
+      await unlinkIfPresent(resumePartialPath)
+      return { completed: destinationPath, temporary: resumePartialPath, resumeFrom: 0 }
+    }
+    // `Stats.size` is `number | bigint` under bigint stat mode; the partial never
+    // outranks the byte cap above, so the numeric cast is exact.
+    return { completed: destinationPath, temporary: resumePartialPath, resumeFrom: Number(partialStat?.size ?? 0) }
+  }
   return {
     completed: destinationPath,
     temporary: join(directory, `.${basename(destinationPath)}.${process.pid}.${randomUUID()}.partial`),
+    resumeFrom: 0,
   }
 }
 
@@ -509,23 +590,25 @@ async function writeResponseBody(
   body: ReadableStream<Uint8Array>,
   signal: AbortSignal | undefined,
   onProgress?: (received: number) => void,
+  resumeOffset = 0,
 ): Promise<void> {
-  const handle = await open(filename, 'wx', PRIVATE_FILE_MODE)
+  // 'r+' continues a retained partial; 'w' truncates a fresh or range-ignored download.
+  const handle = await open(filename, resumeOffset > 0 ? 'r+' : 'w', PRIVATE_FILE_MODE)
   const reader = body.getReader()
-  let bytesWritten = 0
+  let bytesWritten = resumeOffset
   try {
     while (true) {
       throwIfAborted(signal)
       const chunk = await reader.read()
       throwIfAborted(signal)
       if (chunk.done) break
-      if (chunk.value.byteLength > MAX_UPDATE_DOWNLOAD_BYTES - bytesWritten) {
+      if (bytesWritten + chunk.value.byteLength > MAX_UPDATE_DOWNLOAD_BYTES) {
         throw new UpdateDownloadError(
           'response-too-large',
           `The update installer exceeds ${String(MAX_UPDATE_DOWNLOAD_BYTES)} bytes.`,
         )
       }
-      await writeAll(handle, chunk.value)
+      await writeAll(handle, chunk.value, bytesWritten)
       bytesWritten += chunk.value.byteLength
       onProgress?.(bytesWritten)
     }
@@ -545,12 +628,13 @@ async function writeResponseBody(
 async function writeAll(
   handle: Awaited<ReturnType<typeof open>>,
   chunk: Uint8Array,
+  start: number,
 ): Promise<void> {
-  let offset = 0
-  while (offset < chunk.byteLength) {
-    const result = await handle.write(chunk, offset, chunk.byteLength - offset, null)
+  let written = 0
+  while (written < chunk.byteLength) {
+    const result = await handle.write(chunk, written, chunk.byteLength - written, start + written)
     if (result.bytesWritten === 0) throw new Error('The update installer write made no progress.')
-    offset += result.bytesWritten
+    written += result.bytesWritten
   }
 }
 

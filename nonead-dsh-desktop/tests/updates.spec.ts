@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -36,18 +36,65 @@ it('keeps the prepared installer while an install runs, after a retryable failur
   expect(keepsPreparedInstaller('ready', undefined, false)).toBe(false)
 })
 
-it('checks without downloading; download completion waits for an explicit installation', async () => {
+it('downloads silently once a check offers a release; installation still waits for the user', async () => {
   const { updates, options, request } = await fixture()
   await updates.check()
-  expect(updates.snapshot().phase).toBe('available')
-  expect(request).toHaveBeenCalledTimes(1)
-  await Promise.all([updates.download(), updates.download()])
+  // The version check plus the download's own recheck: one offer, two service answers.
+  expect(request).toHaveBeenCalledTimes(3)
   expect(updates.snapshot()).toMatchObject({ phase: 'ready', received: 1024, total: 1024 })
   expect(options.prepare).toHaveBeenCalledOnce()
   expect(options.install).not.toHaveBeenCalled()
   await updates.install()
   expect(options.install).toHaveBeenCalledOnce()
   expect(updates.snapshot().phase).toBe('installing')
+})
+it('resumes the retained partial on the next attempt instead of starting over', async () => {
+  const artifact = Buffer.alloc(1024); artifact.write('koly', 512)
+  const digest = createHash('sha256').update(artifact).digest('hex')
+  const home = await mkdtemp(join(tmpdir(), 'next-updates-resume-')); roots.push(home)
+  const versionResponse = () => Response.json({ version: '2.1.4', channel: 'stable', sha256: { mac: digest } })
+  // One interrupted attempt: the stream dies after 400 bytes and the partial keeps them.
+  // An error raised inside start() would short-circuit the queued chunk, so the stream
+  // supplies its 400 bytes through pull() and fails on the following read.
+  let brokenSent = false
+  const broken = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (!brokenSent) { brokenSent = true; controller.enqueue(artifact.subarray(0, 400)); return }
+      controller.error(new Error('connection reset'))
+    },
+  })
+  const requestOne = vi.fn<UpdateRequest>(async url => url.includes('/version')
+    ? versionResponse() : new Response(broken, { headers: { 'content-length': '1024' } }))
+  const prepare = vi.fn(async (path: string) => { expect(await readFile(path)).toEqual(artifact) })
+  const shared: Omit<NextUpdateOptions, 'request' | 'artifactRequest'> = {
+    userData: home, version: '2.1.3', platform: 'darwin', packaged: true,
+    prepare, install: vi.fn(async () => {}), changed: vi.fn(), log: vi.fn(),
+  }
+  const first = new NextUpdates({ ...shared, request: requestOne,
+    artifactRequest: async (url, init) => ({ response: await requestOne(url, init), finalUrl: url }) })
+  owners.push(first)
+  await first.check()
+  expect(first.snapshot()).toMatchObject({ phase: 'error', error: 'download' })
+  const partial = join(home, 'next-updates', 'Nonead-DSH-Desktop-2.1.4-mac.dmg.partial')
+  expect((await stat(partial)).size).toBe(400)
+  // The next process answers the range and completes the download from byte 400.
+  const ranges: (string | null)[] = []
+  const requestTwo = vi.fn<UpdateRequest>(async (url, init) => {
+    if (url.includes('/version')) return versionResponse()
+    const range = new Headers(init.headers).get('range')
+    ranges.push(range)
+    return range === 'bytes=400-'
+      ? new Response(artifact.subarray(400), { status: 206, headers: { 'content-length': '624', 'content-range': 'bytes 400-1023/1024' } })
+      : new Response(artifact, { headers: { 'content-length': '1024' } })
+  })
+  const second = new NextUpdates({ ...shared, request: requestTwo,
+    artifactRequest: async (url, init) => ({ response: await requestTwo(url, init), finalUrl: url }) })
+  owners.push(second)
+  await second.check()
+  expect(second.snapshot()).toMatchObject({ phase: 'ready', received: 1024, total: 1024 })
+  expect(ranges).toEqual(['bytes=400-'])
+  expect(prepare).toHaveBeenCalledOnce()
+  expect(existsSync(partial)).toBe(false)
 })
 it('does not confuse an unpublished channel, invalid response or network failure with up to date', async () => {
   for (const response of [new Response('', { status: 400 }), new Response('', { status: 503 }), Response.json({ version: '2.1.4', channel: 'beta' })]) {
@@ -148,7 +195,8 @@ it('publishes release notes with the offered release and drops them with the nex
   const notes = '本次更新修复了若干稳定性问题。'
   const notesUrl = 'https://www.nonead.com/software/ndsh-desktop/releases/2.1.4'
   const request = vi.fn<UpdateRequest>(async () => Response.json({ version: '2.1.4', channel: 'stable', notes, notesUrl }))
-  const { updates } = await fixture({ request })
+  // An unpackaged shell never offers the silent download, so the notes stay on the card.
+  const { updates } = await fixture({ request, packaged: false })
   await updates.check()
   expect(updates.snapshot()).toMatchObject({ phase: 'available', version: '2.1.4', notes, notesUrl })
   // A later answer without notes must not leave the previous summary under the same version.

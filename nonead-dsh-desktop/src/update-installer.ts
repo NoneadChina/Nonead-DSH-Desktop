@@ -29,8 +29,17 @@ function versionText(value: unknown): string {
   return typeof value === 'string' ? value.replace(/[\u0000\uFEFF]/g, '').trim() : ''
 }
 
+/**
+ * Drop the builder's trailing zero file-version segment: the installed 4.0.3 executable and some
+ * installer resources report `ProductVersion` as `4.0.3.0`, and the exact comparison against the
+ * feed's bare `4.0.3` rejected the genuine installer as "更新未完成，请重试".
+ */
+function releaseVersion(value: unknown): string {
+  return versionText(value).replace(/(\.0)+$/u, '')
+}
+
 export function assertNextWindowsInstaller(info: { ProductName?: unknown; ProductVersion?: unknown }, version: string): void {
-  if (versionText(info.ProductName) !== 'Nonead DSH Desktop' || versionText(info.ProductVersion) !== versionText(version)) {
+  if (versionText(info.ProductName) !== 'Nonead DSH Desktop' || releaseVersion(info.ProductVersion) !== releaseVersion(version)) {
     throw new Error('The installer does not match this Next release')
   }
 }
@@ -199,7 +208,7 @@ export class NextUpdateInstaller {
     // path to the shell before releasing it. Sharing only reads prevents rename, replacement or
     // in-place writes during the launch. The command returns once Windows has started the
     // process; the installer itself keeps running.
-    const script = '$ErrorActionPreference="Stop"; $path=$env:DSH_UPDATE_INSTALLER; $stream=[System.IO.File]::Open($path,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::Read); try { $sha=[System.Security.Cryptography.SHA256]::Create(); try { $hash=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-","").ToLowerInvariant() } finally { $sha.Dispose() }; if ($hash -ne $env:DSH_UPDATE_SHA256) { throw "The installer changed after verification." }; $info=(Get-Item -LiteralPath $path).VersionInfo; $product=(([string]$info.ProductName) -replace "[\\u0000\\uFEFF]","").Trim(); $release=(([string]$info.ProductVersion) -replace "[\\u0000\\uFEFF]","").Trim(); if ($product -ne "Nonead DSH Desktop" -or $release -ne $env:DSH_UPDATE_VERSION) { throw "The installer no longer matches the prepared release." }; $i=Get-AuthenticodeSignature -LiteralPath $path; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; if ([string]$a.Status -ne "NotSigned") { if ([string]$i.Status -ne "Valid" -or [string]$a.Status -ne "Valid" -or -not $i.SignerCertificate -or -not $a.SignerCertificate) { throw "The installer or installed application no longer has a trusted signature." }; if (([string]$i.SignerCertificate.Subject).Trim().ToUpperInvariant() -ne ([string]$a.SignerCertificate.Subject).Trim().ToUpperInvariant()) { throw "The installer publisher no longer matches the installed application." } }; Start-Process -FilePath $env:DSH_UPDATE_INSTALLER -ArgumentList $env:DSH_UPDATE_ARGS } finally { $stream.Dispose() }'
+    const script = '$ErrorActionPreference="Stop"; $path=$env:DSH_UPDATE_INSTALLER; $stream=[System.IO.File]::Open($path,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::Read); try { $sha=[System.Security.Cryptography.SHA256]::Create(); try { $hash=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-","").ToLowerInvariant() } finally { $sha.Dispose() }; if ($hash -ne $env:DSH_UPDATE_SHA256) { throw "The installer changed after verification." }; $info=(Get-Item -LiteralPath $path).VersionInfo; $product=(([string]$info.ProductName) -replace "[\\u0000\\uFEFF]","").Trim(); $release=(([string]$info.ProductVersion) -replace "[\\u0000\\uFEFF]","").Trim(); $release=$release -replace "(\\.0)+$",""; if ($product -ne "Nonead DSH Desktop" -or $release -ne $env:DSH_UPDATE_VERSION) { throw "The installer no longer matches the prepared release." }; $i=Get-AuthenticodeSignature -LiteralPath $path; $a=Get-AuthenticodeSignature -LiteralPath $env:DSH_INSTALLED_EXE; if ([string]$a.Status -ne "NotSigned") { if ([string]$i.Status -ne "Valid" -or [string]$a.Status -ne "Valid" -or -not $i.SignerCertificate -or -not $a.SignerCertificate) { throw "The installer or installed application no longer has a trusted signature." }; if (([string]$i.SignerCertificate.Subject).Trim().ToUpperInvariant() -ne ([string]$a.SignerCertificate.Subject).Trim().ToUpperInvariant()) { throw "The installer publisher no longer matches the installed application." } }; Start-Process -FilePath $env:DSH_UPDATE_INSTALLER -ArgumentList $env:DSH_UPDATE_ARGS } finally { $stream.Dispose() }'
     await execute(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe'),
       ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')],
       { timeout: 5 * 60_000, windowsHide: true, env: { ...process.env, DSH_UPDATE_INSTALLER: prepared.path, DSH_UPDATE_ARGS: nextInstallerArguments('win32').join(' '), DSH_UPDATE_SHA256: prepared.sha256, DSH_UPDATE_VERSION: prepared.version }, maxBuffer: 16_384 })

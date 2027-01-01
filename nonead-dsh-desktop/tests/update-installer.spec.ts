@@ -63,6 +63,18 @@ it('accepts the space- and NUL-padded version resource Inno Setup produces', () 
   expect(() => assertNextWindowsInstaller({ ProductName: 'Nonead DSH Desktop   ', ProductVersion: '2.0.13-next'.padEnd(50) }, '2.0.14-next')).toThrow()
 })
 
+// Reproduction of the 4.0.2→4.0.3 in-app upgrade: the installed client compared the downloaded
+// installer's version resource exactly. On top of Inno's fixed-width padding, builders write the
+// product version as a four-component file version (the installed 4.0.3 executable reports
+// "4.0.3.0"), so a bare "4.0.3" comparison rejected a genuine installer as "更新未完成，请重试".
+it('accepts the 4.0.3 installer resources the 4.0.2 client rejected', () => {
+  expect(() => assertNextWindowsInstaller({ ProductName: 'Nonead DSH Desktop', ProductVersion: '4.0.3.0' }, '4.0.3')).not.toThrow()
+  const padded = { ProductName: 'Nonead DSH Desktop'.padEnd(60), ProductVersion: '4.0.3.0'.padEnd(50) }
+  expect(() => assertNextWindowsInstaller(padded, '4.0.3')).not.toThrow()
+  // A four-component version of a different release is still rejected.
+  expect(() => assertNextWindowsInstaller({ ProductName: 'Nonead DSH Desktop', ProductVersion: '4.0.2.0' }, '4.0.3')).toThrow()
+})
+
 it('launches the Windows installer visibly as an in-place upgrade', () => {
   const args = nextInstallerArguments('win32')
   // Windows ships electron-builder NSIS: `--updated` keeps the existing install location instead of
