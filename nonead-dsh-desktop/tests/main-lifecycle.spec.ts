@@ -795,7 +795,7 @@ it('installs bundled plugins from the wizard page and can cancel them when the p
 
     const installing = command(sender, { type: 'onboarding-install-bundled', profile: 'desktop' })
     await vi.waitFor(() => expect(install).toHaveBeenCalledOnce())
-    expect(install.mock.calls[0]![0].manifest.count).toBe(28)
+    expect(install.mock.calls[0]![0].manifest.count).toBe(20)
     // The Session modes defaults are recorded in the user patch before the install starts.
     const patch = readFileSync(join(new NextProfiles(home).directory('desktop'), 'cordis.patch.yml'), 'utf8')
     expect(patch).toContain('chatEnabled: true')

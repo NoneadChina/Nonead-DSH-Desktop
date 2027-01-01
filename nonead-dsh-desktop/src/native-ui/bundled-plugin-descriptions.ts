@@ -4,26 +4,6 @@ import type { DesktopLocale } from '../desktop-i18n.ts'
 type BundledPluginDescriptions = Readonly<Record<DesktopLocale, string>>
 
 export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginDescriptions>> = {
-  '@linxin666/dsh-client-ui-git-graph': {
-    zh: 'Git 图谱：在空白会话中切换分支，查看可视化提交图与 worktree 隔离。Git 操作在宿主进程执行并带安全守卫，适合多 Agent 并行开发。',
-    en: 'Git graph: switch branches from a blank session, inspect a visual commit graph, and keep worktrees isolated. Git runs host-side with safety guards for multi-agent parallel work.',
-    ja: 'Git グラフ：空のセッションからブランチを切り替え、視覚的なコミットグラフと worktree の分離を確認できます。Git 操作は安全ガード付きでホスト側で実行され、複数 Agent の並行開発に適しています。',
-    es: 'Grafo de Git: cambia de rama desde una sesión en blanco, consulta el grafo visual de commits y aísla worktrees. Las operaciones de Git se ejecutan en el host con protección de seguridad, ideales para desarrollo paralelo con varios agentes.',
-    fr: 'Graphe Git : changez de branche depuis une session vide, consultez le graphe visuel des commits et isolez les worktrees. Les opérations Git s’exécutent côté hôte avec des garde-fous, pour le développement parallèle multi-agent.',
-    de: 'Git-Graph: Wechseln Sie aus einer leeren Sitzung den Branch, sehen Sie den visuellen Commit-Graph und isolierte Worktrees. Git läuft mit Sicherheitsprüfungen im Host – ideal für parallele Entwicklung mit mehreren Agenten.',
-    ru: 'Граф Git: переключайте ветки из пустой сессии, смотрите визуальный граф коммитов и изоляцию worktree. Операции Git выполняются на стороне хоста с защитными проверками — удобно для параллельной работы нескольких агентов.',
-    pt: 'Grafo do Git: troque de branch em uma sessão em branco, veja o grafo visual de commits e o isolamento de worktrees. As operações do Git rodam no host com proteções de segurança, ideais para desenvolvimento paralelo com vários agentes.',
-  },
-  '@linxin666/dsh-client-ui-task-board': {
-    zh: '任务看板：由 Host 托管卡片并真实开启 DSH 会话执行，支持 cron 定时与跨平台休眠抑制，让审查、巡检和定时流水线无人值守地运行。',
-    en: 'Task board: Host-managed cards run real DSH sessions, with cron scheduling and optional cross-platform idle-sleep protection for unattended reviews, checks and pipelines.',
-    ja: 'タスクボード：カードはホストが管理し、実際の DSH セッションを起動して実行。cron スケジュールとクロスプラットフォームのスリープ抑制に対応し、レビューや巡回、定型パイプラインを無人で回せます。',
-    es: 'Tablero de tareas: las tarjetas las gestiona el host y ejecutan sesiones reales de DSH, con programación cron y protección opcional contra la suspensión por inactividad para revisiones, comprobaciones y canalizaciones desatendidas.',
-    fr: 'Tableau des tâches : les cartes sont gérées par l’hôte et lancent de vraies sessions DSH, avec planification cron et protection optionnelle contre la veille pour les revues, vérifications et pipelines non surveillés.',
-    de: 'Aufgabenboard: Vom Host verwaltete Karten starten echte DSH-Sitzungen, mit Cron-Zeitplänen und optionalem Schutz vor Leerlaufruhezustand für unbeaufsichtigte Reviews, Prüfungen und Pipelines.',
-    ru: 'Доска задач: карточками управляет хост, они запускают реальные сессии DSH; есть расписание cron и опциональная защита от перехода в спящий режим для проверок и конвейеров без участия человека.',
-    pt: 'Quadro de tarefas: os cartões são gerenciados pelo host e executam sessões reais do DSH, com agendamento cron e proteção opcional contra suspensão por inatividade para revisões, verificações e pipelines sem supervisão.',
-  },
   '@memef1f1y/dsh-plugin-tts': {
     zh: '朗读回复：支持 Edge、Google Cloud、RVC、Index-TTS2、Breeze TTS 2、CosyVoice、GPT-SoVITS 七种 TTS 后端，可自动朗读或仅朗读选中内容，长文本无缝分段，并支持启动本地服务与发现已安装模型。',
     en: 'Read replies aloud: seven TTS backends (Edge, Google Cloud, RVC, Index-TTS2, Breeze TTS 2, CosyVoice, GPT-SoVITS), automatic read-aloud, selection-only read, gapless chunking for long text, plus local service launch and installed-model discovery.',
@@ -104,16 +84,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Улучшенная боковая панель: дерево файлов, редактор, изменения, задачи и боковой чат в одной колонке отдельно для каждой сессии; другим плагинам доступны регистрация вкладок и просмотрщиков файлов — удобно для правок во время общения.',
     pt: 'Barra lateral aprimorada: reúne árvore de arquivos, editor, alterações, tarefas e chat lateral em uma só coluna, independente por sessão, e expõe serviços de abas e visualizadores a outros plugins; ideal para editar enquanto conversa.',
   },
-  'dsh-client-auto-continue': {
-    zh: '自动续跑：请求被网络错误等非人为原因中断时，自动补发一条本地化的继续提示；也可开启成功后循环继续。适合长时间无人值守的任务。',
-    en: 'Auto-continue: when a request is interrupted by a network error or another non-human cause, sends a localized continuation prompt; can also loop after successful turns for long unattended tasks.',
-    ja: '自動再開：ネットワークエラーなど人為的でない理由でリクエストが中断されたとき、ローカライズされた続行プロンプトを自動で送信します。成功後に繰り返し続行する設定も可能で、長時間の無人タスクに。',
-    es: 'Continuación automática: si una solicitud se interrumpe por un error de red u otra causa no humana, envía un aviso de continuación localizado; también puede repetir tras turnos correctos para tareas largas sin supervisión.',
-    fr: 'Reprise automatique : si une requête est interrompue par une erreur réseau ou une autre cause non humaine, envoie une invite de continuation localisée ; peut aussi boucler après un tour réussi pour les tâches longues sans surveillance.',
-    de: 'Automatisches Weitermachen: Wird eine Anfrage durch Netzwerkfehler oder andere nicht menschliche Ursachen unterbrochen, sendet das Plugin einen lokalisierten Fortsetzungshinweis; optional läuft auch nach erfolgreichen Runden eine Schleife für lange unbeaufsichtigte Aufgaben.',
-    ru: 'Автопродолжение: если запрос прерван сетевой ошибкой или другой причиной не по вине пользователя, отправляется локализованное приглашение продолжить; можно также зациклить успешные ходы для долгих задач без присмотра.',
-    pt: 'Continuação automática: quando uma solicitação é interrompida por erro de rede ou outra causa não humana, envia um aviso de continuação localizado; também pode repetir após turnos bem-sucedidos para tarefas longas sem supervisão.',
-  },
   'dsh-config-manager': {
     zh: '配置管理：一键备份、恢复、导出、导入、迁移与同步 DSH 配置，覆盖设置、插件、MCP、技能与工作区。适合换机器时把整套环境搬过去，也支持定时备份。',
     en: 'Config manager: back up, restore, export, import, migrate and sync DSH configuration — settings, plugins, MCP, skills, agent presets and workspaces; supports moving to another machine and scheduled backups.',
@@ -144,16 +114,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Панель расходов и лимитов: учитывает токены и стоимость сессии, дня и истории, автоматически сопоставляет цены 170+ моделей; показывает квоты 19 подписок Coding Plan и баланс собственных провайдеров, предупреждает о смене пикового/льготного тарифа.',
     pt: 'Painel de custos e cotas: acompanha tokens e custos da sessão, do dia e do histórico, com mais de 170 modelos associados a preços; consulta cotas de 19 assinaturas Coding Plan e saldos de provedores personalizados, e avisa antes da troca de tarifa de pico/fora de pico.',
   },
-  'dsh-excel-chat': {
-    zh: 'Excel 对话：用自然语言读取、编辑、清洗表格并生成报表，每次编辑后自动复查公式、修复静默错误。核心操作不依赖本机安装 Excel，适合批量改表。',
-    en: 'Excel chat: read, edit, clean and report on spreadsheets in natural language, rechecking formulas and repairing silent errors after every edit; core work needs no local Excel, good for bulk edits.',
-    ja: 'Excel チャット：自然言語でスプレッドシートを読み込み、編集、整理し、レポートを作成。編集ごとに数式を自動再確認してサイレントエラーを修正します。核となる作業はローカルの Excel 不要で、一括編集に便利。',
-    es: 'Chat de Excel: lee, edita, limpia y genera informes de hojas de cálculo en lenguaje natural, revisando fórmulas y reparando errores silenciosos tras cada cambio; el trabajo principal no requiere Excel local, ideal para ediciones en lote.',
-    fr: 'Chat Excel : lire, modifier, nettoyer des feuilles de calcul et produire des rapports en langage naturel, en revérifiant les formules et en corrigeant les erreurs silencieuses après chaque modification ; le cœur du travail ne nécessite pas Excel en local, pratique pour les modifications en lot.',
-    de: 'Excel-Chat: Tabellen in natürlicher Sprache lesen, bearbeiten, bereinigen und auswerten – mit Formelprüfung und stiller Fehlerkorrektur nach jeder Änderung. Die Kernfunktionen brauchen kein lokales Excel, ideal für Massenbearbeitung.',
-    ru: 'Чат с Excel: читайте, редактируйте, очищайте таблицы и создавайте отчёты на естественном языке; после каждой правки формулы перепроверяются и тихие ошибки исправляются. Основная работа не требует локального Excel — удобно для массовых правок.',
-    pt: 'Chat do Excel: leia, edite, limpe e gere relatórios de planilhas em linguagem natural, rechecando fórmulas e corrigindo erros silenciosos após cada edição; o trabalho principal não exige Excel local, ideal para edições em lote.',
-  },
   'dsh-ffmpeg': {
     zh: '音视频处理：先探测本机 FFmpeg，再做剪辑、转码、字幕烧录、抽帧与 GIF 导出。适合批量处理素材，或把成片压到平台要求的规格。',
     en: 'Audio and video processing: probes local FFmpeg, then cuts, transcodes, burns subtitles, extracts frames and exports GIFs — for batch material handling or hitting delivery specs.',
@@ -164,16 +124,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Обработка аудио и видео: находит локальный FFmpeg, затем обрезает, перекодирует, вшивает субтитры, извлекает кадры и экспортирует GIF — для пакетной обработки материалов и приведения к требованиям площадок.',
     pt: 'Processamento de áudio e vídeo: detecta o FFmpeg local e depois corta, transcodifica, grava legendas, extrai quadros e exporta GIFs; útil para lidar com materiais em lote ou atender especificações de entrega.',
   },
-  'dsh-find-plugins': {
-    zh: '插件发现：聚合五个社区目录并实时搜 GitHub 与 npm，按相关度、可信度、新鲜度与热度排序，而不是只看 star。适合快速判断某个能力有没有现成插件。',
-    en: 'Plugin discovery: searches five community catalogs plus live GitHub and npm, ranking by relevance, trust, freshness and popularity rather than stars alone — quickly see if a capability already has a plugin.',
-    ja: 'プラグイン発見：5 つのコミュニティカタログと GitHub・npm のリアルタイム検索を横断し、関連度・信頼性・新しさ・人気でランキングします。star だけで判断せず、必要な機能の既存プラグインをすばやく確認できます。',
-    es: 'Descubrimiento de plugins: busca en cinco catálogos comunitarios y en GitHub y npm en vivo, ordenando por relevancia, confianza, frescura y popularidad, no solo por estrellas; averigua rápido si una función ya tiene plugin.',
-    fr: 'Découverte de plugins : recherche dans cinq catalogues communautaires et en direct sur GitHub et npm, en classant par pertinence, confiance, fraîcheur et popularité plutôt que par étoiles — pour savoir vite si une capacité a déjà un plugin.',
-    de: 'Plugin-Entdeckung: durchsucht fünf Community-Kataloge sowie live GitHub und npm und sortiert nach Relevanz, Vertrauen, Frische und Beliebtheit statt nur nach Sternen – so sehen Sie schnell, ob es für eine Funktion bereits ein Plugin gibt.',
-    ru: 'Поиск плагинов: ищет по пяти каталогам сообщества, а также в реальном времени на GitHub и npm, ранжируя по релевантности, доверию, свежести и популярности, а не только по звёздам — быстро узнать, есть ли готовый плагин.',
-    pt: 'Descoberta de plugins: pesquisa em cinco catálogos da comunidade e no GitHub e npm em tempo real, classificando por relevância, confiabilidade, novidade e popularidade, não apenas estrelas; veja rápido se uma função já tem plugin.',
-  },
   'dsh-genui': {
     zh: '生成式界面（GenUI）：把助手的回复直接变成可交互的图表、表单、计算器、看板与迷你应用；你在界面上的点击和填写会回到对话里，模型可以接着处理。适合直观展示数据、一次收集多项信息，或随手生成一个当场可用的小工具。',
     en: 'GenUI: renders interactive charts, forms, calculators, dashboards and mini apps right inside assistant replies, and sends what you click or fill in back to the model so the conversation continues. Useful for presenting data clearly, collecting structured input in one pass, or building a handy little tool on the spot.',
@@ -183,16 +133,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     de: 'GenUI: rendert interaktive Diagramme, Formulare, Taschenrechner, Dashboards und Mini-Apps direkt in den Antworten des Assistenten; Klicks und Eingaben gehen an das Modell zurück, damit das Gespräch weitergeht. Praktisch, um Daten anschaulich zu zeigen, strukturierte Angaben in einem Zug zu erfassen oder auf der Stelle ein kleines Werkzeug zu bauen.',
     ru: 'GenUI: прямо в ответах ассистента отрисовывает интерактивные графики, формы, калькуляторы, панели и мини-приложения; нажатия и введённые данные возвращаются модели, чтобы беседа продолжилась. Удобно, когда нужно наглядно показать данные, за один раз собрать структурированную информацию или сразу получить небольшой рабочий инструмент.',
     pt: 'GenUI: renderiza gráficos, formulários, calculadoras, painéis e miniaplicativos interativos diretamente nas respostas do assistente; cliques e dados preenchidos voltam ao modelo para a conversa continuar. Útil para apresentar dados com clareza, coletar informações estruturadas de uma vez ou criar uma pequena ferramenta na hora.',
-  },
-  'dsh-github-skills': {
-    zh: 'GitHub 工作流技能：以 OpenAI Codex 的 GitHub 工作流语义为上游基线，针对 DSH 的多 provider、审批机制与技能按需加载做适配。适合让 Agent 更规范地处理 issue、PR 与 Actions 流程。',
-    en: 'GitHub workflow skills: OpenAI Codex-style GitHub workflow semantics adapted for DSH’s multiple providers, approval mechanisms and on-demand skill loading — for handling issues, PRs and Actions more rigorously.',
-    ja: 'GitHub ワークフロースキル：OpenAI Codex の GitHub ワークフロー仕様をベースに、DSH のマルチプロバイダー、承認機構、オンデマンドのスキル読み込みへ対応。issue、PR、Actions の手順をより確実に扱えます。',
-    es: 'Habilidades de flujo de trabajo de GitHub: adapta la semántica de OpenAI Codex para los proveedores múltiples, mecanismos de aprobación y carga de habilidades a demanda de DSH; útil para tratar issues, PR y Actions con más rigor.',
-    fr: 'Compétences de workflow GitHub : adapte la sémantique GitHub d’OpenAI Codex aux fournisseurs multiples, mécanismes d’approbation et chargement de compétences à la demande de DSH — pour traiter issues, PR et Actions plus rigoureusement.',
-    de: 'GitHub-Workflow-Skills: GitHub-Workflow-Semantik im OpenAI-Codex-Stil, angepasst an DSH mit mehreren Providern, Freigabemechanismen und bedarfsgesteuertem Skill-Laden – für saubere Issue-, PR- und Actions-Abläufe.',
-    ru: 'Навыки GitHub-процессов: семантика GitHub-процессов в стиле OpenAI Codex адаптирована к нескольким провайдерам DSH, механизмам одобрения и загрузке навыков по требованию — для аккуратной работы с issue, PR и Actions.',
-    pt: 'Habilidades de fluxo de trabalho do GitHub: adapta a semântica do fluxo GitHub do OpenAI Codex aos vários provedores, mecanismos de aprovação e carregamento de habilidades sob demanda do DSH; para lidar com issues, PRs e Actions com mais rigor.',
   },
   'dsh-mcp-connector': {
     zh: 'MCP 连接器：内置上百个连接器的数据市场，统一管理授权、跨连接搜索工具并排查连接问题。支持 OAuth、API Key 与 HTTP/stdio，适合接入企业数据。',
@@ -234,16 +174,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     ru: 'Процесс создания PPT: превращает контент в редактируемый PPTX, создаёт SVG-снимки, заполняет нативные шаблоны и улучшает готовые презентации — быстро из плана или статьи в презентацию.',
     pt: 'Fluxo de geração de PPT: transforma conteúdo em PPTX editável, gera snapshots SVG, preenche modelos nativos e aprimora apresentações existentes; transforma rapidamente um roteiro ou artigo em apresentação.',
   },
-  'dsh-prime-memory': {
-    zh: '分层蒸馏记忆：把会话逐层沉淀成原子记忆、场景整合与画像三档，在每一步模型调用前自动注入相关记忆。本地用 SQLite 存放并带向量检索，适合让长期项目跨会话接着做。',
-    en: 'Layered distilled memory: captures each session (L0), extracts atomic memories (L1), consolidates scenario blocks (L2) and distils a persona (L3), injecting relevant memories before every model step; stored locally in SQLite with vector search for long-running projects.',
-    ja: '階層型の蒸留メモリ：セッションを L0 として取り込み、原子的記憶を抽出（L1）、シナリオを統合（L2）、ペルソナを蒸留（L3）し、各モデル呼び出しの前に重要な記憶を自動注入。ローカルの SQLite とベクトル検索で保存し、長期プロジェクトをセッションをまたいで継続できます。',
-    es: 'Memoria destilada por capas: captura cada sesión (L0), extrae memorias atómicas (L1), consolida bloques de escenario (L2) y destila una persona (L3), e inyecta recuerdos relevantes antes de cada paso del modelo; se guarda en SQLite local con búsqueda vectorial para proyectos de largo plazo.',
-    fr: 'Mémoire distillée par couches : capture chaque session (L0), extrait des souvenirs atomiques (L1), consolide des blocs de scénarios (L2) et distille un profil (L3), puis injecte les souvenirs pertinents avant chaque étape du modèle ; stockage local en SQLite avec recherche vectorielle pour les projets au long cours.',
-    de: 'Geschichtetes destilliertes Gedächtnis: erfasst jede Sitzung (L0), extrahiert atomare Erinnerungen (L1), konsolidiert Szenarioblöcke (L2) und destilliert ein Profil (L3) und spielt relevante Erinnerungen vor jedem Modellschritt ein; lokal in SQLite mit Vektorsuche für langfristige Projekte.',
-    ru: 'Многослойная дистиллированная память: захватывает сессии (L0), извлекает атомарные воспоминания (L1), объединяет сценарные блоки (L2) и формирует профиль (L3), подставляя релевантное перед каждым шагом модели; локальное хранилище SQLite с векторным поиском для долгих проектов.',
-    pt: 'Memória destilada em camadas: captura cada sessão (L0), extrai memórias atômicas (L1), consolida blocos de cenário (L2) e destila uma persona (L3), injetando lembranças relevantes antes de cada passo do modelo; armazenada localmente em SQLite com busca vetorial para projetos de longo prazo.',
-  },
   'dsh-remotion': {
     zh: '视频工作台：把 React 工程做成视频，内置官方 Remotion 技能、工程检索、模板、素材排序、Studio 预览与 MP4 导出。适合用代码生成带动画的视频。',
     en: 'Video workbench: turns React projects into video, with official Remotion skills, project search, templates, asset ordering, Studio preview and MP4 export — code-driven animated video.',
@@ -263,16 +193,6 @@ export const BUNDLED_PLUGIN_DESCRIPTIONS: Readonly<Record<string, BundledPluginD
     de: 'HTML-Videowerkstatt: integrierte physische OP-DSH-Mehrspur-Regiekonsole mit Live-Monitor, 24-LED-Matrix und durchscrubbarer Mehrspur-Timeline, offizielle HyperFrames-Skills, Projektsuche, Vorlagenbibliothek, Materialreihenfolge, Browser-Vorschau und lokalem MP4-Export; 13 helle Stile und 8 zweischichtige Schriftkombinationen Chinesisch/Englisch.',
     ru: 'Студия создания HTML-видео: встроенная физическая многодорожечная режиссёрская консоль OP-DSH с живым монитором, светодиодной матрицей 24 LED и прокручиваемой многодорожечной временной шкалой, официальные навыки HyperFrames, поиск проектов, библиотека шаблонов, упорядочивание материалов, предпросмотр в браузере и локальный экспорт MP4; 13 светлых стилей и 8 двухслойных пар шрифтов китайский/английский.',
     pt: 'Bancada de criação de vídeo HTML: console físico de direção multipista OP-DSH integrado (monitor ao vivo, matriz de 24 LEDs e linha do tempo multipista com rolagem), habilidades oficiais do HyperFrames, busca de projetos, biblioteca de modelos, ordenação de mídias, pré-visualização no navegador e exportação local em MP4; 13 estilos claros e 8 combinações de fontes em duas camadas chinês-inglês.',
-  },
-  'dsh-skill-harbor': {
-    zh: '技能港湾：一站式技能管理面板，统一发现本机各 Agent 的技能并识别遮蔽关系，记录审计轨迹，支持拖入链接安装，也可在面板内置的市场预览、安装、更新或卸载技能。',
-    en: 'Skill Harbor: a one-stop skill management panel that discovers skills across local agents, flags shadowed ones, keeps an audit trail, installs from dragged links, and previews, installs, updates or removes skills from the built-in marketplace.',
-    ja: 'スキルハーバー：ローカル各 Agent のスキルをまとめて見つけ、シャドーイングを判定し、監査ログを残すオールインワンのスキル管理パネル。リンクのドラッグ＆ドロップでインストールでき、内蔵マーケットからプレビュー、インストール、更新、アンインストールも行えます。',
-    es: 'Puerto de habilidades: un panel integral de gestión de habilidades que descubre las de los agentes locales, señala las ensombrecidas, mantiene un historial de auditoría, instala desde enlaces arrastrados y permite previsualizar, instalar, actualizar o desinstalar habilidades del mercado integrado.',
-    fr: 'Port de compétences : un panneau tout-en-un de gestion des compétences qui découvre celles des agents locaux, signale les compétences masquées, conserve une piste d’audit, installe depuis un lien glissé et permet d’apercevoir, d’installer, de mettre à jour ou de désinstaller les compétences du marché intégré.',
-    de: 'Skill-Hafen: Ein zentrales Skill-Management-Panel, das Skills lokaler Agenten findet, verdeckte Skills kennzeichnet, ein Audit-Protokoll führt, Installation per hineingezogenem Link ermöglicht und Skills im integrierten Marktplatz vorab anzeigt, installiert, aktualisiert oder deinstalliert.',
-    ru: 'Порт навыков: единая панель управления навыками, которая находит навыки локальных агентов, помечает перекрытые, ведёт журнал аудита, устанавливает по перетащенной ссылке, а также позволяет просматривать, устанавливать, обновлять и удалять навыки из встроенного маркета.',
-    pt: 'Porto de habilidades: um painel completo de gestão de habilidades que descobre as habilidades dos agentes locais, sinaliza as encobertas, mantém uma trilha de auditoria, instala a partir de links arrastados e permite visualizar, instalar, atualizar ou desinstalar habilidades do mercado integrado.',
   },
   'dsh-session-manager': {
     zh: '会话与工作区管理：按工作区分组会话，检查缺失标题的异常会话，支持跨工作区移动、归档、删除、收藏、待回看、优先级、标签与备注，还能批量更换模型、设置思考等级并迁移 Agent 预设。适合会话积累多了以后统一整理与批量调参。',
